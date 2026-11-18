@@ -1,0 +1,220 @@
+
+# ~/.hermes/skins/antigravity.yaml
+# Google Antigravity (v2.29+ Onyx Redesign) theme for Hermes Desktop & CLI
+
+name: ag1
+description: Google Antigravity Onyx dark UI — monochrome obsidian surfaces, Steel Blue accents, and Google Sans typography
+
+colors:
+  # Core Desktop & Surface backgrounds
+  background: "#121317"
+  status_bar_bg: "#181A20"
+  voice_status_bg: "#1E2538"
+  selection_bg: "#28354A"
+  completion_menu_bg: "#181A20"
+  completion_menu_current_bg: "#242936"
+  completion_menu_meta_bg: "#14161B"
+  completion_menu_meta_current_bg: "#242936"
+
+  # Borders & Dividers (Onyx hairlines + Antigravity Steel Blue)
+  banner_border: "#537FC4"
+  input_rule: "#2A2D37"
+  response_border: "#537FC4"
+  session_border: "#2A2D37"
+
+  # Typography & Hierarchy
+  banner_title: "#E3E3E8"
+  banner_accent: "#8AB4F8"
+  banner_dim: "#9AA0A6"
+  banner_text: "#E3E3E8"
+  prompt: "#E3E3E8"
+  session_label: "#A8C7FA"
+
+  # Primary UI & Google M3 Dark Semantic Indicators
+  ui_accent: "#8AB4F8"
+  ui_label: "#537FC4"
+  ui_ok: "#81C995"
+  ui_warn: "#FDD663"
+  ui_error: "#F28B82"
+
+  # Extended Status Bar Tokens (prevents gold/cornsilk bleed from default skin)
+  status_bar_text: "#9AA0A6"
+  status_bar_strong: "#E3E3E8"
+  status_bar_dim: "#5F6368"
+  status_bar_good: "#81C995"
+  status_bar_warn: "#FDD663"
+  status_bar_bad: "#FCAD70"
+  status_bar_critical: "#F28B82"
+
+spinner:
+  waiting_faces:
+    - "(✦)"
+    - "(✧)"
+    - "(◇)"
+  thinking_faces:
+    - "(✦)"
+    - "(⟡)"
+    - "(◈)"
+  thinking_verbs:
+    - "orchestrating"
+    - "planning"
+    - "synthesizing"
+    - "verifying"
+  wings:
+    - ["⟪✦ ", " ✦⟫"]
+    - ["⟪⟡ ", " ⟡⟫"]
+
+branding:
+  agent_name: "Antigravity"
+  welcome: "Experience liftoff. Describe your task or type /help for commands."
+  goodbye: "Session complete. ✦"
+  response_label: " ✦ Antigravity "
+  prompt_symbol: "❯"
+  help_header: "(✦) Orchestrator Commands"
+
+tool_prefix: "▏"
+
+tool_emojis:
+  terminal: "⌘"
+  web_search: "🌐"
+  read_file: "📄"
+  write_file: "✏️"
+  browser: "🧭"
+
+banner_logo: |
+  [bold #E3E3E8] ✦ ANTIGRAVITY [/][#537FC4] // ONYX[/]
+
+# GUI-only CSS injected as a <style> tag in Hermes Desktop & Web Dashboard (max 32 KiB)
+customCSS: |
+  /* 1. Antigravity Onyx Design Tokens */
+  :root {
+    --ag-bg-canvas: #121317;
+    --ag-bg-surface-1: #181A20;
+    --ag-bg-surface-2: #1E2028;
+    --ag-bg-surface-hover: #252832;
+    --ag-border-subtle: rgba(255, 255, 255, 0.07);
+    --ag-border-strong: rgba(138, 180, 248, 0.35);
+    --ag-steel-blue: #537FC4;
+    --ag-gemini-blue: #8AB4F8;
+    --ag-gemini-tint: #A8C7FA;
+    --ag-text-primary: #E3E3E8;
+    --ag-text-secondary: #9AA0A6;
+    --ag-text-muted: #5F6368;
+    --ag-font-sans: "Google Sans Flex", "Google Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --ag-font-mono: "Google Sans Mono", "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  }
+
+  /* 2. Global Typography & Onyx Canvas */
+  body,
+  #root,
+  [data-theme],
+  .app-shell {
+    background-color: var(--ag-bg-canvas) !important;
+    color: var(--ag-text-primary) !important;
+    font-family: var(--ag-font-sans) !important;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.008em;
+  }
+
+  /* 3. Code Blocks, Diffs & Terminal Panes */
+  code,
+  pre,
+  .font-mono,
+  [class*="terminal"],
+  [class*="code"] {
+    font-family: var(--ag-font-mono) !important;
+    font-variant-ligatures: contextual;
+  }
+
+  pre {
+    background-color: #0E0F13 !important;
+    border: 1px solid var(--ag-border-subtle) !important;
+    border-radius: 10px !important;
+  }
+
+  /* 4. Sidebars, Navigation Rail & Header Surfaces */
+  aside,
+  nav,
+  header,
+  [class*="sidebar"],
+  [class*="Sidebar"],
+  .status-bar,
+  [class*="status-bar"] {
+    background-color: var(--ag-bg-surface-1) !important;
+    border-color: var(--ag-border-subtle) !important;
+  }
+
+  /* 5. Gemini-Style Floating Pill Composer (Antigravity v2.29 bottom prompt box) */
+  .chat-input,
+  [class*="composer"],
+  [class*="chat-input"],
+  form:has(textarea) {
+    background-color: var(--ag-bg-surface-2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38) !important;
+    transition: border-color 160ms ease, box-shadow 160ms ease !important;
+  }
+
+  .chat-input:focus-within,
+  [class*="composer"]:focus-within,
+  form:has(textarea:focus) {
+    border-color: var(--ag-border-strong) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(83, 127, 196, 0.16) !important;
+  }
+
+  textarea,
+  input[type="text"] {
+    font-family: var(--ag-font-sans) !important;
+    color: var(--ag-text-primary) !important;
+  }
+
+  textarea::placeholder,
+  input::placeholder {
+    color: var(--ag-text-muted) !important;
+  }
+
+  /* 6. Expandable Tool / Thinking Rows (v2.6+ / v2.29 clean collapsible rows) */
+  details,
+  [class*="tool-call"],
+  [class*="thinking"] {
+    background-color: rgba(24, 26, 32, 0.65) !important;
+    border: 1px solid var(--ag-border-subtle) !important;
+    border-radius: 10px !important;
+  }
+
+  /* 7. Primary Buttons & Active Pills */
+  button[type="submit"],
+  [class*="btn-primary"] {
+    background-color: var(--ag-steel-blue) !important;
+    color: #FFFFFF !important;
+    border-radius: 9999px !important;
+  }
+
+  button[type="submit"]:hover {
+    background-color: #638FD1 !important;
+  }
+
+  /* 8. Minimalist Onyx Scrollbars & Text Selection */
+  ::selection {
+    background: rgba(138, 180, 248, 0.24);
+    color: #FFFFFF;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }

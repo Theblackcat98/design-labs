@@ -1,0 +1,399 @@
+# ~/.hermes/skins/antigravity-onyx.yaml
+# Google Antigravity IDE / App (v2.29+ Onyx Redesign) skin for Hermes Desktop & CLI
+
+name: antigravity-onyx
+description: Google Antigravity Onyx — unified obsidian shell, rounded card panes, right-aligned user bubbles, Google Sans, and floating Gemini composer
+
+colors:
+  # Core Surfaces (Hermes Desktop seeds & CLI base)
+  background: "#111216"
+  ui_text: "#E4E6EB"
+  ui_primary: "#8AB4F8"
+  ui_accent: "#8AB4F8"
+  ui_border: "#252833"
+  ui_label: "#A8C7FA"
+
+  # Semantic Status (Google M3 Dark / Gemini Palette)
+  ui_ok: "#6DD58C"
+  ui_warn: "#FDD663"
+  ui_error: "#F28B82"
+
+  # Agent Telemetry
+  ui_tool: "#8AB4F8"
+  ui_thinking: "#9AA0A6"
+
+  # Banner & Header (CLI / TUI)
+  banner_border: "#2E3342"
+  banner_title: "#E8EAED"
+  banner_accent: "#8AB4F8"
+  banner_dim: "#8E94A0"
+  banner_text: "#E4E6EB"
+
+  # Conversation, Composer & Rules (CLI / TUI)
+  prompt: "#E8EAED"
+  input_rule: "#537FC4"
+  response_border: "#8AB4F8"
+  session_label: "#A8C7FA"
+  session_border: "#252833"
+
+  # Status Bar & Completion Menus
+  status_bar_bg: "#111216"
+  status_bar_text: "#9AA0A6"
+  status_bar_strong: "#E8EAED"
+  status_bar_dim: "#5F6368"
+  status_bar_good: "#6DD58C"
+  status_bar_warn: "#FDD663"
+  status_bar_bad: "#FCAD70"
+  status_bar_critical: "#F28B82"
+  voice_status_bg: "#181A20"
+  selection_bg: "#26334D"
+  completion_menu_bg: "#1A1C23"
+  completion_menu_current_bg: "#28354E"
+  completion_menu_meta_bg: "#14161C"
+  completion_menu_meta_current_bg: "#222C3F"
+
+  # Diffs & Syntax (CLI / TUI)
+  diff_added: "#6DD58C"
+  diff_removed: "#F28B82"
+  diff_added_word: "#A8DAB5"
+  diff_removed_word: "#F6AEA9"
+  syntax_string: "#81C995"
+  syntax_number: "#FDD663"
+  syntax_keyword: "#A8C7FA"
+  syntax_comment: "#70757F"
+
+spinner:
+  waiting_faces:
+    - "(⟁)"
+    - "(✦)"
+    - "(◇)"
+  thinking_faces:
+    - "(⟁)"
+    - "(✦)"
+    - "(◈)"
+    - "(⟡)"
+  thinking_verbs:
+    - "planning"
+    - "orchestrating"
+    - "synthesizing"
+    - "verifying"
+  wings:
+    - ["⟪✦ ", " ✦⟫"]
+    - ["⟪⟁ ", " ⟁⟫"]
+
+branding:
+  agent_name: "Antigravity"
+  welcome: "Experience liftoff. Describe your task or type /help."
+  goodbye: "Session complete. ✦"
+  response_label: " ✦ Antigravity "
+  prompt_symbol: "❯"
+  help_header: "(✦) Antigravity Commands"
+
+tool_prefix: "▏"
+
+tool_emojis:
+  terminal: "⌘"
+  web_search: "🌐"
+  read_file: "📄"
+  write_file: "✏️"
+  edit_file: "🔧"
+  browser: "🧭"
+
+banner_logo: |
+  [bold #FFE432]      .      [/]
+  [bold #FBBC04]     / \     [/]  [bold #E8EAED]Google[/] [bold #8AB4F8]Antigravity[/] [#537FC4]Onyx[/]
+  [bold #FC413D]    /   \    [/]  [#9AA0A6]Agentic IDE & Mission Control[/]
+  [bold #00B95C]   /  ⟁  \   [/]
+  [bold #3186FF]  /───┴───\  [/]  [#5F6368]Onyx Shell · Google Sans[/]
+
+# Injected as <style id="hermes-desktop-custom-css"> in Hermes Desktop
+customCSS: |
+  @import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Mono:wght@400;500&display=swap');
+
+  /* ==========================================================================
+     1. Antigravity v2.29+ Onyx Tokens (!important overrides inline :root vars)
+     ========================================================================== */
+  :root {
+    color-scheme: dark;
+
+    /* Restore full rounded M3/Onyx geometry (Hermes defaults --radius-scalar to 0.2) */
+    --radius-scalar: 1 !important;
+    --radius: 0.875rem !important;
+
+    /* Google Sans typography */
+    --dt-font-sans: "Google Sans Flex", "Google Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji" !important;
+    --dt-font-mono: "Google Sans Mono", "JetBrains Mono", "Fira Code", ui-monospace, Menlo, Consolas, monospace !important;
+
+    /* Unified Obsidian Shell (#111216) vs. Elevated Card Canvas (#17191F) */
+    --ui-bg-chrome: #111216 !important;
+    --ui-bg-sidebar: #111216 !important;
+    --ui-bg-editor: #17191f !important;
+    --ui-bg-elevated: #1e212a !important;
+    --ui-sidebar-surface-background: #111216 !important;
+    --ui-chat-surface-background: #17191f !important;
+    --ui-editor-surface-background: #17191f !important;
+    --ui-widget-surface-background: #13151b !important;
+    --ui-terminal-surface-background: #111318 !important;
+
+    /* Core shadcn/dt tokens */
+    --dt-background: #111216 !important;
+    --dt-foreground: #e4e6eb !important;
+    --dt-card: #1e212a !important;
+    --dt-card-foreground: #e4e6eb !important;
+    --dt-popover: #1b1d25 !important;
+    --dt-popover-foreground: #e4e6eb !important;
+    --dt-sidebar-bg: #111216 !important;
+    --dt-sidebar-border: transparent !important;
+
+    /* Google Blue / Periwinkle Accents */
+    --dt-primary: #8ab4f8 !important;
+    --dt-primary-foreground: #0b1426 !important;
+    --dt-primary-solid: #3b78e7 !important;
+    --dt-primary-solid-foreground: #ffffff !important;
+    --dt-ring: #8ab4f8 !important;
+    --dt-composer-ring: #8ab4f8 !important;
+    --dt-border: rgba(255, 255, 255, 0.065) !important;
+
+    /* User Message Bubble (Right-aligned Slate-Blue Pill) */
+    --ui-chat-bubble-background: #222634 !important;
+    --dt-user-bubble: #222634 !important;
+    --dt-user-bubble-border: rgba(138, 180, 248, 0.16) !important;
+
+    /* Subtle Onyx Strokes & Interactive Washes */
+    --ui-stroke-primary: rgba(255, 255, 255, 0.11) !important;
+    --ui-stroke-secondary: rgba(255, 255, 255, 0.065) !important;
+    --ui-stroke-tertiary: rgba(255, 255, 255, 0.045) !important;
+    --ui-stroke-quaternary: rgba(255, 255, 255, 0.03) !important;
+    --ui-row-hover-background: rgba(255, 255, 255, 0.045) !important;
+    --ui-row-active-background: rgba(138, 180, 248, 0.13) !important;
+    --ui-control-hover-background: rgba(255, 255, 255, 0.065) !important;
+    --ui-control-active-background: rgba(138, 180, 248, 0.16) !important;
+
+    /* Inline Code & Text Selection */
+    --ui-inline-code-background: rgba(138, 180, 248, 0.10) !important;
+    --ui-inline-code-foreground: #c4dbff !important;
+    --ui-selection-background: rgba(138, 180, 248, 0.24) !important;
+
+    /* Pane Tabs */
+    --pane-tab-strip-bg: #111216 !important;
+    --pane-tab-active-bg: #17191f !important;
+    --pane-tab-active-accent: #8ab4f8 !important;
+
+    /* Smooth Onyx Scrollbar Thumb */
+    --dt-scrollbar-thumb: #9aa0a6 !important;
+  }
+
+  body,
+  [data-contrib-shell] {
+    font-family: var(--dt-font-sans) !important;
+    background-color: #111216 !important;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.006em;
+  }
+
+  /* ==========================================================================
+     2. Unified Obsidian Shell + Rounded Card Surfaces (v2.29+ Onyx Layout)
+     ========================================================================== */
+  /* Left sidebar stays flush with the unified obsidian shell */
+  [data-tree-group]:has([data-slot="sidebar"]) {
+    background-color: #111216 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Conversations & side panels are framed as rounded elevated cards */
+  [data-tree-group]:not(:has([data-slot="sidebar"])):not([data-minimized]) {
+    background-color: #17191f !important;
+    border: 1px solid rgba(255, 255, 255, 0.065) !important;
+    border-radius: 14px !important;
+    margin: 4px 6px 5px 4px !important;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.26) !important;
+  }
+
+  /* Card header & tab strip sit cleanly inside the rounded card */
+  [data-tree-group]:not(:has([data-slot="sidebar"])) > [data-panel-header] {
+    background-color: #14161c !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+  }
+
+  [data-tree-group] [data-slot="composer-bounds"] {
+    background-color: #17191f !important;
+  }
+
+  /* Hide harsh 1px grid lines between cards; reveal subtle blue sash on hover */
+  [data-sash-overlap] > span:first-child {
+    opacity: 0 !important;
+  }
+
+  [data-sash-overlap]:hover > span:last-child {
+    background-color: rgba(138, 180, 248, 0.45) !important;
+    opacity: 1 !important;
+  }
+
+  /* Statusbar blends into the unified obsidian frame */
+  [data-slot="statusbar"] {
+    background-color: #111216 !important;
+    border-top: none !important;
+    padding-inline: 10px !important;
+  }
+
+  /* ==========================================================================
+     3. Sidebar Navigation Rows & Tabs
+     ========================================================================== */
+  [data-slot="sidebar"] [data-slot="sidebar-menu-button"],
+  [data-slot="sidebar"] [data-slot="row-button"] {
+    border-radius: 10px !important;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  [data-slot="sidebar"] [data-active="true"],
+  [data-slot="sidebar"] [aria-current="page"] {
+    background-color: rgba(138, 180, 248, 0.13) !important;
+    color: #eef2ff !important;
+  }
+
+  [data-slot="pane-tab"] {
+    border-left-color: transparent !important;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  [data-slot="pane-tab"][data-active="true"] {
+    background-color: #17191f !important;
+    color: #e8eaed !important;
+    box-shadow: inset 0 -2px 0 #8ab4f8 !important;
+  }
+
+  [data-slot="tabs-trigger"][data-state="active"] {
+    color: #e8eaed !important;
+    box-shadow: inset 0 -2px 0 #8ab4f8 !important;
+  }
+
+  /* ==========================================================================
+     4. Right-Aligned User Chat Bubbles (Antigravity v2.29+ Conversational Flow)
+     ========================================================================== */
+  [data-slot="aui_user-message-root"] {
+    align-items: flex-end !important;
+  }
+
+  [data-slot="aui_user-message-root"] .composer-human-message {
+    width: fit-content !important;
+    min-width: 3rem;
+    max-width: min(82%, 38rem) !important;
+    border-radius: 18px 18px 4px 18px !important;
+    background-color: #222634 !important;
+    border: 1px solid rgba(138, 180, 248, 0.16) !important;
+    padding: 9px 14px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18) !important;
+  }
+
+  /* Keep full width while inline-editing a prompt */
+  [data-slot="aui_user-message-root"]:has([data-slot="aui_edit-composer-root"]) {
+    align-items: stretch !important;
+  }
+
+  [data-slot="aui_edit-composer-root"] .composer-human-message {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 16px !important;
+  }
+
+  /* ==========================================================================
+     5. Floating Rounded Gemini / Antigravity Composer
+     ========================================================================== */
+  [data-slot="composer-root"] {
+    --composer-fill: #1e212a !important;
+    border-radius: 22px !important;
+  }
+
+  [data-slot="composer-root"][data-thread-scrolled-up] {
+    --composer-fill: rgba(30, 33, 42, 0.88) !important;
+  }
+
+  [data-slot="composer-root"] > .pointer-events-none {
+    background: linear-gradient(to bottom, transparent, rgba(23, 25, 31, 0.92)) !important;
+  }
+
+  [data-slot="composer-surface"] {
+    border-radius: 22px !important;
+    border: 1px solid rgba(255, 255, 255, 0.095) !important;
+    box-shadow:
+      0 12px 32px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+    transition: border-color 160ms ease, box-shadow 160ms ease !important;
+  }
+
+  [data-slot="composer-surface"]:has([data-slot="composer-rich-input"]:focus-visible) {
+    border-color: rgba(138, 180, 248, 0.46) !important;
+    box-shadow:
+      0 12px 34px rgba(0, 0, 0, 0.48),
+      0 0 0 3px rgba(138, 180, 248, 0.14) !important;
+  }
+
+  [data-slot="composer-surface"] button[type="submit"] {
+    border-radius: 9999px !important;
+    background-color: #a8c7fa !important;
+    color: #0b1426 !important;
+  }
+
+  [data-slot="composer-surface"] button[type="submit"]:hover:not(:disabled) {
+    background-color: #c4dbff !important;
+  }
+
+  [data-slot="composer-surface"] button[type="submit"]:disabled {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: rgba(255, 255, 255, 0.30) !important;
+  }
+
+  /* ==========================================================================
+     6. Assistant Prose, Code Slabs, Thinking Traces & Tool Rows
+     ========================================================================== */
+  [data-slot="aui_assistant-message-content"] .aui-md :is(h1, h2, h3, h4) {
+    color: #f1f3f6;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  [data-slot="aui_assistant-message-content"] .aui-md a {
+    color: #8ab4f8;
+    text-decoration-color: rgba(138, 180, 248, 0.35);
+  }
+
+  [data-slot="aui_assistant-message-content"] .aui-md a:hover {
+    color: #a8c7fa;
+    text-decoration-color: #a8c7fa;
+  }
+
+  [data-slot="code-card"] {
+    background-color: #111318 !important;
+    border: 1px solid rgba(255, 255, 255, 0.065) !important;
+    border-radius: 12px !important;
+  }
+
+  [data-slot="tool-block"][data-tool-open] {
+    background-color: #13151b !important;
+    border: 1px solid rgba(255, 255, 255, 0.065) !important;
+    border-radius: 12px !important;
+  }
+
+  [data-slot="aui_thinking-body"] {
+    border-left: 2px solid rgba(138, 180, 248, 0.28);
+    padding-left: 10px;
+    color: #9aa0a6;
+  }
+
+  /* ==========================================================================
+     7. Menus, Modals & Popovers
+     ========================================================================== */
+  [data-slot="dropdown-menu-content"],
+  [data-slot="select-content"],
+  [data-slot="dialog-content"],
+  [data-slot="popover-content"],
+  [data-slot="context-menu-content"] {
+    background-color: #1b1d25 !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55) !important;
+  }

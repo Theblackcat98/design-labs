@@ -1,0 +1,298 @@
+# ~/.hermes/skins/antigravity.yaml
+# Google Antigravity 2.0 (v2.32 Onyx Dark + antigravity.google Snow Light)
+name: ag3
+description: Google Antigravity 2.0 — Onyx dark mission control & Snow daylight tonal system
+
+# ============================================================================
+# DARK MODE — Antigravity v2.30–2.32 "Onyx" Default App & CLI Palette
+# ============================================================================
+colors:
+  # Core Surfaces & Text (Stock Onyx 2.30–2.32 tokens)
+  background: "#070708"                      # Deep Onyx main canvas
+  ui_text: "#F8F9FA"                         # Crisp Snow primary text
+  ui_border: "#22242C"                       # Onyx 1.5px structural divider
+  ui_accent: "#3186FF"                       # Liftoff Electric Blue
+  ui_label: "#749BFF"                        # Periwinkle Sky highlight
+
+  # Banner & Header
+  banner_border: "#22242C"                   # Subtle Onyx card border
+  banner_title: "#F8F9FA"                    # Snow White header title
+  banner_accent: "#3186FF"                   # Liftoff Electric Blue
+  banner_dim: "#537FC4"                      # Antigravity Steel Blue
+  banner_text: "#9AA0A6"                     # Cool Slate secondary text
+
+  # Semantic Status (Extracted from Antigravity Liftoff SVG Mesh)
+  ui_ok: "#00B95C"                           # Liftoff Emerald Green
+  ui_warn: "#FBBC04"                         # Liftoff Amber Gold
+  ui_error: "#FC413D"                        # Liftoff Coral Red
+
+  # Prompt, Composer & Turn Borders
+  prompt: "#F8F9FA"                          # Snow White prompt input
+  input_rule: "#2F71E3"                      # Onyx Composer Focus Ring Blue
+  response_border: "#3186FF"                 # Liftoff Electric Blue turn rule
+  session_label: "#749BFF"                   # Periwinkle Sky session badge
+  session_border: "#22242C"                  # Onyx divider
+
+  # Agent Telemetry (Tools & Gemini Reasoning Traces)
+  ui_tool: "#749BFF"                         # Periwinkle Sky tool call header
+  ui_thinking: "#8A8F98"                     # Muted Cool Slate reasoning trace
+
+  # Status Bar & Voice Mode (Onyx #111114 Rail & #15151A Composer Card)
+  status_bar_bg: "#111114"                   # Onyx sidebar/status rail surface
+  status_bar_text: "#9AA0A6"                 # Cool Slate telemetry text
+  status_bar_good: "#00B95C"                 # Quota / Agent OK (Emerald)
+  status_bar_warn: "#FBBC04"                 # Quota <30% Caution (Amber)
+  status_bar_critical: "#FC413D"             # Quota <10% Danger (Coral Red)
+  voice_status_bg: "#15151A"                 # Gemini Live Voice card surface
+
+  # Menus & Selection (Onyx Composer #15151A & Selection Tint)
+  selection_bg: "#1E293B"                    # Tonal Onyx blue selection
+  completion_menu_bg: "#15151A"              # Onyx floating card surface
+  completion_menu_current_bg: "#2F71E3"      # Onyx Focus Blue active row
+  completion_menu_meta_bg: "#111114"         # Onyx sidebar surface
+  completion_menu_meta_current_bg: "#1E293B" # Selected meta row surface
+
+  # Code Diffs (Antigravity v2.31 Full-Line vs. Word-Level Diff Palette)
+  diff_added: "#28C868"                      # Readable emerald added line
+  diff_removed: "#FC413D"                    # Liftoff coral removed line
+  diff_added_word: "#6EE7B7"                 # Luminous mint inline word add
+  diff_removed_word: "#FDA4AF"               # Soft rose inline word delete
+
+  # Syntax Highlighting (Antigravity Onyx Editor — Blue, Periwinkle, Emerald, Amber)
+  syntax_string: "#34D399"                   # Onyx emerald green string
+  syntax_number: "#FBBC04"                   # Liftoff amber literal/number
+  syntax_keyword: "#749BFF"                  # Periwinkle sky keyword
+  syntax_comment: "#5F6368"                  # Dim cool graphite comment
+
+# ============================================================================
+# LIGHT MODE — antigravity.google "Snow & Charcoal" Daylight Tonal Palette
+# ============================================================================
+light_colors:
+  # Core Surfaces & Text (Exact measured antigravity.google tokens)
+  background: "#F8F9FA"                      # --theme-tonal-tonal (Snow)
+  ui_text: "#121317"                         # --theme-outlined-on-outlined (Charcoal)
+  ui_border: "#D8DCE3"                       # Crisp tonal hairline divider
+  ui_accent: "#2F71E3"                       # Antigravity Blue
+  ui_label: "#537FC4"                        # Brand Steel Blue
+
+  # Banner & Header
+  banner_border: "#121317"                   # Charcoal high-contrast frame
+  banner_title: "#121317"                    # Charcoal display title
+  banner_accent: "#2F71E3"                   # Antigravity Blue
+  banner_dim: "#537FC4"                      # Steel Blue
+  banner_text: "#45474D"                     # --palette-grey-800 (Cool Graphite)
+
+  # Semantic Status (WCAG AA contrast-tuned on #F8F9FA Snow)
+  ui_ok: "#008A44"                           # Deepened Liftoff Emerald
+  ui_warn: "#B87D00"                         # Deepened Liftoff Amber
+  ui_error: "#D93025"                        # Deepened Liftoff Red
+
+  # Prompt, Composer & Turn Borders
+  prompt: "#121317"                          # Charcoal prompt text
+  input_rule: "#2F71E3"                      # Antigravity Blue focus rule
+  response_border: "#537FC4"                 # Steel Blue response border
+  session_label: "#2F71E3"                   # Antigravity Blue session label
+  session_border: "#D8DCE3"                  # Tonal divider
+
+  # Agent Telemetry
+  ui_tool: "#537FC4"                         # Steel Blue tool call badge
+  ui_thinking: "#45474D"                     # --palette-grey-800 thinking trace
+
+  # Status Bar & Voice Mode
+  status_bar_bg: "#EBEEF2"                   # Tonal recessed Snow bar
+  status_bar_text: "#121317"                 # Charcoal bar text
+  status_bar_good: "#008A44"                 # Daylight OK Green
+  status_bar_warn: "#B87D00"                 # Daylight Caution Amber
+  status_bar_critical: "#D93025"             # Daylight Critical Red
+  voice_status_bg: "#FFFFFF"                 # --theme-primary-on-primary pure white
+
+  # Menus & Selection
+  selection_bg: "#DCE6F7"                    # Soft Steel Blue selection tint
+  completion_menu_bg: "#FFFFFF"              # Pure white raised menu card
+  completion_menu_current_bg: "#DCE6F7"      # Tonal blue active row
+  completion_menu_meta_bg: "#F1F3F6"         # Secondary snow surface
+  completion_menu_meta_current_bg: "#C8D8F2" # Highlighted meta row
+
+  # Code Diffs (Daylight High-Contrast Review Palette)
+  diff_added: "#137333"                      # Crisp forest green line add
+  diff_removed: "#C5221F"                    # Crisp crimson line remove
+  diff_added_word: "#0D5224"                 # Deep emerald word add
+  diff_removed_word: "#8C1513"               # Deep ruby word remove
+
+  # Syntax Highlighting (Daylight Editor Palette)
+  syntax_string: "#0F7B43"                   # Deep emerald string
+  syntax_number: "#B06000"                   # Warm amber number
+  syntax_keyword: "#2F71E3"                  # Antigravity Blue keyword
+  syntax_comment: "#45474D"                  # --palette-grey-800 comment
+
+# ============================================================================
+# SPINNER, BRANDING & ASCII LIFTOFF ART
+# ============================================================================
+spinner:
+  waiting_faces:
+    - "(⟁)"
+    - "(△)"
+    - "(◇)"
+  thinking_faces:
+    - "(⟁)"
+    - "(✦)"
+    - "(◈)"
+    - "(⟡)"
+  thinking_verbs:
+    - "orchestrating"
+    - "planning"
+    - "verifying"
+    - "spawning subagents"
+    - "synthesizing"
+    - "achieving liftoff"
+  wings:
+    - ["⟪⟁", "⟁⟫"]
+    - ["⟪✦", "✦⟫"]
+    - ["╭─", "─╯"]
+
+branding:
+  agent_name: "Antigravity"
+  welcome: "Experience liftoff. Antigravity mission control ready — type a prompt or /help."
+  goodbye: "Mission complete. Achieving orbit. 🚀"
+  response_label: " ⟁ Antigravity "
+  prompt_symbol: "❯"
+  help_header: "(⟁) Antigravity Mission Control — Commands"
+
+tool_prefix: "┊"
+
+tool_emojis:
+  terminal: "⌘"
+  web_search: "🌐"
+  read_file: "📄"
+  write_file: "✏️"
+  edit_file: "🔧"
+  browser: "🧭"
+
+banner_logo: |
+  [bold #FFE432]      .      [/]
+  [bold #FBBC04]     / \     [/]  [bold #F8F9FA]Google[/] [bold #3186FF]Antigravity[/] [#537FC4]2.0[/]
+  [bold #FC413D]    /   \    [/]  [#9AA0A6]Agent-First Mission Control[/]
+  [bold #00B95C]   /  ⟁  \   [/]
+  [bold #3186FF]  /───┴───\  [/]  [#45474D]Onyx & Snow · Gemini Harness[/]
+
+banner_hero: |
+  [#749BFF]╭──────────────────────────────────────────────────────────────╮[/]
+  [#749BFF]│[/]  [bold #3186FF]⟁[/] [bold #F8F9FA]EXPERIENCE LIFTOFF[/]                                        [#749BFF]│[/]
+  [#749BFF]│[/]  [#9AA0A6]Autonomous planning, execution, and verification across[/]     [#749BFF]│[/]
+  [#749BFF]│[/]  [#9AA0A6]your editor, terminal, and browser.[/]                         [#749BFF]│[/]
+  [#749BFF]╰──────────────────────────────────────────────────────────────╯[/]
+  
+customCSS: |
+  /* ==========================================================================
+   Google Antigravity — Code, Diffs, Syntax & Telemetry Extension
+   ========================================================================== */
+
+:root,
+[data-theme="dark"],
+.theme-onyx {
+  /* Agent Telemetry */
+  --ag-ui-tool: #749BFF;
+  --ag-ui-thinking: #8A8F98;
+
+  /* Status Bar (Onyx Rail #111114) */
+  --ag-statusbar-bg: #111114;
+  --ag-statusbar-text: #9AA0A6;
+  --ag-statusbar-good: #00B95C;
+  --ag-statusbar-warn: #FBBC04;
+  --ag-statusbar-critical: #FC413D;
+
+  /* Antigravity v2.31 Diff Viewer (Line + Word-Level Highlights) */
+  --ag-diff-added: #28C868;
+  --ag-diff-added-bg: rgba(40, 200, 104, 0.12);
+  --ag-diff-added-word: #6EE7B7;
+  --ag-diff-added-word-bg: rgba(110, 231, 183, 0.24);
+
+  --ag-diff-removed: #FC413D;
+  --ag-diff-removed-bg: rgba(252, 65, 61, 0.12);
+  --ag-diff-removed-word: #FDA4AF;
+  --ag-diff-removed-word-bg: rgba(253, 164, 175, 0.24);
+
+  /* 173-Language On-Demand Syntax Highlighting (Onyx) */
+  --ag-syntax-string: #34D399;
+  --ag-syntax-number: #FBBC04;
+  --ag-syntax-keyword: #749BFF;
+  --ag-syntax-comment: #5F6368;
+}
+
+[data-theme="light"],
+.theme-snow {
+  /* Agent Telemetry */
+  --ag-ui-tool: #537FC4;
+  --ag-ui-thinking: #45474D;
+
+  /* Status Bar (Tonal Snow) */
+  --ag-statusbar-bg: #EBEEF2;
+  --ag-statusbar-text: #121317;
+  --ag-statusbar-good: #008A44;
+  --ag-statusbar-warn: #B87D00;
+  --ag-statusbar-critical: #D93025;
+
+  /* Antigravity v2.31 Diff Viewer (Daylight High-Contrast) */
+  --ag-diff-added: #137333;
+  --ag-diff-added-bg: rgba(19, 115, 51, 0.10);
+  --ag-diff-added-word: #0D5224;
+  --ag-diff-added-word-bg: rgba(19, 115, 51, 0.22);
+
+  --ag-diff-removed: #C5221F;
+  --ag-diff-removed-bg: rgba(197, 34, 31, 0.10);
+  --ag-diff-removed-word: #8C1513;
+  --ag-diff-removed-word-bg: rgba(197, 34, 31, 0.22);
+
+  /* Syntax Highlighting (Daylight) */
+  --ag-syntax-string: #0F7B43;
+  --ag-syntax-number: #B06000;
+  --ag-syntax-keyword: #2F71E3;
+  --ag-syntax-comment: #45474D;
+}
+
+/* --- Diff Viewer Classes --- */
+.ag-diff-line-add {
+  background-color: var(--ag-diff-added-bg);
+  color: var(--ag-diff-added);
+  border-left: 2px solid var(--ag-diff-added);
+}
+
+.ag-diff-line-del {
+  background-color: var(--ag-diff-removed-bg);
+  color: var(--ag-diff-removed);
+  border-left: 2px solid var(--ag-diff-removed);
+}
+
+.ag-diff-word-add {
+  background-color: var(--ag-diff-added-word-bg);
+  color: var(--ag-diff-added-word);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.ag-diff-word-del {
+  background-color: var(--ag-diff-removed-word-bg);
+  color: var(--ag-diff-removed-word);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+/* --- Syntax Token Classes --- */
+.ag-token-keyword { color: var(--ag-syntax-keyword); font-weight: 500; }
+.ag-token-string  { color: var(--ag-syntax-string); }
+.ag-token-number  { color: var(--ag-syntax-number); }
+.ag-token-comment { color: var(--ag-syntax-comment); font-style: italic; }
+
+/* --- Agent Reasoning & Tool Call Step --- */
+.ag-thinking-trace {
+  color: var(--ag-ui-thinking);
+  border-left: 1.5px dashed var(--ag-border-composer);
+  padding-left: 12px;
+  font-size: 13px;
+}
+
+.ag-tool-call {
+  color: var(--ag-ui-tool);
+  font-family: var(--ag-font-mono);
+  font-size: 12.5px;
+}

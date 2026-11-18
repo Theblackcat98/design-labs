@@ -1,0 +1,416 @@
+# ~/.hermes/skins/antigravity.yaml
+# Google Antigravity 2.0 (Onyx Dark & Liftoff Spectrum) skin for Hermes
+
+name: ag2
+description: Google Antigravity 2.0 — Onyx dark mission control with Liftoff spectrum accents
+
+colors:
+  # Banner & Header (Onyx Focus Blue + Liftoff Electric Blue + Snow White)
+  banner_border: "#2F71E3"
+  banner_title: "#F8F9FA"
+  banner_accent: "#3186FF"
+  banner_dim: "#537FC4"
+  banner_text: "#9AA0A6"
+
+  # Core UI & Semantic Status (Extracted from Antigravity SVG Logo Mesh)
+  ui_accent: "#3186FF"
+  ui_label: "#749BFF"
+  ui_ok: "#00B95C"
+  ui_error: "#FC413D"
+  ui_warn: "#FBBC04"
+
+  # Conversation, Composer & Rules (Antigravity 2.30+ Onyx Palette)
+  prompt: "#F8F9FA"
+  input_rule: "#2F71E3"
+  response_border: "#3186FF"
+  session_label: "#749BFF"
+  session_border: "#45474D"
+
+  # Background Surfaces (Onyx Sidebar #111114 & Composer Card #15151A)
+  status_bar_bg: "#111114"
+  voice_status_bg: "#15151A"
+  selection_bg: "#1E293B"
+  completion_menu_bg: "#15151A"
+  completion_menu_current_bg: "#2F71E3"
+  completion_menu_meta_bg: "#111114"
+  completion_menu_meta_current_bg: "#1E293B"
+
+spinner:
+  waiting_faces:
+    - "(⟁)"
+    - "(△)"
+    - "(◇)"
+  thinking_faces:
+    - "(⟁)"
+    - "(✦)"
+    - "(◈)"
+    - "(⟡)"
+  thinking_verbs:
+    - "orchestrating"
+    - "planning"
+    - "verifying"
+    - "spawning subagents"
+    - "synthesizing"
+    - "achieving liftoff"
+  wings:
+    - ["⟪⟁", "⟁⟫"]
+    - ["⟪✦", "✦⟫"]
+    - ["╭─", "─╯"]
+
+branding:
+  agent_name: "Antigravity"
+  welcome: "Experience liftoff. Antigravity mission control ready — type a prompt or /help."
+  goodbye: "Mission complete. Achieving orbit. 🚀"
+  response_label: " ⟁ Antigravity "
+  prompt_symbol: "⟁"
+  help_header: "(⟁) Antigravity Mission Control — Commands"
+
+tool_prefix: "│"
+
+# Per-tool emoji overrides matching Antigravity's multi-surface agent harness
+tool_emojis:
+  terminal: "⌘"
+  web_search: "🌐"
+  read_file: "📄"
+  write_file: "✏️"
+  edit_file: "🔧"
+  browser: "🧭"
+
+# Custom ASCII art banners with Antigravity's Liftoff SVG gradient colors
+banner_logo: |
+  [bold #FFE432]      .      [/]
+  [bold #FBBC04]     / \     [/]  [bold #F8F9FA]Google[/] [bold #3186FF]Antigravity[/] [#537FC4]2.0[/]
+  [bold #FC413D]    /   \    [/]  [#9AA0A6]Agent-First Mission Control[/]
+  [bold #00B95C]   /  ⟁  \   [/]
+  [bold #3186FF]  /───┴───\  [/]  [#45474D]Onyx Theme · Gemini Harness[/]
+
+banner_hero: |
+  [#749BFF]╭──────────────────────────────────────────────────────────────╮[/]
+  [#749BFF]│[/]  [bold #3186FF]⟁[/] [bold #F8F9FA]EXPERIENCE LIFTOFF[/]                                        [#749BFF]│[/]
+  [#749BFF]│[/]  [#9AA0A6]Autonomous planning, execution, and verification across[/]     [#749BFF]│[/]
+  [#749BFF]│[/]  [#9AA0A6]your editor, terminal, and browser.[/]                         [#749BFF]│[/]
+  [#749BFF]╰──────────────────────────────────────────────────────────────╯[/]
+
+#  ==========================================================================
+# Google Antigravity Design System (v2.32 Onyx App + antigravity.google Web)
+# ==========================================================================
+customCSS: |
+  @import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@8..144,400..600&family=Google+Sans+Mono:wght@400;500&display=swap');
+
+  :root,
+  [data-theme="dark"],
+  .theme-onyx {
+    color-scheme: dark;
+
+    /* --- Official Antigravity 2.30–2.32 "Onyx" Dark Surfaces --- */
+    --ag-bg-canvas: #070708;           /* Main workspace background */
+    --ag-bg-sidebar: #111114;          /* Left project/agent rail & status bar */
+    --ag-bg-midnight: #121317;         /* Brand dark surface */
+    --ag-bg-composer: #15151A;         /* Floating prompt composer & modal cards */
+    --ag-bg-card: #121317;             /* Artifact & bento card surface */
+    --ag-bg-hover: #2F3034;            /* Interactive hover state */
+    --ag-bg-selection: #1E293B;        /* Selected item tint */
+    --ag-overlay: rgba(255, 255, 255, 0.05);
+    --ag-overlay-strong: rgba(21, 21, 26, 0.88);
+
+    /* --- Text Hierarchy --- */
+    --ag-text-primary: #F8F9FA;        /* Snow white primary text */
+    --ag-text-secondary: #9AA0A6;      /* Cool slate secondary text */
+    --ag-text-muted: #45474D;          /* Cool graphite (--palette-grey-800) */
+    --ag-text-on-primary: #FFFFFF;
+
+    /* --- Brand & Semantic Accents (From Official SVG Logo & Onyx UI) --- */
+    --ag-accent-onyx: #2F71E3;         /* Onyx composer focus ring & primary CTA */
+    --ag-accent-electric: #3186FF;     /* Liftoff Electric Blue */
+    --ag-accent-steel: #537FC4;        /* antigravity.google Steel Blue */
+    --ag-accent-sky: #749BFF;          /* Periwinkle highlight / subagent badge */
+    --ag-status-ok: #00B95C;           /* Liftoff Emerald Green */
+    --ag-status-warn: #FBBC04;         /* Liftoff Amber Gold */
+    --ag-status-solar: #FFE432;        /* Liftoff Solar Yellow */
+    --ag-status-error: #FC413D;        /* Liftoff Coral Red */
+
+    /* --- Borders & Focus Rings --- */
+    --ag-border-subtle: rgba(255, 255, 255, 0.07);
+    --ag-border-composer: #22242C;
+    --ag-border-focus: #2F71E3;
+
+    /* --- Liftoff Mesh Gradient --- */
+    --ag-gradient-liftoff: radial-gradient(at 15% 15%, #FFE432 0px, transparent 50%),
+                           radial-gradient(at 85% 20%, #FC413D 0px, transparent 55%),
+                           radial-gradient(at 10% 60%, #00B95C 0px, transparent 55%),
+                           radial-gradient(at 80% 85%, #749BFF 0px, transparent 55%),
+                           linear-gradient(135deg, #3186FF 0%, #2F71E3 100%);
+  }
+
+  /* --- Official antigravity.google "Snow" Daylight Theme --- */
+  [data-theme="light"],
+  .theme-snow {
+    color-scheme: light;
+
+    /* Exact measured CSS tokens from antigravity.google */
+    --theme-tonal-tonal: #F8F9FA;
+    --theme-primary-on-primary: #FFFFFF;
+    --theme-outlined-on-outlined: #121317;
+    --palette-grey-800: #45474D;
+    --theme-button-states-pressed: #2122260F; /* rgba(33, 34, 38, 0.06) */
+
+    /* Mapped to unified --ag-* variables */
+    --ag-bg-canvas: #F8F9FA;           /* Snow background */
+    --ag-bg-sidebar: #F1F3F5;          /* Tonal sidebar step */
+    --ag-bg-midnight: #121317;
+    --ag-bg-composer: #FFFFFF;         /* Raised white surface */
+    --ag-bg-card: #F8F9FC;             /* Measured card fill */
+    --ag-bg-hover: #2122260F;          /* Charcoal 6% translucent fill */
+    --ag-bg-selection: rgba(49, 134, 255, 0.12);
+    --ag-overlay: #2122260F;
+    --ag-overlay-strong: #FFFFFFD9;    /* White 85% glass overlay */
+
+    --ag-text-primary: #121317;        /* Charcoal primary text (17.6:1 AAA) */
+    --ag-text-secondary: #45474D;      /* Cool Graphite secondary text (8.8:1 AAA) */
+    --ag-text-muted: #6E717A;
+    --ag-text-on-primary: #FFFFFF;
+
+    --ag-border-subtle: #2122260F;     /* 6% Charcoal hairline */
+    --ag-border-composer: rgba(18, 19, 23, 0.12);
+    --ag-border-focus: #2F71E3;
+  }
+
+  /* ==========================================================================
+     Typography, Spacing & Shape Tokens (Measured from antigravity.google)
+     ========================================================================== */
+  :root {
+    --ag-font-sans: 'Google Sans Flex', 'Google Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --ag-font-mono: 'Google Sans Code', 'Google Sans Mono', 'JetBrains Mono', monospace;
+
+    /* Measured Corner Radii */
+    --ag-radius-sm: 4px;
+    --ag-radius-composer: 20px;
+    --ag-radius-md: 36px;              /* Feature cards */
+    --ag-radius-full: 9999px;          /* Buttons, pills, inputs */
+
+    /* Measured Spacing Scale */
+    --ag-space-xs: 4px;
+    --ag-space-sm: 6px;
+    --ag-space-gutter: 8px;
+    --ag-space-md: 16px;
+    --ag-space-lg: 24px;
+    --ag-space-xl: 36px;
+    --ag-space-section: 120px;
+
+    /* Measured Motion */
+    --ag-ease-out: cubic-bezier(0.165, 0.84, 0.44, 1);
+    --ag-transition-fast: 0.15s var(--ag-ease-out);
+    --ag-transition-base: 0.2s var(--ag-ease-out);
+  }
+
+  /* Base Reset */
+  body {
+    background-color: var(--ag-bg-canvas);
+    color: var(--ag-text-primary);
+    font-family: var(--ag-font-sans);
+    font-size: 14.5px;
+    font-weight: 450;
+    line-height: 1.45;
+    letter-spacing: 0.008em;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Measured Type Scale */
+  .ag-headline-display {
+    font-size: clamp(37.5px, 6vw, 80px);
+    font-weight: 450;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .ag-headline-lg {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 450;
+    line-height: 1.04;
+    letter-spacing: -0.017em;
+  }
+
+  .ag-headline-md {
+    font-size: 28px;
+    font-weight: 450;
+    line-height: 1.08;
+    letter-spacing: -0.004em;
+  }
+
+  .ag-body-lg {
+    font-size: 17.5px;
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
+    color: var(--ag-text-secondary);
+  }
+
+  .ag-caption {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.013em;
+    color: var(--ag-text-secondary);
+  }
+
+  code, pre, .ag-mono {
+    font-family: var(--ag-font-mono);
+    font-size: 13px;
+  }
+
+  /* ==========================================================================
+     Components: Pill Buttons, Composer Box, Tonal Cards & Badges
+     ========================================================================== */
+
+  /* Primary Pill Button (Contrast-driven, 36px height, 9999px radius) */
+  .ag-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ag-space-gutter);
+    height: 36px;
+    padding: 6px 16px;
+    border-radius: var(--ag-radius-full);
+    border: none;
+    background-color: var(--ag-text-primary);
+    color: var(--ag-bg-canvas);
+    font-family: var(--ag-font-sans);
+    font-size: 14.5px;
+    font-weight: 450;
+    cursor: pointer;
+    transition: background-color var(--ag-transition-fast), transform var(--ag-transition-fast);
+  }
+
+  .ag-btn-primary:hover {
+    background-color: #2F3034;
+    color: #FFFFFF;
+  }
+
+  /* Accent Blue Button (Used inside Onyx App modals & primary actions) */
+  .ag-btn-accent {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ag-space-gutter);
+    height: 36px;
+    padding: 6px 16px;
+    border-radius: var(--ag-radius-full);
+    border: none;
+    background-color: var(--ag-accent-onyx);
+    color: #FFFFFF;
+    font-family: var(--ag-font-sans);
+    font-size: 14.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: filter var(--ag-transition-fast);
+  }
+
+  .ag-btn-accent:hover {
+    filter: brightness(1.12);
+  }
+
+  /* Ghost / Nav Pill Button */
+  .ag-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ag-space-gutter);
+    height: 36px;
+    padding: 6px 16px;
+    border-radius: var(--ag-radius-full);
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: var(--ag-text-secondary);
+    font-family: var(--ag-font-sans);
+    font-size: 14.5px;
+    font-weight: 450;
+    cursor: pointer;
+    transition: background-color var(--ag-transition-fast), color var(--ag-transition-fast);
+  }
+
+  .ag-btn-ghost:hover {
+    background-color: var(--ag-bg-hover);
+    color: var(--ag-text-primary);
+  }
+
+  /* Antigravity 2.30+ Bottom Prompt Composer Card */
+  .ag-composer {
+    background-color: var(--ag-bg-composer);
+    border: 1.5px solid var(--ag-border-composer);
+    border-radius: var(--ag-radius-composer);
+    padding: 14px 18px;
+    transition: border-color var(--ag-transition-base), box-shadow var(--ag-transition-base);
+  }
+
+  .ag-composer:focus-within {
+    border-color: var(--ag-border-focus);
+    box-shadow: 0 0 0 3px rgba(47, 113, 227, 0.18);
+  }
+
+  /* Flat Tonal Feature Card (No drop shadows; depth via tonal surface step) */
+  .ag-card {
+    background-color: var(--ag-bg-card);
+    border: 1px solid var(--ag-border-subtle);
+    border-radius: var(--ag-radius-md);
+    padding: 48px;
+    box-shadow: none;
+  }
+
+  /* Status & Swarm Telemetry Pills */
+  .ag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: var(--ag-radius-full);
+    background-color: var(--ag-overlay);
+    border: 1px solid var(--ag-border-subtle);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ag-text-secondary);
+  }
+
+  .ag-pill--ok    { color: var(--ag-status-ok);    border-color: rgba(0, 185, 92, 0.3); }
+  .ag-pill--warn  { color: var(--ag-status-warn);  border-color: rgba(251, 188, 4, 0.3); }
+  .ag-pill--error { color: var(--ag-status-error); border-color: rgba(252, 65, 61, 0.3); }
+  .ag-pill--swarm { color: var(--ag-accent-sky);   border-color: rgba(116, 155, 255, 0.3); }
+
+  /* Liftoff Gradient Text / Badge Utility */
+  .ag-liftoff-gradient {
+    background: var(--ag-gradient-liftoff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* --- Antigravity Onyx tabs ------------------------------------------- */
+  :root,
+  [data-theme="dark"],
+  .theme-onyx {
+    --pane-tab-strip-bg: #111114;          /* Onyx gutter behind idle tabs */
+    --pane-tab-active-bg: #15151A;         /* Lifted composer-card surface */
+    --pane-tab-active-accent: #3186FF;     /* Liftoff electric-blue underline */
+    --ui-tab-hover-darken: 8%;
+  }
+
+  [data-theme="light"],
+  .theme-snow {
+    --pane-tab-strip-bg: #F1F3F5;
+    --pane-tab-active-bg: #FFFFFF;
+    --pane-tab-active-accent: #2F71E3;
+    --ui-tab-hover-darken: 5%;
+  }
+
+  /* Page-level text tabs (Settings, Capabilities, etc.) */
+  [data-tour^="tab-"][data-active="true"] {
+    color: var(--ag-text-primary);
+  }
+  [data-tour^="tab-"][data-active="true"] span {
+    text-decoration-color: var(--ag-accent-electric);
+  }
+
+  /* Radix tab controls (data-slot="tabs-trigger") */
+  [data-slot="tabs-trigger"][data-state="active"] {
+    color: var(--ag-text-primary);
+    box-shadow: inset 0 -2px 0 var(--ag-accent-electric);
+  }
+
