@@ -1,0 +1,187 @@
+[
+  {
+    "id": "ui-kit",
+    "folder": "ui-kit",
+    "title": "Tactile UI Kit",
+    "description": "Tactile UI specification, live component gallery, and an app-agnostic starter shell.",
+    "status": "shipped",
+    "tags": [
+      "ui-kit",
+      "spec",
+      "tokens"
+    ],
+    "featured": false,
+    "order": 1,
+    "cover": null,
+    "files": [
+      {
+        "path": "ui-kit/index.html",
+        "kind": "html",
+        "bytes": 135339
+      },
+      {
+        "path": "ui-kit/template.html",
+        "kind": "html",
+        "bytes": 44325
+      },
+      {
+        "path": "ui-kit/ui-brief.md",
+        "kind": "md",
+        "bytes": 33429
+      }
+    ]
+  },
+  {
+    "id": "hermesdesktop",
+    "folder": "hermesdesktop",
+    "title": "Antigravity Onyx Skins",
+    "description": "Hermes Desktop & CLI skin themes: ag1, ag2, ag3 and antigravity-onyx.",
+    "status": "shipped",
+    "tags": [
+      "theme",
+      "skin",
+      "dark"
+    ],
+    "featured": false,
+    "order": 2,
+    "cover": null,
+    "files": [
+      {
+        "path": "hermesdesktop/ag1.yaml",
+        "kind": "yaml",
+        "bytes": 5865
+      },
+      {
+        "path": "hermesdesktop/ag2.yaml",
+        "kind": "yaml",
+        "bytes": 14279
+      },
+      {
+        "path": "hermesdesktop/ag3.yaml",
+        "kind": "yaml",
+        "bytes": 12672
+      },
+      {
+        "path": "hermesdesktop/antigravity-onyx.yaml",
+        "kind": "yaml",
+        "bytes": 13950
+      }
+    ]
+  },
+  {
+    "id": "aurora-ribbons",
+    "folder": "herdr-app",
+    "title": "Aurora Ribbons",
+    "description": "Dithered aurora ribbons in muted blue, slate indigo, and cool teal.",
+    "status": "shipped",
+    "tags": [
+      "wallpaper",
+      "generative",
+      "dark"
+    ],
+    "featured": true,
+    "order": 3,
+    "cover": "herdr-app/aurora_ribbons.png",
+    "files": [
+      {
+        "path": "herdr-app/aurora_ribbons.png",
+        "kind": "image",
+        "bytes": 428308,
+        "w": 2400,
+        "h": 1400
+      },
+      {
+        "path": "herdr-app/aurora_ribbons.py",
+        "kind": "py",
+        "bytes": 2219
+      }
+    ]
+  },
+  {
+    "id": "topo-contours",
+    "folder": "herdr-app",
+    "title": "Topo Contours",
+    "description": "Topographic contour lines over deep graphite with muted blue ridges.",
+    "status": "shipped",
+    "tags": [
+      "wallpaper",
+      "generative",
+      "dark"
+    ],
+    "featured": false,
+    "order": 4,
+    "cover": "herdr-app/topo_contours.png",
+    "files": [
+      {
+        "path": "herdr-app/topo_contours.png",
+        "kind": "image",
+        "bytes": 104918,
+        "w": 2400,
+        "h": 1400
+      },
+      {
+        "path": "herdr-app/topo_contours.py",
+        "kind": "py",
+        "bytes": 3322
+      }
+    ]
+  },
+  {
+    "id": "isometric-weave",
+    "folder": "herdr-app",
+    "title": "Isometric Weave",
+    "description": "Isometric architectural lattice with wave-modulated muted blue nodes.",
+    "status": "shipped",
+    "tags": [
+      "wallpaper",
+      "generative",
+      "dark"
+    ],
+    "featured": false,
+    "order": 5,
+    "cover": "herdr-app/isometric_weave.png",
+    "files": [
+      {
+        "path": "herdr-app/isometric_weave.png",
+        "kind": "image",
+        "bytes": 300583,
+        "w": 2400,
+        "h": 1400
+      },
+      {
+        "path": "herdr-app/isometric_weave.py",
+        "kind": "py",
+        "bytes": 2403
+      }
+    ]
+  },
+  {
+    "id": "halftone-graphite",
+    "folder": "herdr-app",
+    "title": "Halftone Graphite",
+    "description": "Graphite and muted-blue halftone dusk.",
+    "status": "shipped",
+    "tags": [
+      "wallpaper",
+      "generative",
+      "dark"
+    ],
+    "featured": false,
+    "order": 6,
+    "cover": "herdr-app/halftone_graphite.png",
+    "files": [
+      {
+        "path": "herdr-app/halftone_graphite.png",
+        "kind": "image",
+        "bytes": 391593,
+        "w": 2400,
+        "h": 1400
+      },
+      {
+        "path": "herdr-app/halftone_graphite.py",
+        "kind": "py",
+        "bytes": 2213
+      }
+    ]
+  }
+]
