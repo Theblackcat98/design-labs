@@ -183,5 +183,68 @@
         "bytes": 2213
       }
     ]
+  },
+  {
+    "id": "palettes",
+    "folder": "palettes",
+    "title": "Palette Shelf",
+    "description": "60 palettes and 430 colours copied from five design posts \u2014 metal ramps, five-stop gradients, semantic token scales, Flexoki, and OKLCH hue ramps. JSON per post, CSS custom properties, and a browsable self-contained page.",
+    "status": "shipped",
+    "tags": [
+      "palette",
+      "color",
+      "tokens",
+      "gradient"
+    ],
+    "featured": false,
+    "order": 7,
+    "cover": null,
+    "files": [
+      {
+        "path": "palettes/README.md",
+        "kind": "md",
+        "bytes": 3297
+      },
+      {
+        "path": "palettes/flexoki.json",
+        "kind": "text",
+        "bytes": 9119
+      },
+      {
+        "path": "palettes/gradients.json",
+        "kind": "text",
+        "bytes": 10014
+      },
+      {
+        "path": "palettes/index.html",
+        "kind": "html",
+        "bytes": 30409
+      },
+      {
+        "path": "palettes/metal-ramps.json",
+        "kind": "text",
+        "bytes": 4183
+      },
+      {
+        "path": "palettes/oklch-scales.json",
+        "kind": "text",
+        "bytes": 8217
+      },
+      {
+        "path": "palettes/palettes.css",
+        "kind": "text",
+        "bytes": 15641
+      },
+      {
+        "path": "palettes/palettes.json",
+        "kind": "text",
+        "bytes": 49804
+      },
+      {
+        "path": "palettes/tokens.json",
+        "kind": "text",
+        "bytes": 8983
+      }
+    ]
   }
 ]

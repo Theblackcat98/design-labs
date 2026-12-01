@@ -1,0 +1,462 @@
+{
+  "id": "seanaiux",
+  "series": "oklch-scales",
+  "handle": "seanaiux",
+  "name": "Sean Galt",
+  "tweet": "https://x.com/seanaiux/status/2127383643807240392",
+  "title": "OKLCH hue scales",
+  "note": "Ten hue families generated in OKLCH at L 0.92 / 0.56 / 0.26. Swatches sampled from the card; hex not printed on the source.",
+  "count": 10,
+  "palettes": [
+    {
+      "name": "Ember",
+      "index": "01/10",
+      "tag": "PRIMARY",
+      "hue": 40,
+      "chroma": 0.19,
+      "stops": [
+        {
+          "step": 100,
+          "hex": "#FFDBBB"
+        },
+        {
+          "step": 200,
+          "hex": "#FFCBAB"
+        },
+        {
+          "step": 300,
+          "hex": "#FF9C65"
+        },
+        {
+          "step": 400,
+          "hex": "#FE7F48"
+        },
+        {
+          "step": 500,
+          "hex": "#EE5E22"
+        },
+        {
+          "step": 600,
+          "hex": "#CB3C00"
+        },
+        {
+          "step": 700,
+          "hex": "#A70F01"
+        },
+        {
+          "step": 800,
+          "hex": "#840000"
+        },
+        {
+          "step": 900,
+          "hex": "#4C0000"
+        }
+      ]
+    },
+    {
+      "name": "Saffron",
+      "index": "02/10",
+      "tag": "ACCENT",
+      "hue": 80,
+      "chroma": 0.16,
+      "stops": [
+        {
+          "step": 100,
+          "hex": "#FFEFAA"
+        },
+        {
+          "step": 200,
+          "hex": "#FFDE99"
+        },
+        {
+          "step": 300,
+          "hex": "#FEC039"
+        },
+        {
+          "step": 400,
+          "hex": "#E4A300"
+        },
+        {
+          "step": 500,
+          "hex": "#C48400"
+        },
+        {
+          "step": 600,
+          "hex": "#A46400"
+        },
+        {
+          "step": 700,
+          "hex": "#844800"
+        },
+        {
+          "step": 800,
+          "hex": "#652A00"
+        },
+        {
+          "step": 900,
+          "hex": "#3A1B00"
+        }
+      ]
+    },
+    {
+      "name": "Moss",
+      "index": "03/10",
+      "tag": "SUCCESS",
+      "hue": 135,
+      "chroma": 0.12,
+      "stops": [
+        {
+          "step": 100,
+          "hex": "#E2FFD1"
+        },
+        {
+          "step": 200,
+          "hex": "#D0F0BF"
+        },
+        {
+          "step": 300,
+          "hex": "#ACE08E"
+        },
+        {
+          "step": 400,
+          "hex": "#8FC273"
+        },
+        {
+          "step": 500,
+          "hex": "#72A256"
+        },
+        {
+          "step": 600,
+          "hex": "#548536"
+        },
+        {
+          "step": 700,
+          "hex": "#396516"
+        },
+        {
+          "step": 800,
+          "hex": "#1E4901"
+        },
+        {
+          "step": 900,
+          "hex": "#122B03"
+        }
+      ]
+    },
+    {
+      "name": "Lagoon",
+      "index": "04/10",
+      "tag": "INFO",
+      "hue": 190,
+      "chroma": 0.11,
+      "stops": [
+        {
+          "step": 100,
+          "hex": "#C2FFFF"
+        },
+        {
+          "step": 200,
+          "hex": "#B2F3ED"
+        },
+        {
+          "step": 300,
+          "hex": "#6CE5DE"
+        },
+        {
+          "step": 400,
+          "hex": "#4AC7C1"
+        },
+        {
+          "step": 500,
+          "hex": "#18A7A1"
+        },
+        {
+          "step": 600,
+          "hex": "#008982"
+        },
+        {
+          "step": 700,
+          "hex": "#006A66"
+        },
+        {
+          "step": 800,
+          "hex": "#004E49"
+        },
+        {
+          "step": 900,
+          "hex": "#002C2B"
+        }
+      ]
+    },
+    {
+      "name": "Glacier",
+      "index": "05/10",
+      "tag": "CALM",
+      "hue": 230,
+      "chroma": 0.09,
+      "stops": [
+        {
+          "step": 100,
+          "hex": "#D1FDFE"
+        },
+        {
+          "step": 200,
+          "hex": "#C1ECFF"
+        },
+        {
+          "step": 300,
+          "hex": "#8EDAFE"
+        },
+        {
+          "step": 400,
+          "hex": "#72BCDF"
+        },
+        {
+          "step": 500,
+          "hex": "#529CBF"
+        },
+        {
+          "step": 600,
+          "hex": "#327E9E"
+        },
+        {
+          "step": 700,
+          "hex": "#046180"
+        },
+        {
+          "step": 800,
+          "hex": "#004463"
+        },
+        {
+          "step": 900,
+          "hex": "#012839"
+        }
+      ]
+    },
+    {
+      "name": "Iris",
+      "index": "06/10",
+      "tag": "BRAND",
+      "hue": 280,
+      "chroma": 0.16,
+      "stops": [
+        {
+          "step": 100,
+          "hex": "#E8EFFF"
+        },
+        {
+          "step": 200,
+          "hex": "#D8DEFF"
+        },
+        {
+          "step": 300,
+          "hex": "#BABFFF"
+        },
+        {
+          "step": 400,
+          "hex": "#9EA3FF"
+        },
+        {
+          "step": 500,
+          "hex": "#8284F1"
+        },
+        {
+          "step": 600,
+          "hex": "#6465CF"
+        },
+        {
+          "step": 700,
+          "hex": "#4B46AD"
+        },
+        {
+          "step": 800,
+          "hex": "#33278D"
+        },
+        {
+          "step": 900,
+          "hex": "#1D1A4F"
+        }
+      ]
+    },
+    {
+      "name": "Plum",
+      "index": "07/10",
+      "tag": "DEPTH",
+      "hue": 320,
+      "chroma": 0.14,
+      "stops": [
+        {
+          "step": 100,
+          "hex": "#FEE4FF"
+        },
+        {
+          "step": 200,
+          "hex": "#FED3FF"
+        },
+        {
+          "step": 300,
+          "hex": "#F6AFFF"
+        },
+        {
+          "step": 400,
+          "hex": "#D892E8"
+        },
+        {
+          "step": 500,
+          "hex": "#B773C6"
+        },
+        {
+          "step": 600,
+          "hex": "#9756A6"
+        },
+        {
+          "step": 700,
+          "hex": "#783787"
+        },
+        {
+          "step": 800,
+          "hex": "#5A1969"
+        },
+        {
+          "step": 900,
+          "hex": "#36133D"
+        }
+      ]
+    },
+    {
+      "name": "Flamingo",
+      "index": "08/10",
+      "tag": "ALERT",
+      "hue": 0,
+      "chroma": 0.17,
+      "stops": [
+        {
+          "step": 100,
+          "hex": "#FFD9F2"
+        },
+        {
+          "step": 200,
+          "hex": "#FEC8E2"
+        },
+        {
+          "step": 300,
+          "hex": "#FE9BC9"
+        },
+        {
+          "step": 400,
+          "hex": "#FF7EAE"
+        },
+        {
+          "step": 500,
+          "hex": "#E25E8F"
+        },
+        {
+          "step": 600,
+          "hex": "#BD3D70"
+        },
+        {
+          "step": 700,
+          "hex": "#9C1854"
+        },
+        {
+          "step": 800,
+          "hex": "#7A0039"
+        },
+        {
+          "step": 900,
+          "hex": "#470221"
+        }
+      ]
+    },
+    {
+      "name": "Clay",
+      "index": "09/10",
+      "tag": "EARTH",
+      "hue": 55,
+      "chroma": 0.08,
+      "stops": [
+        {
+          "step": 100,
+          "hex": "#FFEDD7"
+        },
+        {
+          "step": 200,
+          "hex": "#FFDDC7"
+        },
+        {
+          "step": 300,
+          "hex": "#F8C09B"
+        },
+        {
+          "step": 400,
+          "hex": "#D9A580"
+        },
+        {
+          "step": 500,
+          "hex": "#BA8563"
+        },
+        {
+          "step": 600,
+          "hex": "#996945"
+        },
+        {
+          "step": 700,
+          "hex": "#794B29"
+        },
+        {
+          "step": 800,
+          "hex": "#5C300B"
+        },
+        {
+          "step": 900,
+          "hex": "#361C0B"
+        }
+      ]
+    },
+    {
+      "name": "Ink",
+      "index": "10/10",
+      "tag": "NEUTRAL",
+      "hue": 260,
+      "chroma": 0.03,
+      "stops": [
+        {
+          "step": 100,
+          "hex": "#EEF7FF"
+        },
+        {
+          "step": 200,
+          "hex": "#DEE4F0"
+        },
+        {
+          "step": 300,
+          "hex": "#C3D0E3"
+        },
+        {
+          "step": 400,
+          "hex": "#A6B3C6"
+        },
+        {
+          "step": 500,
+          "hex": "#8893A5"
+        },
+        {
+          "step": 600,
+          "hex": "#6A7587"
+        },
+        {
+          "step": 700,
+          "hex": "#4E5A6A"
+        },
+        {
+          "step": 800,
+          "hex": "#353E4D"
+        },
+        {
+          "step": 900,
+          "hex": "#20242D"
+        }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,7 @@ UI kits, desktop skins, and generative wallpaper studies.
 | [`ui-kit/`](ui-kit/) | Tactile UI specification (`ui-brief.md`), a live component gallery (`index.html`) and an app-agnostic starter shell (`template.html`) |
 | [`hermesdesktop/`](hermesdesktop/) | Hermes Desktop and CLI skin themes: `ag1.yaml`, `ag2.yaml`, `ag3.yaml`, `antigravity-onyx.yaml` |
 | [`herdr-app/`](herdr-app/) | Procedural wallpaper generators written with Python and Pillow, and their rendered 2400x1400 PNGs |
+| [`palettes/`](palettes/) | 60 palettes (430 colours) copied from five design posts — ramps, gradients, semantic tokens, Flexoki, OKLCH scales — as JSON, CSS variables, and a browsable shelf |
 
 ## Wallpapers
 

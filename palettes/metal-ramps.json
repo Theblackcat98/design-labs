@@ -1,0 +1,242 @@
+{
+  "id": "aecyydesign",
+  "series": "metal-ramps",
+  "handle": "aecyydesign",
+  "name": "Szymon",
+  "tweet": "https://x.com/aecyydesign/status/2127416232051613829",
+  "title": "Metal gradient library",
+  "note": "Gradient ramps, four printed stops each at 0/33/67/100 %, plus a six-chip sampled strip. Posted as metal_gradient_library.exe.",
+  "count": 10,
+  "palettes": [
+    {
+      "name": "Graphite",
+      "index": "01/10",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#D3D5D8"
+        },
+        {
+          "pos": 33,
+          "hex": "#8A8E93"
+        },
+        {
+          "pos": 67,
+          "hex": "#3A3E43"
+        },
+        {
+          "pos": 100,
+          "hex": "#040507"
+        }
+      ]
+    },
+    {
+      "name": "Titanium",
+      "index": "02/10",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#E3E1DD"
+        },
+        {
+          "pos": 33,
+          "hex": "#ABA7A1"
+        },
+        {
+          "pos": 67,
+          "hex": "#6B6863"
+        },
+        {
+          "pos": 100,
+          "hex": "#2B2926"
+        }
+      ]
+    },
+    {
+      "name": "Aluminum",
+      "index": "03/10",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#E6EDF4"
+        },
+        {
+          "pos": 33,
+          "hex": "#AFBDCB"
+        },
+        {
+          "pos": 67,
+          "hex": "#6E7E8F"
+        },
+        {
+          "pos": 100,
+          "hex": "#243441"
+        }
+      ]
+    },
+    {
+      "name": "Steel",
+      "index": "04/10",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#D6DEE6"
+        },
+        {
+          "pos": 33,
+          "hex": "#8E9CAB"
+        },
+        {
+          "pos": 67,
+          "hex": "#4D5A68"
+        },
+        {
+          "pos": 100,
+          "hex": "#18202A"
+        }
+      ]
+    },
+    {
+      "name": "Silver",
+      "index": "05/10",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#FAFAFA"
+        },
+        {
+          "pos": 33,
+          "hex": "#CDCDCE"
+        },
+        {
+          "pos": 67,
+          "hex": "#8B8B8E"
+        },
+        {
+          "pos": 100,
+          "hex": "#2F2F32"
+        }
+      ]
+    },
+    {
+      "name": "Platinum",
+      "index": "06/10",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#F5F1E9"
+        },
+        {
+          "pos": 33,
+          "hex": "#D8CDBD"
+        },
+        {
+          "pos": 67,
+          "hex": "#A69884"
+        },
+        {
+          "pos": 100,
+          "hex": "#5C5040"
+        }
+      ]
+    },
+    {
+      "name": "Gold",
+      "index": "07/10",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#F6E7B8"
+        },
+        {
+          "pos": 33,
+          "hex": "#DDB866"
+        },
+        {
+          "pos": 67,
+          "hex": "#A87B2C"
+        },
+        {
+          "pos": 100,
+          "hex": "#4A3210"
+        }
+      ]
+    },
+    {
+      "name": "Brass",
+      "index": "08/10",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#ECE2B6"
+        },
+        {
+          "pos": 33,
+          "hex": "#C9B26A"
+        },
+        {
+          "pos": 67,
+          "hex": "#807535"
+        },
+        {
+          "pos": 100,
+          "hex": "#3B3014"
+        }
+      ]
+    },
+    {
+      "name": "Bronze",
+      "index": "09/10",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#EBCFA8"
+        },
+        {
+          "pos": 33,
+          "hex": "#BD8A55"
+        },
+        {
+          "pos": 67,
+          "hex": "#7A4F2A"
+        },
+        {
+          "pos": 100,
+          "hex": "#2C190B"
+        }
+      ]
+    },
+    {
+      "name": "Copper",
+      "index": "10/10",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#F4CDB6"
+        },
+        {
+          "pos": 33,
+          "hex": "#D98B62"
+        },
+        {
+          "pos": 67,
+          "hex": "#9C4F2E"
+        },
+        {
+          "pos": 100,
+          "hex": "#3E1A0D"
+        }
+      ]
+    }
+  ]
+}
