@@ -2276,6 +2276,599 @@
           ]
         }
       ]
+    },
+    {
+      "id": "heyyashd",
+      "series": "duotone-gradients",
+      "handle": "heyyashd",
+      "name": "Yash",
+      "tweet": "https://x.com/heyyashd/status/2127440115970801680",
+      "title": "Duotone gradient ramps",
+      "note": "Ten ramps where every step is itself a two-tone gradient: 50-900, with the row's left and right hex printed on the card.",
+      "kind": "duotone",
+      "count": 10,
+      "palettes": [
+        {
+          "name": "Candy Bloom",
+          "index": "01/10",
+          "tag": "GRADIENT",
+          "var": "--pink-500",
+          "stops": [
+            {
+              "step": 50,
+              "from": "#FFE3ED",
+              "to": "#EDE5FD"
+            },
+            {
+              "step": 100,
+              "from": "#FDD0E4",
+              "to": "#DED4FD"
+            },
+            {
+              "step": 200,
+              "from": "#FFB9D3",
+              "to": "#CFBFFC"
+            },
+            {
+              "step": 300,
+              "from": "#FFA3C5",
+              "to": "#C3ABF9"
+            },
+            {
+              "step": 400,
+              "from": "#FB90BA",
+              "to": "#B29AFB"
+            },
+            {
+              "step": 500,
+              "from": "#FF7FAF",
+              "to": "#AB8BF8"
+            },
+            {
+              "step": 600,
+              "from": "#D86E9E",
+              "to": "#9378D7"
+            },
+            {
+              "step": 700,
+              "from": "#B75F89",
+              "to": "#7E66BA"
+            },
+            {
+              "step": 800,
+              "from": "#984F73",
+              "to": "#655698"
+            },
+            {
+              "step": 900,
+              "from": "#703C5B",
+              "to": "#4C4179"
+            }
+          ]
+        },
+        {
+          "name": "Solar Cream",
+          "index": "02/10",
+          "tag": "GRADIENT",
+          "var": "--butter-yellow-300",
+          "stops": [
+            {
+              "step": 50,
+              "from": "#FFFCEE",
+              "to": "#FFEADC"
+            },
+            {
+              "step": 100,
+              "from": "#FFF8DC",
+              "to": "#FFDBC1"
+            },
+            {
+              "step": 200,
+              "from": "#FFF7CC",
+              "to": "#FFC7A2"
+            },
+            {
+              "step": 300,
+              "from": "#FFF4BD",
+              "to": "#FFB685"
+            },
+            {
+              "step": 400,
+              "from": "#FFF2AF",
+              "to": "#FEAA6C"
+            },
+            {
+              "step": 500,
+              "from": "#FEEB9E",
+              "to": "#FF9C58"
+            },
+            {
+              "step": 600,
+              "from": "#DBCE90",
+              "to": "#DB854E"
+            },
+            {
+              "step": 700,
+              "from": "#BAAC7B",
+              "to": "#BA7649"
+            },
+            {
+              "step": 800,
+              "from": "#98906C",
+              "to": "#985F40"
+            },
+            {
+              "step": 900,
+              "from": "#706A56",
+              "to": "#704737"
+            }
+          ]
+        },
+        {
+          "name": "Peach Sunset",
+          "index": "03/10",
+          "tag": "GRADIENT",
+          "var": "--coral-peach-300",
+          "stops": [
+            {
+              "step": 50,
+              "from": "#FFEEE9",
+              "to": "#FDDCE5"
+            },
+            {
+              "step": 100,
+              "from": "#FFE2DA",
+              "to": "#FBC2D5"
+            },
+            {
+              "step": 200,
+              "from": "#FFD4C7",
+              "to": "#F9A6C0"
+            },
+            {
+              "step": 300,
+              "from": "#FFC7B6",
+              "to": "#F789AD"
+            },
+            {
+              "step": 400,
+              "from": "#FEB6A7",
+              "to": "#F5709C"
+            },
+            {
+              "step": 500,
+              "from": "#FEAB99",
+              "to": "#F45B8D"
+            },
+            {
+              "step": 600,
+              "from": "#DA9488",
+              "to": "#D2537E"
+            },
+            {
+              "step": 700,
+              "from": "#BA7F77",
+              "to": "#B1476F"
+            },
+            {
+              "step": 800,
+              "from": "#976A67",
+              "to": "#933D60"
+            },
+            {
+              "step": 900,
+              "from": "#6F4F52",
+              "to": "#6B2E4D"
+            }
+          ]
+        },
+        {
+          "name": "Acid Lagoon",
+          "index": "04/10",
+          "tag": "GRADIENT",
+          "var": "--electric-mint-500",
+          "stops": [
+            {
+              "step": 50,
+              "from": "#EEFEE1",
+              "to": "#C7F3EF"
+            },
+            {
+              "step": 100,
+              "from": "#E5FFCB",
+              "to": "#A4EBE3"
+            },
+            {
+              "step": 200,
+              "from": "#D8FFB2",
+              "to": "#73E1D7"
+            },
+            {
+              "step": 300,
+              "from": "#C5FD9C",
+              "to": "#47D8CB"
+            },
+            {
+              "step": 400,
+              "from": "#B8FD88",
+              "to": "#29D2BD"
+            },
+            {
+              "step": 500,
+              "from": "#ACFC77",
+              "to": "#07CBB3"
+            },
+            {
+              "step": 600,
+              "from": "#99D969",
+              "to": "#08AF9E"
+            },
+            {
+              "step": 700,
+              "from": "#87BA5C",
+              "to": "#05938C"
+            },
+            {
+              "step": 800,
+              "from": "#709851",
+              "to": "#077977"
+            },
+            {
+              "step": 900,
+              "from": "#537043",
+              "to": "#0D5B5D"
+            }
+          ]
+        },
+        {
+          "name": "Ultraviolet",
+          "index": "05/10",
+          "tag": "GRADIENT",
+          "var": "--violet-600",
+          "stops": [
+            {
+              "step": 50,
+              "from": "#EBE6FD",
+              "to": "#D9DDFB"
+            },
+            {
+              "step": 100,
+              "from": "#DED4FD",
+              "to": "#C0C6F8"
+            },
+            {
+              "step": 200,
+              "from": "#CFBFFC",
+              "to": "#A2ABF6"
+            },
+            {
+              "step": 300,
+              "from": "#BDAAFB",
+              "to": "#8690F2"
+            },
+            {
+              "step": 400,
+              "from": "#AF99FB",
+              "to": "#6B7AF1"
+            },
+            {
+              "step": 500,
+              "from": "#A189F9",
+              "to": "#5565F0"
+            },
+            {
+              "step": 600,
+              "from": "#8C76DA",
+              "to": "#4D59D1"
+            },
+            {
+              "step": 700,
+              "from": "#7965BC",
+              "to": "#424DB6"
+            },
+            {
+              "step": 800,
+              "from": "#66569E",
+              "to": "#364097"
+            },
+            {
+              "step": 900,
+              "from": "#4C4179",
+              "to": "#2B3275"
+            }
+          ]
+        },
+        {
+          "name": "Blue Hour",
+          "index": "06/10",
+          "tag": "GRADIENT",
+          "var": "--periwinkle-200",
+          "stops": [
+            {
+              "step": 50,
+              "from": "#F0EFFF",
+              "to": "#DDE8FD"
+            },
+            {
+              "step": 100,
+              "from": "#E5E5FF",
+              "to": "#C6D9FB"
+            },
+            {
+              "step": 200,
+              "from": "#D8D8FF",
+              "to": "#ACC8FA"
+            },
+            {
+              "step": 300,
+              "from": "#CDCCFF",
+              "to": "#94B5F8"
+            },
+            {
+              "step": 400,
+              "from": "#BFC0FF",
+              "to": "#7DA8F7"
+            },
+            {
+              "step": 500,
+              "from": "#B7B7FF",
+              "to": "#6798F5"
+            },
+            {
+              "step": 600,
+              "from": "#9D9EDE",
+              "to": "#5B84D6"
+            },
+            {
+              "step": 700,
+              "from": "#8586BE",
+              "to": "#4F71B8"
+            },
+            {
+              "step": 800,
+              "from": "#7070A0",
+              "to": "#405D9B"
+            },
+            {
+              "step": 900,
+              "from": "#54537B",
+              "to": "#324677"
+            }
+          ]
+        },
+        {
+          "name": "Glacier Sky",
+          "index": "07/10",
+          "tag": "GRADIENT",
+          "var": "--sky-blue-300",
+          "stops": [
+            {
+              "step": 50,
+              "from": "#E5F8FF",
+              "to": "#DAE1FB"
+            },
+            {
+              "step": 100,
+              "from": "#D6F4FF",
+              "to": "#BFCDF9"
+            },
+            {
+              "step": 200,
+              "from": "#C0EEFE",
+              "to": "#A2B7F6"
+            },
+            {
+              "step": 300,
+              "from": "#AEEBFF",
+              "to": "#83A2F4"
+            },
+            {
+              "step": 400,
+              "from": "#9CE3FF",
+              "to": "#6C8FF3"
+            },
+            {
+              "step": 500,
+              "from": "#8CDFFF",
+              "to": "#547BF0"
+            },
+            {
+              "step": 600,
+              "from": "#79BEDD",
+              "to": "#4A6CD0"
+            },
+            {
+              "step": 700,
+              "from": "#68A4C0",
+              "to": "#425DB4"
+            },
+            {
+              "step": 800,
+              "from": "#5888A0",
+              "to": "#364B97"
+            },
+            {
+              "step": 900,
+              "from": "#42627B",
+              "to": "#2A3A75"
+            }
+          ]
+        },
+        {
+          "name": "Sea Glass",
+          "index": "08/10",
+          "tag": "GRADIENT",
+          "var": "--soft-mint-100",
+          "stops": [
+            {
+              "step": 50,
+              "from": "#F2FDF7",
+              "to": "#DCF1F2"
+            },
+            {
+              "step": 100,
+              "from": "#E9FAF0",
+              "to": "#C3E6E8"
+            },
+            {
+              "step": 200,
+              "from": "#DEF9EA",
+              "to": "#A6D8DF"
+            },
+            {
+              "step": 300,
+              "from": "#D3F6E2",
+              "to": "#8ACFD6"
+            },
+            {
+              "step": 400,
+              "from": "#CDF6DD",
+              "to": "#72C5CD"
+            },
+            {
+              "step": 500,
+              "from": "#C1F1D7",
+              "to": "#58B9C4"
+            },
+            {
+              "step": 600,
+              "from": "#ABD3BD",
+              "to": "#50A2AD"
+            },
+            {
+              "step": 700,
+              "from": "#8DB1A3",
+              "to": "#438895"
+            },
+            {
+              "step": 800,
+              "from": "#74928A",
+              "to": "#39707F"
+            },
+            {
+              "step": 900,
+              "from": "#596C6B",
+              "to": "#2F5562"
+            }
+          ]
+        },
+        {
+          "name": "Apricot Dream",
+          "index": "09/10",
+          "tag": "GRADIENT",
+          "var": "--peach-200",
+          "stops": [
+            {
+              "step": 50,
+              "from": "#FFF6ED",
+              "to": "#FBE6ED"
+            },
+            {
+              "step": 100,
+              "from": "#FFEDDF",
+              "to": "#FAD6E0"
+            },
+            {
+              "step": 200,
+              "from": "#FFE8D1",
+              "to": "#F7C0D3"
+            },
+            {
+              "step": 300,
+              "from": "#FFDEC3",
+              "to": "#F5ADC5"
+            },
+            {
+              "step": 400,
+              "from": "#FED5B7",
+              "to": "#F29EB8"
+            },
+            {
+              "step": 500,
+              "from": "#FED0AC",
+              "to": "#F08CAE"
+            },
+            {
+              "step": 600,
+              "from": "#DBB797",
+              "to": "#CE799A"
+            },
+            {
+              "step": 700,
+              "from": "#B99984",
+              "to": "#B06987"
+            },
+            {
+              "step": 800,
+              "from": "#988071",
+              "to": "#905873"
+            },
+            {
+              "step": 900,
+              "from": "#705E5A",
+              "to": "#6A415B"
+            }
+          ]
+        },
+        {
+          "name": "Champagne Haze",
+          "index": "10/10",
+          "tag": "GRADIENT",
+          "var": "--alabaster-50",
+          "stops": [
+            {
+              "step": 50,
+              "from": "#FDF9F6",
+              "to": "#EFECF5"
+            },
+            {
+              "step": 100,
+              "from": "#FCF7EF",
+              "to": "#E5DEF0"
+            },
+            {
+              "step": 200,
+              "from": "#FBF3E7",
+              "to": "#D8CFEA"
+            },
+            {
+              "step": 300,
+              "from": "#F6ECE0",
+              "to": "#CDBFE2"
+            },
+            {
+              "step": 400,
+              "from": "#F6E8DB",
+              "to": "#C1B2DD"
+            },
+            {
+              "step": 500,
+              "from": "#F8E9D4",
+              "to": "#B5A4D8"
+            },
+            {
+              "step": 600,
+              "from": "#D5C8B9",
+              "to": "#9D90BC"
+            },
+            {
+              "step": 700,
+              "from": "#B5AAA1",
+              "to": "#8579A4"
+            },
+            {
+              "step": 800,
+              "from": "#948C8E",
+              "to": "#6E648A"
+            },
+            {
+              "step": 900,
+              "from": "#6D676A",
+              "to": "#524B6B"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

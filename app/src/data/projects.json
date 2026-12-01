@@ -188,7 +188,7 @@
     "id": "palettes",
     "folder": "palettes",
     "title": "Palette Shelf",
-    "description": "60 palettes and 430 colours copied from five design posts \u2014 metal ramps, five-stop gradients, semantic token scales, Flexoki, and OKLCH hue ramps. JSON per post, CSS custom properties, and a browsable self-contained page.",
+    "description": "60 palettes and 430 colours copied from five design posts — metal ramps, five-stop gradients, semantic token scales, Flexoki, and OKLCH hue ramps. JSON per post, CSS custom properties, and a browsable self-contained page.",
     "status": "shipped",
     "tags": [
       "palette",
@@ -203,7 +203,12 @@
       {
         "path": "palettes/README.md",
         "kind": "md",
-        "bytes": 3297
+        "bytes": 3872
+      },
+      {
+        "path": "palettes/duotone-gradients.json",
+        "kind": "text",
+        "bytes": 11727
       },
       {
         "path": "palettes/flexoki.json",
@@ -218,7 +223,7 @@
       {
         "path": "palettes/index.html",
         "kind": "html",
-        "bytes": 30409
+        "bytes": 36836
       },
       {
         "path": "palettes/metal-ramps.json",
@@ -233,17 +238,40 @@
       {
         "path": "palettes/palettes.css",
         "kind": "text",
-        "bytes": 15641
+        "bytes": 25705
       },
       {
         "path": "palettes/palettes.json",
         "kind": "text",
-        "bytes": 49804
+        "bytes": 63925
       },
       {
         "path": "palettes/tokens.json",
         "kind": "text",
         "bytes": 8983
+      }
+    ]
+  },
+  {
+    "id": "loaders",
+    "folder": "loaders",
+    "title": "Loaders",
+    "description": "",
+    "status": "draft",
+    "tags": [],
+    "featured": false,
+    "order": 8,
+    "cover": null,
+    "files": [
+      {
+        "path": "loaders/README.md",
+        "kind": "md",
+        "bytes": 2631
+      },
+      {
+        "path": "loaders/index.html",
+        "kind": "html",
+        "bytes": 249823
       }
     ]
   }

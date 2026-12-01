@@ -1,6 +1,6 @@
 # Palettes
 
-60 palettes (430 colours) lifted from five design posts. Open
+70 palettes (630 colours) lifted from six design posts. Open
 [`index.html`](index.html) for the shelf: one self-contained page, no server, no
 network.
 
@@ -11,6 +11,7 @@ network.
 | [`tokens.json`](tokens.json) | Semantic product ramps, 50–900 each, with a role tag: canvas, surface, muted, ink, primary, info, accent, warning, success, danger | 10 |
 | [`flexoki.json`](flexoki.json) | Flexoki (Steph Ango, MIT) light/dark base and eight hue ramps | 10 |
 | [`oklch-scales.json`](oklch-scales.json) | Ten hue families generated in OKLCH at L 0.92 / 0.56 / 0.26 | 10 |
+| [`duotone-gradients.json`](duotone-gradients.json) | Ten duotone ramps where every step is itself a left→right gradient, two hexes per step | 10 |
 
 Also here:
 
@@ -34,7 +35,11 @@ Chip fills are flat, so JPEG noise lands within a couple of units; the JSON keep
 the printed value and the sampler only breaks ties.
 
 Shape conventions: ramps carry `{"step": n, "hex": …}`, gradients carry
-`{"pos": pct, "hex": …}`. Gradient stops run left→right = FROM → VIA → TO.
+`{"pos": pct, "hex": …}` and run left→right = FROM → VIA → TO, and the duotone
+ramps carry `{"step": n, "from": …, "to": …}` — the two ends of that step's own
+horizontal gradient. The duotone cards also print a FROM / TO / ANGLE block, but
+those three rows are the same colour written as hex, RGB and OKLCH, so it is
+decoration, not gradient geometry.
 
 ## Sources
 
@@ -45,8 +50,9 @@ Shape conventions: ramps carry `{"step": n, "hex": …}`, gradients carry
 | [a clean product starts with a clean palette](https://x.com/volkanakielle/status/2127090722142892328) | [@volkanakielle](https://x.com/volkanakielle) | 10 token ramps |
 | [色系配置图 for AI](https://x.com/double_burger_2/status/2127307614195454169) | [@double_burger_2](https://x.com/double_burger_2) | 10 Flexoki cards |
 | [modern gradients](https://x.com/seanaiux/status/2127383643807240392) | [@seanaiux](https://x.com/seanaiux) | 10 OKLCH scales |
+| [gradients bring it to life](https://x.com/heyyashd/status/2127440115970801680) | [@heyyashd](https://x.com/heyyashd) | 10 duotone ramps |
 
-The sixth post in the same batch
+One more post from the same batch
 ([@athrix_codes](https://x.com/athrix_codes/status/2127262050686841286)) is six
 typefaces, not colour, so it is not in here.
 
