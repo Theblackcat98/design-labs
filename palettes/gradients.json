@@ -1,0 +1,572 @@
+{
+  "id": "yahyavision",
+  "series": "gradients",
+  "handle": "yahyavision",
+  "name": "Yahyavision",
+  "tweet": "https://x.com/yahyavision/status/2127408073782284443",
+  "title": "Gradient color palettes",
+  "note": "Twenty gradients, five stops each. Stops read from the card left rail; FROM / VIA / TO printed in the footer.",
+  "count": 20,
+  "palettes": [
+    {
+      "name": "Midnight Bloom",
+      "slug": "midnight-bloom",
+      "index": "01/20",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#0A0A1F"
+        },
+        {
+          "pos": 25,
+          "hex": "#2A1651"
+        },
+        {
+          "pos": 50,
+          "hex": "#7B2CBF"
+        },
+        {
+          "pos": 75,
+          "hex": "#DF5297"
+        },
+        {
+          "pos": 100,
+          "hex": "#FFC2E0"
+        }
+      ]
+    },
+    {
+      "name": "Grape Soda",
+      "slug": "grape-soda",
+      "index": "02/20",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#F3E8FF"
+        },
+        {
+          "pos": 25,
+          "hex": "#C085FD"
+        },
+        {
+          "pos": 50,
+          "hex": "#9333EA"
+        },
+        {
+          "pos": 75,
+          "hex": "#6B22A8"
+        },
+        {
+          "pos": 100,
+          "hex": "#2E1065"
+        }
+      ]
+    },
+    {
+      "name": "Peacock",
+      "slug": "peacock",
+      "index": "03/20",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#0B3D2E"
+        },
+        {
+          "pos": 25,
+          "hex": "#0F7B6C"
+        },
+        {
+          "pos": 50,
+          "hex": "#1C9BB8"
+        },
+        {
+          "pos": 75,
+          "hex": "#3F5FDA"
+        },
+        {
+          "pos": 100,
+          "hex": "#2A1E7A"
+        }
+      ]
+    },
+    {
+      "name": "Electric Dream",
+      "slug": "electric-dream",
+      "index": "04/20",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#00F5D4"
+        },
+        {
+          "pos": 25,
+          "hex": "#00BBFA"
+        },
+        {
+          "pos": 50,
+          "hex": "#4361EE"
+        },
+        {
+          "pos": 75,
+          "hex": "#9B5DE6"
+        },
+        {
+          "pos": 100,
+          "hex": "#F15BB5"
+        }
+      ]
+    },
+    {
+      "name": "Cherry Cola",
+      "slug": "cherry-cola",
+      "index": "05/20",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#FFE6E1"
+        },
+        {
+          "pos": 25,
+          "hex": "#F28B82"
+        },
+        {
+          "pos": 50,
+          "hex": "#C0262E"
+        },
+        {
+          "pos": 75,
+          "hex": "#6F0F1A"
+        },
+        {
+          "pos": 100,
+          "hex": "#2A0A0D"
+        }
+      ]
+    },
+    {
+      "name": "Rose Gold",
+      "slug": "rose-gold",
+      "index": "06/20",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#FFF4EC"
+        },
+        {
+          "pos": 25,
+          "hex": "#F8D7C8"
+        },
+        {
+          "pos": 50,
+          "hex": "#E8A598"
+        },
+        {
+          "pos": 75,
+          "hex": "#C27C7E"
+        },
+        {
+          "pos": 100,
+          "hex": "#7A4A56"
+        }
+      ]
+    },
+    {
+      "name": "Steel Sky",
+      "slug": "steel-sky",
+      "index": "07/20",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#F1F5F9"
+        },
+        {
+          "pos": 25,
+          "hex": "#CBD5E1"
+        },
+        {
+          "pos": 50,
+          "hex": "#94A3B8"
+        },
+        {
+          "pos": 75,
+          "hex": "#465568"
+        },
+        {
+          "pos": 100,
+          "hex": "#0F172A"
+        }
+      ]
+    },
+    {
+      "name": "Tropical Punch",
+      "slug": "tropical-punch",
+      "index": "08/20",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#FFE14D"
+        },
+        {
+          "pos": 25,
+          "hex": "#FF9F1C"
+        },
+        {
+          "pos": 50,
+          "hex": "#FF4F79"
+        },
+        {
+          "pos": 75,
+          "hex": "#B5179F"
+        },
+        {
+          "pos": 100,
+          "hex": "#5A199B"
+        }
+      ]
+    },
+    {
+      "name": "Volcanic",
+      "slug": "volcanic",
+      "index": "09/20",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#0D0D0D"
+        },
+        {
+          "pos": 25,
+          "hex": "#3A0A0A"
+        },
+        {
+          "pos": 50,
+          "hex": "#A10E0E"
+        },
+        {
+          "pos": 75,
+          "hex": "#FF4E1C"
+        },
+        {
+          "pos": 100,
+          "hex": "#FFB347"
+        }
+      ]
+    },
+    {
+      "name": "Cotton Candy",
+      "slug": "cotton-candy",
+      "index": "10/20",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#FFD6EC"
+        },
+        {
+          "pos": 25,
+          "hex": "#FFB3DF"
+        },
+        {
+          "pos": 50,
+          "hex": "#D6B8FF"
+        },
+        {
+          "pos": 75,
+          "hex": "#A9C8FF"
+        },
+        {
+          "pos": 100,
+          "hex": "#C9F2FF"
+        }
+      ]
+    },
+    {
+      "name": "Matcha Latte",
+      "slug": "matcha-latte",
+      "index": "11/20",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#F7F3E5"
+        },
+        {
+          "pos": 25,
+          "hex": "#DDE6B9"
+        },
+        {
+          "pos": 50,
+          "hex": "#A8C97A"
+        },
+        {
+          "pos": 75,
+          "hex": "#5D8F4A"
+        },
+        {
+          "pos": 100,
+          "hex": "#24452C"
+        }
+      ]
+    },
+    {
+      "name": "Deep Ocean",
+      "slug": "deep-ocean",
+      "index": "12/20",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#E0F7FF"
+        },
+        {
+          "pos": 25,
+          "hex": "#7FD3F5"
+        },
+        {
+          "pos": 50,
+          "hex": "#2A8FD8"
+        },
+        {
+          "pos": 75,
+          "hex": "#14469F"
+        },
+        {
+          "pos": 100,
+          "hex": "#0A1A4A"
+        }
+      ]
+    },
+    {
+      "name": "Coral Reef",
+      "slug": "coral-reef",
+      "index": "13/20",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#FFE5D9"
+        },
+        {
+          "pos": 25,
+          "hex": "#FFB4A1"
+        },
+        {
+          "pos": 50,
+          "hex": "#FF6F61"
+        },
+        {
+          "pos": 75,
+          "hex": "#E63F6D"
+        },
+        {
+          "pos": 100,
+          "hex": "#6B1E4F"
+        }
+      ]
+    },
+    {
+      "name": "Lilac Haze",
+      "slug": "lilac-haze",
+      "index": "14/20",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#F6F0FF"
+        },
+        {
+          "pos": 25,
+          "hex": "#DCC7FF"
+        },
+        {
+          "pos": 50,
+          "hex": "#B49CFF"
+        },
+        {
+          "pos": 75,
+          "hex": "#7C6CF1"
+        },
+        {
+          "pos": 100,
+          "hex": "#3B2E9E"
+        }
+      ]
+    },
+    {
+      "name": "Desert Sand",
+      "slug": "desert-sand",
+      "index": "15/20",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#FFF5E1"
+        },
+        {
+          "pos": 25,
+          "hex": "#F4D6A0"
+        },
+        {
+          "pos": 50,
+          "hex": "#E0AA6E"
+        },
+        {
+          "pos": 75,
+          "hex": "#B4674D"
+        },
+        {
+          "pos": 100,
+          "hex": "#5E3023"
+        }
+      ]
+    },
+    {
+      "name": "Neon Citrus",
+      "slug": "neon-citrus",
+      "index": "16/20",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#F6FF61"
+        },
+        {
+          "pos": 25,
+          "hex": "#B9F94A"
+        },
+        {
+          "pos": 50,
+          "hex": "#4FE08A"
+        },
+        {
+          "pos": 75,
+          "hex": "#13B5A6"
+        },
+        {
+          "pos": 100,
+          "hex": "#0A5C7A"
+        }
+      ]
+    },
+    {
+      "name": "Sea Glass",
+      "slug": "sea-glass",
+      "index": "17/20",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#F2FFF9"
+        },
+        {
+          "pos": 25,
+          "hex": "#C7F1E3"
+        },
+        {
+          "pos": 50,
+          "hex": "#8FD9C4"
+        },
+        {
+          "pos": 75,
+          "hex": "#5BA69F"
+        },
+        {
+          "pos": 100,
+          "hex": "#2F5D62"
+        }
+      ]
+    },
+    {
+      "name": "Watermelon",
+      "slug": "watermelon",
+      "index": "18/20",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#FFE5E5"
+        },
+        {
+          "pos": 25,
+          "hex": "#FF90A3"
+        },
+        {
+          "pos": 50,
+          "hex": "#FF4D6D"
+        },
+        {
+          "pos": 75,
+          "hex": "#6FD08B"
+        },
+        {
+          "pos": 100,
+          "hex": "#1F7A4C"
+        }
+      ]
+    },
+    {
+      "name": "Mango Tango",
+      "slug": "mango-tango",
+      "index": "19/20",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#FFF1B8"
+        },
+        {
+          "pos": 25,
+          "hex": "#FFC34B"
+        },
+        {
+          "pos": 50,
+          "hex": "#FF8A3D"
+        },
+        {
+          "pos": 75,
+          "hex": "#F1545B"
+        },
+        {
+          "pos": 100,
+          "hex": "#8E1F4A"
+        }
+      ]
+    },
+    {
+      "name": "Aurora Night",
+      "slug": "aurora-night",
+      "index": "20/20",
+      "tag": null,
+      "stops": [
+        {
+          "pos": 0,
+          "hex": "#0B1033"
+        },
+        {
+          "pos": 25,
+          "hex": "#3B1E8A"
+        },
+        {
+          "pos": 50,
+          "hex": "#2E8BC0"
+        },
+        {
+          "pos": 75,
+          "hex": "#4EF0B4"
+        },
+        {
+          "pos": 100,
+          "hex": "#D6FFE9"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,492 @@
+{
+  "id": "double_burger_2",
+  "series": "flexoki",
+  "handle": "double_burger_2",
+  "name": "Leo",
+  "tweet": "https://x.com/double_burger_2/status/2127307614195454169",
+  "title": "Flexoki token cards",
+  "note": "Ten cards over the Flexoki palette (Steph Ango, MIT): light and dark base plus red, orange, yellow, green, cyan, blue, purple, magenta ramps.",
+  "count": 10,
+  "palettes": [
+    {
+      "name": "Light Base",
+      "index": "01/10",
+      "tag": "neutral",
+      "var": "flexoki-paper",
+      "stops": [
+        {
+          "step": "paper",
+          "hex": "#FFFCF0"
+        },
+        {
+          "step": "50",
+          "hex": "#F2F0E5"
+        },
+        {
+          "step": "100",
+          "hex": "#E6E4D9"
+        },
+        {
+          "step": "150",
+          "hex": "#DAD8CE"
+        },
+        {
+          "step": "200",
+          "hex": "#CECDC3"
+        },
+        {
+          "step": "300",
+          "hex": "#B7B5AC"
+        },
+        {
+          "step": "400",
+          "hex": "#9F9D96"
+        },
+        {
+          "step": "500",
+          "hex": "#878580"
+        },
+        {
+          "step": "600",
+          "hex": "#6F6E69"
+        },
+        {
+          "step": "black",
+          "hex": "#100F0F"
+        }
+      ]
+    },
+    {
+      "name": "Dark Base",
+      "index": "02/10",
+      "tag": "neutral",
+      "var": "flexoki-black",
+      "stops": [
+        {
+          "step": "200",
+          "hex": "#CECDC3"
+        },
+        {
+          "step": "400",
+          "hex": "#9F9D96"
+        },
+        {
+          "step": "500",
+          "hex": "#878580"
+        },
+        {
+          "step": "600",
+          "hex": "#6F6E69"
+        },
+        {
+          "step": "700",
+          "hex": "#575653"
+        },
+        {
+          "step": "800",
+          "hex": "#403E3C"
+        },
+        {
+          "step": "850",
+          "hex": "#343331"
+        },
+        {
+          "step": "900",
+          "hex": "#282726"
+        },
+        {
+          "step": "950",
+          "hex": "#1C1B1A"
+        },
+        {
+          "step": "black",
+          "hex": "#100F0F"
+        }
+      ]
+    },
+    {
+      "name": "Danger",
+      "index": "03/10",
+      "tag": "red",
+      "var": "flexoki-red-600",
+      "stops": [
+        {
+          "step": "50",
+          "hex": "#FFE1D5"
+        },
+        {
+          "step": "100",
+          "hex": "#FFCABB"
+        },
+        {
+          "step": "200",
+          "hex": "#F89A8A"
+        },
+        {
+          "step": "300",
+          "hex": "#E8705F"
+        },
+        {
+          "step": "400",
+          "hex": "#D14D41"
+        },
+        {
+          "step": "500",
+          "hex": "#C03E35"
+        },
+        {
+          "step": "600",
+          "hex": "#AF3029"
+        },
+        {
+          "step": "700",
+          "hex": "#942822"
+        },
+        {
+          "step": "800",
+          "hex": "#6C201C"
+        },
+        {
+          "step": "900",
+          "hex": "#3E1715"
+        }
+      ]
+    },
+    {
+      "name": "Accent",
+      "index": "04/10",
+      "tag": "orange",
+      "var": "flexoki-orange-600",
+      "stops": [
+        {
+          "step": "50",
+          "hex": "#FFE7CE"
+        },
+        {
+          "step": "100",
+          "hex": "#FED3AF"
+        },
+        {
+          "step": "200",
+          "hex": "#F9AE77"
+        },
+        {
+          "step": "300",
+          "hex": "#EC8B49"
+        },
+        {
+          "step": "400",
+          "hex": "#DA702C"
+        },
+        {
+          "step": "500",
+          "hex": "#CB6120"
+        },
+        {
+          "step": "600",
+          "hex": "#BC5215"
+        },
+        {
+          "step": "700",
+          "hex": "#9D4310"
+        },
+        {
+          "step": "800",
+          "hex": "#71320D"
+        },
+        {
+          "step": "900",
+          "hex": "#40200D"
+        }
+      ]
+    },
+    {
+      "name": "Warning",
+      "index": "05/10",
+      "tag": "yellow",
+      "var": "flexoki-yellow-600",
+      "stops": [
+        {
+          "step": "50",
+          "hex": "#FAEEC6"
+        },
+        {
+          "step": "100",
+          "hex": "#F6E2A0"
+        },
+        {
+          "step": "200",
+          "hex": "#ECCB60"
+        },
+        {
+          "step": "300",
+          "hex": "#DFB431"
+        },
+        {
+          "step": "400",
+          "hex": "#D0A215"
+        },
+        {
+          "step": "500",
+          "hex": "#BE9207"
+        },
+        {
+          "step": "600",
+          "hex": "#AD8301"
+        },
+        {
+          "step": "700",
+          "hex": "#8E6B01"
+        },
+        {
+          "step": "800",
+          "hex": "#664D01"
+        },
+        {
+          "step": "900",
+          "hex": "#3A2D04"
+        }
+      ]
+    },
+    {
+      "name": "Success",
+      "index": "06/10",
+      "tag": "green",
+      "var": "flexoki-green-600",
+      "stops": [
+        {
+          "step": "50",
+          "hex": "#EDEECF"
+        },
+        {
+          "step": "100",
+          "hex": "#DDE2B2"
+        },
+        {
+          "step": "200",
+          "hex": "#BEC97E"
+        },
+        {
+          "step": "300",
+          "hex": "#A0AF54"
+        },
+        {
+          "step": "400",
+          "hex": "#879A39"
+        },
+        {
+          "step": "500",
+          "hex": "#768D21"
+        },
+        {
+          "step": "600",
+          "hex": "#66800B"
+        },
+        {
+          "step": "700",
+          "hex": "#536907"
+        },
+        {
+          "step": "800",
+          "hex": "#3D4C07"
+        },
+        {
+          "step": "900",
+          "hex": "#252D09"
+        }
+      ]
+    },
+    {
+      "name": "Code / Tag",
+      "index": "07/10",
+      "tag": "cyan",
+      "var": "flexoki-cyan-600",
+      "stops": [
+        {
+          "step": "50",
+          "hex": "#DDF1E4"
+        },
+        {
+          "step": "100",
+          "hex": "#BFE8D9"
+        },
+        {
+          "step": "200",
+          "hex": "#87D3C3"
+        },
+        {
+          "step": "300",
+          "hex": "#5ABDAC"
+        },
+        {
+          "step": "400",
+          "hex": "#3AA99F"
+        },
+        {
+          "step": "500",
+          "hex": "#2F968D"
+        },
+        {
+          "step": "600",
+          "hex": "#24837B"
+        },
+        {
+          "step": "700",
+          "hex": "#1C6C66"
+        },
+        {
+          "step": "800",
+          "hex": "#164F4A"
+        },
+        {
+          "step": "900",
+          "hex": "#122F2C"
+        }
+      ]
+    },
+    {
+      "name": "Link / Info",
+      "index": "08/10",
+      "tag": "blue",
+      "var": "flexoki-blue-600",
+      "stops": [
+        {
+          "step": "50",
+          "hex": "#E1ECEB"
+        },
+        {
+          "step": "100",
+          "hex": "#C6DDE8"
+        },
+        {
+          "step": "200",
+          "hex": "#92BFDB"
+        },
+        {
+          "step": "300",
+          "hex": "#66A0C8"
+        },
+        {
+          "step": "400",
+          "hex": "#4385BE"
+        },
+        {
+          "step": "500",
+          "hex": "#3171B2"
+        },
+        {
+          "step": "600",
+          "hex": "#205EA6"
+        },
+        {
+          "step": "700",
+          "hex": "#1A4F8C"
+        },
+        {
+          "step": "800",
+          "hex": "#163B66"
+        },
+        {
+          "step": "900",
+          "hex": "#12253B"
+        }
+      ]
+    },
+    {
+      "name": "Syntax",
+      "index": "09/10",
+      "tag": "purple",
+      "var": "flexoki-purple-600",
+      "stops": [
+        {
+          "step": "50",
+          "hex": "#F0EAEC"
+        },
+        {
+          "step": "100",
+          "hex": "#E2D9E9"
+        },
+        {
+          "step": "200",
+          "hex": "#C4B9E0"
+        },
+        {
+          "step": "300",
+          "hex": "#A699D0"
+        },
+        {
+          "step": "400",
+          "hex": "#8B7EC8"
+        },
+        {
+          "step": "500",
+          "hex": "#735EB5"
+        },
+        {
+          "step": "600",
+          "hex": "#5E409D"
+        },
+        {
+          "step": "700",
+          "hex": "#4F3685"
+        },
+        {
+          "step": "800",
+          "hex": "#3C2A62"
+        },
+        {
+          "step": "900",
+          "hex": "#261C39"
+        }
+      ]
+    },
+    {
+      "name": "Series",
+      "index": "10/10",
+      "tag": "magenta",
+      "var": "flexoki-magenta-600",
+      "stops": [
+        {
+          "step": "50",
+          "hex": "#FEE4E5"
+        },
+        {
+          "step": "100",
+          "hex": "#FCCFDA"
+        },
+        {
+          "step": "200",
+          "hex": "#F4A4C2"
+        },
+        {
+          "step": "300",
+          "hex": "#E47DA8"
+        },
+        {
+          "step": "400",
+          "hex": "#CE5D97"
+        },
+        {
+          "step": "500",
+          "hex": "#B74583"
+        },
+        {
+          "step": "600",
+          "hex": "#A02F6F"
+        },
+        {
+          "step": "700",
+          "hex": "#87285E"
+        },
+        {
+          "step": "800",
+          "hex": "#641F46"
+        },
+        {
+          "step": "900",
+          "hex": "#39172B"
+        }
+      ]
+    }
+  ]
+}
