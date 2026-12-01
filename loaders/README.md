@@ -30,6 +30,17 @@ Concepts that were upgraded rather than duplicated keep the richer build: `Dual 
 
 Each animation object is `{ id, name, cat, from, desc, draw(ctx, t, size, theme) }`, plus optional `state` / `update(dt, simTime)` for the two physics-driven pieces (Hex Ricochet, Liquid Chrome). To add one, drop another object in the `animations` array — the grid, chips, search and inspector are generated from it.
 
+## Rebuilding
+
+`build.py` regenerates `index.html` from the six galleries in `sources/` — stdlib only, no arguments:
+
+```bash
+python3 loaders/build.py            # rewrite index.html
+python3 loaders/build.py --check    # regenerate in memory and diff; exits 1 on any change
+```
+
+`KEEP` in the script is the deduplication manifest: one `(source, index, category)` row per surviving concept, in the order they exist in the originals. `shell.html` is the page template the animations are spliced into — the `/*__ANIMATIONS__*/` marker is where the array goes. With unchanged sources the output is byte-identical to the committed file, so a diff after a rebuild means the template or the merge logic changed, not the formatting.
+
 ## Notes
 
 - Only on-screen tiles render: an `IntersectionObserver` keeps 89 canvases from churning at once, which is what makes the page usable on a phone.

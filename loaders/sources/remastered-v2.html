@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Remastered 3★ & 4★ Loaders — 25 Upgraded Animations</title>
+<style>
+  :root {
+    --bg: #060608;
+    --surface: #0d0d12;
+    --surface-hover: #14141d;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.2);
+    --text: #eceef4;
+    --muted: #7f8394;
+    --star-idle: rgba(255, 255, 255, 0.18);
+    --star-active: #ffbe3d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    transition: background 0.45s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body.ember-mode {
+    --bg: #040404;
+    --surface: rgba(255, 255, 255, 0.015);
+    --surface-hover: rgba(255, 91, 36, 0.055);
+    --border: rgba(255, 255, 255, 0.035);
+    --border-strong: rgba(255, 110, 60, 0.28);
+  }
+
+  header {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 26px 24px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand { display: flex; flex-direction: column; gap: 3px; }
+  .brand h1 { font-size: 15px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; }
+  .brand span { font-size: 12px; color: var(--muted); }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+  .pill-group {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  button.pill {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  button.pill:hover { color: #fff; }
+  button.pill.active { background: rgba(255, 255, 255, 0.13); color: #fff; }
+  button.pill.ember-btn.active {
+    background: linear-gradient(135deg, #ff4d12, #ff7b3b);
+    color: #fff;
+    box-shadow: 0 0 18px rgba(255, 85, 28, 0.35);
+  }
+
+  .sub-bar {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 0 24px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-chip {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--muted);
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .filter-chip:hover { color: #fff; border-color: rgba(255, 255, 255, 0.22); }
+  .filter-chip.active { background: #fff; color: #060608; border-color: #fff; font-weight: 600; }
+
+  .progress-pill { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .progress-pill strong { color: #fff; }
+  .jump-link { color: #ffbe3d; text-decoration: none; border-bottom: 1px dashed rgba(255, 190, 61, 0.45); }
+
+  main { max-width: 1260px; margin: 0 auto; padding: 4px 24px 36px; }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  @media (max-width: 1120px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 820px)  { .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 540px)  { .grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.3s ease, box-shadow 0.2s ease;
+  }
+  .card.hidden { display: none; }
+  .card:hover { transform: translateY(-2px); background: var(--surface-hover); border-color: var(--border-strong); box-shadow: 0 10px 26px rgba(0,0,0,0.45); }
+  .card.rated { border-color: rgba(255, 190, 61, 0.28); }
+
+  .canvas-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .canvas-wrap canvas { width: 100%; height: 100%; display: block; }
+
+  .prev-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 9.5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .prev-badge.p4 { color: #79d2ff; background: rgba(100, 210, 255, 0.1); }
+  .prev-badge.p3 { color: #e2a8ff; background: rgba(210, 140, 255, 0.1); }
+
+  .card-footer { padding: 2px 11px 11px; display: flex; flex-direction: column; gap: 6px; }
+  .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .meta-title { font-size: 12px; font-weight: 500; color: rgba(255, 255, 255, 0.88); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meta-num { font-size: 10.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); margin-right: 4px; }
+
+  .stars { display: flex; align-items: center; justify-content: space-between; gap: 2px; }
+  .star-group { display: inline-flex; gap: 2px; }
+  .star-btn {
+    appearance: none; border: none; background: transparent; padding: 1px 2px;
+    font-size: 16px; line-height: 1; color: var(--star-idle); cursor: pointer;
+    transition: color 0.12s ease, transform 0.12s ease;
+  }
+  .star-btn:hover { transform: scale(1.18); }
+  .star-btn.filled { color: var(--star-active); text-shadow: 0 0 10px rgba(255, 190, 61, 0.35); }
+  .star-btn.preview { color: #ffd478; }
+
+  .rating-label { font-size: 10.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); min-width: 24px; text-align: right; }
+  .card.rated .rating-label { color: #ffbe3d; }
+
+  .export-section { max-width: 1260px; margin: 0 auto; padding: 8px 24px 68px; }
+  .export-box {
+    background: #0d0d13; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 18px;
+    padding: 22px 24px; display: flex; flex-direction: column; gap: 16px;
+  }
+  .export-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .export-title h2 { font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .export-title p { font-size: 12.5px; color: var(--muted); }
+  .export-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+  .btn-copy {
+    appearance: none; border: none; background: linear-gradient(135deg, #ffbe3d, #ff7828);
+    color: #09090c; font-size: 13px; font-weight: 700; padding: 11px 20px; border-radius: 999px;
+    cursor: pointer; transition: transform 0.15s ease, box-shadow 0.2s ease;
+    box-shadow: 0 6px 22px rgba(255, 138, 45, 0.28);
+  }
+  .btn-copy:hover { transform: translateY(-1px); box-shadow: 0 8px 26px rgba(255, 138, 45, 0.4); }
+  .btn-copy.copied { background: linear-gradient(135deg, #4ce89f, #27c27c); box-shadow: 0 6px 22px rgba(60, 220, 145, 0.35); }
+
+  .btn-secondary {
+    appearance: none; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.04);
+    color: #cfd3e2; font-size: 12px; font-weight: 500; padding: 10px 15px; border-radius: 999px; cursor: pointer;
+  }
+  .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+  .export-preview {
+    width: 100%; min-height: 120px; max-height: 220px; background: #07070b;
+    border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 12px 14px;
+    color: #c5c9d8; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; line-height: 1.55; resize: vertical; outline: none;
+  }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(3, 3, 6, 0.84); backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    position: relative; width: 100%; max-width: 450px; background: #0d0d13;
+    border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 22px; padding: 24px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78); display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .modal-canvas-box { width: 310px; height: 310px; max-width: 100%; aspect-ratio: 1 / 1; border-radius: 16px; background: #060608; border: 1px solid rgba(255, 255, 255, 0.06); overflow: hidden; }
+  .modal-canvas-box canvas { width: 100%; height: 100%; display: block; }
+  .modal-info { width: 100%; text-align: center; }
+  .modal-tag { display: inline-block; font-size: 10px; letter-spacing: 0.11em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); margin-bottom: 6px; }
+  .modal-info h2 { font-size: 19px; font-weight: 600; margin-bottom: 5px; }
+  .modal-info p { font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+  .modal-stars { display: flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); }
+  .modal-stars .star-btn { font-size: 22px; padding: 2px 3px; }
+  .modal-stars-hint { font-size: 11px; color: var(--muted); margin-left: 4px; }
+  .modal-nav { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+  .icon-btn { appearance: none; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.04); color: #fff; padding: 7px 14px; border-radius: 999px; font-size: 12px; cursor: pointer; }
+  .icon-btn:hover { background: rgba(255, 255, 255, 0.12); }
+  .modal-close { position: absolute; top: 14px; right: 14px; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.05); color: #bbb; font-size: 16px; cursor: pointer; }
+  .modal-close:hover { color: #fff; background: rgba(255, 255, 255, 0.14); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Remastered 3★ &amp; 4★ Studio</h1>
+    <span>25 reworked animations · cleaner geometry, richer depth &amp; smoother loops</span>
+  </div>
+  <div class="controls">
+    <div class="pill-group">
+      <button class="pill active" id="btnBespoke">Bespoke</button>
+      <button class="pill ember-btn" id="btnEmber">Ember Wave</button>
+    </div>
+    <div class="pill-group">
+      <button class="pill" data-speed="0.5">0.5×</button>
+      <button class="pill active" data-speed="1">1×</button>
+      <button class="pill" data-speed="1.5">1.5×</button>
+      <button class="pill" id="btnPause">Pause</button>
+    </div>
+  </div>
+</header>
+
+<div class="sub-bar">
+  <div class="filters" id="filterBar">
+    <button class="filter-chip active" data-prev="all">All (25)</button>
+    <button class="filter-chip" data-prev="4">Was 4★ (13)</button>
+    <button class="filter-chip" data-prev="3">Was 3★ (12)</button>
+  </div>
+  <div class="progress-pill">
+    <span>Rated <strong id="ratedCountTop">0</strong> / 25</span>
+    <span>·</span>
+    <a class="jump-link" href="#exportPanel">Jump to Copy Ratings ↓</a>
+  </div>
+</div>
+
+<main><div class="grid" id="grid"></div></main>
+
+<section class="export-section" id="exportPanel">
+  <div class="export-box">
+    <div class="export-top">
+      <div class="export-title">
+        <h2>Export Re-Ratings (<span id="ratedCountBottom">0</span>/25 rated)</h2>
+        <p>Copy your updated ratings (showing original → new score) to paste straight back into chat.</p>
+      </div>
+      <div class="export-actions">
+        <button class="btn-secondary" id="btnResetRatings">Clear Ratings</button>
+        <button class="btn-copy" id="btnCopyRatings">Copy All Ratings</button>
+      </div>
+    </div>
+    <textarea class="export-preview" id="exportPreview" readonly></textarea>
+  </div>
+</section>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <div class="modal-canvas-box"><canvas id="modalCanvas"></canvas></div>
+    <div class="modal-info">
+      <span class="modal-tag" id="modalTag"></span>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+    </div>
+    <div class="modal-stars" id="modalStars"></div>
+    <div class="modal-nav">
+      <button class="icon-btn" id="modalPrev">← Prev</button>
+      <span id="modalIndex" style="font-size:11px;color:var(--muted);font-family:monospace;"></span>
+      <button class="icon-btn" id="modalNext">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const TAU = Math.PI * 2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const easeInOutCubic = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  function makeTheme(isEmber, heat) {
+    const h = isEmber ? heat : 0;
+    const mixRGB = (a, b, t, alpha = 1) =>
+      `rgba(${Math.round(lerp(a[0],b[0],t))},${Math.round(lerp(a[1],b[1],t))},${Math.round(lerp(a[2],b[2],t))},${alpha})`;
+    return {
+      isEmber, heat: h,
+      primary: (a = 1) => mixRGB([244, 232, 224], [255, 78, 22], h, a),
+      bright:  (a = 1) => mixRGB([255, 250, 246], [255, 168, 92], h, a),
+      dim:     (a = 1) => mixRGB([148, 134, 128], [210, 42, 12], h, a),
+      pick: (bespoke, fn = 'primary', a = 1) => {
+        if (!isEmber) return bespoke;
+        if (fn === 'bright') return mixRGB([255, 250, 246], [255, 168, 92], h, a);
+        if (fn === 'dim')    return mixRGB([148, 134, 128], [210, 42, 12], h, a);
+        return mixRGB([244, 232, 224], [255, 78, 22], h, a);
+      }
+    };
+  }
+
+  function rot3D(x, y, z, rx, ry, rz = 0) {
+    const cx = Math.cos(rx), sx = Math.sin(rx);
+    const y1 = y * cx - z * sx, z1 = y * sx + z * cx;
+    const cy = Math.cos(ry), sy = Math.sin(ry);
+    const x2 = x * cy + z1 * sy, z2 = -x * sy + z1 * cy;
+    if (rz) {
+      const cz = Math.cos(rz), sz = Math.sin(rz);
+      return [x2 * cz - y1 * sz, x2 * sz + y1 * cz, z2];
+    }
+    return [x2, y1, z2];
+  }
+
+  const ICOSA = (() => {
+    const phi = (1 + Math.sqrt(5)) * 0.5;
+    const raw = [[-1,phi,0],[1,phi,0],[-1,-phi,0],[1,-phi,0],[0,-1,phi],[0,1,phi],[0,-1,-phi],[0,1,-phi],[phi,0,-1],[phi,0,1],[-phi,0,-1],[-phi,0,1]];
+    const verts = raw.map(v => { const l = Math.hypot(...v); return [v[0]/l, v[1]/l, v[2]/l]; });
+    const d2 = (a, b) => (a[0]-b[0])**2 + (a[1]-b[1])**2 + (a[2]-b[2])**2;
+    const faces = [];
+    for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) {
+      if (d2(verts[i], verts[j]) > 1.3) continue;
+      for (let k = j + 1; k < 12; k++) if (d2(verts[i], verts[k]) < 1.3 && d2(verts[j], verts[k]) < 1.3) faces.push([i, j, k]);
+    }
+    return { verts, faces };
+  })();
+
+  // =========================================================================
+  // 25 REMASTERED 3★ & 4★ ANIMATIONS
+  // =========================================================================
+
+  const animations = [
+
+    // 01. APERTURE BREATH v2 (Was 4★)
+    {
+      id: 'aperture-v2', name: 'Aperture Breath', prev: 4,
+      desc: 'Upgraded to 8 precision overlapping blades, glowing blooming optical core, and a counter-rotating calibrated focus bezel.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5, R = s * 0.31, N = 8;
+        const breath = easeInOutCubic(0.5 - 0.5 * Math.cos(t * 1.8));
+        const rIn = lerp(s * 0.038, s * 0.215, breath), rot = t * 0.32 + breath * 0.58;
+        const rV = rIn / Math.cos(Math.PI / N);
+
+        ctx.save(); ctx.translate(cx, cy);
+        // Rotating calibrated outer lens bezel
+        ctx.save(); ctx.rotate(-t * 0.25);
+        for (let i = 0; i < 24; i++) {
+          const a = (i / 24) * TAU, maj = i % 3 === 0;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * (R + s * 0.025), Math.sin(a) * (R + s * 0.025));
+          ctx.lineTo(Math.cos(a) * (R + s * (maj ? 0.068 : 0.045)), Math.sin(a) * (R + s * (maj ? 0.068 : 0.045)));
+          ctx.strokeStyle = th.pick(`rgba(170,225,255,${maj ? 0.45 : 0.2})`, 'dim', maj ? 0.5 : 0.22);
+          ctx.lineWidth = Math.max(0.9, s * 0.0075); ctx.stroke();
+        }
+        ctx.restore();
+
+        // Luminous glass core behind blades
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rIn * 1.35);
+        g.addColorStop(0, th.pick(`rgba(175,245,255,${0.32 + breath * 0.42})`, 'bright', 0.35 + breath * 0.45));
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rIn * 1.35, 0, TAU); ctx.fill();
+
+        // 8 tangent iris blades
+        ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.clip();
+        for (let i = 0; i < N; i++) {
+          const a0 = rot + (i * TAU) / N, a1 = rot + ((i + 1) * TAU) / N;
+          const px = Math.cos(a0) * rV, py = Math.sin(a0) * rV;
+          const dx = Math.cos(a1) * rV - px, dy = Math.sin(a1) * rV - py, l = Math.hypot(dx, dy) || 1;
+          const ux = dx / l, uy = dy / l, b = px * ux + py * uy;
+          const dist = -b + Math.sqrt(Math.max(0, b * b - (px * px + py * py - R * R)));
+          const ex = px + ux * dist, ey = py + uy * dist;
+
+          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(ex, ey);
+          const ea = Math.atan2(ey, ex); ctx.arc(0, 0, R, ea, ea - TAU / N, true); ctx.closePath();
+          ctx.fillStyle = th.pick(`rgba(155,215,255,${0.05 + (i % 2) * 0.045})`, 'primary', 0.06 + (i % 2) * 0.05); ctx.fill();
+
+          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(ex, ey);
+          ctx.strokeStyle = th.pick('rgba(225,242,255,0.88)', 'bright', 0.9);
+          ctx.lineWidth = Math.max(1, s * 0.009); ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.strokeStyle = th.pick('rgba(220,240,255,0.45)', 'primary', 0.5);
+        ctx.lineWidth = Math.max(1.1, s * 0.01);
+        ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.stroke();
+        ctx.restore();
+      }
+    },
+
+    // 02. VERNIER DIAL v2 (Was 4★)
+    {
+      id: 'vernier-v2', name: 'Vernier Dial', prev: 4,
+      desc: 'Upgraded with dual counter-sweeping harmonic arcs (cyan & amber) creating shimmering cross-beat waves across 40 precision ticks.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5, N = 40, rB = s * 0.27;
+        const sw1 = (t * 1.85) % TAU, sw2 = ((-t * 1.15) % TAU + TAU) % TAU;
+        ctx.lineCap = 'round';
+        for (let i = 0; i < N; i++) {
+          const a = (i / N) * TAU;
+          const d1 = ((sw1 - a) % TAU + TAU) % TAU, p1 = Math.pow(Math.max(0, 1 - d1 / 1.5), 2.1);
+          const d2 = ((a - sw2) % TAU + TAU) % TAU, p2 = Math.pow(Math.max(0, 1 - d2 / 1.4), 2.1);
+          const pk = Math.min(1, p1 + p2 * 0.85), maj = i % 4 === 0;
+          const rIn = rB - (maj ? s * 0.022 : 0) - pk * s * 0.026;
+          const rOut = rB + (maj ? s * 0.05 : s * 0.032) + pk * s * 0.068;
+
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a) * rIn, cy + Math.sin(a) * rIn);
+          ctx.lineTo(cx + Math.cos(a) * rOut, cy + Math.sin(a) * rOut);
+          ctx.strokeStyle = pk > 0.08
+            ? (p1 >= p2
+              ? th.pick(`rgba(130,235,255,${0.25 + pk * 0.75})`, 'bright', 0.28 + pk * 0.72)
+              : th.pick(`rgba(255,205,120,${0.25 + pk * 0.75})`, 'primary', 0.28 + pk * 0.72))
+            : th.pick(`rgba(210,220,238,${maj ? 0.26 : 0.14})`, 'dim', maj ? 0.28 : 0.15);
+          ctx.lineWidth = Math.max(1, s * (0.008 + pk * 0.008)); ctx.stroke();
+        }
+        // Dual inner sweep arcs
+        ctx.strokeStyle = th.pick('rgba(130,235,255,0.75)', 'bright', 0.8);
+        ctx.lineWidth = Math.max(1.2, s * 0.011);
+        ctx.beginPath(); ctx.arc(cx, cy, rB * 0.64, sw1 - 0.85, sw1); ctx.stroke();
+        ctx.strokeStyle = th.pick('rgba(255,205,120,0.68)', 'primary', 0.72);
+        ctx.beginPath(); ctx.arc(cx, cy, rB * 0.5, sw2, sw2 + 0.85); ctx.stroke();
+      }
+    },
+
+    // 03. CRADLE ARC v2 (Was 4★)
+    {
+      id: 'cradle-v2', name: 'Dual Cradle', prev: 4,
+      desc: 'Upgraded to nested counter-swinging luminous bowls with opposing glowing comet orbs crossing in calm harmonic resonance.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5, r1 = s * 0.34, r2 = s * 0.24, maxS = 1.18, freq = 2.25;
+        ctx.lineCap = 'round';
+        const drawTrack = (r, baseA, sign, col, isBright) => {
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, baseA - maxS - 0.06, baseA + maxS + 0.06);
+          ctx.strokeStyle = th.pick('rgba(255,255,255,0.12)', 'dim', 0.2);
+          ctx.lineWidth = Math.max(1, s * 0.009); ctx.stroke();
+
+          for (let i = 0; i < 24; i++) {
+            const u0 = i / 24, u1 = (i + 1) / 24;
+            const a0 = baseA + Math.sin((t - 0.28 * (1 - u0)) * freq) * maxS * sign;
+            const a1 = baseA + Math.sin((t - 0.28 * (1 - u1)) * freq) * maxS * sign;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(a0) * r, cy + Math.sin(a0) * r);
+            ctx.lineTo(cx + Math.cos(a1) * r, cy + Math.sin(a1) * r);
+            ctx.strokeStyle = th.pick(`${col}${u1 * u1 * 0.88})`, isBright ? 'bright' : 'primary', u1 * u1 * 0.9);
+            ctx.lineWidth = Math.max(1.1, s * 0.025 * u1); ctx.stroke();
+          }
+          const a = baseA + Math.sin(t * freq) * maxS * sign;
+          ctx.fillStyle = '#fff';
+          ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, s * 0.032, 0, TAU); ctx.fill();
+        };
+        drawTrack(r1, Math.PI * 0.5,  1, 'rgba(115,235,255,', true);
+        drawTrack(r2, -Math.PI * 0.5, -1, 'rgba(210,150,255,', false);
+        ctx.fillStyle = th.pick('rgba(255,255,255,0.28)', 'dim', 0.35);
+        ctx.beginPath(); ctx.arc(cx, cy, s * 0.018, 0, TAU); ctx.fill();
+      }
+    },
+
+    // 04. MÖBIUS RIBBON v2 (Was 4★)
+    {
+      id: 'mobius-v2', name: 'Möbius Ribbon', prev: 4,
+      desc: 'Replaced rigid rungs with silky depth-sorted translucent ribbon quads and dual opposing light pulses gliding along the 4π edge.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5, R = s * 0.28, W = s * 0.088;
+        const rx = 0.78 + Math.sin(t * 0.5) * 0.18, ry = t * 0.48, N = 72;
+        const pt = (u, v) => {
+          const rad = R + v * Math.cos(u * 0.5);
+          return rot3D(rad * Math.cos(u), rad * Math.sin(u), v * Math.sin(u * 0.5), rx, ry, 0.22);
+        };
+        const quads = [];
+        for (let i = 0; i < N; i++) {
+          const u0 = (i / N) * TAU, u1 = ((i + 1) / N) * TAU;
+          const a0 = pt(u0, -W), b0 = pt(u0, W), a1 = pt(u1, -W), b1 = pt(u1, W);
+          quads.push({ a0, b0, a1, b1, z: (a0[2] + b0[2] + a1[2] + b1[2]) * 0.25 });
+        }
+        quads.sort((a, b) => a.z - b.z);
+        for (const q of quads) {
+          const d = clamp((q.z / R + 1) * 0.5, 0, 1);
+          ctx.beginPath();
+          ctx.moveTo(cx + q.a0[0], cy + q.a0[1]); ctx.lineTo(cx + q.b0[0], cy + q.b0[1]);
+          ctx.lineTo(cx + q.b1[0], cy + q.b1[1]); ctx.lineTo(cx + q.a1[0], cy + q.a1[1]); ctx.closePath();
+          ctx.fillStyle = th.pick(`rgba(115,210,255,${0.06 + d * 0.18})`, 'primary', 0.07 + d * 0.2); ctx.fill();
+          ctx.strokeStyle = th.pick(`rgba(195,240,255,${0.25 + d * 0.6})`, 'bright', 0.28 + d * 0.62);
+          ctx.lineWidth = Math.max(0.9, s * 0.0085);
+          ctx.beginPath(); ctx.moveTo(cx + q.a0[0], cy + q.a0[1]); ctx.lineTo(cx + q.a1[0], cy + q.a1[1]); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx + q.b0[0], cy + q.b0[1]); ctx.lineTo(cx + q.b1[0], cy + q.b1[1]); ctx.stroke();
+        }
+        // Dual light pulses traversing the full 4*PI single continuous rim
+        const tot = TAU * 2;
+        ctx.lineCap = 'round';
+        for (let k = 0; k < 2; k++) {
+          const head = (t * 2.2 + k * TAU) % tot;
+          for (let i = 0; i < 24; i++) {
+            const f0 = i / 24, f1 = (i + 1) / 24, p0 = pt(head - 1.9 * (1 - f0), W), p1 = pt(head - 1.9 * (1 - f1), W);
+            ctx.beginPath(); ctx.moveTo(cx + p0[0], cy + p0[1]); ctx.lineTo(cx + p1[0], cy + p1[1]);
+            ctx.strokeStyle = th.pick(`rgba(255,255,255,${f1 * f1 * 0.95})`, 'bright', f1 * f1);
+            ctx.lineWidth = Math.max(1.2, s * 0.02 * f1); ctx.stroke();
+          }
+        }
+      }
+    },
+
+    // 05. CYMATIC RINGS v2 (Was 4★)
+    {
+      id: 'cymatic-v2', name: 'Cymatic Rings', prev: 4,
+      desc: 'Expanded to 7 layered acoustic standing-wave shells with glowing nodal pearls riding the crest harmonics.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5, rings = 7, pts = 96;
+        for (let ri = 0; ri < rings; ri++) {
+          const u = ri / (rings - 1), baseR = s * (0.1 + u * 0.27);
+          const lobes = 3 + (ri % 3), amp = s * (0.011 + u * 0.02);
+          const spin = t * (0.75 - u * 0.22) * (ri % 2 ? -1 : 1);
+          const env = Math.sin(t * 1.45 - u * 1.8);
+          ctx.beginPath();
+          for (let i = 0; i <= pts; i++) {
+            const a = (i / pts) * TAU;
+            const r = baseR + Math.sin(a * lobes + spin) * env * amp;
+            const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+            i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.strokeStyle = th.isEmber
+            ? (ri === rings - 1 ? th.bright(0.85) : th.primary(0.22 + u * 0.65))
+            : `rgba(${Math.round(lerp(130,210,u))},${Math.round(lerp(235,145,u))},255,${0.22 + u * 0.68})`;
+          ctx.lineWidth = Math.max(0.9, s * (0.007 + u * 0.005)); ctx.stroke();
+
+          // Nodal pearl on outermost & mid harmonic rings
+          if (ri === 3 || ri === 6) {
+            const na = (t * 0.9 * (ri === 6 ? 1 : -1)) % TAU;
+            const nr = baseR + Math.sin(na * lobes + spin) * env * amp;
+            ctx.fillStyle = th.pick('#ffffff', 'bright', 0.95);
+            ctx.beginPath(); ctx.arc(cx + Math.cos(na) * nr, cy + Math.sin(na) * nr, s * 0.018, 0, TAU); ctx.fill();
+          }
+        }
+      }
+    },
+
+    // 06. LIGHT CAUSTIC v2 (Was 4★)
+    {
+      id: 'caustic-v2', name: 'Light Caustic', prev: 4,
+      desc: 'Upgraded to 48 additive-blended optical chords weaving a glowing luminous envelope with a racing perimeter spark.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5, R = s * 0.35, N = 48;
+        const mult = 2.6 - 0.6 * Math.cos(t * 0.68), rot = t * 0.24;
+        ctx.strokeStyle = th.pick('rgba(220,200,255,0.22)', 'dim', 0.28);
+        ctx.lineWidth = Math.max(0.9, s * 0.008);
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.lineWidth = Math.max(0.8, s * 0.0065);
+        for (let i = 0; i < N; i++) {
+          const u = i / N, a1 = rot + u * TAU, a2 = rot + ((i * mult) / N) * TAU;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a1) * R, cy + Math.sin(a1) * R);
+          ctx.lineTo(cx + Math.cos(a2) * R, cy + Math.sin(a2) * R);
+          ctx.strokeStyle = th.isEmber ? th.primary(0.24) : `hsla(${225 + u * 75}, 92%, 72%, 0.24)`;
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Gliding ray emitter bead around rim
+        const ea = rot + (t * 1.4) % TAU;
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(cx + Math.cos(ea) * R, cy + Math.sin(ea) * R, s * 0.02, 0, TAU); ctx.fill();
+      }
+    },
+
+    // 07. PULSE BRACKETS v2 (Was 3★)
+    {
+      id: 'brackets-v2', name: 'Dual Brackets', prev: 3,
+      desc: 'Reworked with two nested counter-rotating bracket frames breathing in opposite phase plus a calm focusing ripple.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5, per = 2.1;
+        const step = Math.floor(t / per), p = (t % per) / per;
+        const u = easeInOutCubic(clamp(p / 0.65, 0, 1));
+        const rot = (step + u) * (Math.PI * 0.5);
+        const breath = Math.sin(u * Math.PI);
+
+        const drawFrame = (rad, arm, angle, stroke, lw) => {
+          ctx.save(); ctx.translate(cx, cy); ctx.rotate(angle);
+          ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          for (let k = 0; k < 4; k++) {
+            ctx.rotate(Math.PI * 0.5);
+            ctx.beginPath(); ctx.moveTo(rad - arm, -rad); ctx.lineTo(rad, -rad); ctx.lineTo(rad, -rad + arm); ctx.stroke();
+          }
+          ctx.restore();
+        };
+
+        // Outer frame expands while inner frame tightens & counter-rotates
+        drawFrame(lerp(s * 0.29, s * 0.34, breath), s * 0.11, rot, th.pick('rgba(130,230,255,0.88)', 'primary', 0.9), Math.max(1.2, s * 0.013));
+        drawFrame(lerp(s * 0.18, s * 0.125, breath), s * 0.075, -rot + Math.PI * 0.25, th.pick('rgba(235,245,255,0.72)', 'bright', 0.8), Math.max(1, s * 0.01));
+
+        // Soft ripple ping when locking into place
+        if (p > 0.55) {
+          const rp = (p - 0.55) / 0.45;
+          ctx.strokeStyle = th.pick(`rgba(140,235,255,${(1 - rp) * 0.55})`, 'bright', (1 - rp) * 0.6);
+          ctx.lineWidth = Math.max(0.9, s * 0.008);
+          ctx.beginPath(); ctx.arc(cx, cy, s * (0.04 + rp * 0.24), 0, TAU); ctx.stroke();
+        }
+        ctx.fillStyle = th.pick('#ffffff', 'bright', 0.95);
+        ctx.beginPath(); ctx.arc(cx, cy, s * (0.022 + breath * 0.01), 0, TAU); ctx.fill();
+      }
+    },
+
+    // 08. SPINNING DISC v2 (Was 3★)
+    {
+      id: 'gyro-discs-v2', name: 'Gyro Discs', prev: 3,
+      desc: 'Upgraded from a single coin into three nested phase-lagged 3D octagonal rings spinning smoothly in staggered yaw.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5, sides = 8;
+        const specs = [
+          { r: s * 0.35, lag: 0,    col: 'rgba(115,225,255,', fn: 'primary' },
+          { r: s * 0.25, lag: 0.55, col: 'rgba(185,165,255,', fn: 'primary' },
+          { r: s * 0.15, lag: 1.1,  col: 'rgba(255,220,150,', fn: 'bright' }
+        ];
+        for (const sp of specs) {
+          const yaw = t * 1.9 - sp.lag, pitch = 0.28 + Math.sin(t * 0.8 - sp.lag) * 0.22;
+          const pts = [];
+          for (let i = 0; i < sides; i++) {
+            const a = (i / sides) * TAU + Math.PI / 8;
+            pts.push(rot3D(Math.cos(a) * sp.r, Math.sin(a) * sp.r, 0, pitch, yaw, 0));
+          }
+          ctx.beginPath();
+          pts.forEach((p, i) => i === 0 ? ctx.moveTo(cx + p[0], cy + p[1]) : ctx.lineTo(cx + p[0], cy + p[1]));
+          ctx.closePath();
+          const glint = Math.abs(Math.cos(yaw));
+          ctx.fillStyle = th.pick(`${sp.col}${0.05 + glint * 0.1})`, sp.fn, 0.06 + glint * 0.12); ctx.fill();
+          ctx.strokeStyle = th.pick(`${sp.col}${0.42 + glint * 0.55})`, sp.fn, 0.45 + glint * 0.52);
+          ctx.lineWidth = Math.max(1.1, s * (0.011 + glint * 0.005)); ctx.lineJoin = 'round'; ctx.stroke();
+        }
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(cx, cy, s * 0.025, 0, TAU); ctx.fill();
+      }
+    },
+
+    // 09. BREATHING LOTUS v2 (Was 3★)
+    {
+      id: 'lotus-v2', name: 'Sacred Lotus', prev: 3,
+      desc: 'Upgraded to a double-tier 12-petal geometric mandala counter-rotating smoothly with glowing beads riding every petal crest.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5;
+        const e = easeInOutCubic(0.5 - 0.5 * Math.cos(t * 1.55));
+        const drawLayer = (count, len, bulge, rot, colFill, colStroke, dot) => {
+          ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+          for (let i = 0; i < count; i++) {
+            ctx.save(); ctx.rotate((i / count) * TAU);
+            ctx.beginPath(); ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(bulge, -len * 0.5, 0, -len);
+            ctx.quadraticCurveTo(-bulge, -len * 0.5, 0, 0); ctx.closePath();
+            ctx.fillStyle = colFill; ctx.fill();
+            ctx.strokeStyle = colStroke; ctx.lineWidth = Math.max(0.9, s * 0.0085); ctx.stroke();
+            if (dot) {
+              ctx.fillStyle = th.pick('#ffffff', 'bright', 0.92);
+              ctx.beginPath(); ctx.arc(0, -len, s * 0.013, 0, TAU); ctx.fill();
+            }
+            ctx.restore();
+          }
+          ctx.restore();
+        };
+        drawLayer(6, s * lerp(0.22, 0.37, e), s * lerp(0.06, 0.145, e), t * 0.28 + e * 0.3,
+          th.pick(`rgba(95,245,200,${0.05 + e * 0.06})`, 'primary', 0.06 + e * 0.07),
+          th.pick(`rgba(130,250,218,${0.42 + e * 0.5})`, 'primary', 0.45 + e * 0.5), true);
+        drawLayer(6, s * lerp(0.14, 0.25, 1 - e * 0.5), s * lerp(0.045, 0.095, e), -t * 0.36 + Math.PI / 6,
+          th.pick(`rgba(130,200,255,${0.07 + e * 0.07})`, 'bright', 0.08 + e * 0.07),
+          th.pick(`rgba(195,235,255,${0.48 + e * 0.45})`, 'bright', 0.5 + e * 0.45), false);
+      }
+    },
+
+    // 10. KEPLER COMET v2 (Was 3★)
+    {
+      id: 'kepler-v2', name: 'Dual Kepler', prev: 3,
+      desc: 'Upgraded to two interlocking tilted Keplerian comet orbits whipping dynamically past a radiant shared central star.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5;
+        const orbits = [
+          { a: s * 0.34, ecc: 0.58, tilt: -0.42, spd: 1.95, ph: 0,    col: 'rgba(115,235,255,', fn: 'bright' },
+          { a: s * 0.30, ecc: 0.54, tilt:  0.85, spd: -1.45, ph: 2.2, col: 'rgba(215,155,255,', fn: 'primary' }
+        ];
+        ctx.lineCap = 'round';
+        for (const o of orbits) {
+          const b = o.a * Math.sqrt(1 - o.ecc * o.ecc);
+          const pt = (M) => { let E = M; for (let k = 0; k < 4; k++) E = M + o.ecc * Math.sin(E); return [o.a * (Math.cos(E) - o.ecc), b * Math.sin(E)]; };
+          ctx.save(); ctx.translate(cx, cy); ctx.rotate(o.tilt);
+          ctx.strokeStyle = th.pick(`${o.col}0.16)`, 'dim', 0.2);
+          ctx.lineWidth = Math.max(0.8, s * 0.007);
+          ctx.beginPath(); ctx.ellipse(-o.a * o.ecc, 0, o.a, b, 0, 0, TAU); ctx.stroke();
+
+          const M = t * o.spd + o.ph;
+          for (let i = 0; i < 24; i++) {
+            const f0 = i / 24, f1 = (i + 1) / 24, p0 = pt(M - 0.78 * (1 - f0) * Math.sign(o.spd)), p1 = pt(M - 0.78 * (1 - f1) * Math.sign(o.spd));
+            ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]);
+            ctx.strokeStyle = th.pick(`${o.col}${f1 * f1 * 0.9})`, o.fn, f1 * f1 * 0.92);
+            ctx.lineWidth = Math.max(1, s * 0.022 * f1); ctx.stroke();
+          }
+          const hp = pt(M); ctx.fillStyle = '#fff';
+          ctx.beginPath(); ctx.arc(hp[0], hp[1], s * 0.022, 0, TAU); ctx.fill();
+          ctx.restore();
+        }
+        // Central luminous star
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, s * 0.12);
+        g.addColorStop(0, th.pick('rgba(255,245,210,0.9)', 'bright', 0.92));
+        g.addColorStop(0.5, th.pick('rgba(255,170,95,0.28)', 'primary', 0.3));
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, s * 0.12, 0, TAU); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx, cy, s * 0.032, 0, TAU); ctx.fill();
+      }
+    },
+
+    // 11. TRUE NORTH v2 (Was 3★)
+    {
+      id: 'astrolabe-v2', name: 'Astrolabe Dial', prev: 3,
+      desc: 'Reworked from a stop-start compass into a fluid celestial astrolabe with counter-rotating degree rings and a sleek floating needle.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5, R = s * 0.35;
+        ctx.save(); ctx.translate(cx, cy);
+
+        // Outer rotating graduated ring
+        ctx.save(); ctx.rotate(t * 0.35);
+        ctx.strokeStyle = th.pick('rgba(165,235,215,0.28)', 'dim', 0.34);
+        ctx.lineWidth = Math.max(1, s * 0.008);
+        ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.stroke();
+        for (let i = 0; i < 16; i++) {
+          const a = (i / 16) * TAU, m = i % 4 === 0;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * (R - s * (m ? 0.05 : 0.026)), Math.sin(a) * (R - s * (m ? 0.05 : 0.026)));
+          ctx.lineTo(Math.cos(a) * R, Math.sin(a) * R);
+          ctx.strokeStyle = th.pick(`rgba(165,245,220,${m ? 0.72 : 0.28})`, m ? 'bright' : 'dim', m ? 0.75 : 0.3);
+          ctx.lineWidth = Math.max(0.9, s * (m ? 0.011 : 0.007)); ctx.stroke();
+        }
+        ctx.restore();
+
+        // Counter-rotating eccentric inner astrolabe ring
+        ctx.save(); ctx.rotate(-t * 0.72);
+        ctx.strokeStyle = th.pick('rgba(110,225,255,0.45)', 'primary', 0.5);
+        ctx.lineWidth = Math.max(0.9, s * 0.0085);
+        ctx.beginPath(); ctx.arc(s * 0.045, 0, R * 0.64, 0, TAU); ctx.stroke();
+        ctx.fillStyle = th.pick('#9af8ff', 'bright', 0.9);
+        ctx.beginPath(); ctx.arc(s * 0.045 + R * 0.64, 0, s * 0.018, 0, TAU); ctx.fill();
+        ctx.restore();
+
+        // Smooth continuously gliding diamond pointer
+        const needleA = t * 1.15 + Math.sin(t * 1.15) * 0.38;
+        ctx.save(); ctx.rotate(needleA);
+        const nL = R * 0.76, nW = s * 0.042;
+        ctx.beginPath(); ctx.moveTo(nL, 0); ctx.lineTo(0, -nW); ctx.lineTo(0, nW); ctx.closePath();
+        ctx.fillStyle = th.pick('#64f2c2', 'bright', 0.95); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(-nL * 0.85, 0); ctx.lineTo(0, -nW); ctx.lineTo(0, nW); ctx.closePath();
+        ctx.strokeStyle = th.pick('rgba(235,245,255,0.72)', 'primary', 0.78);
+        ctx.lineWidth = Math.max(1, s * 0.009); ctx.stroke();
+        ctx.fillStyle = '#060608'; ctx.beginPath(); ctx.arc(0, 0, s * 0.022, 0, TAU); ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.stroke();
+        ctx.restore();
+        ctx.restore();
+      }
+    },
+
+    // 12. ICOSA CORE v2 (Was 4★)
+    {
+      id: 'icosa-v2', name: 'Icosa Core', prev: 4,
+      desc: 'Sharpened with true perspective depth, luminous orbiting halo ring, and crisp glowing vertex stars around the counter-spinning crystal.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5, R = s * 0.32;
+        const rx = 0.48 + Math.sin(t * 0.55) * 0.25, ry = t * 0.66;
+        const persp = p => { const k = 1 / (1 - p[2] / (s * 1.65)); return [p[0] * k, p[1] * k, p[2]]; };
+
+        const tv = ICOSA.verts.map(v => persp(rot3D(v[0] * R, v[1] * R, v[2] * R, rx, ry, t * 0.2)));
+        const items = ICOSA.faces.map(f => {
+          const pts = f.map(i => tv[i]);
+          return { type: 'ico', pts, z: (pts[0][2] + pts[1][2] + pts[2][2]) / 3 };
+        });
+
+        // Orbiting slim equatorial halo ring
+        for (let i = 0; i < 36; i++) {
+          const a0 = (i / 36) * TAU, a1 = ((i + 1) / 36) * TAU, rH = R * 1.2;
+          const p0 = persp(rot3D(Math.cos(a0) * rH, 0, Math.sin(a0) * rH, 0.55, -t * 0.5, 0.3));
+          const p1 = persp(rot3D(Math.cos(a1) * rH, 0, Math.sin(a1) * rH, 0.55, -t * 0.5, 0.3));
+          items.push({ type: 'halo', p0, p1, z: (p0[2] + p1[2]) * 0.5 });
+        }
+
+        // Inner octahedron core
+        const rIn = R * 0.44;
+        const ov = [[0,-1,0],[0,1,0],[1,0,0],[0,0,1],[-1,0,0],[0,0,-1]]
+          .map(v => persp(rot3D(v[0] * rIn, v[1] * rIn, v[2] * rIn, -rx * 1.3, -ry * 1.8, 0)));
+        for (const f of [[0,2,3],[0,3,4],[0,4,5],[0,5,2],[1,3,2],[1,4,3],[1,5,4],[1,2,5]]) {
+          const pts = f.map(i => ov[i]);
+          items.push({ type: 'core', pts, z: (pts[0][2] + pts[1][2] + pts[2][2]) / 3 });
+        }
+
+        items.sort((a, b) => a.z - b.z);
+        for (const it of items) {
+          const d = clamp((it.z / (R * 1.2) + 1) * 0.5, 0, 1);
+          if (it.type === 'halo') {
+            ctx.beginPath(); ctx.moveTo(cx + it.p0[0], cy + it.p0[1]); ctx.lineTo(cx + it.p1[0], cy + it.p1[1]);
+            ctx.strokeStyle = th.pick(`rgba(120,235,255,${0.12 + d * 0.48})`, 'primary', 0.14 + d * 0.5);
+            ctx.lineWidth = Math.max(0.8, s * 0.008); ctx.stroke();
+            continue;
+          }
+          ctx.beginPath();
+          it.pts.forEach((p, i) => i === 0 ? ctx.moveTo(cx + p[0], cy + p[1]) : ctx.lineTo(cx + p[0], cy + p[1]));
+          ctx.closePath();
+          if (it.type === 'core') {
+            ctx.fillStyle = th.pick(`rgba(255,200,125,${0.28 + d * 0.48})`, 'bright', 0.3 + d * 0.5); ctx.fill();
+            ctx.strokeStyle = th.pick(`rgba(255,240,205,${0.6 + d * 0.38})`, 'bright', 0.65 + d * 0.35);
+            ctx.lineWidth = Math.max(0.9, s * 0.008); ctx.stroke();
+          } else {
+            ctx.fillStyle = th.pick(`rgba(95,210,255,${0.03 + d * 0.11})`, 'primary', 0.04 + d * 0.12); ctx.fill();
+            ctx.strokeStyle = th.pick(`rgba(175,238,255,${0.18 + d * 0.68})`, 'primary', 0.2 + d * 0.68);
+            ctx.lineWidth = Math.max(0.8, s * (0.006 + d * 0.005)); ctx.stroke();
+          }
+        }
+      }
+    },
+
+    // 13. OCTET SPLIT v2 (Was 4★)
+    {
+      id: 'octet-v2', name: 'Octet Split', prev: 4,
+      desc: 'Upgraded so each of the 8 mini-cubes individually twists 90° around its own axis while breathing apart, then snaps seamlessly back.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5, sub = s * 0.082;
+        const p = (t * 0.48) % 1;
+        const expand = Math.sin(easeInOutCubic(p) * Math.PI);
+        const selfRot = easeInOutCubic(clamp((p - 0.12) / 0.76, 0, 1)) * (Math.PI * 0.5);
+        const gap = sub * (1.03 + expand * 0.95);
+        const rx = 0.62, ry = t * 0.62;
+
+        const cubes = [];
+        for (const ix of [-1, 1]) for (const iy of [-1, 1]) for (const iz of [-1, 1]) {
+          const c = rot3D(ix * gap, iy * gap, iz * gap, rx, ry, 0);
+          cubes.push({ ix, iy, iz, z: c[2] });
+        }
+        cubes.sort((a, b) => a.z - b.z);
+        const fIdx = [[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]];
+
+        for (const cb of cubes) {
+          const verts = [];
+          for (let i = 0; i < 8; i++) {
+            const local = rot3D(((i&1)?sub:-sub), ((i&2)?sub:-sub), ((i&4)?sub:-sub), selfRot * cb.ix, selfRot * cb.iy, 0);
+            verts.push(rot3D(cb.ix * gap + local[0], cb.iy * gap + local[1], cb.iz * gap + local[2], rx, ry, 0));
+          }
+          const faces = fIdx.map(f => {
+            const pts = f.map(i => verts[i]);
+            return { pts, z: (pts[0][2] + pts[1][2] + pts[2][2] + pts[3][2]) * 0.25 };
+          }).sort((a, b) => a.z - b.z).slice(3);
+
+          for (let fi = 0; fi < 3; fi++) {
+            const f = faces[fi], d = clamp((f.z / (s * 0.34) + 1) * 0.5, 0, 1);
+            ctx.beginPath(); f.pts.forEach((p, i) => i === 0 ? ctx.moveTo(cx + p[0], cy + p[1]) : ctx.lineTo(cx + p[0], cy + p[1])); ctx.closePath();
+            ctx.fillStyle = th.pick(`rgba(255,${Math.round(190 + expand * 35)},125,${0.08 + fi * 0.06 + d * 0.18})`, 'primary', 0.1 + fi * 0.07 + d * 0.18); ctx.fill();
+            ctx.strokeStyle = th.pick(`rgba(255,240,205,${0.3 + d * 0.65})`, 'bright', 0.32 + d * 0.65);
+            ctx.lineWidth = Math.max(0.8, s * 0.0075); ctx.lineJoin = 'round'; ctx.stroke();
+          }
+        }
+      }
+    },
+
+    // 14. ROLLING VORTEX v2 (Was 4★)
+    {
+      id: 'vortex-v2', name: 'Rolling Vortex', prev: 4,
+      desc: 'Cleaner depth-sorted poloidal streamlines rolling inside-out through the torus center with bright glowing crest pulses.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5, R = s * 0.22, r = s * 0.135;
+        const rx = 0.78, ry = t * 0.35, ribs = 16, segs = 24, roll = t * 2.0;
+        const list = [];
+        for (let i = 0; i < ribs; i++) {
+          const phi = (i / ribs) * TAU;
+          for (let j = 0; j < segs; j++) {
+            const a0 = (j / segs) * TAU + roll, a1 = ((j + 1) / segs) * TAU + roll;
+            const p0 = rot3D((R + r * Math.cos(a0)) * Math.cos(phi), (R + r * Math.cos(a0)) * Math.sin(phi), r * Math.sin(a0), rx, ry, 0);
+            const p1 = rot3D((R + r * Math.cos(a1)) * Math.cos(phi), (R + r * Math.cos(a1)) * Math.sin(phi), r * Math.sin(a1), rx, ry, 0);
+            const crest = Math.pow(0.5 + 0.5 * Math.sin(a0), 2.4);
+            list.push({ p0, p1, z: (p0[2] + p1[2]) * 0.5, crest });
+          }
+        }
+        list.sort((a, b) => a.z - b.z);
+        ctx.lineCap = 'round';
+        for (const sg of list) {
+          const d = clamp((sg.z / (R + r) + 1) * 0.5, 0, 1);
+          const al = 0.14 + d * 0.45 + sg.crest * 0.4;
+          ctx.beginPath(); ctx.moveTo(cx + sg.p0[0], cy + sg.p0[1]); ctx.lineTo(cx + sg.p1[0], cy + sg.p1[1]);
+          ctx.strokeStyle = sg.crest > 0.55
+            ? th.pick(`rgba(225,205,255,${al})`, 'bright', al)
+            : th.pick(`rgba(130,210,255,${al * 0.85})`, 'primary', al * 0.85);
+          ctx.lineWidth = Math.max(0.8, s * (0.006 + d * 0.005 + sg.crest * 0.006)); ctx.stroke();
+        }
+      }
+    },
+
+    // 15. HEX VORTEX v2 (Was 4★)
+    {
+      id: 'hex-vortex-v2', name: 'Hex Vortex', prev: 4,
+      desc: 'Upgraded to 11 nested twisting hexagons connected by sleek 3D corner rails and a rhythmic inward light wave.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5, count = 11, sides = 6;
+        const rings = [];
+        for (let i = 0; i < count; i++) {
+          const u = i / (count - 1);
+          const r = s * lerp(0.38, 0.055, u);
+          const rot = Math.sin(t * 1.1 - u * 1.85) * 1.05 + t * 0.32;
+          const pulse = Math.pow(0.5 + 0.5 * Math.sin(t * 2.8 - u * 4.2), 2);
+          const pts = Array.from({ length: sides }, (_, k) => {
+            const a = rot + (k / sides) * TAU;
+            return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+          });
+          rings.push({ pts, u, pulse });
+        }
+        // Subtle twisting corner rails linking rings
+        ctx.lineWidth = Math.max(0.7, s * 0.0055);
+        ctx.strokeStyle = th.pick('rgba(135,195,255,0.2)', 'dim', 0.24);
+        for (let k = 0; k < sides; k++) {
+          ctx.beginPath();
+          rings.forEach((rg, i) => i === 0 ? ctx.moveTo(rg.pts[k][0], rg.pts[k][1]) : ctx.lineTo(rg.pts[k][0], rg.pts[k][1]));
+          ctx.stroke();
+        }
+        for (const rg of rings) {
+          ctx.beginPath();
+          rg.pts.forEach((p, i) => i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
+          ctx.closePath();
+          ctx.strokeStyle = th.isEmber
+            ? (rg.pulse > 0.55 ? th.bright(0.35 + rg.pulse * 0.65) : th.primary(0.24 + rg.u * 0.45))
+            : `rgba(${Math.round(lerp(105,215,rg.pulse))},${Math.round(lerp(185,245,rg.pulse))},255,${0.24 + rg.pulse * 0.72})`;
+          ctx.lineWidth = Math.max(0.9, s * (0.0075 + rg.pulse * 0.008)); ctx.lineJoin = 'round'; ctx.stroke();
+        }
+      }
+    },
+
+    // 16. CHRONO ARCS v2 (Was 4★)
+    {
+      id: 'chrono-v2', name: 'Chrono Arcs', prev: 4,
+      desc: 'Upgraded with luminous leading beads, silky tapered comet tails, and a calm central beat syncing all six rings.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5, rings = 6;
+        ctx.lineCap = 'round';
+        for (let i = 0; i < rings; i++) {
+          const u = i / (rings - 1), r = s * (0.1 + u * 0.27);
+          const dir = i % 2 === 0 ? 1 : -1, segs = 2 + (i % 2);
+          const rot = t * (0.62 + (rings - i) * 0.14) * dir;
+          const span = (TAU / segs) * (0.36 + 0.18 * Math.sin(t * 2.0 + i * 0.85));
+
+          // Faint full track
+          ctx.strokeStyle = th.pick('rgba(155,205,255,0.08)', 'dim', 0.12);
+          ctx.lineWidth = Math.max(0.8, s * 0.006);
+          ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke();
+
+          for (let k = 0; k < segs; k++) {
+            const a0 = rot + (k / segs) * TAU;
+            const steps = 10;
+            for (let j = 0; j < steps; j++) {
+              const f0 = j / steps, f1 = (j + 1) / steps;
+              const start = dir > 0 ? a0 + f0 * span : a0 + (1 - f1) * span;
+              const end = dir > 0 ? a0 + f1 * span : a0 + (1 - f0) * span;
+              ctx.beginPath(); ctx.arc(cx, cy, r, start, end);
+              ctx.strokeStyle = th.isEmber
+                ? (i % 2 === 0 ? th.bright(f1 * 0.92) : th.primary(f1 * 0.85))
+                : `rgba(${Math.round(lerp(130,220,u))},${Math.round(lerp(225,185,u))},255,${f1 * 0.92})`;
+              ctx.lineWidth = Math.max(1, s * (0.007 + f1 * 0.009)); ctx.stroke();
+            }
+            const headA = dir > 0 ? a0 + span : a0;
+            ctx.fillStyle = '#fff';
+            ctx.beginPath(); ctx.arc(cx + Math.cos(headA) * r, cy + Math.sin(headA) * r, s * 0.013, 0, TAU); ctx.fill();
+          }
+        }
+      }
+    },
+
+    // 17. KINETIC SPINE v2 (Was 4★)
+    {
+      id: 'spine-v2', name: 'Kinetic Spine', prev: 4,
+      desc: 'Upgraded with continuous luminous double-helix ribbons weaving cleanly through the 12 depth-sorted rotating spheres.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5, N = 12, H = s * 0.64, amp = s * 0.21;
+        const strand1 = [], strand2 = [];
+        for (let i = 0; i <= 48; i++) {
+          const u = i / 48, y = cy + (u - 0.5) * H, a = t * 2.1 - u * 3.8;
+          strand1.push([cx + Math.cos(a) * amp, y, Math.sin(a)]);
+          strand2.push([cx - Math.cos(a) * amp, y, -Math.sin(a)]);
+        }
+        // Smooth twin ribbon splines
+        const drawSpline = (pts, col, br) => {
+          for (let i = 0; i < pts.length - 1; i++) {
+            const d = ((pts[i][2] + pts[i+1][2]) * 0.5 + 1) * 0.5;
+            ctx.beginPath(); ctx.moveTo(pts[i][0], pts[i][1]); ctx.lineTo(pts[i+1][0], pts[i+1][1]);
+            ctx.strokeStyle = th.pick(`${col}${0.18 + d * 0.55})`, br ? 'bright' : 'primary', 0.2 + d * 0.55);
+            ctx.lineWidth = Math.max(1, s * (0.006 + d * 0.007)); ctx.stroke();
+          }
+        };
+        drawSpline(strand1, 'rgba(115,235,255,', true);
+        drawSpline(strand2, 'rgba(205,150,255,', false);
+
+        for (let i = 0; i < N; i++) {
+          const u = i / (N - 1), y = cy + (u - 0.5) * H, a = t * 2.1 - u * 3.8;
+          const x1 = cx + Math.cos(a) * amp, z1 = Math.sin(a), x2 = cx - Math.cos(a) * amp, z2 = -z1;
+          ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y);
+          ctx.strokeStyle = th.pick('rgba(180,215,255,0.22)', 'dim', 0.28);
+          ctx.lineWidth = Math.max(0.8, s * 0.007); ctx.stroke();
+
+          const pair = z1 < z2 ? [{ x: x1, z: z1, b: true }, { x: x2, z: z2, b: false }] : [{ x: x2, z: z2, b: false }, { x: x1, z: z1, b: true }];
+          for (const nd of pair) {
+            const d = (nd.z + 1) * 0.5;
+            ctx.fillStyle = nd.b ? th.pick(`rgba(145,240,255,${0.32 + d * 0.68})`, 'bright', 0.35 + d * 0.65)
+              : th.pick(`rgba(215,165,255,${0.32 + d * 0.68})`, 'primary', 0.32 + d * 0.68);
+            ctx.beginPath(); ctx.arc(nd.x, y, Math.max(1.4, s * (0.013 + d * 0.015)), 0, TAU); ctx.fill();
+          }
+        }
+      }
+    },
+
+    // 18. GRAVITY WELL v2 (Was 4★)
+    {
+      id: 'gravity-v2', name: 'Gravity Well', prev: 4,
+      desc: 'Upgraded with 12 curved radial spacetime meridian ribs weaving through the cascading rings around the levitating orb.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.43, maxR = s * 0.37, depthH = s * 0.34;
+        const spin = t * 0.28;
+
+        // 12 curved funnel ribs
+        ctx.lineWidth = Math.max(0.7, s * 0.0055);
+        for (let k = 0; k < 12; k++) {
+          const a = (k / 12) * TAU + spin;
+          ctx.beginPath();
+          for (let j = 0; j <= 16; j++) {
+            const u = j / 16, r = maxR * Math.pow(1 - u, 1.35);
+            const y = cy - s * 0.08 + Math.pow(u, 1.75) * depthH;
+            const x = cx + Math.cos(a) * r, yy = y + Math.sin(a) * r * 0.34;
+            j === 0 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy);
+          }
+          ctx.strokeStyle = th.pick(`rgba(95,235,195,${0.12 + 0.14 * (0.5 + 0.5 * Math.sin(a))})`, 'dim', 0.18 + 0.12 * (0.5 + 0.5 * Math.sin(a)));
+          ctx.stroke();
+        }
+
+        // 10 descending glowing rings
+        for (let i = 0; i < 10; i++) {
+          const u = ((i / 10) + t * 0.44) % 1, r = maxR * Math.pow(1 - u, 1.35);
+          const y = cy - s * 0.08 + Math.pow(u, 1.75) * depthH, al = Math.sin(u * Math.PI);
+          if (r < 1) continue;
+          ctx.strokeStyle = th.pick(`rgba(${Math.round(lerp(85,190,u))},${Math.round(lerp(240,255,u))},220,${al * 0.88})`, u > 0.55 ? 'bright' : 'primary', al * 0.9);
+          ctx.lineWidth = Math.max(0.9, s * (0.008 + al * 0.006));
+          ctx.beginPath(); ctx.ellipse(cx, y, r, r * 0.34, 0, 0, TAU); ctx.stroke();
+        }
+
+        const orbY = cy - s * 0.07 + Math.sin(t * 2.3) * s * 0.024;
+        const g = ctx.createRadialGradient(cx, orbY, 0, cx, orbY, s * 0.14);
+        g.addColorStop(0, th.pick('rgba(175,255,232,0.9)', 'bright', 0.92));
+        g.addColorStop(0.5, th.pick('rgba(75,235,190,0.3)', 'primary', 0.32));
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, orbY, s * 0.14, 0, TAU); ctx.fill();
+        ctx.fillStyle = '#eafff8'; ctx.beginPath(); ctx.arc(cx, orbY, s * 0.042, 0, TAU); ctx.fill();
+      }
+    },
+
+    // 19. ISO ESCALATOR v2 (Was 3★)
+    {
+      id: 'escalator-v2', name: 'Iso Loop Stairs', prev: 3,
+      desc: 'Rebuilt into a closed 4-sided isometric square ring of 12 glass pillars rippling continuously around the loop—zero fading edges.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.56, tw = s * 0.068, thH = tw * 0.52, pitch = tw * 1.24;
+        const ring = [
+          [-1.5,-1.5],[-0.5,-1.5],[0.5,-1.5],[1.5,-1.5],
+          [1.5,-0.5],[1.5,0.5],[1.5,1.5],[0.5,1.5],
+          [-0.5,1.5],[-1.5,1.5],[-1.5,0.5],[-1.5,-0.5]
+        ];
+        const cols = ring.map(([gx, gy], idx) => {
+          const ph = (idx / ring.length) * TAU;
+          const w = 0.5 + 0.5 * Math.sin(t * 3.1 - ph);
+          return { x: cx + (gx - gy) * pitch, y: cy + (gx + gy) * (pitch * 0.52), h: s * (0.055 + w * 0.165), w, depth: gx + gy };
+        }).sort((a, b) => a.depth - b.depth);
+
+        for (const c of cols) {
+          const ty = c.y - c.h;
+          ctx.beginPath(); ctx.moveTo(c.x - tw, ty); ctx.lineTo(c.x, ty + thH); ctx.lineTo(c.x, c.y + thH); ctx.lineTo(c.x - tw, c.y); ctx.closePath();
+          ctx.fillStyle = th.pick(`rgba(195,140,70,${0.18 + c.w * 0.16})`, 'dim', 0.2 + c.w * 0.16); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(c.x + tw, ty); ctx.lineTo(c.x, ty + thH); ctx.lineTo(c.x, c.y + thH); ctx.lineTo(c.x + tw, c.y); ctx.closePath();
+          ctx.fillStyle = th.pick(`rgba(245,190,110,${0.14 + c.w * 0.14})`, 'primary', 0.16 + c.w * 0.14); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(c.x, ty - thH); ctx.lineTo(c.x + tw, ty); ctx.lineTo(c.x, ty + thH); ctx.lineTo(c.x - tw, ty); ctx.closePath();
+          ctx.fillStyle = th.pick(`rgba(255,222,150,${0.25 + c.w * 0.52})`, 'bright', 0.28 + c.w * 0.52); ctx.fill();
+          ctx.strokeStyle = th.pick(`rgba(255,240,205,${0.36 + c.w * 0.58})`, 'bright', 0.38 + c.w * 0.58);
+          ctx.lineWidth = Math.max(0.8, s * 0.0075); ctx.lineJoin = 'round'; ctx.stroke();
+        }
+      }
+    },
+
+    // 20. ORIGAMI BOX v2 (Was 3★)
+    {
+      id: 'origami-box-v2', name: 'Origami Cube', prev: 3,
+      desc: 'Upgraded with a 5th hinged top lid sealing smoothly into a complete glowing 3D glass cube, pausing in rotation, and unfolding flat.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.55, u = s * 0.145;
+        const per = 4.2, p = (t % per) / per;
+        let fold = 0, lid = 0;
+        if (p < 0.34) fold = easeInOutCubic(p / 0.34) * Math.PI * 0.5;
+        else if (p < 0.54) { fold = Math.PI * 0.5; lid = easeInOutCubic((p - 0.34) / 0.2) * Math.PI * 0.5; }
+        else if (p < 0.68) { fold = Math.PI * 0.5; lid = Math.PI * 0.5; }
+        else if (p < 0.82) { fold = Math.PI * 0.5; lid = (1 - easeInOutCubic((p - 0.68) / 0.14)) * Math.PI * 0.5; }
+        else { fold = (1 - easeInOutCubic((p - 0.82) / 0.18)) * Math.PI * 0.5; }
+
+        const yaw = t * 0.52 + Math.PI * 0.25;
+        const proj = (x, y, z) => { const v = rot3D(x * u, -y * u, z * u, 0.64, yaw, 0); return [cx + v[0], cy + v[1], v[2]]; };
+        const cf = Math.cos(fold), sf = Math.sin(fold);
+        const polys = [];
+        const addP = (arr, isLid = false) => {
+          const pts = arr.map(v => proj(...v));
+          polys.push({ pts, z: (pts[0][2] + pts[1][2] + pts[2][2] + pts[3][2]) * 0.25, isLid });
+        };
+
+        addP([[-0.5,0,-0.5],[0.5,0,-0.5],[0.5,0,0.5],[-0.5,0,0.5]]);
+        addP([[0.5,0,-0.5],[0.5,0,0.5],[0.5+cf,sf,0.5],[0.5+cf,sf,-0.5]]);
+        addP([[-0.5,0,0.5],[-0.5,0,-0.5],[-0.5-cf,sf,-0.5],[-0.5-cf,sf,0.5]]);
+        addP([[-0.5,0,0.5],[0.5,0,0.5],[0.5,sf,0.5+cf],[-0.5,sf,0.5+cf]]);
+        addP([[0.5,0,-0.5],[-0.5,0,-0.5],[-0.5,sf,-0.5-cf],[0.5,sf,-0.5-cf]]);
+
+        // 5th hinged lid attached to outer edge of the +X wall (angle fold + lid)
+        const totA = fold + lid, cl = Math.cos(totA), sl = Math.sin(totA);
+        addP([[0.5+cf,sf,-0.5],[0.5+cf,sf,0.5],[0.5+cf+cl,sf+sl,0.5],[0.5+cf+cl,sf+sl,-0.5]], true);
+
+        polys.sort((a, b) => a.z - b.z);
+        for (const poly of polys) {
+          const d = clamp((poly.z / (u * 1.5) + 1) * 0.5, 0, 1);
+          ctx.beginPath(); poly.pts.forEach((pt, i) => i === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1])); ctx.closePath();
+          ctx.fillStyle = poly.isLid
+            ? th.pick(`rgba(130,230,255,${0.14 + d * 0.24})`, 'bright', 0.16 + d * 0.26)
+            : th.pick(`rgba(255,200,125,${0.08 + d * 0.2})`, 'primary', 0.1 + d * 0.22);
+          ctx.fill();
+          ctx.strokeStyle = th.pick(`rgba(255,240,210,${0.36 + d * 0.58})`, 'bright', 0.4 + d * 0.55);
+          ctx.lineWidth = Math.max(0.9, s * 0.009); ctx.lineJoin = 'round'; ctx.stroke();
+        }
+      }
+    },
+
+    // 21. STAR KNOT v2 (Was 3★)
+    {
+      id: 'star-knot-v2', name: 'Star Knot', prev: 3,
+      desc: 'Opened up the 3D (2,5) star proportions for crisp, uncluttered crossings with richer depth-scaled stroke weight and glowing pulses.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5, sc = s * 0.175;
+        const rx = 0.58 + Math.sin(t * 0.42) * 0.22, ry = t * 0.52, N = 120;
+        const pts = [];
+        for (let i = 0; i < N; i++) {
+          const u = (i / N) * TAU, r = 1.48 + 0.58 * Math.cos(5 * u);
+          pts.push(rot3D(r * Math.cos(2 * u) * sc, r * Math.sin(2 * u) * sc, 0.58 * Math.sin(5 * u) * sc, rx, ry, 0));
+        }
+        const p1 = (t * 0.36) % 1, p2 = (p1 + 0.5) % 1, segs = [];
+        for (let i = 0; i < N; i++) {
+          const a = pts[i], b = pts[(i + 1) % N], f = i / N;
+          const d1 = ((p1 - f) % 1 + 1) % 1, d2 = ((p2 - f) % 1 + 1) % 1;
+          const g = Math.max(d1 < 0.2 ? Math.pow(1 - d1 / 0.2, 1.8) : 0, d2 < 0.2 ? Math.pow(1 - d2 / 0.2, 1.8) : 0);
+          segs.push({ a, b, z: (a[2] + b[2]) * 0.5, g });
+        }
+        segs.sort((a, b) => a.z - b.z);
+        ctx.lineCap = 'round';
+        for (const sg of segs) {
+          const d = clamp((sg.z / (sc * 1.4) + 1) * 0.5, 0, 1);
+          const lw = Math.max(1.2, s * (0.011 + d * 0.012 + sg.g * 0.008));
+          ctx.beginPath(); ctx.moveTo(cx + sg.a[0], cy + sg.a[1]); ctx.lineTo(cx + sg.b[0], cy + sg.b[1]);
+          ctx.strokeStyle = '#060608'; ctx.lineWidth = lw + s * 0.014; ctx.stroke();
+          ctx.strokeStyle = sg.g > 0.05
+            ? th.pick(`rgba(255,255,255,${0.55 + sg.g * 0.45})`, 'bright', 0.6 + sg.g * 0.4)
+            : th.pick(`rgba(${Math.round(lerp(105,220,d))},${Math.round(lerp(185,155,d))},255,${0.26 + d * 0.68})`, 'primary', 0.28 + d * 0.68);
+          ctx.lineWidth = lw; ctx.stroke();
+        }
+      }
+    },
+
+    // 22. INFINITY BRAID v2 (Was 3★)
+    {
+      id: 'braid-v2', name: 'Infinity Braid', prev: 3,
+      desc: 'Streamlined from 3 crowded lines into 2 sculptural intertwining 3D ribbons with crisp over-under crossings and gliding sparks.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5, rx = s * 0.36, ry = s * 0.22, N = 96;
+        const segs = [];
+        const cols = ['rgba(105,235,255,', 'rgba(255,190,115,'];
+        for (let k = 0; k < 2; k++) {
+          const off = k * Math.PI, pts = [];
+          for (let i = 0; i <= N; i++) {
+            const u = (i / N) * TAU, tw = u * 2 + t * 2.0 + off;
+            const bx = Math.sin(u) * rx, by = Math.sin(u) * Math.cos(u) * ry * 2;
+            const amp = s * 0.044;
+            pts.push([cx + bx + Math.cos(tw) * amp * 0.4, cy + by + Math.sin(tw) * amp, Math.cos(tw) + Math.cos(u) * 0.85]);
+          }
+          for (let i = 0; i < N; i++) {
+            const a = pts[i], b = pts[i + 1];
+            const glow = Math.pow(0.5 + 0.5 * Math.cos((i / N) * TAU - t * 2.6 + off), 6);
+            segs.push({ a, b, z: (a[2] + b[2]) * 0.5, k, col: cols[k], glow });
+          }
+        }
+        segs.sort((a, b) => a.z - b.z);
+        ctx.lineCap = 'round';
+        for (const sg of segs) {
+          const d = clamp((sg.z + 1.85) / 3.7, 0, 1);
+          const lw = Math.max(1.3, s * (0.011 + d * 0.01 + sg.glow * 0.008));
+          ctx.beginPath(); ctx.moveTo(sg.a[0], sg.a[1]); ctx.lineTo(sg.b[0], sg.b[1]);
+          ctx.strokeStyle = '#060608'; ctx.lineWidth = lw + s * 0.014; ctx.stroke();
+          ctx.strokeStyle = sg.glow > 0.35
+            ? th.pick(`rgba(255,255,255,${0.5 + sg.glow * 0.5})`, 'bright', 0.55 + sg.glow * 0.45)
+            : th.pick(`${sg.col}${0.3 + d * 0.66})`, sg.k === 0 ? 'bright' : 'primary', 0.3 + d * 0.66);
+          ctx.lineWidth = lw; ctx.stroke();
+        }
+      }
+    },
+
+    // 23. HELIX RING v2 (Was 3★)
+    {
+      id: 'helix-ring-v2', name: '3D Helix Ring', prev: 3,
+      desc: 'Elevated from flat 2D into a true tilted 3D perspective toroidal double-helix with depth-sorted crossings and glowing base rungs.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5, R = s * 0.28, r = s * 0.072, N = 84, tw = 5;
+        const rx = 0.72 + Math.sin(t * 0.5) * 0.16, ry = t * 0.42, roll = t * 2.1;
+        const sA = [], sB = [];
+        for (let i = 0; i <= N; i++) {
+          const u = (i / N) * TAU, a = u * tw + roll;
+          const mk = (ang) => {
+            const rad = R + r * Math.cos(ang);
+            return rot3D(rad * Math.cos(u), rad * Math.sin(u), r * Math.sin(ang), rx, ry, 0.2);
+          };
+          sA.push(mk(a)); sB.push(mk(a + Math.PI));
+        }
+        const segs = [];
+        for (let i = 0; i < N; i++) {
+          segs.push({ a: sA[i], b: sA[i+1], z: (sA[i][2] + sA[i+1][2]) * 0.5, t: 0 });
+          segs.push({ a: sB[i], b: sB[i+1], z: (sB[i][2] + sB[i+1][2]) * 0.5, t: 1 });
+          if (i % 3 === 0) segs.push({ a: sA[i], b: sB[i], z: (sA[i][2] + sB[i][2]) * 0.5 - 0.1, t: 2 });
+        }
+        segs.sort((a, b) => a.z - b.z);
+        ctx.lineCap = 'round';
+        for (const sg of segs) {
+          const d = clamp((sg.z / (R + r) + 1) * 0.5, 0, 1);
+          ctx.beginPath(); ctx.moveTo(cx + sg.a[0], cy + sg.a[1]); ctx.lineTo(cx + sg.b[0], cy + sg.b[1]);
+          if (sg.t === 2) {
+            ctx.strokeStyle = th.pick(`rgba(195,215,255,${0.12 + d * 0.32})`, 'dim', 0.14 + d * 0.34);
+            ctx.lineWidth = Math.max(0.8, s * 0.007); ctx.stroke();
+          } else {
+            const lw = Math.max(1.1, s * (0.009 + d * 0.01));
+            ctx.strokeStyle = '#060608'; ctx.lineWidth = lw + s * 0.01; ctx.stroke();
+            ctx.strokeStyle = sg.t === 0
+              ? th.pick(`rgba(115,235,255,${0.24 + d * 0.72})`, 'bright', 0.25 + d * 0.72)
+              : th.pick(`rgba(215,150,255,${0.24 + d * 0.72})`, 'primary', 0.24 + d * 0.72);
+            ctx.lineWidth = lw; ctx.stroke();
+          }
+        }
+      }
+    },
+
+    // 24. PRISM FAN v2 (Was 3★)
+    {
+      id: 'prism-fan-v2', name: 'Prism Wheel', prev: 3,
+      desc: 'Transformed into a continuous 360° rolling wheel of 12 translucent glass blades that flip, gleam at the wave crest, and never stop.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5, N = 12;
+        const baseRot = t * 0.35, waveA = t * 2.5;
+        ctx.save(); ctx.translate(cx, cy);
+        for (let i = 0; i < N; i++) {
+          const a = (i / N) * TAU + baseRot;
+          const phase = (i / N) * TAU - waveA;
+          const lift = 0.5 + 0.5 * Math.cos(phase);
+          const tilt = Math.pow(lift, 1.5);
+          const w = s * (0.045 + tilt * 0.095), h = s * (0.24 + tilt * 0.115), r = s * 0.025;
+
+          ctx.save(); ctx.rotate(a);
+          ctx.beginPath(); ctx.roundRect(-w * 0.5, -h, w, h * 0.78, r);
+          ctx.fillStyle = th.pick(`rgba(${Math.round(lerp(110,190,tilt))},${Math.round(lerp(175,240,tilt))},255,${0.05 + tilt * 0.22})`, tilt > 0.65 ? 'bright' : 'primary', 0.06 + tilt * 0.24);
+          ctx.fill();
+          ctx.strokeStyle = th.pick(`rgba(210,242,255,${0.2 + tilt * 0.75})`, tilt > 0.65 ? 'bright' : 'primary', 0.22 + tilt * 0.75);
+          ctx.lineWidth = Math.max(0.9, s * (0.007 + tilt * 0.005)); ctx.stroke();
+          ctx.restore();
+        }
+        ctx.fillStyle = th.pick('#ffffff', 'bright', 0.95);
+        ctx.beginPath(); ctx.arc(0, 0, s * 0.026, 0, TAU); ctx.fill();
+        ctx.restore();
+      }
+    },
+
+    // 25. GLASS NEBULA v2 (Was 3★)
+    {
+      id: 'nebula-v2', name: 'Crystal Orb', prev: 3,
+      desc: 'Reworked into a crisp specular glass sphere housing 4 tilted 3D glowing orbital rings and drifting depth-sorted stardust.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5, R = s * 0.35;
+        ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.clip();
+
+        // Deep cosmic glass backing
+        const bg = ctx.createRadialGradient(cx - R * 0.28, cy - R * 0.28, 0, cx, cy, R);
+        bg.addColorStop(0, th.pick('rgba(42,88,118,0.42)', 'dim', 0.25));
+        bg.addColorStop(1, 'rgba(4,6,11,0.96)');
+        ctx.fillStyle = bg; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+        // 4 tilted internal glowing 3D rings
+        const ringCols = ['rgba(85,245,205,', 'rgba(110,210,255,', 'rgba(190,145,255,', 'rgba(255,215,145,'];
+        for (let k = 0; k < 4; k++) {
+          const rr = R * (0.45 + k * 0.13);
+          const rx = 0.75 + k * 0.35 + Math.sin(t * 0.6 + k) * 0.25;
+          const ry = t * (0.65 + k * 0.22) * (k % 2 ? -1 : 1);
+          for (let i = 0; i < 36; i++) {
+            const a0 = (i / 36) * TAU, a1 = ((i + 1) / 36) * TAU;
+            const p0 = rot3D(Math.cos(a0) * rr, Math.sin(a0) * rr, 0, rx, ry, k * 0.5);
+            const p1 = rot3D(Math.cos(a1) * rr, Math.sin(a1) * rr, 0, rx, ry, k * 0.5);
+            const d = clamp(((p0[2] + p1[2]) * 0.5 / rr + 1) * 0.5, 0, 1);
+            ctx.beginPath(); ctx.moveTo(cx + p0[0], cy + p0[1]); ctx.lineTo(cx + p1[0], cy + p1[1]);
+            ctx.strokeStyle = th.pick(`${ringCols[k]}${0.16 + d * 0.72})`, k === 0 ? 'bright' : 'primary', 0.18 + d * 0.72);
+            ctx.lineWidth = Math.max(0.9, s * (0.007 + d * 0.007)); ctx.stroke();
+          }
+        }
+
+        // Orbiting internal stardust motes
+        for (let i = 0; i < 16; i++) {
+          const a = t * (0.8 + (i % 4) * 0.25) + i * 1.7;
+          const rM = R * (0.22 + ((i * 29) % 100) / 100 * 0.6);
+          const p = rot3D(Math.cos(a) * rM, Math.sin(a * 1.2) * rM * 0.5, Math.sin(a) * rM, 0.4, t * 0.3, 0);
+          const d = clamp((p[2] / R + 1) * 0.5, 0, 1);
+          ctx.fillStyle = th.pick(`rgba(230,252,255,${0.25 + d * 0.7})`, 'bright', 0.28 + d * 0.7);
+          ctx.beginPath(); ctx.arc(cx + p[0], cy + p[1], Math.max(0.9, s * (0.008 + d * 0.009)), 0, TAU); ctx.fill();
+        }
+
+        // Specular glass highlight arc
+        ctx.beginPath(); ctx.arc(cx, cy, R * 0.85, Math.PI * 1.1, Math.PI * 1.54);
+        ctx.strokeStyle = 'rgba(255,255,255,0.34)';
+        ctx.lineWidth = Math.max(1.2, s * 0.015); ctx.lineCap = 'round'; ctx.stroke();
+        ctx.restore();
+
+        ctx.strokeStyle = th.pick('rgba(185,245,235,0.5)', 'primary', 0.56);
+        ctx.lineWidth = Math.max(1.1, s * 0.01);
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
+      }
+    }
+  ];
+
+  // =========================================================================
+  // RATING STORAGE, UI & RENDER LOOP
+  // =========================================================================
+
+  const STORAGE_KEY = 'loader_studio_remaster_ratings_v1';
+  let ratings = {};
+  try { ratings = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch { ratings = {}; }
+  const saveRatings = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ratings)); } catch {} };
+
+  function formatRatingsText() {
+    const lines = ['Remastered 3★ & 4★ Loaders — Updated Ratings:', ''];
+    const buckets = { 5: [], 4: [], 3: [], 2: [], 1: [] };
+    let ratedTotal = 0;
+
+    animations.forEach((anim, idx) => {
+      const num = String(idx + 1).padStart(2, '0');
+      const r = ratings[anim.id] || 0;
+      if (r > 0) {
+        ratedTotal++;
+        buckets[r].push(`${num}. ${anim.name}`);
+        lines.push(`${num}. ${anim.name} (was ${anim.prev}★) — ${'★'.repeat(r)}${'☆'.repeat(5 - r)} (${r}/5)`);
+      } else {
+        lines.push(`${num}. ${anim.name} (was ${anim.prev}★) — Unrated`);
+      }
+    });
+
+    if (ratedTotal > 0) {
+      lines.push('', `Summary (${ratedTotal}/25 rated):`);
+      for (let st = 5; st >= 1; st--) {
+        if (buckets[st].length) lines.push(`${st}★: ${buckets[st].join(', ')}`);
+      }
+    }
+    return lines.join('\n');
+  }
+
+  const gridEl = document.getElementById('grid');
+  const exportPreview = document.getElementById('exportPreview');
+  const ratedCountTop = document.getElementById('ratedCountTop');
+  const ratedCountBottom = document.getElementById('ratedCountBottom');
+  const btnCopyRatings = document.getElementById('btnCopyRatings');
+  const btnResetRatings = document.getElementById('btnResetRatings');
+
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalCanvas = document.getElementById('modalCanvas');
+  const modalCtx = modalCanvas.getContext('2d');
+  const modalTag = document.getElementById('modalTag');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalIndexEl = document.getElementById('modalIndex');
+  const modalStarsEl = document.getElementById('modalStars');
+
+  let isEmberMode = false, speedMult = 1, paused = false, activePrev = 'all', openIndex = -1;
+  const tiles = [];
+
+  function setRating(animId, val) {
+    if (ratings[animId] === val) delete ratings[animId];
+    else ratings[animId] = val;
+    saveRatings();
+    syncAllRatingsUI();
+  }
+
+  function renderStarButtons(container, animId) {
+    container.innerHTML = '';
+    const btns = [];
+    for (let v = 1; v <= 5; v++) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'star-btn'; b.textContent = '★'; b.title = `Rate ${v} / 5`;
+      b.addEventListener('mouseenter', () => btns.forEach((btn, i) => btn.classList.toggle('preview', i < v)));
+      b.addEventListener('mouseleave', () => btns.forEach(btn => btn.classList.remove('preview')));
+      b.addEventListener('click', e => { e.stopPropagation(); setRating(animId, v); });
+      container.appendChild(b); btns.push(b);
+    }
+    return btns;
+  }
+
+  function syncAllRatingsUI() {
+    let ratedCount = 0;
+    for (const tile of tiles) {
+      const val = ratings[tile.anim.id] || 0;
+      if (val > 0) ratedCount++;
+      tile.card.classList.toggle('rated', val > 0);
+      tile.starBtns.forEach((b, i) => b.classList.toggle('filled', i < val));
+      tile.ratingLabel.textContent = val > 0 ? `${val}/5` : '—';
+    }
+    ratedCountTop.textContent = String(ratedCount);
+    ratedCountBottom.textContent = String(ratedCount);
+    exportPreview.value = formatRatingsText();
+    if (openIndex >= 0) syncModalStars();
+  }
+
+  animations.forEach((anim, idx) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.prev = String(anim.prev);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'canvas-wrap';
+    wrap.addEventListener('click', () => openModal(idx));
+    const badge = document.createElement('span');
+    badge.className = `prev-badge p${anim.prev}`;
+    badge.textContent = `was ${anim.prev}★`;
+    const canvas = document.createElement('canvas');
+    wrap.appendChild(canvas);
+    wrap.appendChild(badge);
+
+    const footer = document.createElement('div');
+    footer.className = 'card-footer';
+    const metaRow = document.createElement('div');
+    metaRow.className = 'meta-row';
+    metaRow.innerHTML = `<div class="meta-title"><span class="meta-num">${String(idx + 1).padStart(2, '0')}</span>${anim.name}</div>`;
+
+    const starsRow = document.createElement('div');
+    starsRow.className = 'stars';
+    const starGroup = document.createElement('div');
+    starGroup.className = 'star-group';
+    const starBtns = renderStarButtons(starGroup, anim.id);
+    const ratingLabel = document.createElement('span');
+    ratingLabel.className = 'rating-label';
+    ratingLabel.textContent = '—';
+
+    starsRow.appendChild(starGroup);
+    starsRow.appendChild(ratingLabel);
+    footer.appendChild(metaRow);
+    footer.appendChild(starsRow);
+    card.appendChild(wrap);
+    card.appendChild(footer);
+    gridEl.appendChild(card);
+
+    tiles.push({ anim, idx, card, wrap, canvas, ctx: canvas.getContext('2d'), starBtns, ratingLabel, size: 180 });
+  });
+
+  let modalStarBtns = [];
+  function syncModalStars() {
+    if (openIndex < 0) return;
+    const val = ratings[animations[openIndex].id] || 0;
+    modalStarBtns.forEach((b, i) => b.classList.toggle('filled', i < val));
+    const hint = modalStarsEl.querySelector('.modal-stars-hint');
+    if (hint) hint.textContent = val > 0 ? `${val}/5 (keys 1–5)` : 'Rate (keys 1–5)';
+  }
+
+  function openModal(idx) {
+    openIndex = (idx + animations.length) % animations.length;
+    const anim = animations[openIndex];
+    modalTag.textContent = `Remastered · was ${anim.prev}★`;
+    modalTag.style.color = anim.prev === 4 ? '#79d2ff' : '#e2a8ff';
+    modalTitle.textContent = `${String(openIndex + 1).padStart(2, '0')}. ${anim.name}`;
+    modalDesc.textContent = anim.desc;
+    modalIndexEl.textContent = `${String(openIndex + 1).padStart(2, '0')} / ${animations.length}`;
+
+    modalStarsEl.innerHTML = '';
+    const grp = document.createElement('div'); grp.className = 'star-group';
+    modalStarBtns = renderStarButtons(grp, anim.id);
+    const hint = document.createElement('span'); hint.className = 'modal-stars-hint';
+    modalStarsEl.appendChild(grp); modalStarsEl.appendChild(hint);
+    syncModalStars();
+    modalBackdrop.classList.add('open');
+    resizeCanvases();
+  }
+  function closeModal() { openIndex = -1; modalBackdrop.classList.remove('open'); }
+
+  async function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { await navigator.clipboard.writeText(text); return true; } catch {}
+    }
+    try { exportPreview.focus(); exportPreview.select(); exportPreview.setSelectionRange(0, text.length); return document.execCommand('copy'); } catch { return false; }
+  }
+
+  let copyTimer = null;
+  btnCopyRatings.addEventListener('click', async () => {
+    const text = formatRatingsText();
+    exportPreview.value = text;
+    const ok = await copyText(text);
+    btnCopyRatings.textContent = ok ? '✓ Copied to Clipboard!' : 'Select & Copy Box Below';
+    if (ok) btnCopyRatings.classList.add('copied');
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { btnCopyRatings.textContent = 'Copy All Ratings'; btnCopyRatings.classList.remove('copied'); }, 2200);
+  });
+
+  btnResetRatings.addEventListener('click', () => { ratings = {}; saveRatings(); syncAllRatingsUI(); });
+
+  function resizeCanvases() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for (const tile of tiles) {
+      const css = Math.max(90, Math.round(tile.wrap.getBoundingClientRect().width || 180));
+      tile.size = css;
+      const tSz = Math.round(css * dpr);
+      if (tile.canvas.width !== tSz || tile.canvas.height !== tSz) { tile.canvas.width = tSz; tile.canvas.height = tSz; }
+      tile.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    const mCss = Math.max(200, Math.round(modalCanvas.parentElement.getBoundingClientRect().width || 310));
+    const mSz = Math.round(mCss * dpr);
+    if (modalCanvas.width !== mSz || modalCanvas.height !== mSz) { modalCanvas.width = mSz; modalCanvas.height = mSz; }
+    modalCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalPrev').addEventListener('click', () => openModal(openIndex - 1));
+  document.getElementById('modalNext').addEventListener('click', () => openModal(openIndex + 1));
+  modalBackdrop.addEventListener('click', e => { if (e.target === modalBackdrop) closeModal(); });
+
+  const btnBespoke = document.getElementById('btnBespoke'), btnEmber = document.getElementById('btnEmber');
+  btnBespoke.addEventListener('click', () => { isEmberMode = false; document.body.classList.remove('ember-mode'); btnBespoke.classList.add('active'); btnEmber.classList.remove('active'); });
+  btnEmber.addEventListener('click', () => { isEmberMode = true; document.body.classList.add('ember-mode'); btnEmber.classList.add('active'); btnBespoke.classList.remove('active'); });
+
+  document.querySelectorAll('[data-speed]').forEach(btn => btn.addEventListener('click', () => {
+    speedMult = parseFloat(btn.dataset.speed);
+    document.querySelectorAll('[data-speed]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }));
+
+  const btnPause = document.getElementById('btnPause');
+  const togglePause = () => { paused = !paused; btnPause.textContent = paused ? 'Play' : 'Pause'; btnPause.classList.toggle('active', paused); };
+  btnPause.addEventListener('click', togglePause);
+
+  document.getElementById('filterBar').addEventListener('click', e => {
+    const chip = e.target.closest('.filter-chip');
+    if (!chip) return;
+    activePrev = chip.dataset.prev;
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    for (const tile of tiles) tile.card.classList.toggle('hidden', activePrev !== 'all' && String(tile.anim.prev) !== activePrev);
+    requestAnimationFrame(resizeCanvases);
+  });
+
+  window.addEventListener('keydown', e => {
+    if (e.code === 'Space' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); togglePause(); }
+    else if (openIndex >= 0) {
+      if (e.key === 'Escape') closeModal();
+      else if (e.key === 'ArrowRight') openModal(openIndex + 1);
+      else if (e.key === 'ArrowLeft') openModal(openIndex - 1);
+      else if (e.key >= '1' && e.key <= '5') setRating(animations[openIndex].id, parseInt(e.key, 10));
+    }
+  });
+
+  window.addEventListener('resize', resizeCanvases);
+  syncAllRatingsUI();
+  resizeCanvases();
+
+  let simTime = 0, lastNow = performance.now();
+  function frame(now) {
+    const dt = Math.min((now - lastNow) / 1000, 0.05);
+    lastNow = now;
+    if (!paused) simTime += dt * speedMult;
+
+    const cols = window.innerWidth > 1120 ? 5 : window.innerWidth > 820 ? 4 : window.innerWidth > 540 ? 3 : 2;
+    for (const tile of tiles) {
+      if (tile.card.classList.contains('hidden')) continue;
+      const col = tile.idx % cols, row = Math.floor(tile.idx / cols);
+      const heat = Math.pow(Math.max(0, Math.sin(col * 0.62 + row * 0.68 - simTime * 1.85)), 1.7);
+      tile.ctx.clearRect(0, 0, tile.size, tile.size);
+      tile.anim.draw(tile.ctx, simTime, tile.size, makeTheme(isEmberMode, heat));
+    }
+    if (openIndex >= 0) {
+      const mCss = Math.round(modalCanvas.parentElement.getBoundingClientRect().width || 310);
+      const heat = Math.pow(0.5 + 0.5 * Math.sin(simTime * 1.7), 1.8);
+      modalCtx.clearRect(0, 0, mCss, mCss);
+      animations[openIndex].draw(modalCtx, simTime, mCss, makeTheme(isEmberMode, heat));
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

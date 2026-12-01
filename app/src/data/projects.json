@@ -223,12 +223,12 @@
       {
         "path": "palettes/hue-families.json",
         "kind": "text",
-        "bytes": 16226
+        "bytes": 16261
       },
       {
         "path": "palettes/index.html",
         "kind": "html",
-        "bytes": 44269
+        "bytes": 44283
       },
       {
         "path": "palettes/metal-ramps.json",
@@ -248,7 +248,7 @@
       {
         "path": "palettes/palettes.json",
         "kind": "text",
-        "bytes": 83822
+        "bytes": 83857
       },
       {
         "path": "palettes/tokens.json",
@@ -260,10 +260,16 @@
   {
     "id": "loaders",
     "folder": "loaders",
-    "title": "Loaders",
-    "description": "",
-    "status": "draft",
-    "tags": [],
+    "title": "Loader Atlas",
+    "description": "89 procedural loading animations drawn with Canvas 2D — six galleries merged into one self-contained page with the duplicates collapsed, behind category filters, name search, an inspector and an Ember Wave palette swap.",
+    "status": "shipped",
+    "tags": [
+      "canvas",
+      "animation",
+      "loaders",
+      "generative",
+      "dark"
+    ],
     "featured": false,
     "order": 8,
     "cover": null,
@@ -271,12 +277,52 @@
       {
         "path": "loaders/README.md",
         "kind": "md",
-        "bytes": 2631
+        "bytes": 3361
+      },
+      {
+        "path": "loaders/build.py",
+        "kind": "py",
+        "bytes": 8887
       },
       {
         "path": "loaders/index.html",
         "kind": "html",
         "bytes": 249823
+      },
+      {
+        "path": "loaders/shell.html",
+        "kind": "html",
+        "bytes": 26771
+      },
+      {
+        "path": "loaders/sources/bespoke-lab.html",
+        "kind": "html",
+        "bytes": 49482
+      },
+      {
+        "path": "loaders/sources/five-star-collection.html",
+        "kind": "html",
+        "bytes": 63507
+      },
+      {
+        "path": "loaders/sources/fusion-lab.html",
+        "kind": "html",
+        "bytes": 43285
+      },
+      {
+        "path": "loaders/sources/kinetic-atlas.html",
+        "kind": "html",
+        "bytes": 93515
+      },
+      {
+        "path": "loaders/sources/loader-studio-vol2.html",
+        "kind": "html",
+        "bytes": 95942
+      },
+      {
+        "path": "loaders/sources/remastered-v2.html",
+        "kind": "html",
+        "bytes": 79933
       }
     ]
   }

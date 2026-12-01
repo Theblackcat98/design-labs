@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Loader Atlas — 89 procedural loops</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ffbe3d' stroke-width='3'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #060608;
+    --surface: #0d0d12;
+    --surface-hover: #14141d;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.2);
+    --text: #eceef4;
+    --muted: #7f8394;
+    --gold: #ffbe3d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    transition: background 0.45s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body.ember-mode {
+    --bg: #040404;
+    --surface: transparent;
+    --surface-hover: rgba(255, 91, 36, 0.055);
+    --border: transparent;
+    --border-strong: rgba(255, 110, 60, 0.28);
+  }
+
+  header {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 26px 24px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand { display: flex; flex-direction: column; gap: 3px; }
+  .brand h1 {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .brand h1 .count {
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 190, 61, 0.13);
+    border: 1px solid rgba(255, 190, 61, 0.3);
+    color: var(--gold);
+  }
+  .brand span { font-size: 12px; color: var(--muted); }
+
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+  .pill-group {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  button.pill {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  button.pill:hover { color: #fff; }
+  button.pill.active { background: rgba(255, 255, 255, 0.13); color: #fff; }
+  button.pill.ember-btn.active {
+    background: linear-gradient(135deg, #ff4d12, #ff7b3b);
+    color: #fff;
+    box-shadow: 0 0 18px rgba(255, 85, 28, 0.35);
+  }
+
+  .sub-bar {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 24px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    justify-content: space-between;
+  }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-chip {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--muted);
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .filter-chip:hover { color: #fff; border-color: rgba(255, 255, 255, 0.22); }
+  .filter-chip.active { background: #fff; color: #060608; border-color: #fff; font-weight: 600; }
+  .filter-chip .n { font-size: 10px; opacity: 0.6; font-family: ui-monospace, Menlo, monospace; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+  .search-wrap { position: relative; }
+  #search {
+    appearance: none;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 999px;
+    color: #fff;
+    font-size: 12px;
+    font-family: inherit;
+    padding: 7px 14px 7px 30px;
+    width: 210px;
+    outline: none;
+    transition: border-color 0.2s ease, width 0.2s ease;
+  }
+  #search:focus { border-color: rgba(160, 225, 255, 0.45); width: 250px; }
+  #search::placeholder { color: #5f6373; }
+  .search-wrap svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); opacity: 0.45; }
+
+  main { max-width: 1440px; margin: 0 auto; padding: 4px 24px 72px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    #search, #search:focus { width: 148px; }
+  }
+
+  .card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    display: block;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.3s ease, box-shadow 0.2s ease;
+  }
+  .card.hidden { display: none; }
+  .card:hover {
+    transform: translateY(-2px);
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+  }
+
+  /* guaranteed 1:1 square across every engine */
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 100%;
+    height: 0;
+  }
+  .canvas-wrap canvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .meta {
+    padding: 2px 11px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    transition: opacity 0.25s ease;
+  }
+  body.ember-mode .meta { opacity: 0; }
+  body.ember-mode .card:hover .meta { opacity: 1; }
+
+  .meta-title {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.88);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .meta-num {
+    font-size: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+
+  .empty {
+    padding: 60px 0;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    display: none;
+  }
+  .empty.on { display: block; }
+
+  /* ---------- inspector ---------- */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 3, 6, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    background: #0d0d13;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+  .modal-canvas-box {
+    position: relative;
+    width: 340px;
+    height: 340px;
+    max-width: 100%;
+    border-radius: 16px;
+    background: #060608;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+  }
+  .modal-canvas-box canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  @media (max-width: 520px) {
+    .modal { padding: 18px; gap: 12px; }
+    .modal-canvas-box { width: min(78vw, 340px); height: min(78vw, 340px); }
+  }
+
+  .modal-info { width: 100%; text-align: center; }
+  .modal-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    margin-bottom: 7px;
+  }
+  .modal-info h2 { font-size: 19px; font-weight: 600; margin-bottom: 5px; }
+  .modal-info p { font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+  .modal-prov { font-size: 10.5px; color: #565a68; margin-top: 7px; font-family: ui-monospace, Menlo, monospace; }
+
+  .modal-nav { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+  .icon-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .icon-btn:hover { background: rgba(255, 255, 255, 0.12); }
+
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: #bbb;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .modal-close:hover { color: #fff; background: rgba(255, 255, 255, 0.14); }
+
+  .hint { font-size: 11.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Loader Atlas <span class="count" id="count">89</span></h1>
+    <span>six collections merged &amp; deduplicated — one canvas each, zero dependencies</span>
+  </div>
+
+  <div class="controls">
+    <div class="pill-group">
+      <button class="pill active" id="btnBespoke" type="button">Bespoke</button>
+      <button class="pill ember-btn" id="btnEmber" type="button">Ember Wave</button>
+    </div>
+    <div class="pill-group">
+      <button class="pill" data-speed="0.5" type="button">0.5×</button>
+      <button class="pill active" data-speed="1" type="button">1×</button>
+      <button class="pill" data-speed="1.5" type="button">1.5×</button>
+      <button class="pill" id="btnPause" type="button">Pause</button>
+    </div>
+  </div>
+</header>
+
+<div class="sub-bar">
+  <div class="filters" id="filterBar"></div>
+  <div class="search-wrap">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4">
+      <circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+    </svg>
+    <input id="search" type="search" placeholder="filter names…" autocomplete="off" spellcheck="false" />
+  </div>
+</div>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">Nothing matches that filter.</div>
+</main>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+    <div class="modal-canvas-box"><canvas id="modalCanvas"></canvas></div>
+    <div class="modal-info">
+      <span class="modal-tag" id="modalTag"></span>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+      <div class="modal-prov" id="modalProv"></div>
+    </div>
+    <div class="modal-nav">
+      <button class="icon-btn" id="modalPrev" type="button">← Prev</button>
+      <span id="modalIndex" style="font-size:11px;color:var(--muted);font-family:monospace;"></span>
+      <button class="icon-btn" id="modalNext" type="button">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const TAU = Math.PI * 2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smoothstep = (e0, e1, x) => {
+    const t = clamp((x - e0) / (e1 - e0), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+  const easeInOutCubic = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const easeOutCubic = x => 1 - Math.pow(1 - x, 3);
+
+  // ---- roundRect: path helper + prototype polyfill for older Safari/WebView ----
+  function roundRectPath(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w * 0.5, h * 0.5);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + w - rr, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+    ctx.lineTo(x + w, y + h - rr);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    ctx.lineTo(x + rr, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+    ctx.lineTo(x, y + rr);
+    ctx.quadraticCurveTo(x, y, x + rr, y);
+    ctx.closePath();
+  }
+  if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+    CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+      if (Array.isArray(r)) r = r[0] || 0;
+      roundRectPath(this, x, y, w, h, r || 0);
+      return this;
+    };
+  }
+
+  const CAT_COLORS = {
+    minimal: '#e6eaf5',
+    fluid: '#54f0b8',
+    kinetic: '#f5be64',
+    isometric: '#ffcf6b',
+    spatial: '#64dcff',
+    optical: '#b88cff',
+    organic: '#7bf07b',
+    celestial: '#5cf0ba',
+    wild: '#ff5277'
+  };
+
+  function makeTheme(isEmber, heat) {
+    const h = isEmber ? heat : 0;
+    const mixRGB = (a, b, t, alpha = 1) =>
+      `rgba(${Math.round(lerp(a[0], b[0], t))},${Math.round(lerp(a[1], b[1], t))},${Math.round(lerp(a[2], b[2], t))},${alpha})`;
+    return {
+      isEmber,
+      heat: h,
+      primary: (a = 1) => mixRGB([244, 232, 224], [255, 78, 22], h, a),
+      bright:  (a = 1) => mixRGB([255, 250, 246], [255, 168, 92], h, a),
+      dim:     (a = 1) => mixRGB([148, 134, 128], [210, 42, 12], h, a),
+      pick: (bespoke, fn = 'primary', a = 1) => {
+        if (!isEmber) return bespoke;
+        if (fn === 'bright') return mixRGB([255, 250, 246], [255, 168, 92], h, a);
+        if (fn === 'dim')    return mixRGB([148, 134, 128], [210, 42, 12], h, a);
+        return mixRGB([244, 232, 224], [255, 78, 22], h, a);
+      }
+    };
+  }
+
+  function rot3D(x, y, z, rx, ry, rz = 0) {
+    const cx = Math.cos(rx), sx = Math.sin(rx);
+    const y1 = y * cx - z * sx, z1 = y * sx + z * cx;
+    const cy = Math.cos(ry), sy = Math.sin(ry);
+    const x2 = x * cy + z1 * sy, z2 = -x * sy + z1 * cy;
+    if (rz) {
+      const cz = Math.cos(rz), sz = Math.sin(rz);
+      return [x2 * cz - y1 * sz, x2 * sz + y1 * cz, z2];
+    }
+    return [x2, y1, z2];
+  }
+
+  function intersectLines(nA, dA, nB, dB) {
+    const det = nA[0] * nB[1] - nA[1] * nB[0];
+    return [
+      (dA * nB[1] - nA[1] * dB) / det,
+      (nA[0] * dB - dA * nB[0]) / det
+    ];
+  }
+
+  const FIB_SPHERE = (() => {
+    const N = 84, ga = Math.PI * (3 - Math.sqrt(5)), pts = [];
+    for (let i = 0; i < N; i++) {
+      const y = 1 - (i / (N - 1)) * 2;
+      const r = Math.sqrt(Math.max(0, 1 - y * y));
+      const th = ga * i;
+      pts.push([Math.cos(th) * r, y, Math.sin(th) * r]);
+    }
+    return pts;
+  })();
+
+  // plain index-face icosahedron (Icosa Core)
+  const ICOSA = (() => {
+    const phi = (1 + Math.sqrt(5)) * 0.5;
+    const raw = [[-1,phi,0],[1,phi,0],[-1,-phi,0],[1,-phi,0],[0,-1,phi],[0,1,phi],
+                 [0,-1,-phi],[0,1,-phi],[phi,0,-1],[phi,0,1],[-phi,0,-1],[-phi,0,1]];
+    const verts = raw.map(v => {
+      const l = Math.hypot(v[0], v[1], v[2]);
+      return [v[0] / l, v[1] / l, v[2] / l];
+    });
+    const d2 = (a, b) => (a[0]-b[0])**2 + (a[1]-b[1])**2 + (a[2]-b[2])**2;
+    const faces = [];
+    for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) {
+      if (d2(verts[i], verts[j]) > 1.3) continue;
+      for (let k = j + 1; k < 12; k++) {
+        if (d2(verts[i], verts[k]) < 1.3 && d2(verts[j], verts[k]) < 1.3) faces.push([i, j, k]);
+      }
+    }
+    return { verts, faces };
+  })();
+
+  // rich-face icosahedron (Geodesic Scan: normals + latitude)
+  const ICOSA_GEO = (() => {
+    const phi = (1 + Math.sqrt(5)) * 0.5;
+    const raw = [[-1,phi,0],[1,phi,0],[-1,-phi,0],[1,-phi,0],[0,-1,phi],[0,1,phi],
+                 [0,-1,-phi],[0,1,-phi],[phi,0,-1],[phi,0,1],[-phi,0,-1],[-phi,0,1]];
+    const verts = raw.map(v => {
+      const l = Math.hypot(v[0], v[1], v[2]);
+      return [v[0] / l, v[1] / l, v[2] / l];
+    });
+    const d2 = (a, b) => (a[0]-b[0])**2 + (a[1]-b[1])**2 + (a[2]-b[2])**2;
+    const faces = [];
+    for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) {
+      if (d2(verts[i], verts[j]) > 1.3) continue;
+      for (let k = j + 1; k < 12; k++) {
+        if (d2(verts[i], verts[k]) < 1.3 && d2(verts[j], verts[k]) < 1.3) {
+          const c = [
+            (verts[i][0] + verts[j][0] + verts[k][0]) / 3,
+            (verts[i][1] + verts[j][1] + verts[k][1]) / 3,
+            (verts[i][2] + verts[j][2] + verts[k][2]) / 3
+          ];
+          const cl = Math.hypot(c[0], c[1], c[2]) || 1;
+          faces.push({ idx: [i, j, k], norm: [c[0]/cl, c[1]/cl, c[2]/cl], cy: c[1]/cl });
+        }
+      }
+    }
+    return { verts, faces };
+  })();
+
+  // =========================================================================
+  // 89 UNIQUE ANIMATIONS (duplicates resolved across the six source files)
+  // =========================================================================
+
+  const animations = [
+/*__ANIMATIONS__*/
+  ];
+
+  // =========================================================================
+  // GALLERY
+  // =========================================================================
+
+  const gridEl = document.getElementById('grid');
+  const emptyEl = document.getElementById('empty');
+  const countEl = document.getElementById('count');
+  const searchEl = document.getElementById('search');
+  const filterBar = document.getElementById('filterBar');
+
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalCanvas = document.getElementById('modalCanvas');
+  const modalCtx = modalCanvas.getContext('2d');
+  const modalTag = document.getElementById('modalTag');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalProv = document.getElementById('modalProv');
+  const modalIndexEl = document.getElementById('modalIndex');
+
+  const CAT_LABEL = {
+    minimal: 'Minimal', fluid: 'Fluid', kinetic: 'Kinetic', isometric: 'Isometric',
+    spatial: 'Spatial 3D', optical: 'Optical', organic: 'Organic',
+    celestial: 'Celestial', wild: 'Wild'
+  };
+  const CAT_ORDER = Object.keys(CAT_LABEL);
+
+  let isEmberMode = false, speedMult = 1, paused = false;
+  let activeCat = 'all', query = '', openIndex = -1;
+
+  const tiles = [];
+  const visible = new Set();
+
+  // ---- filter chips, counted from the real data ----
+  const counts = {};
+  for (const a of animations) counts[a.cat] = (counts[a.cat] || 0) + 1;
+
+  const allChip = document.createElement('button');
+  allChip.className = 'filter-chip active';
+  allChip.type = 'button';
+  allChip.dataset.cat = 'all';
+  allChip.innerHTML = `All <span class="n">${animations.length}</span>`;
+  filterBar.appendChild(allChip);
+
+  for (const cat of CAT_ORDER) {
+    if (!counts[cat]) continue;
+    const b = document.createElement('button');
+    b.className = 'filter-chip';
+    b.type = 'button';
+    b.dataset.cat = cat;
+    b.innerHTML = `<span class="dot" style="background:${CAT_COLORS[cat]}"></span>${CAT_LABEL[cat]} <span class="n">${counts[cat]}</span>`;
+    filterBar.appendChild(b);
+  }
+  countEl.textContent = String(animations.length);
+
+  // only animate what is actually on screen (89 canvases would otherwise churn)
+  const io = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const tile = tiles.find(t => t.wrap === entry.target);
+      if (!tile) continue;
+      if (entry.isIntersecting) visible.add(tile); else visible.delete(tile);
+    }
+  }, { rootMargin: '180px 0px' });
+
+  // ---- build cards ----
+  animations.forEach((anim, idx) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.cat = anim.cat;
+    card.dataset.name = (anim.name + ' ' + anim.cat).toLowerCase();
+
+    const wrap = document.createElement('div');
+    wrap.className = 'canvas-wrap';
+    const canvas = document.createElement('canvas');
+    wrap.appendChild(canvas);
+
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.innerHTML = `<div class="meta-title"><span class="meta-num">${String(idx + 1).padStart(2, '0')}</span>${anim.name}</div>` +
+      `<span class="dot" style="background:${CAT_COLORS[anim.cat] || '#888'}"></span>`;
+
+    card.appendChild(wrap);
+    card.appendChild(meta);
+    card.addEventListener('click', () => openModal(idx));
+    gridEl.appendChild(card);
+
+    const tile = { anim, idx, card, wrap, canvas, ctx: canvas.getContext('2d'), size: 160, dpr: 1 };
+    tiles.push(tile);
+
+    if ('IntersectionObserver' in window) {
+      io.observe(wrap);
+    } else {
+      visible.add(tile);
+    }
+  });
+
+  function sizeTile(tile) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = tile.wrap.getBoundingClientRect();
+    const css = Math.max(48, Math.round(rect.width || 160));
+    const px = Math.round(css * dpr);
+    if (tile.canvas.width !== px || tile.canvas.height !== px) {
+      tile.canvas.width = px;
+      tile.canvas.height = px;
+    }
+    tile.size = css;
+    tile.dpr = dpr;
+  }
+
+  let modalSize = { css: 340, dpr: 1 };
+  function sizeModal() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = modalCanvas.parentElement.getBoundingClientRect();
+    const css = Math.max(120, Math.round(rect.width || 340));
+    const px = Math.round(css * dpr);
+    if (modalCanvas.width !== px || modalCanvas.height !== px) {
+      modalCanvas.width = px;
+      modalCanvas.height = px;
+    }
+    modalSize = { css, dpr };
+    return modalSize;
+  }
+
+  function resizeAll() {
+    for (const tile of tiles) {
+      if (tile.card.classList.contains('hidden')) continue;
+      sizeTile(tile);
+    }
+    if (openIndex >= 0) sizeModal();
+  }
+
+  // ---- inspector ----
+  function openModal(idx) {
+    openIndex = (idx + animations.length) % animations.length;
+    const anim = animations[openIndex];
+    modalTag.textContent = CAT_LABEL[anim.cat] || anim.cat;
+    modalTag.style.color = CAT_COLORS[anim.cat] || '#cfd3e2';
+    modalTitle.textContent = `${String(openIndex + 1).padStart(2, '0')}. ${anim.name}`;
+    modalDesc.textContent = anim.desc || '';
+    modalProv.textContent = anim.from ? `source: ${anim.from}` : '';
+    modalIndexEl.textContent = `${String(openIndex + 1).padStart(2, '0')} / ${animations.length}`;
+    modalBackdrop.classList.add('open');
+    sizeModal();
+  }
+  function closeModal() {
+    openIndex = -1;
+    modalBackdrop.classList.remove('open');
+  }
+
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalPrev').addEventListener('click', () => openModal(openIndex - 1));
+  document.getElementById('modalNext').addEventListener('click', () => openModal(openIndex + 1));
+  modalBackdrop.addEventListener('click', e => { if (e.target === modalBackdrop) closeModal(); });
+
+  // ---- chrome ----
+  const btnBespoke = document.getElementById('btnBespoke');
+  const btnEmber = document.getElementById('btnEmber');
+  btnBespoke.addEventListener('click', () => {
+    isEmberMode = false;
+    document.body.classList.remove('ember-mode');
+    btnBespoke.classList.add('active');
+    btnEmber.classList.remove('active');
+  });
+  btnEmber.addEventListener('click', () => {
+    isEmberMode = true;
+    document.body.classList.add('ember-mode');
+    btnEmber.classList.add('active');
+    btnBespoke.classList.remove('active');
+  });
+
+  document.querySelectorAll('[data-speed]').forEach(btn => btn.addEventListener('click', () => {
+    speedMult = parseFloat(btn.dataset.speed);
+    document.querySelectorAll('[data-speed]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }));
+
+  const btnPause = document.getElementById('btnPause');
+  const togglePause = () => {
+    paused = !paused;
+    btnPause.textContent = paused ? 'Play' : 'Pause';
+    btnPause.classList.toggle('active', paused);
+  };
+  btnPause.addEventListener('click', togglePause);
+
+  // ---- filters ----
+  function applyFilters() {
+    let shown = 0;
+    for (const tile of tiles) {
+      const catOk = activeCat === 'all' || tile.anim.cat === activeCat;
+      const q = query.trim().toLowerCase();
+      const qOk = !q || tile.card.dataset.name.includes(q);
+      const hide = !(catOk && qOk);
+      tile.card.classList.toggle('hidden', hide);
+      if (!hide) shown++;
+      else visible.delete(tile);
+    }
+    emptyEl.classList.toggle('on', shown === 0);
+    requestAnimationFrame(resizeAll);
+  }
+
+  filterBar.addEventListener('click', e => {
+    const chip = e.target.closest('.filter-chip');
+    if (!chip) return;
+    activeCat = chip.dataset.cat;
+    filterBar.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    applyFilters();
+  });
+
+  searchEl.addEventListener('input', () => {
+    query = searchEl.value;
+    applyFilters();
+  });
+
+  window.addEventListener('keydown', e => {
+    if (e.code === 'Space' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT') {
+      e.preventDefault();
+      togglePause();
+    } else if (openIndex >= 0) {
+      if (e.key === 'Escape') closeModal();
+      else if (e.key === 'ArrowRight') openModal(openIndex + 1);
+      else if (e.key === 'ArrowLeft') openModal(openIndex - 1);
+    }
+  });
+
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resizeAll).observe(gridEl);
+  window.addEventListener('resize', resizeAll);
+  window.addEventListener('load', resizeAll);
+  resizeAll();
+
+  // ---- render loop ----
+  let simTime = 0, lastNow = performance.now();
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(Math.max(0, (now - lastNow) / 1000), 0.05);
+    lastNow = now;
+    if (!paused) {
+      simTime += dt * speedMult;
+      for (const anim of animations) {
+        if (anim.update) {
+          try { anim.update(dt * speedMult, simTime); } catch (err) { /* keep the rest alive */ }
+        }
+      }
+    }
+
+    for (const tile of visible) {
+      const { size: s, dpr } = tile;
+      const ctx = tile.ctx;
+      const heat = Math.pow(Math.max(0, Math.sin(tile.idx * 0.62 - simTime * 1.85)), 1.7);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, s, s);
+      try {
+        tile.anim.draw(ctx, simTime, s, makeTheme(isEmberMode, heat));
+      } catch (err) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.fillStyle = '#ff5a5a';
+        ctx.font = '10px monospace';
+        ctx.fillText(String(err && err.message || err).slice(0, 40), 6, 16);
+      }
+    }
+
+    if (openIndex >= 0) {
+      const { css, dpr } = modalSize;
+      const heat = Math.pow(0.5 + 0.5 * Math.sin(simTime * 1.7), 1.8);
+      modalCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      modalCtx.clearRect(0, 0, css, css);
+      try {
+        animations[openIndex].draw(modalCtx, simTime, css, makeTheme(isEmberMode, heat));
+      } catch (err) {
+        modalCtx.fillStyle = '#ff5a5a';
+        modalCtx.font = '12px monospace';
+        modalCtx.fillText(String(err && err.message || err).slice(0, 60), 12, 24);
+      }
+    }
+  }
+
+  requestAnimationFrame(frame);
+
+  // small hook used by the build's smoke test
+  window.__atlas = { animations, tiles };
+})();
+</script>
+</body>
+</html>

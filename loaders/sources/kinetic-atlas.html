@@ -1,0 +1,2682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kinetic Atlas — 24 Procedural Animations</title>
+<style>
+  :root {
+    --bg: #060608;
+    --surface: #0d0d12;
+    --surface-hover: #13131b;
+    --border: rgba(255, 255, 255, 0.07);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #eceef4;
+    --muted: #7f8394;
+    --accent: #ff5b24;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    transition: background 0.5s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body.ember-mode {
+    --bg: #040404;
+    --surface: transparent;
+    --surface-hover: rgba(255, 91, 36, 0.05);
+    --border: transparent;
+    --border-strong: rgba(255, 110, 60, 0.25);
+  }
+
+  header {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 28px 24px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .brand h1 {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .brand span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pill-group {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  button.pill {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  button.pill:hover { color: #fff; }
+
+  button.pill.active {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+
+  button.pill.ember-btn.active {
+    background: linear-gradient(135deg, #ff4d12, #ff7b3b);
+    color: #fff;
+    box-shadow: 0 0 18px rgba(255, 85, 28, 0.35);
+  }
+
+  .filter-bar {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 24px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .filter-chip {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--muted);
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .filter-chip:hover { color: #fff; border-color: rgba(255, 255, 255, 0.2); }
+  .filter-chip.active {
+    background: #fff;
+    color: #060608;
+    border-color: #fff;
+    font-weight: 600;
+  }
+
+  .hint {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+
+  main {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 4px 24px 64px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+  }
+
+  body.ember-mode .grid { gap: 8px; }
+
+  @media (max-width: 1080px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 720px)  { .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 480px)  { .grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.22s ease, border-color 0.22s ease, background 0.35s ease, box-shadow 0.22s ease;
+  }
+
+  .card.hidden { display: none; }
+
+  .card:hover {
+    transform: translateY(-2px);
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .canvas-wrap canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .meta {
+    padding: 0 11px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    transition: opacity 0.25s ease;
+  }
+
+  body.ember-mode .meta {
+    opacity: 0;
+  }
+
+  body.ember-mode .card:hover .meta {
+    opacity: 1;
+  }
+
+  .meta-title {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.86);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .meta-num {
+    font-size: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+
+  .cat-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    opacity: 0.85;
+  }
+
+  /* Modal Inspector */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 3, 6, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: #0d0d13;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .modal-canvas-box {
+    width: 320px;
+    height: 320px;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    background: #060608;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+  }
+
+  .modal-canvas-box canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .modal-info {
+    width: 100%;
+    text-align: center;
+  }
+
+  .modal-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #cfd3e2;
+    margin-bottom: 8px;
+  }
+
+  .modal-info h2 {
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .modal-info p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .modal-nav {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 4px;
+  }
+
+  .icon-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .icon-btn:hover { background: rgba(255, 255, 255, 0.12); }
+
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: #bbb;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .modal-close:hover { color: #fff; background: rgba(255, 255, 255, 0.14); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Kinetic Atlas</h1>
+    <span>24 procedural micro-animations · minimal to wild</span>
+  </div>
+
+  <div class="controls">
+    <div class="pill-group" role="group" aria-label="Color style">
+      <button class="pill active" id="btnBespoke">Bespoke Styles</button>
+      <button class="pill ember-btn" id="btnEmber">Ember Wave</button>
+    </div>
+
+    <div class="pill-group" role="group" aria-label="Playback">
+      <button class="pill" data-speed="0.5">0.5×</button>
+      <button class="pill active" data-speed="1">1×</button>
+      <button class="pill" data-speed="1.5">1.5×</button>
+      <button class="pill" id="btnPause">Pause</button>
+    </div>
+  </div>
+</header>
+
+<div class="filter-bar">
+  <div class="filters" id="filterBar">
+    <button class="filter-chip active" data-cat="all">All (24)</button>
+    <button class="filter-chip" data-cat="minimal">Minimal</button>
+    <button class="filter-chip" data-cat="kinetic">Kinetic</button>
+    <button class="filter-chip" data-cat="optical">Optical</button>
+    <button class="filter-chip" data-cat="organic">Organic</button>
+    <button class="filter-chip" data-cat="wild">Wild</button>
+  </div>
+  <div class="hint">Click any tile to inspect · Space to pause</div>
+</div>
+
+<main>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <div class="modal-canvas-box">
+      <canvas id="modalCanvas"></canvas>
+    </div>
+    <div class="modal-info">
+      <span class="modal-tag" id="modalTag"></span>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+    </div>
+    <div class="modal-nav">
+      <button class="icon-btn" id="modalPrev">← Prev</button>
+      <span id="modalIndex" style="font-size:11px;color:var(--muted);font-family:monospace;"></span>
+      <button class="icon-btn" id="modalNext">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const TAU = Math.PI * 2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smoothstep = (e0, e1, x) => {
+    const t = clamp((x - e0) / (e1 - e0), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+  const easeInOutCubic = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  const CAT_COLORS = {
+    minimal: '#e4e7f0',
+    kinetic: '#f5b963',
+    optical: '#64d8ff',
+    organic: '#54f0b5',
+    wild: '#ff5277'
+  };
+
+  // Theme helper passed into each animation so Ember Wave mode works across all 24
+  function makeTheme(isEmber, heat) {
+    const h = isEmber ? heat : 0;
+    const mixRGB = (a, b, t, alpha = 1) => {
+      const r = Math.round(lerp(a[0], b[0], t));
+      const g = Math.round(lerp(a[1], b[1], t));
+      const bl = Math.round(lerp(a[2], b[2], t));
+      return `rgba(${r},${g},${bl},${alpha})`;
+    };
+    return {
+      isEmber,
+      heat: h,
+      // Warm ivory -> blazing ember orange-red
+      primary: (a = 1) => mixRGB([244, 232, 224], [255, 76, 22], h, a),
+      // Bright highlight: crisp warm white -> hot molten amber
+      bright:  (a = 1) => mixRGB([255, 250, 246], [255, 165, 92], h, a),
+      // Dim accent: muted warm slate -> deep crimson ember
+      dim:     (a = 1) => mixRGB([148, 134, 128], [210, 40, 12], h, a),
+      // Convenience: pick bespoke color or ember-mapped color
+      pick: (bespoke, emberFn = 'primary', a = 1) => {
+        if (!isEmber) return bespoke;
+        if (emberFn === 'bright') return mixRGB([255, 250, 246], [255, 165, 92], h, a);
+        if (emberFn === 'dim')    return mixRGB([148, 134, 128], [210, 40, 12], h, a);
+        return mixRGB([244, 232, 224], [255, 76, 22], h, a);
+      }
+    };
+  }
+
+  // Helper: intersect two lines defined by unit normals and signed distances
+  function intersectLines(nA, dA, nB, dB) {
+    const det = nA[0] * nB[1] - nA[1] * nB[0];
+    return [
+      (dA * nB[1] - nA[1] * dB) / det,
+      (nA[0] * dB - dA * nB[0]) / det
+    ];
+  }
+
+  // =========================================================================
+  // 24 PROCEDURAL ANIMATIONS
+  // =========================================================================
+
+  const animations = [
+
+    // 1. ZEN RIPPLES (Minimal)
+    {
+      id: 'zen-ripples',
+      name: 'Zen Ripples',
+      cat: 'minimal',
+      desc: 'A single ink-white droplet falls into stillness, blooming into perspective-tilted concentric water ripples.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.54;
+        const period = 2.4;
+        const p = (t % period) / period;
+        const impact = 0.22;
+
+        // Falling droplet
+        if (p < impact) {
+          const u = p / impact;
+          const y = lerp(s * 0.13, cy, u * u);
+          const stretch = 1 + u * 1.4;
+          const r = s * 0.017 * (1 - 0.15 * u);
+          ctx.save();
+          ctx.translate(cx, y);
+          ctx.scale(1 / Math.sqrt(stretch), stretch);
+          ctx.fillStyle = th.pick('rgba(242,245,255,0.95)', 'bright', 0.95);
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, TAU);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Tiny rebound bead right after impact
+        if (p >= impact && p < impact + 0.16) {
+          const u = (p - impact) / 0.16;
+          const arcY = cy - Math.sin(u * Math.PI) * s * 0.095;
+          const r = s * 0.014 * Math.sin(u * Math.PI);
+          ctx.fillStyle = th.pick(`rgba(242,245,255,${1 - u * 0.4})`, 'bright', 1 - u * 0.4);
+          ctx.beginPath();
+          ctx.arc(cx, arcY, r, 0, TAU);
+          ctx.fill();
+        }
+
+        // 3 staggered concentric rings
+        for (let i = 0; i < 3; i++) {
+          const delay = impact + i * 0.11;
+          let rp = (p - delay + 1) % 1;
+          if (p < delay && t < period) continue;
+          if (rp > 0.78) continue;
+          const u = rp / 0.78;
+          const ease = 1 - Math.pow(1 - u, 2.6);
+          const rx = ease * s * 0.38;
+          const ry = rx * 0.42;
+          const alpha = Math.pow(1 - u, 1.8) * (0.85 - i * 0.18);
+          ctx.strokeStyle = th.pick(`rgba(220,232,250,${alpha})`, i === 0 ? 'primary' : 'dim', alpha);
+          ctx.lineWidth = Math.max(1, s * 0.009 * (1 - u * 0.5));
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, rx, ry, 0, 0, TAU);
+          ctx.stroke();
+        }
+      }
+    },
+
+    // 2. PLUCKED HORIZON (Minimal)
+    {
+      id: 'plucked-horizon',
+      name: 'Plucked Horizon',
+      cat: 'minimal',
+      desc: 'A taut Swiss-minimalist line pulled under tension, then released into a damped harmonic oscillation with ghost overtones.',
+      draw(ctx, t, s, th) {
+        const period = 2.5;
+        const cycle = Math.floor(t / period);
+        const p = (t % period) / period;
+        const dir = cycle % 2 === 0 ? 1 : -1;
+        const x0 = s * 0.14, x1 = s * 0.86, cy = s * 0.5;
+        const maxAmp = s * 0.22;
+
+        let amp = 0;
+        let vibe = 0;
+        if (p < 0.34) {
+          amp = easeInOutCubic(p / 0.34) * maxAmp * dir;
+        } else {
+          const dt = (p - 0.34) / 0.66;
+          const decay = Math.exp(-dt * 5.2);
+          amp = Math.cos(dt * Math.PI * 7.5) * decay * maxAmp * dir;
+          vibe = decay;
+        }
+
+        const drawCurve = (offsetAmp, harmonic, stroke, lw) => {
+          ctx.beginPath();
+          const steps = 48;
+          for (let i = 0; i <= steps; i++) {
+            const u = i / steps;
+            const x = lerp(x0, x1, u);
+            const env = Math.sin(u * Math.PI);
+            const shape = Math.pow(env, 1.5);
+            const over = harmonic ? Math.sin(u * Math.PI * harmonic) * 0.26 * env : 0;
+            const y = cy + (shape * offsetAmp + over * maxAmp * vibe);
+            i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = lw;
+          ctx.stroke();
+        };
+
+        // Overtone ghost echoes during vibration
+        if (vibe > 0.03) {
+          drawCurve(-amp * 0.45, 2, th.pick(`rgba(160,185,255,${vibe * 0.32})`, 'dim', vibe * 0.38), Math.max(1, s * 0.008));
+          drawCurve(amp * 0.6, 3, th.pick(`rgba(255,255,255,${vibe * 0.22})`, 'primary', vibe * 0.3), Math.max(1, s * 0.007));
+        }
+
+        // Main string
+        drawCurve(amp, 0, th.pick('rgba(246,248,255,0.95)', 'bright', 0.95), Math.max(1.2, s * 0.013));
+
+        // Anchor pins
+        ctx.fillStyle = th.pick('rgba(255,255,255,0.55)', 'primary', 0.7);
+        for (const px of [x0, x1]) {
+          ctx.beginPath();
+          ctx.arc(px, cy, s * 0.014, 0, TAU);
+          ctx.fill();
+        }
+      }
+    },
+
+    // 3. TOTAL ECLIPSE (Minimal)
+    {
+      id: 'total-eclipse',
+      name: 'Total Eclipse',
+      cat: 'minimal',
+      desc: 'An obsidian moon glides over a radiant solar disc, erupting into a brief diamond-ring flare right at totality.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5;
+        const r = s * 0.22;
+        const raw = ((t * 0.22) % 1) * 2 - 1; // -1..1
+        // Slow down near totality (0)
+        const u = raw * (0.28 + 0.72 * raw * raw);
+        const mx = cx + u * s * 0.55;
+        const my = cy - u * s * 0.16;
+        const dist = Math.hypot(mx - cx, my - cy) / r;
+        const totality = clamp(1 - dist * 0.85, 0, 1);
+
+        // Outer soft corona glow
+        const coronaR = r * (1.55 + totality * 0.85);
+        const grad = ctx.createRadialGradient(cx, cy, r * 0.85, cx, cy, coronaR);
+        grad.addColorStop(0, th.pick(`rgba(255,232,190,${0.45 + totality * 0.45})`, 'bright', 0.5 + totality * 0.45));
+        grad.addColorStop(0.45, th.pick(`rgba(255,155,70,${0.14 + totality * 0.22})`, 'primary', 0.18 + totality * 0.25));
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, coronaR, 0, TAU);
+        ctx.fill();
+
+        // Sun disc
+        ctx.fillStyle = th.pick('#fff4dc', 'bright', 0.95);
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, TAU);
+        ctx.fill();
+
+        // Moon disc
+        ctx.fillStyle = '#050507';
+        ctx.beginPath();
+        ctx.arc(mx, my, r * 0.985, 0, TAU);
+        ctx.fill();
+
+        // Subtle sunlit rim during totality
+        if (totality > 0.2) {
+          ctx.strokeStyle = th.pick(`rgba(255,230,185,${totality * 0.75})`, 'primary', totality * 0.85);
+          ctx.lineWidth = Math.max(1, s * 0.008);
+          ctx.beginPath();
+          ctx.arc(cx, cy, r * 1.01, 0, TAU);
+          ctx.stroke();
+        }
+
+        // Diamond ring sparkle right at ingress/egress
+        const ringPeak = Math.exp(-Math.pow((dist - 0.14) / 0.075, 2));
+        if (ringPeak > 0.05) {
+          const ang = Math.atan2(cy - my, cx - mx);
+          const fx = cx + Math.cos(ang) * r;
+          const fy = cy + Math.sin(ang) * r;
+          const fl = s * 0.15 * ringPeak;
+          ctx.save();
+          ctx.translate(fx, fy);
+          ctx.strokeStyle = th.pick(`rgba(255,252,240,${ringPeak})`, 'bright', ringPeak);
+          ctx.lineWidth = Math.max(1, s * 0.009);
+          for (let k = 0; k < 2; k++) {
+            ctx.beginPath();
+            ctx.moveTo(-fl, 0); ctx.lineTo(fl, 0);
+            ctx.stroke();
+            ctx.rotate(Math.PI / 2);
+          }
+          ctx.fillStyle = th.pick(`rgba(255,255,255,${ringPeak})`, 'bright', ringPeak);
+          ctx.beginPath();
+          ctx.arc(0, 0, s * 0.025 * ringPeak, 0, TAU);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+    },
+
+    // 4. SQUASH SPRINT (Minimal)
+    {
+      id: 'squash-sprint',
+      name: 'Squash Sprint',
+      cat: 'minimal',
+      desc: 'Classic animation squash-and-stretch inside a minimalist pill track with crisp shockwaves at each wall impact.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5;
+        const trackW = s * 0.68, trackH = s * 0.22;
+        const left = cx - trackW * 0.5, right = cx + trackW * 0.5;
+        const rad = trackH * 0.5;
+
+        // Subtle capsule track
+        ctx.strokeStyle = th.pick('rgba(255,255,255,0.12)', 'dim', 0.22);
+        ctx.lineWidth = Math.max(1, s * 0.008);
+        ctx.beginPath();
+        ctx.roundRect(left, cy - rad, trackW, trackH, rad);
+        ctx.stroke();
+
+        // Ping-pong snappy motion
+        const period = 1.7;
+        const phase = (t % period) / period;
+        const half = phase < 0.5 ? phase * 2 : (1 - phase) * 2;
+        const pos = easeInOutCubic(half);
+        // Derivative of easeInOutCubic -> velocity 0..3
+        const vel = (half < 0.5 ? 12 * half * half : 12 * (1 - half) * (1 - half)) / 3;
+
+        const ballR = s * 0.072;
+        const travel = trackW - ballR * 2.2;
+        const bx = cx + (pos - 0.5) * travel;
+
+        // Wall impact compression near ends
+        const wallProx = Math.max(0, 1 - Math.min(half, 1 - half) / 0.14);
+        const sx = 1 + vel * 0.52 - wallProx * 0.38;
+        const sy = 1 / sx;
+
+        // Impact shockwave arc
+        const hitLeft = phase < 0.22 ? phase / 0.22 : (phase > 0.99 ? 0 : -1);
+        const hitRight = (phase >= 0.5 && phase < 0.72) ? (phase - 0.5) / 0.22 : -1;
+        const drawShock = (xWall, side, u) => {
+          if (u < 0) return;
+          const a = (1 - u) * 0.7;
+          ctx.strokeStyle = th.pick(`rgba(255,255,255,${a})`, 'primary', a);
+          ctx.lineWidth = Math.max(1, s * 0.009);
+          ctx.beginPath();
+          const ang = side < 0 ? 0 : Math.PI;
+          ctx.arc(xWall, cy, ballR * (0.7 + u * 1.15), ang - 0.9, ang + 0.9);
+          ctx.stroke();
+        };
+        drawShock(left + s * 0.02, -1, hitLeft);
+        drawShock(right - s * 0.02, 1, hitRight);
+
+        // Motion ghost
+        if (vel > 0.25) {
+          const dir = phase < 0.5 ? -1 : 1;
+          ctx.save();
+          ctx.translate(bx + dir * vel * s * 0.05, cy);
+          ctx.scale(sx, sy);
+          ctx.fillStyle = th.pick(`rgba(255,255,255,${vel * 0.18})`, 'primary', vel * 0.25);
+          ctx.beginPath();
+          ctx.arc(0, 0, ballR, 0, TAU);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Main ball
+        ctx.save();
+        ctx.translate(bx, cy);
+        ctx.scale(sx, sy);
+        ctx.fillStyle = th.pick('#f5f7ff', 'bright', 0.96);
+        ctx.beginPath();
+        ctx.arc(0, 0, ballR, 0, TAU);
+        ctx.fill();
+        ctx.restore();
+      }
+    },
+
+    // 5. ORIGAMI FOLD (Minimal)
+    {
+      id: 'origami-fold',
+      name: 'Origami Fold',
+      cat: 'minimal',
+      desc: 'A crisp paper square folding diagonally in 3D with cast shadows, revealing a contrasting underside across all four corners.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5;
+        const h = s * 0.24;
+        const cycle = t * 0.52;
+        const cornerIdx = Math.floor(cycle) % 4;
+        const p = cycle % 1;
+
+        let fold = 0;
+        if (p < 0.42) fold = easeInOutCubic(p / 0.42) * Math.PI;
+        else if (p < 0.52) fold = Math.PI;
+        else if (p < 0.92) fold = (1 - easeInOutCubic((p - 0.52) / 0.40)) * Math.PI;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(cornerIdx * Math.PI * 0.5);
+
+        // Fixed lower-left half triangle
+        ctx.beginPath();
+        ctx.moveTo(-h, -h);
+        ctx.lineTo(h, h);
+        ctx.lineTo(-h, h);
+        ctx.closePath();
+        ctx.fillStyle = th.pick('#e7e4dc', 'primary', 0.82);
+        ctx.fill();
+
+        // Subtle crease line
+        const cosA = Math.cos(fold);
+        const sinA = Math.sin(fold);
+
+        // Cast shadow onto fixed half as flap crosses over
+        if (fold > 0.15) {
+          const shAlpha = sinA * 0.34;
+          ctx.beginPath();
+          ctx.moveTo(-h, -h);
+          ctx.lineTo(h, h);
+          ctx.lineTo(h * cosA - h * 0.12 * sinA, -h * cosA + h * 0.18 * sinA);
+          ctx.closePath();
+          ctx.fillStyle = `rgba(0,0,0,${shAlpha})`;
+          ctx.fill();
+        }
+
+        // Moving upper-right flap corner with slight perspective lift
+        const fx = h * cosA - h * 0.16 * sinA;
+        const fy = -h * cosA - h * 0.24 * sinA;
+
+        ctx.beginPath();
+        ctx.moveTo(-h, -h);
+        ctx.lineTo(h, h);
+        ctx.lineTo(fx, fy);
+        ctx.closePath();
+
+        if (fold < Math.PI * 0.5) {
+          // Front face darkening subtly as it tilts
+          const shade = Math.round(lerp(236, 175, sinA));
+          ctx.fillStyle = th.pick(`rgb(${shade},${shade - 3},${shade - 8})`, 'primary', lerp(0.88, 0.55, sinA));
+        } else {
+          // Contrasting terracotta / ember underside
+          ctx.fillStyle = th.pick('#e86842', 'bright', 0.95);
+        }
+        ctx.fill();
+
+        // Crisp paper outline
+        ctx.strokeStyle = th.pick('rgba(255,255,255,0.35)', 'bright', 0.55);
+        ctx.lineWidth = Math.max(1, s * 0.007);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+    },
+
+    // 6. PLANETARY GEARS (Kinetic)
+    {
+      id: 'planetary-clockwork',
+      name: 'Planetary Gears',
+      cat: 'kinetic',
+      desc: 'Mathematically exact zero-slip epicyclic clockwork: 12-tooth sun gear driving three 6-tooth planets inside a 24-tooth ring.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5;
+        const mod = s * 0.0155; // module (tooth size unit)
+        const Zs = 12, Zp = 6, Zr = 24;
+        const Rs = Zs * mod;
+        const Rp = Zp * mod;
+        const Rorb = Rs + Rp;
+        const Rring = Rs + 2 * Rp;
+
+        const ws = t * 1.1;
+        const wc = ws * (Zs / (Zs + Zr)); // 1/3 ws
+        const wp = -ws;                   // exact zero-slip
+
+        const drawGear = (x, y, pitchR, teeth, rot, stroke, fill, innerHole = true) => {
+          const outR = pitchR + mod * 0.85;
+          const inR = pitchR - mod * 0.95;
+          const step = TAU / teeth;
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+          ctx.beginPath();
+          for (let i = 0; i < teeth; i++) {
+            const a = i * step;
+            const a0 = a - step * 0.32;
+            const a1 = a - step * 0.17;
+            const a2 = a + step * 0.17;
+            const a3 = a + step * 0.32;
+            const m = i === 0 ? 'moveTo' : 'lineTo';
+            ctx[m](Math.cos(a0) * inR, Math.sin(a0) * inR);
+            ctx.lineTo(Math.cos(a1) * outR, Math.sin(a1) * outR);
+            ctx.lineTo(Math.cos(a2) * outR, Math.sin(a2) * outR);
+            ctx.lineTo(Math.cos(a3) * inR, Math.sin(a3) * inR);
+          }
+          ctx.closePath();
+          ctx.fillStyle = fill;
+          ctx.fill();
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = Math.max(1, s * 0.008);
+          ctx.stroke();
+
+          if (innerHole) {
+            ctx.beginPath();
+            ctx.arc(0, 0, pitchR * 0.34, 0, TAU);
+            ctx.fillStyle = '#08080c';
+            ctx.fill();
+            ctx.stroke();
+          }
+          ctx.restore();
+        };
+
+        // Stationary outer ring ticks
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.strokeStyle = th.pick('rgba(218,175,95,0.28)', 'dim', 0.38);
+        ctx.lineWidth = Math.max(1, s * 0.01);
+        ctx.beginPath();
+        ctx.arc(0, 0, Rring + mod * 1.4, 0, TAU);
+        ctx.stroke();
+
+        // Internal ring teeth notches
+        ctx.strokeStyle = th.pick('rgba(232,190,112,0.45)', 'dim', 0.5);
+        ctx.lineWidth = Math.max(1, s * 0.009);
+        for (let i = 0; i < Zr; i++) {
+          const a = (i / Zr) * TAU;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * (Rring - mod * 0.55), Math.sin(a) * (Rring - mod * 0.55));
+          ctx.lineTo(Math.cos(a) * (Rring + mod * 1.15), Math.sin(a) * (Rring + mod * 1.15));
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Carrier triangle connecting planet hubs
+        ctx.strokeStyle = th.pick('rgba(245,210,145,0.25)', 'dim', 0.35);
+        ctx.lineWidth = Math.max(1, s * 0.008);
+        ctx.beginPath();
+        for (let k = 0; k < 3; k++) {
+          const a = wc + (k * TAU) / 3;
+          const px = cx + Math.cos(a) * Rorb;
+          const py = cy + Math.sin(a) * Rorb;
+          k === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+
+        // Sun gear
+        drawGear(
+          cx, cy, Rs, Zs, ws,
+          th.pick('#f5c976', 'bright', 0.95),
+          th.pick('rgba(245,201,118,0.16)', 'primary', 0.2)
+        );
+
+        // 3 Planet gears
+        for (let k = 0; k < 3; k++) {
+          const a = wc + (k * TAU) / 3;
+          const px = cx + Math.cos(a) * Rorb;
+          const py = cy + Math.sin(a) * Rorb;
+          drawGear(
+            px, py, Rp, Zp, wp + Math.PI / Zp,
+            th.pick('#d89359', 'primary', 0.9),
+            th.pick('rgba(216,147,89,0.16)', 'dim', 0.22)
+          );
+        }
+      }
+    },
+
+    // 7. FERROFLUID (Kinetic)
+    {
+      id: 'ferrofluid-spikes',
+      name: 'Ferrofluid',
+      cat: 'kinetic',
+      desc: 'A glossy magnetic liquid blob bristling with razor-sharp spikes that lean and chase an invisible orbiting magnet.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5;
+        const baseR = s * 0.19;
+        const magA = t * 1.15;
+        const magX = cx + Math.cos(magA) * s * 0.37;
+        const magY = cy + Math.sin(magA) * s * 0.37;
+
+        // Subtle orbiting magnetic cue dot
+        ctx.fillStyle = th.pick('rgba(155,130,255,0.55)', 'primary', 0.55);
+        ctx.beginPath();
+        ctx.arc(magX, magY, s * 0.014, 0, TAU);
+        ctx.fill();
+
+        // Build spiky ferrofluid contour
+        const pts = 160;
+        const spikes = 9;
+        ctx.beginPath();
+        for (let i = 0; i <= pts; i++) {
+          const a = (i / pts) * TAU;
+          const rel = a - magA;
+          const align = Math.max(0, Math.cos(rel));
+          const focus = Math.pow(align, 1.9);
+          const wave = Math.pow(0.5 + 0.5 * Math.cos(rel * spikes + Math.sin(t * 2.2) * 0.6), 2.6);
+          const secondary = Math.sin(a * 5 - t * 2.5) * 0.03;
+          const r = baseR * (0.94 + secondary + focus * (0.28 + wave * 0.72));
+          const x = cx + Math.cos(a) * r;
+          const y = cy + Math.sin(a) * r;
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+
+        // Glossy metallic dark gradient
+        const grad = ctx.createRadialGradient(
+          cx - baseR * 0.25, cy - baseR * 0.25, baseR * 0.1,
+          cx, cy, baseR * 1.75
+        );
+        if (!th.isEmber) {
+          grad.addColorStop(0, '#3a3d5c');
+          grad.addColorStop(0.45, '#12131f');
+          grad.addColorStop(0.85, '#2b1e48');
+          grad.addColorStop(1, '#7ce8ff');
+        } else {
+          grad.addColorStop(0, th.dim(0.65));
+          grad.addColorStop(0.5, '#0b0807');
+          grad.addColorStop(0.9, th.primary(0.7));
+          grad.addColorStop(1, th.bright(0.95));
+        }
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.strokeStyle = th.pick('rgba(162,226,255,0.85)', 'bright', 0.9);
+        ctx.lineWidth = Math.max(1.1, s * 0.011);
+        ctx.stroke();
+
+        // Crisp specular sheen inside core
+        ctx.beginPath();
+        ctx.arc(cx - baseR * 0.28, cy - baseR * 0.28, baseR * 0.28, Math.PI * 0.9, Math.PI * 1.55);
+        ctx.strokeStyle = th.pick('rgba(255,255,255,0.42)', 'bright', 0.45);
+        ctx.lineWidth = Math.max(1, s * 0.014);
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.lineCap = 'butt';
+      }
+    },
+
+    // 8. DOMINO RING (Kinetic)
+    {
+      id: 'domino-ring',
+      name: 'Domino Ring',
+      cat: 'kinetic',
+      desc: 'Twenty isometric slabs arranged in a perspective loop, eternally toppling forward in a smooth depth-sorted cascade.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.54;
+        const rx = s * 0.34, ry = s * 0.16;
+        const N = 20;
+        const wave = t * 2.5;
+        const tiles = [];
+
+        for (let i = 0; i < N; i++) {
+          const a = (i / N) * TAU;
+          const bx = cx + Math.cos(a) * rx;
+          const by = cy + Math.sin(a) * ry;
+          const d = ((wave - a) % TAU + TAU) % TAU;
+
+          // Fast topple forward, smooth elastic rise back up
+          let tilt = 0;
+          let flash = 0;
+          if (d < 0.42) {
+            tilt = smoothstep(0, 0.42, d) * 1.05;
+            flash = 1 - d / 0.42;
+          } else if (d < 4.2) {
+            tilt = (1 - smoothstep(0.42, 4.2, d)) * 1.05;
+          }
+
+          tiles.push({ a, bx, by, tilt, flash });
+        }
+
+        // Depth sort back-to-front
+        tiles.sort((p, q) => p.by - q.by);
+
+        const slabH = s * 0.17;
+        const slabW = s * 0.036;
+
+        for (const tile of tiles) {
+          // Tangent direction along the ellipse
+          const tx = -Math.sin(tile.a) * rx;
+          const ty = Math.cos(tile.a) * ry;
+          const tLen = Math.hypot(tx, ty) || 1;
+          const ux = tx / tLen, uy = ty / tLen;
+
+          // Top center of tilted domino
+          const lean = Math.sin(tile.tilt) * slabH;
+          const up = Math.cos(tile.tilt) * slabH;
+          const topX = tile.bx + ux * lean;
+          const topY = tile.by + uy * lean - up;
+
+          // Perpendicular face width
+          const depth = (tile.by - (cy - ry)) / (ry * 2); // 0 back .. 1 front
+          const wx = Math.cos(tile.a) * slabW * (0.75 + depth * 0.35);
+          const wy = Math.sin(tile.a) * slabW * 0.45;
+
+          ctx.beginPath();
+          ctx.moveTo(tile.bx - wx, tile.by - wy);
+          ctx.lineTo(tile.bx + wx, tile.by + wy);
+          ctx.lineTo(topX + wx, topY + wy);
+          ctx.lineTo(topX - wx, topY - wy);
+          ctx.closePath();
+
+          const shade = 0.25 + depth * 0.45 + tile.flash * 0.35;
+          ctx.fillStyle = th.pick(
+            tile.flash > 0.15
+              ? `rgba(255, ${Math.round(160 + tile.flash * 80)}, 95, ${0.4 + tile.flash * 0.5})`
+              : `rgba(215, 224, 240, ${0.15 + depth * 0.25})`,
+            tile.flash > 0.2 ? 'bright' : 'dim',
+            0.2 + shade * 0.45
+          );
+          ctx.fill();
+
+          ctx.strokeStyle = th.pick(
+            tile.flash > 0.15 ? `rgba(255,212,138,${0.7 + tile.flash * 0.3})` : `rgba(220,228,245,${0.32 + depth * 0.48})`,
+            tile.flash > 0.2 ? 'bright' : 'primary',
+            0.4 + depth * 0.55
+          );
+          ctx.lineWidth = Math.max(1, s * 0.008);
+          ctx.stroke();
+        }
+      }
+    },
+
+    // 9. HEX RICOCHET (Kinetic - stateful deterministic physics)
+    {
+      id: 'hex-pinball',
+      name: 'Hex Ricochet',
+      cat: 'kinetic',
+      desc: 'A high-velocity neon orb bouncing cleanly inside a hexagonal chamber, igniting edge segments and crisp spark bursts on impact.',
+      state: {
+        x: 0.12, y: -0.08, vx: 0.86, vy: 0.61,
+        trail: [],
+        sparks: [],
+        edgeGlow: [0, 0, 0, 0, 0, 0]
+      },
+      update(dt) {
+        const st = this.state;
+        const apothem = 0.72; // hexagon inner radius in [-1, 1]
+        const ballR = 0.085;
+        const limit = apothem - ballR;
+
+        // Sub-step for rock-solid collision
+        const sub = 3;
+        const sdt = dt / sub;
+        for (let k = 0; k < sub; k++) {
+          st.x += st.vx * sdt;
+          st.y += st.vy * sdt;
+
+          for (let i = 0; i < 6; i++) {
+            const ang = (i * Math.PI) / 3 + Math.PI / 6;
+            const nx = Math.cos(ang), ny = Math.sin(ang);
+            const proj = st.x * nx + st.y * ny;
+            if (proj > limit) {
+              // Push back inside and reflect velocity
+              st.x -= (proj - limit) * nx;
+              st.y -= (proj - limit) * ny;
+              const vn = st.vx * nx + st.vy * ny;
+              if (vn > 0) {
+                st.vx -= 2 * vn * nx;
+                st.vy -= 2 * vn * ny;
+                // Tiny subtle perturbation to keep path richly non-repeating
+                const rot = 0.03;
+                const nvx = st.vx * Math.cos(rot) - st.vy * Math.sin(rot);
+                const nvy = st.vx * Math.sin(rot) + st.vy * Math.cos(rot);
+                st.vx = nvx; st.vy = nvy;
+
+                st.edgeGlow[i] = 1;
+                for (let sp = 0; sp < 6; sp++) {
+                  const sa = ang + Math.PI + (Math.random() - 0.5) * 1.7;
+                  const spd = 0.45 + Math.random() * 0.75;
+                  st.sparks.push({
+                    x: st.x + nx * ballR * 0.6,
+                    y: st.y + ny * ballR * 0.6,
+                    vx: Math.cos(sa) * spd,
+                    vy: Math.sin(sa) * spd,
+                    life: 1
+                  });
+                }
+              }
+            }
+          }
+        }
+
+        st.trail.push({ x: st.x, y: st.y });
+        if (st.trail.length > 18) st.trail.shift();
+
+        for (let i = 0; i < 6; i++) st.edgeGlow[i] = Math.max(0, st.edgeGlow[i] - dt * 2.8);
+        for (let i = st.sparks.length - 1; i >= 0; i--) {
+          const p = st.sparks[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vx *= 0.94; p.vy *= 0.94;
+          p.life -= dt * 3.1;
+          if (p.life <= 0) st.sparks.splice(i, 1);
+        }
+      },
+      draw(ctx, t, s, th) {
+        const st = this.state;
+        const cx = s * 0.5, cy = s * 0.5;
+        const scale = s * 0.46;
+        const hexR = (0.72 / Math.cos(Math.PI / 6)) * scale;
+
+        // Hexagon edges individually styled by hit glow
+        for (let i = 0; i < 6; i++) {
+          const a0 = (i * Math.PI) / 3;
+          const a1 = ((i + 1) * Math.PI) / 3;
+          const g = st.edgeGlow[i];
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a0) * hexR, cy + Math.sin(a0) * hexR);
+          ctx.lineTo(cx + Math.cos(a1) * hexR, cy + Math.sin(a1) * hexR);
+          ctx.strokeStyle = g > 0.02
+            ? th.pick(`rgba(255, 78, 175, ${0.35 + g * 0.65})`, 'bright', 0.4 + g * 0.6)
+            : th.pick('rgba(110, 225, 255, 0.28)', 'dim', 0.35);
+          ctx.lineWidth = Math.max(1.2, s * (0.011 + g * 0.014));
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        }
+
+        // Comet trail
+        for (let i = 1; i < st.trail.length; i++) {
+          const u = i / st.trail.length;
+          const p0 = st.trail[i - 1], p1 = st.trail[i];
+          ctx.beginPath();
+          ctx.moveTo(cx + p0.x * scale, cy + p0.y * scale);
+          ctx.lineTo(cx + p1.x * scale, cy + p1.y * scale);
+          ctx.strokeStyle = th.pick(`rgba(92, 238, 255, ${u * 0.55})`, 'primary', u * 0.6);
+          ctx.lineWidth = Math.max(1, s * 0.028 * u);
+          ctx.stroke();
+        }
+
+        // Sparks
+        for (const p of st.sparks) {
+          ctx.fillStyle = th.pick(`rgba(255, 195, 95, ${p.life})`, 'bright', p.life);
+          ctx.beginPath();
+          ctx.arc(cx + p.x * scale, cy + p.y * scale, Math.max(1, s * 0.012 * p.life), 0, TAU);
+          ctx.fill();
+        }
+
+        // Orb
+        const bx = cx + st.x * scale, by = cy + st.y * scale;
+        ctx.fillStyle = th.pick('#ffffff', 'bright', 1);
+        ctx.beginPath();
+        ctx.arc(bx, by, s * 0.038, 0, TAU);
+        ctx.fill();
+        ctx.lineCap = 'butt';
+      }
+    },
+
+    // 10. SLINGSHOT LOOP (Kinetic)
+    {
+      id: 'elastic-trampoline',
+      name: 'Slingshot Loop',
+      cat: 'kinetic',
+      desc: 'A glowing orb endlessly launches between two taut elastic bands that stretch under impact and twang after release.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5;
+        const left = s * 0.18, right = s * 0.82;
+        const topY = s * 0.28, botY = s * 0.72;
+        const period = 2.0;
+        const p = (t % period) / period; // 0..0.5 downward cycle, 0.5..1 upward cycle
+
+        let ballY = cy;
+        let topPull = 0, botPull = 0;
+
+        const evalBand = (localP, sign) => {
+          // 0..0.28: flight across, 0.28..0.5: stretch & launch
+          if (localP < 0.28) {
+            const u = localP / 0.28;
+            return { y: lerp(sign > 0 ? topY : botY, sign > 0 ? botY : topY, u), pull: 0, twang: 0 };
+          } else {
+            const u = (localP - 0.28) / 0.22; // 0..1 deep catch & release
+            const bend = Math.sin(u * Math.PI);
+            const depth = s * 0.145 * bend;
+            const yBase = sign > 0 ? botY : topY;
+            return { y: yBase + sign * depth, pull: sign * depth, twang: 0 };
+          }
+        };
+
+        if (p < 0.5) {
+          const r = evalBand(p, 1);
+          ballY = r.y;
+          botPull = r.pull;
+          // Top band twangs right after releasing ball at p=0
+          const tw = p / 0.5;
+          topPull = -Math.sin(tw * Math.PI * 6) * Math.exp(-tw * 4.5) * s * 0.075;
+        } else {
+          const r = evalBand(p - 0.5, -1);
+          ballY = r.y;
+          topPull = r.pull;
+          const tw = (p - 0.5) / 0.5;
+          botPull = Math.sin(tw * Math.PI * 6) * Math.exp(-tw * 4.5) * s * 0.075;
+        }
+
+        const drawBand = (y, pull) => {
+          const tension = clamp(Math.abs(pull) / (s * 0.14), 0, 1);
+          ctx.beginPath();
+          ctx.moveTo(left, y);
+          // Quadratic curve vertex is at y + pull*2 so midpoint passes directly through y + pull
+          ctx.quadraticCurveTo(cx, y + pull * 2, right, y);
+          ctx.strokeStyle = tension > 0.25
+            ? th.pick(`rgba(255, ${Math.round(220 - tension * 110)}, 95, 0.95)`, 'bright', 0.95)
+            : th.pick('rgba(190, 210, 255, 0.7)', 'primary', 0.75);
+          ctx.lineWidth = Math.max(1.2, s * (0.012 + tension * 0.008));
+          ctx.stroke();
+
+          ctx.fillStyle = th.pick('rgba(255,255,255,0.65)', 'dim', 0.8);
+          for (const px of [left, right]) {
+            ctx.beginPath();
+            ctx.arc(px, y, s * 0.016, 0, TAU);
+            ctx.fill();
+          }
+        };
+
+        drawBand(topY, topPull);
+        drawBand(botY, botPull);
+
+        // Energy glow + orb
+        const ballR = s * 0.045;
+        const g = ctx.createRadialGradient(cx, ballY, 0, cx, ballY, ballR * 2.4);
+        g.addColorStop(0, th.pick('rgba(255,245,200,0.85)', 'bright', 0.9));
+        g.addColorStop(0.45, th.pick('rgba(255,140,60,0.35)', 'primary', 0.4));
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(cx, ballY, ballR * 2.4, 0, TAU);
+        ctx.fill();
+
+        ctx.fillStyle = th.pick('#fff8e8', 'bright', 1);
+        ctx.beginPath();
+        ctx.arc(cx, ballY, ballR, 0, TAU);
+        ctx.fill();
+      }
+    },
+
+    // 11. PENROSE PULSE (Optical)
+    {
+      id: 'penrose-pulse',
+      name: 'Penrose Pulse',
+      cat: 'optical',
+      desc: 'An exact isometric impossible triangle with a luminous beam endlessly looping along its three paradoxical ridges.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.56;
+        const u = s * 0.072; // strip unit width
+        const sq3 = Math.sqrt(3) * 0.5;
+        const normals = [
+          [0, 1],
+          [sq3, -0.5],
+          [-sq3, -0.5]
+        ];
+
+        const faceColors = [
+          th.pick('#69e8c8', 'bright', 0.88),
+          th.pick('#2f948e', 'primary', 0.55),
+          th.pick('#184852', 'dim', 0.34)
+        ];
+
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        // 3 exact interlocking L-bars rotated by 0, 120, 240 deg
+        for (let k = 0; k < 3; k++) {
+          const n0 = normals[k];
+          const n1 = normals[(k + 1) % 3];
+          const n2 = normals[(k + 2) % 3];
+          const pts = [
+            intersectLines(n0, 3 * u, n2, 2 * u),
+            intersectLines(n0, 3 * u, n1, 2 * u),
+            intersectLines(n1, 2 * u, n2, 1 * u),
+            intersectLines(n1, 1 * u, n2, 1 * u),
+            intersectLines(n0, 2 * u, n1, 1 * u),
+            intersectLines(n0, 2 * u, n2, 3 * u)
+          ];
+          ctx.beginPath();
+          pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
+          ctx.closePath();
+          ctx.fillStyle = faceColors[k];
+          ctx.fill();
+          ctx.strokeStyle = th.pick('rgba(220,255,248,0.45)', 'bright', 0.5);
+          ctx.lineWidth = Math.max(1, s * 0.007);
+          ctx.lineJoin = 'round';
+          ctx.stroke();
+        }
+
+        // Ridge-line paradox pulse traveling continuously around the 3 corner vertices
+        const ridgePts = [
+          intersectLines(normals[0], 2 * u, normals[2], 2 * u),
+          intersectLines(normals[0], 2 * u, normals[1], 2 * u),
+          intersectLines(normals[1], 2 * u, normals[2], 2 * u)
+        ];
+
+        const segs = 40;
+        const head = (t * 0.45) % 1;
+        const tailLen = 0.28;
+        const sampleRidge = (frac) => {
+          const f = ((frac % 1) + 1) % 1;
+          const idx = Math.floor(f * 3) % 3;
+          const local = (f * 3) % 1;
+          const a = ridgePts[idx], b = ridgePts[(idx + 1) % 3];
+          return [lerp(a[0], b[0], local), lerp(a[1], b[1], local)];
+        };
+
+        for (let i = 0; i < segs; i++) {
+          const u0 = i / segs;
+          const u1 = (i + 1) / segs;
+          const p0 = sampleRidge(head - tailLen * (1 - u0));
+          const p1 = sampleRidge(head - tailLen * (1 - u1));
+          ctx.beginPath();
+          ctx.moveTo(p0[0], p0[1]);
+          ctx.lineTo(p1[0], p1[1]);
+          ctx.strokeStyle = th.pick(`rgba(255,255,255,${u1 * 0.95})`, 'bright', u1);
+          ctx.lineWidth = Math.max(1.2, s * 0.022 * u1);
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        }
+
+        const hp = sampleRidge(head);
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.arc(hp[0], hp[1], s * 0.022, 0, TAU);
+        ctx.fill();
+        ctx.restore();
+      }
+    },
+
+    // 12. MOIRÉ SHIMMER (Optical)
+    {
+      id: 'moire-shimmer',
+      name: 'Moiré Shimmer',
+      cat: 'optical',
+      desc: 'Two overlapping grids of razor-fine concentric circles orbiting in a figure-8, generating hypnotic kinetic interference patterns.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5;
+        const driftX = Math.cos(t * 0.85) * s * 0.085;
+        const driftY = Math.sin(t * 1.7) * s * 0.055;
+        const rings = 13;
+        const gap = s * 0.024;
+
+        ctx.save();
+        // Clip softly inside a clean circular aperture
+        ctx.beginPath();
+        ctx.arc(cx, cy, s * 0.41, 0, TAU);
+        ctx.clip();
+
+        ctx.lineWidth = Math.max(1, s * 0.0075);
+
+        // Set A
+        ctx.strokeStyle = th.pick('rgba(120, 232, 255, 0.72)', 'primary', 0.75);
+        for (let i = 1; i <= rings; i++) {
+          ctx.beginPath();
+          ctx.arc(cx + driftX, cy + driftY, i * gap, 0, TAU);
+          ctx.stroke();
+        }
+
+        // Set B
+        ctx.strokeStyle = th.pick('rgba(232, 165, 255, 0.72)', 'bright', 0.72);
+        for (let i = 1; i <= rings; i++) {
+          ctx.beginPath();
+          ctx.arc(cx - driftX, cy - driftY, i * gap, 0, TAU);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+
+        // Crisp aperture frame
+        ctx.strokeStyle = th.pick('rgba(255,255,255,0.14)', 'dim', 0.22);
+        ctx.lineWidth = Math.max(1, s * 0.006);
+        ctx.beginPath();
+        ctx.arc(cx, cy, s * 0.41, 0, TAU);
+        ctx.stroke();
+      }
+    },
+
+    // 13. WARP TUNNEL (Optical)
+    {
+      id: 'hyperdrive-tunnel',
+      name: 'Warp Tunnel',
+      cat: 'optical',
+      desc: 'An endless banking 3D octagonal wormhole rushing exponentially toward the camera with twisting radial rails.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5;
+        const sides = 8;
+        const count = 11;
+        const speed = 0.65;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, s * 0.43, 0, TAU);
+        ctx.clip();
+
+        const rings = [];
+        for (let i = 0; i < count; i++) {
+          const z = 1 - (((i / count) + t * speed) % 1); // 1 (far) -> 0 (near)
+          const r = (0.045 / (z + 0.07)) * s * 0.58;
+          const rot = t * 0.45 + z * 1.3;
+          const ox = cx + Math.sin(t * 1.1 + z * 2.8) * z * s * 0.12;
+          const oy = cy + Math.cos(t * 0.85 + z * 2.4) * z * s * 0.1;
+          const alpha = smoothstep(1.0, 0.72, z) * smoothstep(0.0, 0.12, z);
+          const pts = [];
+          for (let k = 0; k < sides; k++) {
+            const a = rot + (k / sides) * TAU;
+            pts.push([ox + Math.cos(a) * r, oy + Math.sin(a) * r]);
+          }
+          rings.push({ z, alpha, pts });
+        }
+
+        rings.sort((a, b) => b.z - a.z);
+
+        // Connecting rails between consecutive rings
+        for (let i = 0; i < rings.length - 1; i++) {
+          const rA = rings[i], rB = rings[i + 1];
+          const a = Math.min(rA.alpha, rB.alpha) * 0.42;
+          ctx.strokeStyle = th.pick(`rgba(130, 110, 255, ${a})`, 'dim', a);
+          ctx.lineWidth = Math.max(0.8, s * 0.006);
+          for (let k = 0; k < sides; k++) {
+            ctx.beginPath();
+            ctx.moveTo(rA.pts[k][0], rA.pts[k][1]);
+            ctx.lineTo(rB.pts[k][0], rB.pts[k][1]);
+            ctx.stroke();
+          }
+        }
+
+        // Octagon frames
+        for (const ring of rings) {
+          const near = 1 - ring.z;
+          ctx.beginPath();
+          ring.pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
+          ctx.closePath();
+          const col = th.isEmber
+            ? (near > 0.6 ? th.bright(ring.alpha) : th.primary(ring.alpha * 0.85))
+            : `rgba(${Math.round(lerp(150, 95, near))}, ${Math.round(lerp(80, 245, near))}, 255, ${ring.alpha * 0.92})`;
+          ctx.strokeStyle = col;
+          ctx.lineWidth = Math.max(1, s * (0.006 + near * 0.011));
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    },
+
+    // 14. SPIROGRAPH ROSE (Optical)
+    {
+      id: 'spirograph-rose',
+      name: 'Spirograph Rose',
+      cat: 'optical',
+      desc: 'A blazing laser pen continuously weaving a breathing mathematical hypotrochoid lace with an iridescent fading tail.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5;
+        const scale = s * 0.37;
+        const R = 5, r = 3;
+        const d = 2.6 + Math.sin(t * 0.7) * 0.55;
+        const maxR = (R - r) + d;
+
+        const pt = (a) => {
+          const x = (R - r) * Math.cos(a) + d * Math.cos(((R - r) / r) * a);
+          const y = (R - r) * Math.sin(a) - d * Math.sin(((R - r) / r) * a);
+          return [cx + (x / maxR) * scale, cy + (y / maxR) * scale];
+        };
+
+        // Faint ghost lace underneath
+        ctx.beginPath();
+        const ghostSteps = 180;
+        const totalA = Math.PI * 6; // closed 5-petal rose (r=3 -> 3 full revolutions)
+        for (let i = 0; i <= ghostSteps; i++) {
+          const [x, y] = pt((i / ghostSteps) * totalA);
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = th.pick('rgba(255, 255, 255, 0.08)', 'dim', 0.14);
+        ctx.lineWidth = Math.max(0.8, s * 0.006);
+        ctx.stroke();
+
+        // Luminous sweeping tail
+        const headA = t * 2.55;
+        const tailSpan = Math.PI * 4.4;
+        const segs = 90;
+        for (let i = 0; i < segs; i++) {
+          const u0 = i / segs;
+          const u1 = (i + 1) / segs;
+          const p0 = pt(headA - tailSpan * (1 - u0));
+          const p1 = pt(headA - tailSpan * (1 - u1));
+          const hue = (u1 * 180 + t * 55) % 360;
+          ctx.beginPath();
+          ctx.moveTo(p0[0], p0[1]);
+          ctx.lineTo(p1[0], p1[1]);
+          ctx.strokeStyle = th.isEmber
+            ? th.primary(u1 * u1 * 0.95)
+            : `hsla(${hue}, 95%, 68%, ${u1 * u1 * 0.95})`;
+          ctx.lineWidth = Math.max(1, s * (0.006 + u1 * 0.014));
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        }
+
+        // Laser tip
+        const [hx, hy] = pt(headA);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(hx, hy, s * 0.022, 0, TAU);
+        ctx.fill();
+        ctx.lineCap = 'butt';
+      }
+    },
+
+    // 15. 4D TESSERACT (Optical)
+    {
+      id: 'tesseract-4d',
+      name: '4D Tesseract',
+      cat: 'optical',
+      desc: 'A genuine 16-vertex, 32-edge hypercube rotating through the fourth dimension (XW & YZ planes) and turning inside-out.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5;
+        const aXW = t * 0.8;
+        const aYZ = t * 0.45;
+        const aXY = t * 0.28;
+        const c1 = Math.cos(aXW), s1 = Math.sin(aXW);
+        const c2 = Math.cos(aYZ), s2 = Math.sin(aYZ);
+        const c3 = Math.cos(aXY), s3 = Math.sin(aXY);
+
+        const verts = [];
+        for (let i = 0; i < 16; i++) {
+          let x = (i & 1) ? 1 : -1;
+          let y = (i & 2) ? 1 : -1;
+          let z = (i & 4) ? 1 : -1;
+          let w = (i & 8) ? 1 : -1;
+
+          // 4D XW rotation
+          let tx = x * c1 - w * s1;
+          let tw = x * s1 + w * c1;
+          x = tx; w = tw;
+
+          // YZ rotation
+          let ty = y * c2 - z * s2;
+          let tz = y * s2 + z * c2;
+          y = ty; z = tz;
+
+          // XY tilt
+          tx = x * c3 - y * s3;
+          ty = x * s3 + y * c3;
+          x = tx; y = ty;
+
+          // 4D -> 3D perspective
+          const s4 = 1.65 / (2.85 - w);
+          const x3 = x * s4, y3 = y * s4, z3 = z * s4;
+
+          // 3D -> 2D perspective
+          const s3p = 1.45 / (3.3 - z3);
+          verts.push({
+            px: cx + x3 * s3p * s * 0.44,
+            py: cy + y3 * s3p * s * 0.44,
+            w, z: z3
+          });
+        }
+
+        // Draw 32 edges (pairs differing by 1 bit)
+        for (let i = 0; i < 16; i++) {
+          for (let bit = 0; bit < 4; bit++) {
+            const j = i ^ (1 << bit);
+            if (j < i) continue;
+            const a = verts[i], b = verts[j];
+            const wAvg = (a.w + b.w) * 0.5; // roughly -1.4..1.4
+            const u = clamp((wAvg + 1.2) / 2.4, 0, 1);
+            ctx.beginPath();
+            ctx.moveTo(a.px, a.py);
+            ctx.lineTo(b.px, b.py);
+            ctx.strokeStyle = th.isEmber
+              ? (u > 0.55 ? th.bright(0.35 + u * 0.6) : th.primary(0.28 + u * 0.55))
+              : `rgba(${Math.round(lerp(130, 80, u))}, ${Math.round(lerp(90, 235, u))}, 255, ${0.28 + u * 0.65})`;
+            ctx.lineWidth = Math.max(1, s * (0.007 + u * 0.008));
+            ctx.stroke();
+          }
+        }
+
+        // Vertices
+        for (const v of verts) {
+          const u = clamp((v.w + 1.2) / 2.4, 0, 1);
+          ctx.fillStyle = th.pick(`rgba(210, 245, 255, ${0.45 + u * 0.55})`, 'bright', 0.45 + u * 0.55);
+          ctx.beginPath();
+          ctx.arc(v.px, v.py, Math.max(1.2, s * (0.011 + u * 0.01)), 0, TAU);
+          ctx.fill();
+        }
+      }
+    },
+
+    // 16. ABYSSAL JELLY (Organic)
+    {
+      id: 'abyssal-jellyfish',
+      name: 'Abyssal Jelly',
+      cat: 'organic',
+      desc: 'A bioluminescent deep-sea jellyfish pulsing upward with rhythmic bell contractions and six sinusoidal trailing tentacles.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5;
+        const swim = t * 2.3;
+        const pulse = Math.sin(swim);
+        const bobY = s * 0.39 - Math.sin(swim - 0.65) * s * 0.045;
+        const bellW = s * (0.205 - pulse * 0.036);
+        const bellH = s * (0.155 + pulse * 0.028);
+
+        // Trailing tentacles (drawn behind bell)
+        const tentCount = 6;
+        for (let k = 0; k < tentCount; k++) {
+          const frac = (k / (tentCount - 1)) * 2 - 1; // -1..1
+          const ax = cx + frac * bellW * 0.72;
+          const ay = bobY + s * 0.015;
+          const len = s * (0.37 - Math.abs(frac) * 0.075);
+          const segs = 16;
+
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          for (let i = 1; i <= segs; i++) {
+            const u = i / segs;
+            const wave = Math.sin(u * 5.2 - swim * 1.15 + k * 0.8) * s * 0.042 * u;
+            const spread = frac * s * 0.035 * u;
+            ctx.lineTo(ax + wave + spread, ay + u * len);
+          }
+          const alpha = 0.7 - Math.abs(frac) * 0.25;
+          ctx.strokeStyle = th.pick(`rgba(115, 240, 255, ${alpha})`, 'primary', alpha);
+          ctx.lineWidth = Math.max(1, s * 0.0085);
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          // Travelling bioluminescent bead along tentacle
+          const bu = ((t * 0.55 + k * 0.19) % 1);
+          const bWave = Math.sin(bu * 5.2 - swim * 1.15 + k * 0.8) * s * 0.042 * bu;
+          const bx = ax + bWave + frac * s * 0.035 * bu;
+          const by = ay + bu * len;
+          ctx.fillStyle = th.pick(`rgba(255, 130, 230, ${(1 - bu) * 0.9})`, 'bright', (1 - bu) * 0.9);
+          ctx.beginPath();
+          ctx.arc(bx, by, s * 0.012, 0, TAU);
+          ctx.fill();
+        }
+
+        // Translucent glowing bell dome
+        const grad = ctx.createRadialGradient(cx, bobY - bellH * 0.35, 0, cx, bobY, bellW * 1.25);
+        if (!th.isEmber) {
+          grad.addColorStop(0, 'rgba(255, 115, 230, 0.85)');
+          grad.addColorStop(0.5, 'rgba(72, 220, 255, 0.42)');
+          grad.addColorStop(1, 'rgba(40, 120, 220, 0.08)');
+        } else {
+          grad.addColorStop(0, th.bright(0.85));
+          grad.addColorStop(0.55, th.primary(0.4));
+          grad.addColorStop(1, th.dim(0.08));
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(cx - bellW, bobY + s * 0.015);
+        ctx.bezierCurveTo(
+          cx - bellW * 1.05, bobY - bellH * 1.28,
+          cx + bellW * 1.05, bobY - bellH * 1.28,
+          cx + bellW, bobY + s * 0.015
+        );
+        // Frilled margin underside
+        ctx.quadraticCurveTo(cx, bobY - s * 0.018 + pulse * s * 0.012, cx - bellW, bobY + s * 0.015);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.strokeStyle = th.pick('rgba(165, 248, 255, 0.9)', 'bright', 0.9);
+        ctx.lineWidth = Math.max(1.1, s * 0.011);
+        ctx.stroke();
+
+        // Delicate interior ribs
+        ctx.strokeStyle = th.pick('rgba(255, 200, 255, 0.32)', 'bright', 0.35);
+        ctx.lineWidth = Math.max(0.8, s * 0.006);
+        for (const f of [-0.42, 0, 0.42]) {
+          ctx.beginPath();
+          ctx.moveTo(cx, bobY - bellH * 0.86);
+          ctx.quadraticCurveTo(cx + f * bellW * 1.1, bobY - bellH * 0.35, cx + f * bellW * 0.85, bobY);
+          ctx.stroke();
+        }
+        ctx.lineCap = 'butt';
+      }
+    },
+
+    // 17. FIREFLY SWARM (Organic)
+    {
+      id: 'firefly-swarm',
+      name: 'Firefly Swarm',
+      cat: 'organic',
+      desc: 'Twenty-four autonomous fireflies drifting around a moving meadow attractor, pulsing asynchronously with warm chartreuse light.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5;
+        const ax = cx + Math.sin(t * 0.65) * s * 0.12;
+        const ay = cy + Math.cos(t * 0.95) * s * 0.09;
+        const count = 24;
+
+        for (let i = 0; i < count; i++) {
+          const seed = i * 1.6180339;
+          const spd = 0.55 + (i % 5) * 0.16;
+          const rx = s * (0.1 + ((i * 37) % 100) / 100 * 0.22);
+          const ry = s * (0.09 + ((i * 53) % 100) / 100 * 0.22);
+          const ang = t * spd * (i % 2 === 0 ? 1 : -1) + seed * 6;
+          const x = ax + Math.cos(ang) * rx + Math.sin(t * 1.4 + seed * 3) * s * 0.04;
+          const y = ay + Math.sin(ang * 1.15) * ry + Math.cos(t * 1.1 + seed * 5) * s * 0.04;
+
+          // Previous sample for tiny organic tail
+          const dtBack = 0.09;
+          const angP = (t - dtBack) * spd * (i % 2 === 0 ? 1 : -1) + seed * 6;
+          const px = ax + Math.cos(angP) * rx + Math.sin((t - dtBack) * 1.4 + seed * 3) * s * 0.04;
+          const py = ay + Math.sin(angP * 1.15) * ry + Math.cos((t - dtBack) * 1.1 + seed * 5) * s * 0.04;
+
+          // Asynchronous biological twinkle
+          const blink = 0.18 + 0.82 * Math.pow(0.5 + 0.5 * Math.sin(t * (1.7 + (i % 4) * 0.45) + seed * 11), 3.2);
+
+          // Tiny motion smear
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(x, y);
+          ctx.strokeStyle = th.pick(`rgba(190, 255, 95, ${blink * 0.35})`, 'primary', blink * 0.4);
+          ctx.lineWidth = Math.max(1, s * 0.01);
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          // Soft halo
+          const haloR = s * (0.025 + blink * 0.032);
+          const g = ctx.createRadialGradient(x, y, 0, x, y, haloR);
+          g.addColorStop(0, th.pick(`rgba(240, 255, 175, ${blink * 0.95})`, 'bright', blink * 0.95));
+          g.addColorStop(0.4, th.pick(`rgba(150, 245, 70, ${blink * 0.4})`, 'primary', blink * 0.42));
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(x, y, haloR, 0, TAU);
+          ctx.fill();
+
+          // Crisp core
+          ctx.fillStyle = th.pick(`rgba(255, 255, 230, ${0.4 + blink * 0.6})`, 'bright', 0.4 + blink * 0.6);
+          ctx.beginPath();
+          ctx.arc(x, y, Math.max(1, s * 0.01 * (0.6 + blink * 0.6)), 0, TAU);
+          ctx.fill();
+        }
+        ctx.lineCap = 'butt';
+      }
+    },
+
+    // 18. FRACTAL BLOOM (Organic)
+    {
+      id: 'bonsai-bloom',
+      name: 'Fractal Bloom',
+      cat: 'organic',
+      desc: 'A delicate recursive tree swaying in a gentle breeze, blooming glowing sakura buds that periodically drift away on the wind.',
+      draw(ctx, t, s, th) {
+        const wind = Math.sin(t * 1.45) * 0.095 + Math.sin(t * 2.7) * 0.025;
+        const bloomCycle = (t * 0.28) % 1;
+        // Buds grow 0..0.45, shine 0.45..0.68, shed/fade 0.68..1
+        const budScale = bloomCycle < 0.42
+          ? easeInOutCubic(bloomCycle / 0.42)
+          : (bloomCycle < 0.72 ? 1 : Math.max(0, 1 - (bloomCycle - 0.72) / 0.28));
+
+        const tips = [];
+
+        const branch = (x, y, len, angle, depth) => {
+          const sway = wind * (6 - depth) * 0.34;
+          const nx = x + Math.cos(angle + sway) * len;
+          const ny = y + Math.sin(angle + sway) * len;
+
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(nx, ny);
+          ctx.strokeStyle = th.pick(
+            `rgba(${Math.round(lerp(180, 125, depth / 5))}, ${Math.round(lerp(155, 112, depth / 5))}, ${Math.round(lerp(148, 108, depth / 5))}, ${0.45 + depth * 0.1})`,
+            'dim',
+            0.45 + depth * 0.1
+          );
+          ctx.lineWidth = Math.max(1, depth * s * 0.0055);
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          if (depth <= 1) {
+            tips.push([nx, ny]);
+            return;
+          }
+          const spread = 0.36 + Math.sin(t * 0.7 + depth) * 0.04;
+          branch(nx, ny, len * 0.72, angle + sway - spread, depth - 1);
+          branch(nx, ny, len * 0.72, angle + sway + spread * 0.92, depth - 1);
+        };
+
+        branch(s * 0.5, s * 0.84, s * 0.21, -Math.PI * 0.5, 5);
+
+        // Blossoms at terminal tips
+        for (let i = 0; i < tips.length; i++) {
+          const [tx, ty] = tips[i];
+          const local = clamp(budScale * 1.25 - (i % 5) * 0.05, 0, 1);
+          if (local <= 0.02) continue;
+          const r = s * 0.017 * local;
+          ctx.fillStyle = th.pick(`rgba(255, 145, 185, ${local * 0.92})`, 'primary', local * 0.92);
+          ctx.beginPath();
+          ctx.arc(tx, ty, r, 0, TAU);
+          ctx.fill();
+
+          ctx.fillStyle = th.pick(`rgba(255, 232, 240, ${local * 0.8})`, 'bright', local * 0.85);
+          ctx.beginPath();
+          ctx.arc(tx, ty, r * 0.45, 0, TAU);
+          ctx.fill();
+        }
+
+        // Drifting petals detaching during shed phase
+        if (bloomCycle > 0.55) {
+          const drift = (bloomCycle - 0.55) / 0.45;
+          for (let i = 0; i < tips.length; i += 2) {
+            const [tx, ty] = tips[i];
+            const px = tx + drift * s * (0.28 + (i % 3) * 0.06) + Math.sin(drift * 6 + i) * s * 0.03;
+            const py = ty + drift * drift * s * 0.22 + Math.cos(drift * 5 + i) * s * 0.02;
+            const a = Math.sin(drift * Math.PI) * 0.85;
+            ctx.fillStyle = th.pick(`rgba(255, 165, 200, ${a})`, 'bright', a);
+            ctx.beginPath();
+            ctx.ellipse(px, py, s * 0.015, s * 0.008, drift * 4 + i, 0, TAU);
+            ctx.fill();
+          }
+        }
+        ctx.lineCap = 'butt';
+      }
+    },
+
+    // 19. MYCELIUM PULSE (Organic)
+    {
+      id: 'mycelium-signals',
+      name: 'Mycelium Pulse',
+      cat: 'organic',
+      desc: 'A radial living neural web where bioluminescent signal packets fire outward from the soma core and illuminate terminal synapses.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5;
+        const roots = 6;
+
+        const qPt = (p0, cp, p1, u) => {
+          const inv = 1 - u;
+          return [
+            inv * inv * p0[0] + 2 * inv * u * cp[0] + u * u * p1[0],
+            inv * inv * p0[1] + 2 * inv * u * cp[1] + u * u * p1[1]
+          ];
+        };
+
+        // Central soma pulse
+        const heart = 0.5 + 0.5 * Math.sin(t * 3.1);
+
+        for (let i = 0; i < roots; i++) {
+          const baseA = (i / roots) * TAU - Math.PI / 6;
+          const midR = s * 0.19;
+          const midA = baseA + Math.sin(i * 2.1) * 0.14;
+          const p0 = [cx, cy];
+          const pMid = [cx + Math.cos(midA) * midR, cy + Math.sin(midA) * midR];
+          const cp1 = [
+            cx + Math.cos(baseA + 0.25) * midR * 0.55,
+            cy + Math.sin(baseA + 0.25) * midR * 0.55
+          ];
+
+          // Draw primary vein
+          ctx.beginPath();
+          ctx.moveTo(p0[0], p0[1]);
+          ctx.quadraticCurveTo(cp1[0], cp1[1], pMid[0], pMid[1]);
+          ctx.strokeStyle = th.pick('rgba(72, 230, 178, 0.24)', 'dim', 0.3);
+          ctx.lineWidth = Math.max(1, s * 0.009);
+          ctx.stroke();
+
+          // Signal wave phase along this root (0..1)
+          const sig = ((t * 0.62 + i * 0.17) % 1);
+
+          // Pulse on primary segment (0..0.45)
+          if (sig < 0.48) {
+            const u = clamp(sig / 0.45, 0, 1);
+            const [sx, sy] = qPt(p0, cp1, pMid, u);
+            ctx.fillStyle = th.pick('rgba(160, 255, 220, 0.95)', 'bright', 0.95);
+            ctx.beginPath();
+            ctx.arc(sx, sy, s * 0.017, 0, TAU);
+            ctx.fill();
+          }
+
+          // 2 sub-branches from fork
+          for (let b = 0; b < 2; b++) {
+            const dir = b === 0 ? -1 : 1;
+            const endA = midA + dir * (0.31 + (i % 2) * 0.06);
+            const endR = s * (0.37 + ((i + b) % 2) * 0.035);
+            const pEnd = [cx + Math.cos(endA) * endR, cy + Math.sin(endA) * endR];
+            const cp2 = [
+              cx + Math.cos(midA + dir * 0.12) * (midR + (endR - midR) * 0.52),
+              cy + Math.sin(midA + dir * 0.12) * (midR + (endR - midR) * 0.52)
+            ];
+
+            ctx.beginPath();
+            ctx.moveTo(pMid[0], pMid[1]);
+            ctx.quadraticCurveTo(cp2[0], cp2[1], pEnd[0], pEnd[1]);
+            ctx.strokeStyle = th.pick('rgba(72, 230, 178, 0.2)', 'dim', 0.25);
+            ctx.lineWidth = Math.max(0.9, s * 0.007);
+            ctx.stroke();
+
+            // Pulse traveling down sub-branch (0.42..0.85)
+            let nodeGlow = 0;
+            if (sig >= 0.42 && sig < 0.85) {
+              const u = (sig - 0.42) / 0.43;
+              const [sx, sy] = qPt(pMid, cp2, pEnd, u);
+              ctx.fillStyle = th.pick('rgba(110, 255, 200, 0.92)', 'primary', 0.95);
+              ctx.beginPath();
+              ctx.arc(sx, sy, s * 0.014, 0, TAU);
+              ctx.fill();
+            } else if (sig >= 0.82) {
+              nodeGlow = 1 - (sig - 0.82) / 0.18;
+            }
+
+            // Terminal synaptic node
+            if (nodeGlow > 0.02) {
+              ctx.fillStyle = th.pick(`rgba(120, 255, 215, ${nodeGlow * 0.42})`, 'primary', nodeGlow * 0.45);
+              ctx.beginPath();
+              ctx.arc(pEnd[0], pEnd[1], s * (0.022 + nodeGlow * 0.024), 0, TAU);
+              ctx.fill();
+            }
+            ctx.fillStyle = th.pick(
+              `rgba(155, 255, 222, ${0.35 + nodeGlow * 0.65})`,
+              nodeGlow > 0.2 ? 'bright' : 'dim',
+              0.38 + nodeGlow * 0.62
+            );
+            ctx.beginPath();
+            ctx.arc(pEnd[0], pEnd[1], s * (0.013 + nodeGlow * 0.009), 0, TAU);
+            ctx.fill();
+          }
+        }
+
+        // Core soma
+        ctx.fillStyle = th.pick(`rgba(95, 255, 205, ${0.22 + heart * 0.18})`, 'primary', 0.25 + heart * 0.2);
+        ctx.beginPath();
+        ctx.arc(cx, cy, s * (0.062 + heart * 0.014), 0, TAU);
+        ctx.fill();
+
+        ctx.fillStyle = th.pick('#d8fff2', 'bright', 0.95);
+        ctx.beginPath();
+        ctx.arc(cx, cy, s * 0.032, 0, TAU);
+        ctx.fill();
+      }
+    },
+
+    // 20. SOLAR LOOPS (Organic)
+    {
+      id: 'solar-loops',
+      name: 'Solar Loops',
+      cat: 'organic',
+      desc: 'A burning stellar photosphere erupting with towering magnetic coronal plasma arches and streaming incandescent particles.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5;
+        const sunR = s * 0.195;
+
+        // 5 coronal magnetic loop prominences cycling smoothly
+        const loopCount = 5;
+        for (let i = 0; i < loopCount; i++) {
+          const cycle = ((t * 0.34 + i / loopCount) % 1);
+          const env = Math.sin(cycle * Math.PI); // 0 -> 1 -> 0 smooth eruption
+          const baseA = (i / loopCount) * TAU + Math.floor(t * 0.34 + i / loopCount) * 0.7 + t * 0.12;
+          const span = 0.28 + env * 0.18;
+          const archH = sunR * (0.35 + env * 0.92);
+
+          const a1 = baseA - span;
+          const a2 = baseA + span;
+          const p0 = [cx + Math.cos(a1) * sunR, cy + Math.sin(a1) * sunR];
+          const p3 = [cx + Math.cos(a2) * sunR, cy + Math.sin(a2) * sunR];
+          const p1 = [cx + Math.cos(a1 - 0.15) * (sunR + archH), cy + Math.sin(a1 - 0.15) * (sunR + archH)];
+          const p2 = [cx + Math.cos(a2 + 0.15) * (sunR + archH), cy + Math.sin(a2 + 0.15) * (sunR + archH)];
+
+          // Outer glow ribbon
+          ctx.beginPath();
+          ctx.moveTo(p0[0], p0[1]);
+          ctx.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]);
+          ctx.strokeStyle = th.pick(`rgba(255, 88, 22, ${env * 0.38})`, 'dim', env * 0.45);
+          ctx.lineWidth = Math.max(2, s * 0.028 * env);
+          ctx.stroke();
+
+          // Hot plasma core arc
+          ctx.strokeStyle = th.pick(`rgba(255, 205, 95, ${env * 0.9})`, 'bright', env * 0.95);
+          ctx.lineWidth = Math.max(1, s * 0.009 * env);
+          ctx.stroke();
+
+          // Streaming plasma bead flowing along cubic Bezier
+          const u = (cycle * 2.4) % 1;
+          const inv = 1 - u;
+          const bx = inv*inv*inv*p0[0] + 3*inv*inv*u*p1[0] + 3*inv*u*u*p2[0] + u*u*u*p3[0];
+          const by = inv*inv*inv*p0[1] + 3*inv*inv*u*p1[1] + 3*inv*u*u*p2[1] + u*u*u*p3[1];
+          ctx.fillStyle = th.pick(`rgba(255, 250, 215, ${env})`, 'bright', env);
+          ctx.beginPath();
+          ctx.arc(bx, by, s * 0.015 * env, 0, TAU);
+          ctx.fill();
+        }
+
+        // Solar halo
+        const halo = ctx.createRadialGradient(cx, cy, sunR * 0.8, cx, cy, sunR * 1.48);
+        halo.addColorStop(0, th.pick('rgba(255, 145, 42, 0.5)', 'primary', 0.5));
+        halo.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(cx, cy, sunR * 1.48, 0, TAU);
+        ctx.fill();
+
+        // Sun photosphere
+        const body = ctx.createRadialGradient(cx - sunR * 0.2, cy - sunR * 0.2, 0, cx, cy, sunR);
+        if (!th.isEmber) {
+          body.addColorStop(0, '#fff3b8');
+          body.addColorStop(0.55, '#ff7d1e');
+          body.addColorStop(1, '#a82208');
+        } else {
+          body.addColorStop(0, th.bright(0.95));
+          body.addColorStop(0.65, th.primary(0.85));
+          body.addColorStop(1, th.dim(0.75));
+        }
+        ctx.fillStyle = body;
+        ctx.beginPath();
+        ctx.arc(cx, cy, sunR, 0, TAU);
+        ctx.fill();
+      }
+    },
+
+    // 21. GLITCH EYE (Wild)
+    {
+      id: 'cyber-glitch-eye',
+      name: 'Glitch Eye',
+      cat: 'wild',
+      desc: 'A sharp cybernetic all-seeing iris that scans, blinks cleanly, and violently tears into RGB chromatic glitch slices.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5;
+        const period = 3.8;
+        const p = (t % period) / period;
+
+        // Gaze scanning choreography
+        let lookX = 0, lookY = 0;
+        if (p < 0.22) lookX = -1 * smoothstep(0.04, 0.14, p);
+        else if (p < 0.45) lookX = lerp(-1, 1, smoothstep(0.24, 0.34, p));
+        else if (p < 0.65) { lookX = lerp(1, 0, smoothstep(0.47, 0.56, p)); lookY = -0.35 * Math.sin(smoothstep(0.47, 0.65, p) * Math.PI); }
+
+        // Crisp blink at p=0.68..0.78
+        let open = 1;
+        if (p > 0.68 && p < 0.78) {
+          const b = (p - 0.68) / 0.10;
+          open = 1 - Math.sin(b * Math.PI);
+        }
+
+        // Glitch burst at p=0.84..0.96
+        const isGlitch = p > 0.84 && p < 0.96;
+        const gSeed = Math.floor(t * 28);
+
+        const drawEye = (dx, strokeCol, irisCol, pupilCol) => {
+          const ew = s * 0.36;
+          const eh = s * 0.21 * Math.max(0.03, open);
+
+          ctx.save();
+          ctx.translate(cx + dx, cy);
+
+          // Almond eye contour
+          ctx.beginPath();
+          ctx.moveTo(-ew, 0);
+          ctx.quadraticCurveTo(0, -eh * 1.45, ew, 0);
+          ctx.quadraticCurveTo(0, eh * 1.45, -ew, 0);
+          ctx.closePath();
+
+          // Clip iris inside eyelids
+          ctx.save();
+          ctx.clip();
+
+          const ix = lookX * s * 0.11;
+          const iy = lookY * s * 0.05;
+          const irisR = s * 0.13;
+
+          // Segmented rotating reticle iris
+          ctx.save();
+          ctx.translate(ix, iy);
+          ctx.rotate(t * 0.9);
+          ctx.strokeStyle = irisCol;
+          ctx.lineWidth = Math.max(1.2, s * 0.012);
+          for (let k = 0; k < 6; k++) {
+            const a = (k / 6) * TAU;
+            ctx.beginPath();
+            ctx.arc(0, 0, irisR, a + 0.12, a + 0.85);
+            ctx.stroke();
+          }
+          // Tick marks
+          ctx.lineWidth = Math.max(1, s * 0.008);
+          for (let k = 0; k < 12; k++) {
+            const a = (k / 12) * TAU;
+            ctx.beginPath();
+            ctx.moveTo(Math.cos(a) * irisR * 0.68, Math.sin(a) * irisR * 0.68);
+            ctx.lineTo(Math.cos(a) * irisR * 0.88, Math.sin(a) * irisR * 0.88);
+            ctx.stroke();
+          }
+
+          // Glowing aperture pupil
+          ctx.fillStyle = pupilCol;
+          ctx.beginPath();
+          ctx.arc(0, 0, irisR * 0.38, 0, TAU);
+          ctx.fill();
+          ctx.restore();
+          ctx.restore();
+
+          // Outer crisp eye frame
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = Math.max(1.2, s * 0.013);
+          ctx.stroke();
+          ctx.restore();
+        };
+
+        if (!isGlitch) {
+          drawEye(
+            0,
+            th.pick('rgba(235, 244, 255, 0.92)', 'primary', 0.9),
+            th.pick('#00f0ff', 'primary', 0.95),
+            th.pick('#ff2e63', 'bright', 0.95)
+          );
+        } else {
+          // Chromatic RGB horizontal glitch slices
+          const bands = 5;
+          for (let b = 0; b < bands; b++) {
+            const y0 = (b / bands) * s;
+            const hBand = s / bands + 1;
+            const jitter = (Math.sin(gSeed * 12.9 + b * 78.2) * 43758.5453) % 1;
+            const shift = (jitter - 0.5) * s * 0.14;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(0, y0, s, hBand);
+            ctx.clip();
+
+            ctx.globalCompositeOperation = 'lighter';
+            drawEye(shift - s * 0.025, th.pick('rgba(255,35,90,0.9)', 'dim', 0.9), th.pick('rgba(255,35,90,0.9)', 'dim', 0.9), th.pick('#ff2050', 'dim', 0.9));
+            drawEye(shift + s * 0.025, th.pick('rgba(0,245,255,0.9)', 'bright', 0.9), th.pick('rgba(0,245,255,0.9)', 'bright', 0.9), th.pick('#00f5ff', 'bright', 0.9));
+            ctx.restore();
+          }
+        }
+      }
+    },
+
+    // 22. PIXEL INVADERS (Wild)
+    {
+      id: 'invader-morph',
+      name: 'Pixel Invaders',
+      cat: 'wild',
+      desc: 'A 7×7 retro CRT phosphor-green matrix procedurally morphing between five symmetric arcade invader sprites with diagonal ripples.',
+      draw(ctx, t, s, th) {
+        // 5 handcrafted symmetric sprites (left 4 columns of a 7-column grid, mirrored right)
+        const sprites = [
+          // 1. Classic Squid
+          ['0001', '0011', '0111', '1101', '1111', '0010', '0101'],
+          // 2. Crab Invader
+          ['0100', '0010', '0111', '1101', '1111', '1011', '0010'],
+          // 3. Arcade Ghost
+          ['0011', '0111', '1101', '1111', '1111', '1111', '1010'],
+          // 4. Mothership
+          ['0001', '0011', '1011', '1111', '1101', '0111', '1001'],
+          // 5. Cyber Skull
+          ['0111', '1111', '1011', '1111', '0111', '0101', '0000']
+        ];
+
+        const cellAt = (spr, r, c) => {
+          const mc = c <= 3 ? c : 6 - c;
+          return spr[r][mc] === '1' ? 1 : 0;
+        };
+
+        const hold = 1.65;
+        const idxA = Math.floor(t / hold) % sprites.length;
+        const idxB = (idxA + 1) % sprites.length;
+        const p = (t % hold) / hold;
+        const trans = p > 0.62 ? (p - 0.62) / 0.38 : 0;
+
+        const gridSize = s * 0.62;
+        const cell = gridSize / 7;
+        const startX = (s - gridSize) * 0.5;
+        const startY = (s - gridSize) * 0.5;
+        const bob = Math.sin(t * 4.5) * s * 0.015;
+
+        for (let r = 0; r < 7; r++) {
+          for (let c = 0; c < 7; c++) {
+            const vA = cellAt(sprites[idxA], r, c);
+            const vB = cellAt(sprites[idxB], r, c);
+            const delay = (r + Math.abs(c - 3)) * 0.055;
+            const localP = trans > 0 ? smoothstep(delay, delay + 0.42, trans) : 0;
+            const val = lerp(vA, vB, localP);
+            if (val < 0.04) continue;
+
+            const px = startX + c * cell + cell * 0.5;
+            const py = startY + r * cell + cell * 0.5 + bob;
+            const sz = cell * 0.82 * val;
+
+            // Phosphor bloom
+            ctx.fillStyle = th.pick(`rgba(52, 255, 112, ${val * 0.22})`, 'primary', val * 0.28);
+            ctx.fillRect(px - sz * 0.72, py - sz * 0.72, sz * 1.44, sz * 1.44);
+
+            // Crisp CRT pixel
+            ctx.fillStyle = th.pick(`rgba(88, 255, 138, ${0.4 + val * 0.6})`, 'bright', 0.45 + val * 0.55);
+            ctx.fillRect(px - sz * 0.5, py - sz * 0.5, sz, sz);
+          }
+        }
+
+        // Subtle CRT horizontal scanlines over pixels
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+        const step = Math.max(2, Math.round(s * 0.022));
+        for (let y = startY - s * 0.03; y < startY + gridSize + s * 0.04; y += step) {
+          ctx.fillRect(startX - s * 0.04, y, gridSize + s * 0.08, step * 0.38);
+        }
+      }
+    },
+
+    // 23. EVENT HORIZON (Wild)
+    {
+      id: 'gargantua',
+      name: 'Event Horizon',
+      cat: 'wild',
+      desc: 'A Gargantua-style relativistic black hole with gravitationally lensed upper/lower photon arches and a Doppler-brightened accretion disk.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5;
+        const bhR = s * 0.145;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-0.22);
+
+        // Ambient relativistic glow
+        const halo = ctx.createRadialGradient(0, 0, bhR * 0.9, 0, 0, s * 0.44);
+        halo.addColorStop(0, th.pick('rgba(255, 185, 95, 0.52)', 'bright', 0.55));
+        halo.addColorStop(0.35, th.pick('rgba(255, 95, 28, 0.22)', 'primary', 0.26));
+        halo.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(0, 0, s * 0.44, 0, TAU);
+        ctx.fill();
+
+        // 1. Gravitationally lensed back-disk arches (curving UP and DOWN around shadow)
+        for (let band = 0; band < 4; band++) {
+          const rArch = bhR * (1.1 + band * 0.19);
+          const alpha = 0.72 - band * 0.15;
+          // Upper lensed arch
+          ctx.strokeStyle = th.pick(`rgba(255, ${Math.round(215 - band * 35)}, ${Math.round(135 - band * 30)}, ${alpha})`, band < 2 ? 'bright' : 'primary', alpha);
+          ctx.lineWidth = Math.max(1.2, s * (0.022 - band * 0.004));
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rArch * 1.04, rArch * 1.18, 0, Math.PI, TAU);
+          ctx.stroke();
+
+          // Lower lensed arch (slightly tighter)
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rArch * 1.01, rArch * 0.95, 0, 0, Math.PI);
+          ctx.stroke();
+        }
+
+        // Swirling sparks on lensed arches
+        for (let i = 0; i < 18; i++) {
+          const a = Math.PI + ((t * (1.2 + (i % 3) * 0.35) + i * 0.41) % Math.PI);
+          const r = bhR * (1.12 + (i % 4) * 0.16);
+          const x = Math.cos(a) * r * 1.04;
+          const y = Math.sin(a) * r * 1.16;
+          ctx.fillStyle = th.pick('rgba(255, 245, 210, 0.85)', 'bright', 0.85);
+          ctx.beginPath();
+          ctx.arc(x, y, s * 0.0085, 0, TAU);
+          ctx.fill();
+        }
+
+        // 2. Pitch-black Event Horizon + razor-thin photon ring
+        ctx.fillStyle = '#030305';
+        ctx.beginPath();
+        ctx.arc(0, 0, bhR, 0, TAU);
+        ctx.fill();
+
+        ctx.strokeStyle = th.pick('rgba(255, 244, 210, 0.92)', 'bright', 0.95);
+        ctx.lineWidth = Math.max(1, s * 0.011);
+        ctx.beginPath();
+        ctx.arc(0, 0, bhR * 1.03, 0, TAU);
+        ctx.stroke();
+
+        // 3. Front equatorial swirling accretion disk passing IN FRONT of black hole
+        const streaks = 26;
+        for (let i = 0; i < streaks; i++) {
+          const orbit = (i / streaks);
+          const rx = bhR * (1.22 + orbit * 1.65);
+          const ry = rx * 0.21;
+          const spd = 2.6 - orbit * 1.35;
+          const a0 = ((t * spd + i * 1.37) % Math.PI); // front half 0..PI
+          const span = 0.24 + (1 - orbit) * 0.32;
+          const a1 = Math.min(Math.PI, a0 + span);
+          if (a1 - a0 < 0.04) continue;
+
+          // Doppler beaming: approaching left side (cos < 0) glows white-hot
+          const doppler = 0.5 - 0.5 * Math.cos((a0 + a1) * 0.5);
+          const col = th.isEmber
+            ? (doppler > 0.55 ? th.bright(0.88) : th.primary(0.75))
+            : `rgba(255, ${Math.round(105 + doppler * 140)}, ${Math.round(35 + doppler * 185)}, ${0.45 + (1 - orbit) * 0.5})`;
+
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx, ry, 0, a0, a1);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = Math.max(1, s * (0.018 - orbit * 0.009));
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        }
+
+        ctx.lineCap = 'butt';
+        ctx.restore();
+      }
+    },
+
+    // 24. LIQUID CHROME (Wild - real-time 2D metaball scalar field + 3D Fresnel shading)
+    {
+      id: 'chrome-metaballs',
+      name: 'Liquid Chrome',
+      cat: 'wild',
+      desc: 'Real-time 2D metaball scalar field with analytical surface normals, glossy specular highlights, and iridescent oil-slick Fresnel shading.',
+      state: (() => {
+        const res = 68;
+        const off = document.createElement('canvas');
+        off.width = res; off.height = res;
+        const octx = off.getContext('2d');
+        const img = octx.createImageData(res, res);
+        return { res, off, octx, img };
+      })(),
+      draw(ctx, t, s, th) {
+        const { res, off, octx, img } = this.state;
+        const data = img.data;
+
+        // 5 organic Lissajous liquid droplets
+        const balls = [
+          { x: Math.cos(t * 1.1) * 0.38,       y: Math.sin(t * 1.45) * 0.34,      r2: 0.055 },
+          { x: Math.cos(t * 0.85 + 2.1) * 0.42, y: Math.sin(t * 1.2 + 0.9) * 0.38, r2: 0.048 },
+          { x: Math.sin(t * 1.35 + 4.0) * 0.36, y: Math.cos(t * 0.95 + 1.4) * 0.4, r2: 0.052 },
+          { x: Math.cos(t * 1.6 + 3.2) * 0.28,  y: Math.sin(t * 0.75 + 2.8) * 0.3, r2: 0.042 },
+          { x: Math.sin(t * 0.7) * 0.14,        y: Math.cos(t * 1.05) * 0.14,      r2: 0.062 }
+        ];
+
+        // Light vector
+        const lx = -0.52, ly = -0.62, lz = 0.59;
+        let ptr = 0;
+
+        for (let py = 0; py < res; py++) {
+          const y = (py / (res - 1)) * 2 - 1;
+          for (let px = 0; px < res; px++) {
+            const x = (px / (res - 1)) * 2 - 1;
+
+            let sum = 0, gx = 0, gy = 0;
+            for (let b = 0; b < 5; b++) {
+              const bl = balls[b];
+              const dx = x - bl.x;
+              const dy = y - bl.y;
+              const d2 = dx * dx + dy * dy + 0.0012;
+              const inv = bl.r2 / d2;
+              sum += inv;
+              const g = -2 * inv / d2;
+              gx += g * dx;
+              gy += g * dy;
+            }
+
+            if (sum > 0.86) {
+              const alpha = clamp((sum - 0.86) / 0.16, 0, 1);
+              // Analytical 3D normal from field slope
+              const gMag = Math.hypot(gx, gy) + 0.0001;
+              const flat = clamp((sum - 0.86) * 0.72, 0.08, 1);
+              const nx = (-gx / gMag) * Math.sqrt(1 - flat * flat);
+              const ny = (-gy / gMag) * Math.sqrt(1 - flat * flat);
+              const nz = flat;
+
+              const ndl = Math.max(0, nx * lx + ny * ly + nz * lz);
+              const spec = Math.pow(ndl, 9) * 1.15;
+              const fresnel = Math.pow(1 - nz, 2.0);
+              const iriPhase = (nx * 2.2 + ny * 1.8 + t * 0.8);
+
+              let r, g, bl;
+              if (!th.isEmber) {
+                // Liquid chrome + iridescent oil-slick rim
+                const base = 26 + ndl * 95;
+                const frR = 135 + 120 * Math.sin(iriPhase);
+                const frG = 140 + 115 * Math.sin(iriPhase + 2.1);
+                const frB = 185 + 70 * Math.sin(iriPhase + 4.2);
+                r = base + fresnel * frR + spec * 255;
+                g = base + fresnel * frG + spec * 255;
+                bl = base * 1.15 + fresnel * frB + spec * 255;
+              } else {
+                // Obsidian mercury with Ember Wave molten rim
+                const h = th.heat;
+                const rimR = lerp(244, 255, h);
+                const rimG = lerp(232, 78, h);
+                const rimB = lerp(224, 24, h);
+                const base = 18 + ndl * 55;
+                r = base + fresnel * rimR * 1.05 + spec * 255;
+                g = base * 0.9 + fresnel * rimG * 1.05 + spec * lerp(245, 195, h);
+                bl = base * 0.85 + fresnel * rimB * 1.05 + spec * lerp(240, 120, h);
+              }
+
+              data[ptr]     = clamp(r, 0, 255);
+              data[ptr + 1] = clamp(g, 0, 255);
+              data[ptr + 2] = clamp(bl, 0, 255);
+              data[ptr + 3] = Math.round(alpha * 255);
+            } else {
+              data[ptr + 3] = 0;
+            }
+            ptr += 4;
+          }
+        }
+
+        octx.putImageData(img, 0, 0);
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(off, 0, 0, s, s);
+        ctx.restore();
+      }
+    }
+  ];
+
+  // =========================================================================
+  // GALLERY SETUP, CONTROLS & INSPECTOR MODAL
+  // =========================================================================
+
+  const gridEl = document.getElementById('grid');
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalCanvas = document.getElementById('modalCanvas');
+  const modalCtx = modalCanvas.getContext('2d');
+  const modalTag = document.getElementById('modalTag');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalIndexEl = document.getElementById('modalIndex');
+
+  let isEmberMode = false;
+  let speedMult = 1;
+  let paused = false;
+  let activeCat = 'all';
+  let openIndex = -1;
+
+  const tiles = [];
+
+  animations.forEach((anim, idx) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.cat = anim.cat;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'canvas-wrap';
+
+    const canvas = document.createElement('canvas');
+    wrap.appendChild(canvas);
+
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    const num = String(idx + 1).padStart(2, '0');
+    meta.innerHTML = `
+      <div class="meta-title"><span class="meta-num">${num}</span>${anim.name}</div>
+      <span class="cat-dot" style="background:${CAT_COLORS[anim.cat]}" title="${anim.cat}"></span>
+    `;
+
+    card.appendChild(wrap);
+    card.appendChild(meta);
+    card.addEventListener('click', () => openModal(idx));
+    gridEl.appendChild(card);
+
+    tiles.push({
+      anim,
+      idx,
+      card,
+      wrap,
+      canvas,
+      ctx: canvas.getContext('2d'),
+      size: 160
+    });
+  });
+
+  function resizeCanvases() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for (const tile of tiles) {
+      const rect = tile.wrap.getBoundingClientRect();
+      const cssSize = Math.max(80, Math.round(rect.width || 160));
+      tile.size = cssSize;
+      const target = Math.round(cssSize * dpr);
+      if (tile.canvas.width !== target || tile.canvas.height !== target) {
+        tile.canvas.width = target;
+        tile.canvas.height = target;
+      }
+      tile.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    const mRect = modalCanvas.parentElement.getBoundingClientRect();
+    const mCss = Math.max(200, Math.round(mRect.width || 320));
+    const mTarget = Math.round(mCss * dpr);
+    if (modalCanvas.width !== mTarget || modalCanvas.height !== mTarget) {
+      modalCanvas.width = mTarget;
+      modalCanvas.height = mTarget;
+    }
+    modalCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function openModal(idx) {
+    openIndex = (idx + animations.length) % animations.length;
+    const anim = animations[openIndex];
+    modalTag.textContent = anim.cat;
+    modalTag.style.color = CAT_COLORS[anim.cat];
+    modalTitle.textContent = anim.name;
+    modalDesc.textContent = anim.desc;
+    modalIndexEl.textContent = `${String(openIndex + 1).padStart(2, '0')} / ${animations.length}`;
+    modalBackdrop.classList.add('open');
+    resizeCanvases();
+  }
+
+  function closeModal() {
+    openIndex = -1;
+    modalBackdrop.classList.remove('open');
+  }
+
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalPrev').addEventListener('click', () => openModal(openIndex - 1));
+  document.getElementById('modalNext').addEventListener('click', () => openModal(openIndex + 1));
+  modalBackdrop.addEventListener('click', e => { if (e.target === modalBackdrop) closeModal(); });
+
+  // Style Mode Switcher
+  const btnBespoke = document.getElementById('btnBespoke');
+  const btnEmber = document.getElementById('btnEmber');
+  btnBespoke.addEventListener('click', () => {
+    isEmberMode = false;
+    document.body.classList.remove('ember-mode');
+    btnBespoke.classList.add('active');
+    btnEmber.classList.remove('active');
+  });
+  btnEmber.addEventListener('click', () => {
+    isEmberMode = true;
+    document.body.classList.add('ember-mode');
+    btnEmber.classList.add('active');
+    btnBespoke.classList.remove('active');
+  });
+
+  // Speed & Pause
+  document.querySelectorAll('[data-speed]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      speedMult = parseFloat(btn.dataset.speed);
+      document.querySelectorAll('[data-speed]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  const btnPause = document.getElementById('btnPause');
+  const togglePause = () => {
+    paused = !paused;
+    btnPause.textContent = paused ? 'Play' : 'Pause';
+    btnPause.classList.toggle('active', paused);
+  };
+  btnPause.addEventListener('click', togglePause);
+
+  // Category Filter
+  document.getElementById('filterBar').addEventListener('click', e => {
+    const chip = e.target.closest('.filter-chip');
+    if (!chip) return;
+    activeCat = chip.dataset.cat;
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    for (const tile of tiles) {
+      tile.card.classList.toggle('hidden', activeCat !== 'all' && tile.anim.cat !== activeCat);
+    }
+    requestAnimationFrame(resizeCanvases);
+  });
+
+  // Keyboard shortcuts
+  window.addEventListener('keydown', e => {
+    if (e.code === 'Space' && e.target.tagName !== 'BUTTON') {
+      e.preventDefault();
+      togglePause();
+    } else if (openIndex >= 0) {
+      if (e.key === 'Escape') closeModal();
+      else if (e.key === 'ArrowRight') openModal(openIndex + 1);
+      else if (e.key === 'ArrowLeft') openModal(openIndex - 1);
+    }
+  });
+
+  window.addEventListener('resize', resizeCanvases);
+  resizeCanvases();
+
+  // =========================================================================
+  // MAIN RENDER LOOP
+  // =========================================================================
+
+  let simTime = 0;
+  let lastNow = performance.now();
+
+  function frame(now) {
+    const rawDt = Math.min((now - lastNow) / 1000, 0.05);
+    lastNow = now;
+    const dt = paused ? 0 : rawDt * speedMult;
+    simTime += dt;
+
+    // Advance stateful animations once per frame
+    if (dt > 0) {
+      for (const anim of animations) {
+        if (anim.update) anim.update(dt, simTime);
+      }
+    }
+
+    // Compute visible grid column count for diagonal Ember Wave sweeping
+    const cols = window.innerWidth > 1080 ? 6 : window.innerWidth > 720 ? 4 : window.innerWidth > 480 ? 3 : 2;
+
+    for (const tile of tiles) {
+      if (tile.card.classList.contains('hidden')) continue;
+      const col = tile.idx % cols;
+      const row = Math.floor(tile.idx / cols);
+      // Smooth diagonal wave sweeping from top-left to bottom-right like the reference video
+      const waveRaw = Math.sin(col * 0.58 + row * 0.72 - simTime * 1.9);
+      const heat = Math.pow(Math.max(0, waveRaw), 1.7);
+      const theme = makeTheme(isEmberMode, heat);
+
+      const s = tile.size;
+      tile.ctx.clearRect(0, 0, s, s);
+      tile.anim.draw(tile.ctx, simTime, s, theme);
+    }
+
+    // Magnified Inspector Modal canvas
+    if (openIndex >= 0) {
+      const mCss = Math.round(modalCanvas.parentElement.getBoundingClientRect().width || 320);
+      const heat = Math.pow(0.5 + 0.5 * Math.sin(simTime * 1.7), 1.8);
+      const theme = makeTheme(isEmberMode, heat);
+      modalCtx.clearRect(0, 0, mCss, mCss);
+      animations[openIndex].draw(modalCtx, simTime, mCss, theme);
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

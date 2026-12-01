@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bespoke 5★ Lab — 5 Hyper-Focused Loaders</title>
+<style>
+  :root {
+    --bg: #060608;
+    --surface: #0d0d13;
+    --surface-hover: #14141e;
+    --border: rgba(255, 255, 255, 0.085);
+    --border-strong: rgba(255, 255, 255, 0.22);
+    --text: #eceef4;
+    --muted: #7f8394;
+    --star-idle: rgba(255, 255, 255, 0.18);
+    --star-active: #ffbe3d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    transition: background 0.45s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body.ember-mode {
+    --bg: #040404;
+    --surface: rgba(255, 255, 255, 0.015);
+    --surface-hover: rgba(255, 91, 36, 0.06);
+    --border: rgba(255, 255, 255, 0.04);
+    --border-strong: rgba(255, 110, 60, 0.3);
+  }
+
+  header {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 28px 24px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand { display: flex; flex-direction: column; gap: 4px; }
+  .brand h1 {
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand h1 .badge {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 190, 61, 0.14);
+    color: #ffbe3d;
+    border: 1px solid rgba(255, 190, 61, 0.3);
+  }
+  .brand span { font-size: 12.5px; color: var(--muted); }
+
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+  .pill-group {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  button.pill {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  button.pill:hover { color: #fff; }
+  button.pill.active { background: rgba(255, 255, 255, 0.13); color: #fff; }
+  button.pill.ember-btn.active {
+    background: linear-gradient(135deg, #ff4d12, #ff7b3b);
+    color: #fff;
+    box-shadow: 0 0 18px rgba(255, 85, 28, 0.35);
+  }
+
+  main {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 8px 24px 32px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 720px)  { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 460px)  { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.22s ease, border-color 0.22s ease, background 0.3s ease, box-shadow 0.22s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+  }
+  .card.rated { border-color: rgba(255, 190, 61, 0.32); }
+
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 100%;
+    height: 0;
+    cursor: pointer;
+  }
+  .canvas-wrap canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .dna-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+  }
+  .dna-pill {
+    font-size: 9.5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.03em;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: rgba(10, 10, 16, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #b8c0d4;
+    backdrop-filter: blur(6px);
+  }
+
+  .card-footer {
+    padding: 4px 13px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .meta-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .meta-num {
+    font-size: 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--muted);
+    margin-right: 5px;
+  }
+
+  .meta-lineage {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.38;
+    min-height: 30px;
+  }
+
+  .stars {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 2px;
+  }
+  .star-group { display: inline-flex; gap: 2px; }
+  .star-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    padding: 1px 2px;
+    font-size: 17px;
+    line-height: 1;
+    color: var(--star-idle);
+    cursor: pointer;
+    transition: color 0.12s ease, transform 0.12s ease;
+  }
+  .star-btn:hover { transform: scale(1.18); }
+  .star-btn.filled { color: var(--star-active); text-shadow: 0 0 10px rgba(255, 190, 61, 0.38); }
+  .star-btn.preview { color: #ffd478; }
+
+  .rating-label {
+    font-size: 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--muted);
+  }
+  .card.rated .rating-label { color: #ffbe3d; font-weight: 600; }
+
+  /* Export Box */
+  .export-section {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 8px 24px 64px;
+  }
+  .export-box {
+    background: #0d0d13;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .export-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .export-title h2 { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 3px; }
+  .export-title p { font-size: 12px; color: var(--muted); }
+  .export-actions { display: flex; align-items: center; gap: 10px; }
+
+  .btn-copy {
+    appearance: none;
+    border: none;
+    background: linear-gradient(135deg, #ffbe3d, #ff7828);
+    color: #09090c;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 138, 45, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+  }
+  .btn-copy:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(255, 138, 45, 0.4); }
+  .btn-copy.copied { background: linear-gradient(135deg, #4ce89f, #27c27c); }
+
+  .export-preview {
+    width: 100%;
+    min-height: 110px;
+    background: #07070b;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: #c5c9d8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    line-height: 1.55;
+    resize: vertical;
+    outline: none;
+  }
+
+  /* Inspector Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 3, 6, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    background: #0d0d13;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .modal-canvas-box {
+    position: relative;
+    width: 330px;
+    height: 330px;
+    max-width: 100%;
+    border-radius: 16px;
+    background: #060608;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    overflow: hidden;
+  }
+  .modal-canvas-box canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .modal-info { width: 100%; text-align: center; }
+  .modal-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #7ee8ff;
+    margin-bottom: 7px;
+  }
+  .modal-info h2 { font-size: 19px; font-weight: 600; margin-bottom: 5px; }
+  .modal-info p { font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+  .modal-stars {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .modal-stars .star-btn { font-size: 22px; padding: 2px 3px; }
+  .modal-stars-hint { font-size: 11px; color: var(--muted); margin-left: 4px; }
+  .modal-nav { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+  .icon-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .icon-btn:hover { background: rgba(255, 255, 255, 0.12); }
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: #bbb;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .modal-close:hover { color: #fff; background: rgba(255, 255, 255, 0.14); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Bespoke 5★ Lab <span class="badge">Hyper-Focused</span></h1>
+    <span>5 new procedural loaders synthesized directly from your 26 five-star favorites</span>
+  </div>
+
+  <div class="controls">
+    <div class="pill-group">
+      <button class="pill active" id="btnBespoke" type="button">Bespoke</button>
+      <button class="pill ember-btn" id="btnEmber" type="button">Ember Wave</button>
+    </div>
+    <div class="pill-group">
+      <button class="pill" data-speed="0.5" type="button">0.5×</button>
+      <button class="pill active" data-speed="1" type="button">1×</button>
+      <button class="pill" data-speed="1.5" type="button">1.5×</button>
+      <button class="pill" id="btnPause" type="button">Pause</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="export-section">
+  <div class="export-box">
+    <div class="export-top">
+      <div class="export-title">
+        <h2>Rate &amp; Export (<span id="ratedCount">0</span>/5 rated)</h2>
+        <p>Click the stars on any tile (or press 1–5 in the inspector) and copy your ratings for chat.</p>
+      </div>
+      <div class="export-actions">
+        <button class="btn-copy" id="btnCopy" type="button">Copy Ratings</button>
+      </div>
+    </div>
+    <textarea class="export-preview" id="exportPreview" readonly></textarea>
+  </div>
+</section>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+    <div class="modal-canvas-box"><canvas id="modalCanvas"></canvas></div>
+    <div class="modal-info">
+      <span class="modal-tag" id="modalTag"></span>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+    </div>
+    <div class="modal-stars" id="modalStars"></div>
+    <div class="modal-nav">
+      <button class="icon-btn" id="modalPrev" type="button">← Prev</button>
+      <span id="modalIndex" style="font-size:11px;color:var(--muted);font-family:monospace;"></span>
+      <button class="icon-btn" id="modalNext" type="button">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const TAU = Math.PI * 2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const easeInOutCubic = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  function makeTheme(isEmber, heat) {
+    const h = isEmber ? heat : 0;
+    const mixRGB = (a, b, t, alpha = 1) =>
+      `rgba(${Math.round(lerp(a[0], b[0], t))},${Math.round(lerp(a[1], b[1], t))},${Math.round(lerp(a[2], b[2], t))},${alpha})`;
+    return {
+      isEmber,
+      heat: h,
+      primary: (a = 1) => mixRGB([244, 232, 224], [255, 78, 22], h, a),
+      bright:  (a = 1) => mixRGB([255, 250, 246], [255, 168, 92], h, a),
+      dim:     (a = 1) => mixRGB([148, 134, 128], [210, 42, 12], h, a),
+      pick: (bespoke, fn = 'primary', a = 1) => {
+        if (!isEmber) return bespoke;
+        if (fn === 'bright') return mixRGB([255, 250, 246], [255, 168, 92], h, a);
+        if (fn === 'dim')    return mixRGB([148, 134, 128], [210, 42, 12], h, a);
+        return mixRGB([244, 232, 224], [255, 78, 22], h, a);
+      }
+    };
+  }
+
+  function rot3D(x, y, z, rx, ry, rz = 0) {
+    const cx = Math.cos(rx), sx = Math.sin(rx);
+    const y1 = y * cx - z * sx, z1 = y * sx + z * cx;
+    const cy = Math.cos(ry), sy = Math.sin(ry);
+    const x2 = x * cy + z1 * sy, z2 = -x * sy + z1 * cy;
+    if (rz) {
+      const cz = Math.cos(rz), sz = Math.sin(rz);
+      return [x2 * cz - y1 * sz, x2 * sz + y1 * cz, z2];
+    }
+    return [x2, y1, z2];
+  }
+
+  // Precompute 20-face Icosahedron for Animation 02 (Geodesic Scan)
+  const ICOSA = (() => {
+    const phi = (1 + Math.sqrt(5)) * 0.5;
+    const raw = [
+      [-1,phi,0],[1,phi,0],[-1,-phi,0],[1,-phi,0],
+      [0,-1,phi],[0,1,phi],[0,-1,-phi],[0,1,-phi],
+      [phi,0,-1],[phi,0,1],[-phi,0,-1],[-phi,0,1]
+    ];
+    const verts = raw.map(v => {
+      const l = Math.hypot(v[0], v[1], v[2]);
+      return [v[0] / l, v[1] / l, v[2] / l];
+    });
+    const d2 = (a, b) => (a[0]-b[0])**2 + (a[1]-b[1])**2 + (a[2]-b[2])**2;
+    const faces = [];
+    for (let i = 0; i < 12; i++) {
+      for (let j = i + 1; j < 12; j++) {
+        if (d2(verts[i], verts[j]) > 1.3) continue;
+        for (let k = j + 1; k < 12; k++) {
+          if (d2(verts[i], verts[k]) < 1.3 && d2(verts[j], verts[k]) < 1.3) {
+            const c = [
+              (verts[i][0] + verts[j][0] + verts[k][0]) / 3,
+              (verts[i][1] + verts[j][1] + verts[k][1]) / 3,
+              (verts[i][2] + verts[j][2] + verts[k][2]) / 3
+            ];
+            const cl = Math.hypot(c[0], c[1], c[2]) || 1;
+            faces.push({ idx: [i, j, k], norm: [c[0] / cl, c[1] / cl, c[2] / cl], cy: c[1] / cl });
+          }
+        }
+      }
+    }
+    return { verts, faces };
+  })();
+
+  // =========================================================================
+  // 5 HYPER-FOCUSED ANIMATIONS TAILORED TO YOUR 5★ PREFERENCES
+  // =========================================================================
+
+  const animations = [
+
+    // 01. ISO COURTYARD (Iso Pillars 5★ + Crystal Octa 5★ + Hex Cluster 5★)
+    {
+      id: 'iso-courtyard',
+      name: 'Iso Courtyard',
+      dna: 'Iso Pillars × Crystal Octa',
+      lineage: '16 perimeter glass columns + levitating 3D crystal core triggering radial waves.',
+      desc: 'A 5×5 open isometric courtyard of 16 translucent glass pillars surrounding a levitating 3D crystal octahedron whose vertical pulse sends radial ripples around the perimeter.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.61;
+        const tw = s * 0.056;
+        const thH = tw * 0.52;
+        const pitch = tw * 1.18;
+
+        const items = [];
+
+        // 5x5 grid: outer 16 cells are glass pillars, inner 3x3 well holds the levitating crystal
+        for (let i = -2; i <= 2; i++) {
+          for (let j = -2; j <= 2; j++) {
+            const isPerimeter = Math.abs(i) === 2 || Math.abs(j) === 2;
+            if (!isPerimeter) continue;
+
+            const dist = Math.hypot(i, j);
+            const angle = Math.atan2(j, i);
+            // Radial wave outward from center + gentle rotational chase
+            const wave = 0.5 + 0.5 * Math.sin(t * 2.8 - dist * 1.35 + Math.sin(angle * 2 - t * 1.4) * 0.45);
+            const h = s * (0.055 + Math.pow(wave, 1.35) * 0.165);
+            const x = cx + (i - j) * pitch;
+            const y = cy + (i + j) * (pitch * 0.52);
+
+            items.push({
+              type: 'pillar',
+              x, y, h, wave,
+              depth: i + j
+            });
+          }
+        }
+
+        // Central levitating 3D crystal octahedron at grid (0,0), depth = 0
+        items.push({ type: 'crystal', depth: 0 });
+        items.sort((a, b) => a.depth - b.depth);
+
+        for (const it of items) {
+          if (it.type === 'pillar') {
+            const topY = it.y - it.h;
+            const w = it.wave;
+
+            // Left face
+            ctx.beginPath();
+            ctx.moveTo(it.x - tw, topY);
+            ctx.lineTo(it.x, topY + thH);
+            ctx.lineTo(it.x, it.y + thH);
+            ctx.lineTo(it.x - tw, it.y);
+            ctx.closePath();
+            ctx.fillStyle = th.pick(`rgba(65,135,215,${0.16 + w * 0.16})`, 'dim', 0.18 + w * 0.16);
+            ctx.fill();
+
+            // Right face
+            ctx.beginPath();
+            ctx.moveTo(it.x + tw, topY);
+            ctx.lineTo(it.x, topY + thH);
+            ctx.lineTo(it.x, it.y + thH);
+            ctx.lineTo(it.x + tw, it.y);
+            ctx.closePath();
+            ctx.fillStyle = th.pick(`rgba(110,195,255,${0.11 + w * 0.14})`, 'primary', 0.13 + w * 0.15);
+            ctx.fill();
+
+            // Top diamond cap
+            ctx.beginPath();
+            ctx.moveTo(it.x, topY - thH);
+            ctx.lineTo(it.x + tw, topY);
+            ctx.lineTo(it.x, topY + thH);
+            ctx.lineTo(it.x - tw, topY);
+            ctx.closePath();
+            ctx.fillStyle = th.pick(`rgba(170,240,255,${0.22 + w * 0.55})`, 'bright', 0.25 + w * 0.55);
+            ctx.fill();
+
+            // Crisp wireframe edges
+            ctx.strokeStyle = th.pick(`rgba(215,248,255,${0.28 + w * 0.62})`, 'bright', 0.3 + w * 0.62);
+            ctx.lineWidth = Math.max(0.85, s * 0.0068);
+            ctx.lineJoin = 'round';
+            ctx.stroke();
+
+            // Front vertical ridge highlight
+            ctx.beginPath();
+            ctx.moveTo(it.x, topY + thH);
+            ctx.lineTo(it.x, it.y + thH);
+            ctx.strokeStyle = th.pick(`rgba(215,248,255,${0.18 + w * 0.28})`, 'primary', 0.2 + w * 0.28);
+            ctx.stroke();
+          } else {
+            // Central glowing floor shadow / ripple ring inside the courtyard well
+            const pulse = 0.5 + 0.5 * Math.sin(t * 2.8);
+            ctx.strokeStyle = th.pick(`rgba(130,235,255,${0.18 + (1 - pulse) * 0.35})`, 'primary', 0.22 + (1 - pulse) * 0.35);
+            ctx.lineWidth = Math.max(0.9, s * 0.007);
+            const wellRx = tw * 1.45 * (0.7 + (1 - pulse) * 0.4);
+            ctx.beginPath();
+            ctx.ellipse(cx, cy - s * 0.02, wellRx, wellRx * 0.52, 0, 0, TAU);
+            ctx.stroke();
+
+            // Levitating 3D Octahedron crystal
+            const cY = cy - s * (0.175 + pulse * 0.045);
+            const cR = s * 0.095;
+            const V = [[0,-1.25,0],[0,1.25,0],[1,0,0],[0,0,1],[-1,0,0],[0,0,-1]];
+            const rx = 0.52, ry = t * 1.35;
+            const faces = [
+              [0,2,3],[0,3,4],[0,4,5],[0,5,2],
+              [1,3,2],[1,4,3],[1,5,4],[1,2,5]
+            ].map(f => {
+              const pts = f.map(idx => rot3D(V[idx][0]*cR, V[idx][1]*cR, V[idx][2]*cR, rx, ry, 0));
+              return { pts, z: (pts[0][2] + pts[1][2] + pts[2][2]) / 3 };
+            }).sort((a, b) => a.z - b.z);
+
+            for (const f of faces) {
+              const d = clamp((f.z / cR + 1) * 0.5, 0, 1);
+              ctx.beginPath();
+              f.pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(cx + p[0], cY + p[1]) : ctx.lineTo(cx + p[0], cY + p[1]));
+              ctx.closePath();
+              ctx.fillStyle = th.pick(`rgba(255,210,130,${0.12 + d * 0.28})`, 'bright', 0.15 + d * 0.3);
+              ctx.fill();
+              ctx.strokeStyle = th.pick(`rgba(255,245,215,${0.42 + d * 0.55})`, 'bright', 0.45 + d * 0.52);
+              ctx.lineWidth = Math.max(0.9, s * 0.0075);
+              ctx.lineJoin = 'round';
+              ctx.stroke();
+            }
+          }
+        }
+      }
+    },
+
+    // 02. GEODESIC SCAN (Crystal Octa 5★ + Fibonacci Globe 5★ + Meridian Globe 5★ + Hyper-Nest 5★)
+    {
+      id: 'geodesic-scan',
+      name: 'Geodesic Scan',
+      dna: 'Fibonacci Globe × Crystal Octa',
+      lineage: '20 breathing geodesic facets lifted by a pole-to-pole latitude scan ring.',
+      desc: 'A 3D geodesic crystal sphere whose 20 triangular glass facets stay flush until a glowing latitude scan ring sweeps pole-to-pole, lifting each facet outward along its normal.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5;
+        const R = s * 0.285;
+        const rx = 0.42 + Math.sin(t * 0.5) * 0.16;
+        const ry = t * 0.65;
+
+        // Pole-to-pole latitude wave (-1.1 .. +1.1)
+        const scanY = Math.sin(t * 1.85) * 1.05;
+
+        const renderList = [];
+
+        // 1. Inner counter-rotating phase-lagged crystal core (Hyper-Nest DNA)
+        const coreR = R * 0.48;
+        const coreV = [[0,-1,0],[0,1,0],[1,0,0],[0,0,1],[-1,0,0],[0,0,-1]]
+          .map(v => rot3D(v[0]*coreR, v[1]*coreR, v[2]*coreR, -rx * 1.2, -ry * 1.7, 0));
+        const coreEdges = [[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,3],[3,4],[4,5],[5,2]];
+        for (const [a, b] of coreEdges) {
+          renderList.push({
+            type: 'coreEdge',
+            p0: coreV[a],
+            p1: coreV[b],
+            z: (coreV[a][2] + coreV[b][2]) * 0.5
+          });
+        }
+
+        // 2. 20 outer geodesic facets that lift radially when scanY passes their latitude
+        for (const f of ICOSA.faces) {
+          const wave = Math.exp(-Math.pow((f.cy - scanY) / 0.34, 2));
+          const lift = wave * s * 0.068;
+          const scale = 1 - wave * 0.08; // slight facet separation when lifted
+
+          const cx0 = (ICOSA.verts[f.idx[0]][0] + ICOSA.verts[f.idx[1]][0] + ICOSA.verts[f.idx[2]][0]) / 3;
+          const cy0 = (ICOSA.verts[f.idx[0]][1] + ICOSA.verts[f.idx[1]][1] + ICOSA.verts[f.idx[2]][1]) / 3;
+          const cz0 = (ICOSA.verts[f.idx[0]][2] + ICOSA.verts[f.idx[1]][2] + ICOSA.verts[f.idx[2]][2]) / 3;
+
+          const pts = f.idx.map(vi => {
+            const v = ICOSA.verts[vi];
+            const lx = (cx0 + (v[0] - cx0) * scale) * R + f.norm[0] * lift;
+            const ly = (cy0 + (v[1] - cy0) * scale) * R + f.norm[1] * lift;
+            const lz = (cz0 + (v[2] - cz0) * scale) * R + f.norm[2] * lift;
+            return rot3D(lx, ly, lz, rx, ry, 0);
+          });
+
+          renderList.push({
+            type: 'facet',
+            pts,
+            wave,
+            z: (pts[0][2] + pts[1][2] + pts[2][2]) / 3
+          });
+        }
+
+        // 3. 3D glowing latitude scan halo ring (Meridian Globe DNA)
+        const clampedScan = clamp(scanY, -0.96, 0.96);
+        const ringR = Math.sqrt(Math.max(0, 1 - clampedScan * clampedScan)) * (R + s * 0.072);
+        const ringY = clampedScan * (R + s * 0.05);
+        const ringSegs = 36;
+        for (let i = 0; i < ringSegs; i++) {
+          const a0 = (i / ringSegs) * TAU, a1 = ((i + 1) / ringSegs) * TAU;
+          const p0 = rot3D(Math.cos(a0) * ringR, ringY, Math.sin(a0) * ringR, rx, ry, 0);
+          const p1 = rot3D(Math.cos(a1) * ringR, ringY, Math.sin(a1) * ringR, rx, ry, 0);
+          renderList.push({
+            type: 'scanSeg',
+            p0, p1,
+            z: (p0[2] + p1[2]) * 0.5
+          });
+        }
+
+        renderList.sort((a, b) => a.z - b.z);
+
+        for (const it of renderList) {
+          const d = clamp((it.z / (R * 1.2) + 1) * 0.5, 0, 1);
+          if (it.type === 'coreEdge') {
+            ctx.beginPath();
+            ctx.moveTo(cx + it.p0[0], cy + it.p0[1]);
+            ctx.lineTo(cx + it.p1[0], cy + it.p1[1]);
+            ctx.strokeStyle = th.pick(`rgba(255,205,130,${0.25 + d * 0.55})`, 'bright', 0.28 + d * 0.55);
+            ctx.lineWidth = Math.max(0.9, s * 0.0075);
+            ctx.stroke();
+          } else if (it.type === 'facet') {
+            ctx.beginPath();
+            it.pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(cx + p[0], cy + p[1]) : ctx.lineTo(cx + p[0], cy + p[1]));
+            ctx.closePath();
+
+            const w = it.wave;
+            ctx.fillStyle = th.pick(
+              `rgba(${Math.round(lerp(80, 175, w))},${Math.round(lerp(185, 245, w))},255,${0.03 + d * 0.08 + w * 0.18})`,
+              w > 0.5 ? 'bright' : 'primary',
+              0.04 + d * 0.09 + w * 0.18
+            );
+            ctx.fill();
+
+            ctx.strokeStyle = th.pick(
+              `rgba(${Math.round(lerp(150, 255, w))},${Math.round(lerp(220, 255, w))},255,${0.18 + d * 0.48 + w * 0.34})`,
+              w > 0.45 ? 'bright' : 'primary',
+              0.2 + d * 0.48 + w * 0.32
+            );
+            ctx.lineWidth = Math.max(0.85, s * (0.0065 + w * 0.006 + d * 0.003));
+            ctx.lineJoin = 'round';
+            ctx.stroke();
+          } else if (it.type === 'scanSeg') {
+            ctx.beginPath();
+            ctx.moveTo(cx + it.p0[0], cy + it.p0[1]);
+            ctx.lineTo(cx + it.p1[0], cy + it.p1[1]);
+            ctx.strokeStyle = th.pick(`rgba(255,255,255,${0.25 + d * 0.7})`, 'bright', 0.28 + d * 0.7);
+            ctx.lineWidth = Math.max(1.1, s * (0.008 + d * 0.007));
+            ctx.lineCap = 'round';
+            ctx.stroke();
+          }
+        }
+      }
+    },
+
+    // 03. LOUVERED TORUS (Slatted Sphere 5★ + Sine Ribbon 5★ + Torus Pulse 5★ + Turbine Wave 5★)
+    {
+      id: 'louvered-torus',
+      name: 'Louvered Torus',
+      dna: 'Slatted Sphere × Sine Ribbon × Torus Pulse',
+      lineage: '28 depth-sorted 3D capsule louvers twisting around a torus in a 2-lobe wave.',
+      desc: 'Twenty-eight floating 3D capsule louvers arranged around a tilted torus ring, rotating and modulating in stroke thickness as a two-lobe torsional wave ripples around the loop.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5;
+        const R = s * 0.255;
+        const rTube = s * 0.115;
+        const N = 28;
+        const rx = 0.68 + Math.sin(t * 0.55) * 0.14;
+        const ry = t * 0.35;
+
+        const slats = [];
+        for (let i = 0; i < N; i++) {
+          const u = i / N;
+          const phi = u * TAU;
+          // 2-lobe twisting pitch angle around the torus tube cross-section
+          const twist = phi * 1.5 - t * 2.5;
+          const wave = 0.5 + 0.5 * Math.sin(phi * 2 - t * 2.5);
+          const span = rTube * (0.72 + wave * 0.38);
+
+          const c0 = Math.cos(twist) * span;
+          const s0 = Math.sin(twist) * span;
+
+          const pA = rot3D((R + c0) * Math.cos(phi), (R + c0) * Math.sin(phi),  s0, rx, ry, 0.22);
+          const pB = rot3D((R - c0) * Math.cos(phi), (R - c0) * Math.sin(phi), -s0, rx, ry, 0.22);
+          const pMid = rot3D(R * Math.cos(phi), R * Math.sin(phi), 0, rx, ry, 0.22);
+
+          slats.push({
+            pA, pB, pMid,
+            z: (pA[2] + pB[2]) * 0.5,
+            wave
+          });
+        }
+
+        slats.sort((a, b) => a.z - b.z);
+
+        ctx.lineCap = 'round';
+        for (const sl of slats) {
+          const d = clamp((sl.z / (R + rTube) + 1) * 0.5, 0, 1);
+          const w = sl.wave;
+          const lw = Math.max(1.3, s * (0.009 + Math.pow(w, 1.5) * 0.017 + d * 0.008));
+
+          // Clean dark occlusion casing so foreground louvers cross cleanly over background ones
+          ctx.beginPath();
+          ctx.moveTo(cx + sl.pA[0], cy + sl.pA[1]);
+          ctx.lineTo(cx + sl.pB[0], cy + sl.pB[1]);
+          ctx.strokeStyle = '#060608';
+          ctx.lineWidth = lw + s * 0.012;
+          ctx.stroke();
+
+          // Luminous louver capsule
+          const alpha = 0.22 + d * 0.45 + w * 0.33;
+          ctx.strokeStyle = th.isEmber
+            ? (w > 0.62 ? th.bright(alpha) : th.primary(alpha * 0.9))
+            : `rgba(${Math.round(lerp(115, 225, w))},${Math.round(lerp(175, 248, w))},255,${alpha})`;
+          ctx.lineWidth = lw;
+          ctx.stroke();
+
+          // Bright tip beads on wave crests
+          if (w > 0.45) {
+            const tipAlpha = (w - 0.45) / 0.55 * (0.4 + d * 0.6);
+            ctx.fillStyle = th.pick(`rgba(255,255,255,${tipAlpha})`, 'bright', tipAlpha);
+            ctx.beginPath();
+            ctx.arc(cx + sl.pA[0], cy + sl.pA[1], lw * 0.38, 0, TAU);
+            ctx.arc(cx + sl.pB[0], cy + sl.pB[1], lw * 0.38, 0, TAU);
+            ctx.fill();
+          }
+        }
+      }
+    },
+
+    // 04. QUAD-MITOSIS ORBIT (Vector Mitosis 5★ + Tri-Mitosis 5★ + Harmonic Arcs 5★)
+    {
+      id: 'quad-mitosis',
+      name: 'Quad-Mitosis',
+      dna: 'Vector Mitosis × Tri-Mitosis × Harmonic Arcs',
+      lineage: '4 droplets splitting with dual radial & perimeter capillary bridges + arc wakes.',
+      desc: 'Four vector droplets pinching off from a central core with analytical surface-tension bridges, sweeping through harmonic arc wakes, cross-bridging into a square ring, and coalescing back.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5;
+        const raw = 0.5 - 0.5 * Math.cos(t * 1.95); // 0 merged -> 1 expanded
+        const cycle = easeInOutCubic(raw);
+        const sep = cycle * s * 0.235;
+        const r = lerp(s * 0.118, s * 0.076, cycle);
+        const rot = t * 0.72 + cycle * 0.55;
+
+        // Analytical capillary bridge between any two circles (A, rA) and (B, rB)
+        const drawBridge = (ax, ay, rA, bx, by, rB, maxDistFactor) => {
+          const dx = bx - ax, dy = by - ay;
+          const dist = Math.hypot(dx, dy);
+          const maxD = (rA + rB) * maxDistFactor;
+          if (dist <= Math.abs(rA - rB) * 1.05 || dist >= maxD) return;
+
+          const u = clamp((dist - (rA + rB) * 0.55) / (maxD - (rA + rB) * 0.55), 0, 1);
+          const ang = Math.atan2(dy, dx);
+          const mx = (ax + bx) * 0.5, my = (ay + by) * 0.5;
+          const nx = -Math.sin(ang), ny = Math.cos(ang);
+          const spread = lerp(Math.PI * 0.44, 0.22, u);
+          const waist = Math.min(rA, rB) * Math.pow(1 - u, 1.45) * 0.82;
+
+          ctx.beginPath();
+          ctx.moveTo(ax + Math.cos(ang + spread) * rA, ay + Math.sin(ang + spread) * rA);
+          ctx.quadraticCurveTo(mx + nx * waist, my + ny * waist, bx - Math.cos(ang - spread) * rB, by - Math.sin(ang - spread) * rB);
+          ctx.lineTo(bx - Math.cos(ang + spread) * rB, by - Math.sin(ang + spread) * rB);
+          ctx.quadraticCurveTo(mx - nx * waist, my - ny * waist, ax + Math.cos(ang - spread) * rA, ay + Math.sin(ang - spread) * rA);
+          ctx.closePath();
+          ctx.fill();
+        };
+
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        // Harmonic perimeter arc wakes that bloom as the 4 droplets reach outer orbit
+        if (cycle > 0.15) {
+          const arcAlpha = Math.pow((cycle - 0.15) / 0.85, 1.4) * 0.65;
+          const arcSpan = cycle * 0.82;
+          ctx.strokeStyle = th.pick(`rgba(120,235,255,${arcAlpha})`, 'primary', arcAlpha);
+          ctx.lineWidth = Math.max(1.2, s * 0.012);
+          ctx.lineCap = 'round';
+          for (let k = 0; k < 4; k++) {
+            const a = rot + (k * TAU) / 4;
+            ctx.beginPath();
+            ctx.arc(0, 0, sep + r * 1.45, a - arcSpan, a);
+            ctx.stroke();
+          }
+        }
+
+        ctx.rotate(rot);
+        ctx.fillStyle = th.pick('#72f5cf', 'bright', 0.96);
+
+        // Central nucleus hub
+        const coreR = lerp(s * 0.145, s * 0.052, clamp(cycle * 1.15, 0, 1));
+        ctx.beginPath();
+        ctx.arc(0, 0, coreR, 0, TAU);
+        ctx.fill();
+
+        // 4 orbiting satellite droplets
+        const pts = [];
+        for (let k = 0; k < 4; k++) {
+          const a = (k * TAU) / 4;
+          const x = Math.cos(a) * sep, y = Math.sin(a) * sep;
+          pts.push([x, y]);
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, TAU);
+          ctx.fill();
+
+          // Radial capillary bridge to central nucleus
+          drawBridge(0, 0, coreR, x, y, r, 2.05);
+        }
+
+        // Tangential capillary bridges connecting adjacent neighbors around the ring
+        for (let k = 0; k < 4; k++) {
+          const A = pts[k], B = pts[(k + 1) % 4];
+          drawBridge(A[0], A[1], r, B[0], B[1], r, 2.15);
+        }
+
+        ctx.restore();
+      }
+    },
+
+    // 05. ECLIPSE PORTHOLE (Aurora Porthole 5★ + Tidal Prism 5★ + Saturn Precess 5★ + Wave Matrix 5★)
+    {
+      id: 'eclipse-porthole',
+      name: 'Eclipse Porthole',
+      dna: 'Aurora Porthole × Saturn Precess × Tidal Prism',
+      lineage: 'Precessing ringed eclipse above 4 parallax wave veils inside an octagonal porthole.',
+      desc: 'Inside a sleek rounded-octagonal porthole, a dark-core ringed planet precesses calmly in the upper sky while casting luminous reflections across four parallax aurora wave curtains below.',
+      draw(ctx, t, s, th) {
+        const cx = s * 0.5, cy = s * 0.5;
+        const R = s * 0.365;
+
+        // Rounded octagon aperture path
+        const aperturePath = (rad) => {
+          const sides = 8;
+          ctx.beginPath();
+          for (let i = 0; i < sides; i++) {
+            const a0 = (i / sides) * TAU + Math.PI / 8;
+            const a1 = ((i + 1) / sides) * TAU + Math.PI / 8;
+            const x0 = cx + Math.cos(a0) * rad, y0 = cy + Math.sin(a0) * rad;
+            const x1 = cx + Math.cos(a1) * rad, y1 = cy + Math.sin(a1) * rad;
+            const mx = (x0 + x1) * 0.5, my = (y0 + y1) * 0.5;
+            if (i === 0) ctx.moveTo(mx, my);
+            ctx.quadraticCurveTo(x1, y1, (x1 + cx + Math.cos(((i + 2) / sides) * TAU + Math.PI / 8) * rad) * 0.5, (y1 + cy + Math.sin(((i + 2) / sides) * TAU + Math.PI / 8) * rad) * 0.5);
+          }
+          ctx.closePath();
+        };
+
+        ctx.save();
+        aperturePath(R);
+        ctx.clip();
+
+        // Subtle deep night sky gradient inside aperture
+        const sky = ctx.createRadialGradient(cx, cy - R * 0.25, 0, cx, cy, R * 1.1);
+        sky.addColorStop(0, th.pick('rgba(35,95,125,0.28)', 'dim', 0.22));
+        sky.addColorStop(1, 'rgba(5,7,12,0.2)');
+        ctx.fillStyle = sky;
+        ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+        // --- Upper Sky: Precessing Ringed Eclipse (Saturn Precess DNA) ---
+        const px = cx, py = cy - s * 0.115;
+        const pR = s * 0.082;
+        const ringRx = s * 0.21, ringRy = s * 0.058;
+        const tilt = -0.22 + Math.sin(t * 0.95) * 0.14;
+        const moonA = t * 1.85;
+        const moonBehind = Math.sin(moonA) < 0;
+
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(tilt);
+
+        const drawRingArc = (a0, a1, alpha) => {
+          ctx.strokeStyle = th.pick(`rgba(135,248,220,${alpha})`, 'bright', alpha);
+          ctx.lineWidth = Math.max(1.1, s * 0.01);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, ringRx, ringRy, 0, a0, a1);
+          ctx.stroke();
+
+          ctx.strokeStyle = th.pick(`rgba(120,220,255,${alpha * 0.45})`, 'primary', alpha * 0.5);
+          ctx.lineWidth = Math.max(0.8, s * 0.006);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, ringRx * 0.78, ringRy * 0.78, 0, a0, a1);
+          ctx.stroke();
+        };
+
+        const drawMoon = () => {
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(Math.cos(moonA) * ringRx, Math.sin(moonA) * ringRy, s * 0.017, 0, TAU);
+          ctx.fill();
+        };
+
+        // Back ring half
+        drawRingArc(Math.PI, TAU, 0.42);
+        if (moonBehind) drawMoon();
+
+        // Eclipsed planet disc with luminous cyan-mint rim
+        ctx.fillStyle = '#06080d';
+        ctx.beginPath();
+        ctx.arc(0, 0, pR, 0, TAU);
+        ctx.fill();
+        ctx.strokeStyle = th.pick('rgba(165,250,232,0.85)', 'bright', 0.88);
+        ctx.lineWidth = Math.max(1, s * 0.009);
+        ctx.stroke();
+
+        // Front ring half
+        drawRingArc(0, Math.PI, 0.92);
+        if (!moonBehind) drawMoon();
+        ctx.restore();
+
+        // --- Lower Horizon: 4 Parallax Aurora Wave Curtains + Crest Pearls ---
+        const layers = [
+          { yOff: 0.04, freq: 1.9, spd:  1.35, amp: 0.068, col: 'rgba(72,245,198,', pearls: true },
+          { yOff: 0.11, freq: 2.4, spd: -1.05, amp: 0.058, col: 'rgba(95,215,255,', pearls: false },
+          { yOff: 0.18, freq: 1.7, spd:  0.85, amp: 0.050, col: 'rgba(140,165,255,', pearls: true },
+          { yOff: 0.25, freq: 2.7, spd: -1.25, amp: 0.042, col: 'rgba(190,140,255,', pearls: false }
+        ];
+
+        const steps = 42;
+        for (let li = 0; li < layers.length; li++) {
+          const L = layers[li];
+          const baseY = cy + L.yOff * s;
+          const waveY = (u) => baseY + Math.sin(u * TAU * L.freq * 0.5 + t * L.spd + li * 1.1) * s * L.amp;
+
+          ctx.beginPath();
+          for (let i = 0; i <= steps; i++) {
+            const u = i / steps;
+            const x = cx - R + u * R * 2;
+            const y = waveY(u);
+            i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.lineTo(cx + R, cy + R);
+          ctx.lineTo(cx - R, cy + R);
+          ctx.closePath();
+
+          const g = ctx.createLinearGradient(0, baseY - s * 0.08, 0, cy + R);
+          g.addColorStop(0, th.pick(`${L.col}0.42)`, li === 0 ? 'bright' : 'primary', 0.4 - li * 0.06));
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g;
+          ctx.fill();
+
+          // Luminous wave crest stroke
+          ctx.beginPath();
+          for (let i = 0; i <= steps; i++) {
+            const u = i / steps;
+            const x = cx - R + u * R * 2;
+            const y = waveY(u);
+            i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = th.pick(`${L.col}0.9)`, li === 0 ? 'bright' : 'primary', 0.88 - li * 0.12);
+          ctx.lineWidth = Math.max(1, s * 0.009);
+          ctx.stroke();
+
+          // Shimmering horizon reflection pearls riding along the wave crest (Wave Matrix DNA)
+          if (L.pearls) {
+            const pCount = 9;
+            for (let pi = 1; pi < pCount; pi++) {
+              const u = pi / pCount;
+              const x = cx - R + u * R * 2;
+              const y = waveY(u);
+              const centerBoost = Math.exp(-Math.pow((u - 0.5) / 0.25, 2));
+              ctx.fillStyle = th.pick(`rgba(255,255,255,${0.35 + centerBoost * 0.6})`, 'bright', 0.4 + centerBoost * 0.55);
+              ctx.beginPath();
+              ctx.arc(x, y, Math.max(1, s * (0.008 + centerBoost * 0.006)), 0, TAU);
+              ctx.fill();
+            }
+          }
+        }
+
+        ctx.restore();
+
+        // Crisp double octagonal porthole bezel
+        aperturePath(R);
+        ctx.strokeStyle = th.pick('rgba(185,245,235,0.48)', 'primary', 0.55);
+        ctx.lineWidth = Math.max(1.1, s * 0.01);
+        ctx.stroke();
+      }
+    }
+  ];
+
+  // =========================================================================
+  // STUDIO UI, RATINGS & RENDER LOOP
+  // =========================================================================
+
+  const STORAGE_KEY = 'bespoke_5star_lab_ratings_v1';
+  let ratings = {};
+  try { ratings = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch { ratings = {}; }
+  const saveRatings = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ratings)); } catch {} };
+
+  function formatRatingsText() {
+    const lines = ['Bespoke 5★ Lab — 5 Hyper-Focused Animations:', ''];
+    animations.forEach((anim, idx) => {
+      const num = String(idx + 1).padStart(2, '0');
+      const r = ratings[anim.id] || 0;
+      if (r > 0) {
+        lines.push(`${num}. ${anim.name} [${anim.dna}] — ${'★'.repeat(r)}${'☆'.repeat(5 - r)} (${r}/5)`);
+      } else {
+        lines.push(`${num}. ${anim.name} [${anim.dna}] — Unrated`);
+      }
+    });
+    return lines.join('\n');
+  }
+
+  const gridEl = document.getElementById('grid');
+  const exportPreview = document.getElementById('exportPreview');
+  const ratedCountEl = document.getElementById('ratedCount');
+  const btnCopy = document.getElementById('btnCopy');
+
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalCanvas = document.getElementById('modalCanvas');
+  const modalCtx = modalCanvas.getContext('2d');
+  const modalTag = document.getElementById('modalTag');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalIndexEl = document.getElementById('modalIndex');
+  const modalStarsEl = document.getElementById('modalStars');
+
+  let isEmberMode = false, speedMult = 1, paused = false, openIndex = -1;
+  const tiles = [];
+
+  function setRating(animId, val) {
+    if (ratings[animId] === val) delete ratings[animId];
+    else ratings[animId] = val;
+    saveRatings();
+    syncRatingsUI();
+  }
+
+  function renderStarButtons(container, animId) {
+    container.innerHTML = '';
+    const btns = [];
+    for (let v = 1; v <= 5; v++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'star-btn';
+      b.textContent = '★';
+      b.title = `Rate ${v} / 5`;
+      b.addEventListener('mouseenter', () => btns.forEach((btn, i) => btn.classList.toggle('preview', i < v)));
+      b.addEventListener('mouseleave', () => btns.forEach(btn => btn.classList.remove('preview')));
+      b.addEventListener('click', e => { e.stopPropagation(); setRating(animId, v); });
+      container.appendChild(b);
+      btns.push(b);
+    }
+    return btns;
+  }
+
+  let modalStarBtns = [];
+  function syncModalStars() {
+    if (openIndex < 0) return;
+    const val = ratings[animations[openIndex].id] || 0;
+    modalStarBtns.forEach((b, i) => b.classList.toggle('filled', i < val));
+    const hint = modalStarsEl.querySelector('.modal-stars-hint');
+    if (hint) hint.textContent = val > 0 ? `${val}/5 (keys 1–5)` : 'Rate (keys 1–5)';
+  }
+
+  function syncRatingsUI() {
+    let count = 0;
+    for (const tile of tiles) {
+      const val = ratings[tile.anim.id] || 0;
+      if (val > 0) count++;
+      tile.card.classList.toggle('rated', val > 0);
+      tile.starBtns.forEach((b, i) => b.classList.toggle('filled', i < val));
+      tile.ratingLabel.textContent = val > 0 ? `${val}/5` : '—';
+    }
+    ratedCountEl.textContent = String(count);
+    exportPreview.value = formatRatingsText();
+    if (openIndex >= 0) syncModalStars();
+  }
+
+  animations.forEach((anim, idx) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'canvas-wrap';
+    wrap.addEventListener('click', () => openModal(idx));
+
+    const canvas = document.createElement('canvas');
+    const dnaTag = document.createElement('div');
+    dnaTag.className = 'dna-tag';
+    dnaTag.innerHTML = `<span class="dna-pill">${anim.dna}</span>`;
+    wrap.appendChild(canvas);
+    wrap.appendChild(dnaTag);
+
+    const footer = document.createElement('div');
+    footer.className = 'card-footer';
+
+    const metaRow = document.createElement('div');
+    metaRow.className = 'meta-row';
+    metaRow.innerHTML = `<div class="meta-title"><span class="meta-num">${String(idx + 1).padStart(2, '0')}</span>${anim.name}</div>`;
+
+    const lineage = document.createElement('div');
+    lineage.className = 'meta-lineage';
+    lineage.textContent = anim.lineage;
+
+    const starsRow = document.createElement('div');
+    starsRow.className = 'stars';
+    const starGroup = document.createElement('div');
+    starGroup.className = 'star-group';
+    const starBtns = renderStarButtons(starGroup, anim.id);
+    const ratingLabel = document.createElement('span');
+    ratingLabel.className = 'rating-label';
+    ratingLabel.textContent = '—';
+
+    starsRow.appendChild(starGroup);
+    starsRow.appendChild(ratingLabel);
+
+    footer.appendChild(metaRow);
+    footer.appendChild(lineage);
+    footer.appendChild(starsRow);
+    card.appendChild(wrap);
+    card.appendChild(footer);
+    gridEl.appendChild(card);
+
+    tiles.push({ anim, idx, card, wrap, canvas, ctx: canvas.getContext('2d'), starBtns, ratingLabel, size: 220 });
+  });
+
+  function syncCanvasSize(canvas, container, fallback) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = container.getBoundingClientRect();
+    const css = Math.max(80, Math.round(rect.width || fallback));
+    const px = Math.round(css * dpr);
+    if (canvas.width !== px || canvas.height !== px) {
+      canvas.width = px;
+      canvas.height = px;
+    }
+    return { css, dpr };
+  }
+
+  function openModal(idx) {
+    openIndex = (idx + animations.length) % animations.length;
+    const anim = animations[openIndex];
+    modalTag.textContent = `5★ DNA · ${anim.dna}`;
+    modalTitle.textContent = `${String(openIndex + 1).padStart(2, '0')}. ${anim.name}`;
+    modalDesc.textContent = anim.desc;
+    modalIndexEl.textContent = `${String(openIndex + 1).padStart(2, '0')} / ${animations.length}`;
+
+    modalStarsEl.innerHTML = '';
+    const grp = document.createElement('div');
+    grp.className = 'star-group';
+    modalStarBtns = renderStarButtons(grp, anim.id);
+    const hint = document.createElement('span');
+    hint.className = 'modal-stars-hint';
+    modalStarsEl.appendChild(grp);
+    modalStarsEl.appendChild(hint);
+    syncModalStars();
+
+    modalBackdrop.classList.add('open');
+  }
+  function closeModal() { openIndex = -1; modalBackdrop.classList.remove('open'); }
+
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalPrev').addEventListener('click', () => openModal(openIndex - 1));
+  document.getElementById('modalNext').addEventListener('click', () => openModal(openIndex + 1));
+  modalBackdrop.addEventListener('click', e => { if (e.target === modalBackdrop) closeModal(); });
+
+  const btnBespoke = document.getElementById('btnBespoke');
+  const btnEmber = document.getElementById('btnEmber');
+  btnBespoke.addEventListener('click', () => {
+    isEmberMode = false; document.body.classList.remove('ember-mode');
+    btnBespoke.classList.add('active'); btnEmber.classList.remove('active');
+  });
+  btnEmber.addEventListener('click', () => {
+    isEmberMode = true; document.body.classList.add('ember-mode');
+    btnEmber.classList.add('active'); btnBespoke.classList.remove('active');
+  });
+
+  document.querySelectorAll('[data-speed]').forEach(btn => btn.addEventListener('click', () => {
+    speedMult = parseFloat(btn.dataset.speed);
+    document.querySelectorAll('[data-speed]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }));
+
+  const btnPause = document.getElementById('btnPause');
+  const togglePause = () => {
+    paused = !paused;
+    btnPause.textContent = paused ? 'Play' : 'Pause';
+    btnPause.classList.toggle('active', paused);
+  };
+  btnPause.addEventListener('click', togglePause);
+
+  btnCopy.addEventListener('click', async () => {
+    const text = formatRatingsText();
+    exportPreview.value = text;
+    let ok = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { await navigator.clipboard.writeText(text); ok = true; } catch {}
+    }
+    if (!ok) {
+      try { exportPreview.focus(); exportPreview.select(); ok = document.execCommand('copy'); } catch {}
+    }
+    btnCopy.textContent = ok ? '✓ Copied!' : 'Select Box Below';
+    if (ok) btnCopy.classList.add('copied');
+    setTimeout(() => { btnCopy.textContent = 'Copy Ratings'; btnCopy.classList.remove('copied'); }, 2000);
+  });
+
+  window.addEventListener('keydown', e => {
+    if (e.code === 'Space' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      togglePause();
+    } else if (openIndex >= 0) {
+      if (e.key === 'Escape') closeModal();
+      else if (e.key === 'ArrowRight') openModal(openIndex + 1);
+      else if (e.key === 'ArrowLeft') openModal(openIndex - 1);
+      else if (e.key >= '1' && e.key <= '5') setRating(animations[openIndex].id, parseInt(e.key, 10));
+    }
+  });
+
+  syncRatingsUI();
+
+  let simTime = 0, lastNow = performance.now();
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(Math.max(0, (now - lastNow) / 1000), 0.05);
+    lastNow = now;
+    if (!paused) simTime += dt * speedMult;
+
+    for (const tile of tiles) {
+      const { css, dpr } = syncCanvasSize(tile.canvas, tile.wrap, 220);
+      tile.size = css;
+      const heat = Math.pow(Math.max(0, Math.sin(tile.idx * 0.65 - simTime * 1.85)), 1.7);
+      const ctx = tile.ctx;
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, css, css);
+      tile.anim.draw(ctx, simTime, css, makeTheme(isEmberMode, heat));
+      ctx.restore();
+    }
+
+    if (openIndex >= 0) {
+      const { css, dpr } = syncCanvasSize(modalCanvas, modalCanvas.parentElement, 330);
+      const heat = Math.pow(0.5 + 0.5 * Math.sin(simTime * 1.7), 1.8);
+      modalCtx.save();
+      modalCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      modalCtx.clearRect(0, 0, css, css);
+      animations[openIndex].draw(modalCtx, simTime, css, makeTheme(isEmberMode, heat));
+      modalCtx.restore();
+    }
+  }
+
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
