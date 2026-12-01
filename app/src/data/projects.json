@@ -203,7 +203,7 @@
       {
         "path": "palettes/README.md",
         "kind": "md",
-        "bytes": 3872
+        "bytes": 4232
       },
       {
         "path": "palettes/duotone-gradients.json",
@@ -221,9 +221,14 @@
         "bytes": 10014
       },
       {
+        "path": "palettes/hue-families.json",
+        "kind": "text",
+        "bytes": 16226
+      },
+      {
         "path": "palettes/index.html",
         "kind": "html",
-        "bytes": 36836
+        "bytes": 44269
       },
       {
         "path": "palettes/metal-ramps.json",
@@ -238,12 +243,12 @@
       {
         "path": "palettes/palettes.css",
         "kind": "text",
-        "bytes": 25705
+        "bytes": 32676
       },
       {
         "path": "palettes/palettes.json",
         "kind": "text",
-        "bytes": 63925
+        "bytes": 83822
       },
       {
         "path": "palettes/tokens.json",

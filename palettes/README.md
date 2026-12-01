@@ -1,6 +1,6 @@
 # Palettes
 
-70 palettes (630 colours) lifted from six design posts. Open
+90 palettes (810 colours) lifted from seven design posts. Open
 [`index.html`](index.html) for the shelf: one self-contained page, no server, no
 network.
 
@@ -11,6 +11,7 @@ network.
 | [`tokens.json`](tokens.json) | Semantic product ramps, 50–900 each, with a role tag: canvas, surface, muted, ink, primary, info, accent, warning, success, danger | 10 |
 | [`flexoki.json`](flexoki.json) | Flexoki (Steph Ango, MIT) light/dark base and eight hue ramps | 10 |
 | [`oklch-scales.json`](oklch-scales.json) | Ten hue families generated in OKLCH at L 0.92 / 0.56 / 0.26 | 10 |
+| [`hue-families.json`](hue-families.json) | Twenty nine-step hue ramps (100–900), tagged spectral / vivid / neutral / warm / cool / deep / natural | 20 |
 | [`duotone-gradients.json`](duotone-gradients.json) | Ten duotone ramps where every step is itself a left→right gradient, two hexes per step | 10 |
 
 Also here:
@@ -30,7 +31,8 @@ Each post shipped 6–20 tall PNG cards. The cards were downloaded at
    left rail block for the gradient cards.
 
 Where both agree, the printed hex is kept. Where the card prints nothing (the
-OKLCH scales, the sampled strip on the metal cards), the sampled value is used.
+OKLCH scales, the hue families, the sampled strip on the metal cards), the sampled
+value is used and the set says so.
 Chip fills are flat, so JPEG noise lands within a couple of units; the JSON keeps
 the printed value and the sampler only breaks ties.
 
@@ -50,6 +52,7 @@ decoration, not gradient geometry.
 | [a clean product starts with a clean palette](https://x.com/volkanakielle/status/2127090722142892328) | [@volkanakielle](https://x.com/volkanakielle) | 10 token ramps |
 | [色系配置图 for AI](https://x.com/double_burger_2/status/2127307614195454169) | [@double_burger_2](https://x.com/double_burger_2) | 10 Flexoki cards |
 | [modern gradients](https://x.com/seanaiux/status/2127383643807240392) | [@seanaiux](https://x.com/seanaiux) | 10 OKLCH scales |
+| [a gradient palette worth saving](https://x.com/HoussamDesigner/status/2127445154399408613) | [@HoussamDesigner](https://x.com/HoussamDesigner) | 20 hue ramps |
 | [gradients bring it to life](https://x.com/heyyashd/status/2127440115970801680) | [@heyyashd](https://x.com/heyyashd) | 10 duotone ramps |
 
 One more post from the same batch

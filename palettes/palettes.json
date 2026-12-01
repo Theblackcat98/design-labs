@@ -2278,6 +2278,919 @@
       ]
     },
     {
+      "id": "houssamdesigner",
+      "series": "hue-families",
+      "handle": "HoussamDesigner",
+      "name": "Houssam Design",
+      "tweet": "https://x.com/HoussamDesigner/status/2127445154399408613",
+      "title": "Hue families",
+      "note": "Twenty nine-step ramps (100-900). No hex is printed on the source cards, so every swatch below is sampled from the pill; lightness is pinned at oklch 0.94 / 0.58 / 0.24 and hue drifts across each ramp.",
+      "kind": "ramp",
+      "count": 20,
+      "palettes": [
+        {
+          "name": "Cobalt",
+          "index": "01/20",
+          "tag": "COOL",
+          "var": "--cobalt",
+          "hue": 264,
+          "stops": [
+            {
+              "step": 100,
+              "hex": "#E0ECFF"
+            },
+            {
+              "step": 200,
+              "hex": "#B6D3FF"
+            },
+            {
+              "step": 300,
+              "hex": "#91B7FF"
+            },
+            {
+              "step": 400,
+              "hex": "#6094FA"
+            },
+            {
+              "step": 500,
+              "hex": "#3D72E6"
+            },
+            {
+              "step": 600,
+              "hex": "#2C52BF"
+            },
+            {
+              "step": 700,
+              "hex": "#223996"
+            },
+            {
+              "step": 800,
+              "hex": "#16276D"
+            },
+            {
+              "step": 900,
+              "hex": "#0E184D"
+            }
+          ]
+        },
+        {
+          "name": "Ember",
+          "index": "02/20",
+          "tag": "WARM",
+          "var": "--ember",
+          "hue": 38,
+          "stops": [
+            {
+              "step": 100,
+              "hex": "#FFE4E0"
+            },
+            {
+              "step": 200,
+              "hex": "#FEC0B1"
+            },
+            {
+              "step": 300,
+              "hex": "#FD9982"
+            },
+            {
+              "step": 400,
+              "hex": "#EA6E4C"
+            },
+            {
+              "step": 500,
+              "hex": "#D24102"
+            },
+            {
+              "step": 600,
+              "hex": "#A13300"
+            },
+            {
+              "step": 700,
+              "hex": "#762700"
+            },
+            {
+              "step": 800,
+              "hex": "#541A02"
+            },
+            {
+              "step": 900,
+              "hex": "#381100"
+            }
+          ]
+        },
+        {
+          "name": "Matcha",
+          "index": "03/20",
+          "tag": "NATURAL",
+          "var": "--matcha",
+          "hue": 132,
+          "stops": [
+            {
+              "step": 100,
+              "hex": "#E7EFD8"
+            },
+            {
+              "step": 200,
+              "hex": "#C8D8B3"
+            },
+            {
+              "step": 300,
+              "hex": "#A9C18D"
+            },
+            {
+              "step": 400,
+              "hex": "#84A560"
+            },
+            {
+              "step": 500,
+              "hex": "#5F8839"
+            },
+            {
+              "step": 600,
+              "hex": "#416B23"
+            },
+            {
+              "step": 700,
+              "hex": "#2D5016"
+            },
+            {
+              "step": 800,
+              "hex": "#1C390D"
+            },
+            {
+              "step": 900,
+              "hex": "#0D2608"
+            }
+          ]
+        },
+        {
+          "name": "Orchid",
+          "index": "04/20",
+          "tag": "VIVID",
+          "var": "--orchid",
+          "hue": 322,
+          "stops": [
+            {
+              "step": 100,
+              "hex": "#FBE2F8"
+            },
+            {
+              "step": 200,
+              "hex": "#EDC0EB"
+            },
+            {
+              "step": 300,
+              "hex": "#DC9EDF"
+            },
+            {
+              "step": 400,
+              "hex": "#C277CA"
+            },
+            {
+              "step": 500,
+              "hex": "#A850B4"
+            },
+            {
+              "step": 600,
+              "hex": "#823792"
+            },
+            {
+              "step": 700,
+              "hex": "#632673"
+            },
+            {
+              "step": 800,
+              "hex": "#441855"
+            },
+            {
+              "step": 900,
+              "hex": "#2E0F39"
+            }
+          ]
+        },
+        {
+          "name": "Lagoon",
+          "index": "05/20",
+          "tag": "COOL",
+          "var": "--lagoon",
+          "hue": 205,
+          "stops": [
+            {
+              "step": 100,
+              "hex": "#D5F0F7"
+            },
+            {
+              "step": 200,
+              "hex": "#A9DBE4"
+            },
+            {
+              "step": 300,
+              "hex": "#78C6D2"
+            },
+            {
+              "step": 400,
+              "hex": "#36AAB9"
+            },
+            {
+              "step": 500,
+              "hex": "#028B95"
+            },
+            {
+              "step": 600,
+              "hex": "#006B75"
+            },
+            {
+              "step": 700,
+              "hex": "#004F53"
+            },
+            {
+              "step": 800,
+              "hex": "#01383B"
+            },
+            {
+              "step": 900,
+              "hex": "#002526"
+            }
+          ]
+        },
+        {
+          "name": "Saffron",
+          "index": "06/20",
+          "tag": "WARM",
+          "var": "--saffron",
+          "hue": 78,
+          "stops": [
+            {
+              "step": 100,
+              "hex": "#F8EACF"
+            },
+            {
+              "step": 200,
+              "hex": "#E8CE9B"
+            },
+            {
+              "step": 300,
+              "hex": "#D8B164"
+            },
+            {
+              "step": 400,
+              "hex": "#C48E14"
+            },
+            {
+              "step": 500,
+              "hex": "#A07002"
+            },
+            {
+              "step": 600,
+              "hex": "#7E5400"
+            },
+            {
+              "step": 700,
+              "hex": "#5D3D00"
+            },
+            {
+              "step": 800,
+              "hex": "#452901"
+            },
+            {
+              "step": 900,
+              "hex": "#2F1A00"
+            }
+          ]
+        },
+        {
+          "name": "Graphite",
+          "index": "07/20",
+          "tag": "NEUTRAL",
+          "var": "--graphite",
+          "hue": 255,
+          "stops": [
+            {
+              "step": 100,
+              "hex": "#EAEBEF"
+            },
+            {
+              "step": 200,
+              "hex": "#CCD1D5"
+            },
+            {
+              "step": 300,
+              "hex": "#B1B8C0"
+            },
+            {
+              "step": 400,
+              "hex": "#919AA3"
+            },
+            {
+              "step": 500,
+              "hex": "#737B86"
+            },
+            {
+              "step": 600,
+              "hex": "#575E68"
+            },
+            {
+              "step": 700,
+              "hex": "#3F464E"
+            },
+            {
+              "step": 800,
+              "hex": "#2C3137"
+            },
+            {
+              "step": 900,
+              "hex": "#1C1F24"
+            }
+          ]
+        },
+        {
+          "name": "Rosewood",
+          "index": "08/20",
+          "tag": "MUTED",
+          "var": "--rosewood",
+          "hue": 12,
+          "stops": [
+            {
+              "step": 100,
+              "hex": "#FDE4E8"
+            },
+            {
+              "step": 200,
+              "hex": "#EFC4CB"
+            },
+            {
+              "step": 300,
+              "hex": "#E1A5AD"
+            },
+            {
+              "step": 400,
+              "hex": "#CC8188"
+            },
+            {
+              "step": 500,
+              "hex": "#B25C69"
+            },
+            {
+              "step": 600,
+              "hex": "#8E424C"
+            },
+            {
+              "step": 700,
+              "hex": "#6B2E36"
+            },
+            {
+              "step": 800,
+              "hex": "#4D2025"
+            },
+            {
+              "step": 900,
+              "hex": "#361317"
+            }
+          ]
+        },
+        {
+          "name": "Ultraviolet",
+          "index": "09/20",
+          "tag": "VIVID",
+          "var": "--ultraviolet",
+          "hue": 292,
+          "stops": [
+            {
+              "step": 100,
+              "hex": "#E8E9FE"
+            },
+            {
+              "step": 200,
+              "hex": "#CECBFF"
+            },
+            {
+              "step": 300,
+              "hex": "#B4AAFF"
+            },
+            {
+              "step": 400,
+              "hex": "#997FFE"
+            },
+            {
+              "step": 500,
+              "hex": "#8154EB"
+            },
+            {
+              "step": 600,
+              "hex": "#6933C7"
+            },
+            {
+              "step": 700,
+              "hex": "#512294"
+            },
+            {
+              "step": 800,
+              "hex": "#3B126E"
+            },
+            {
+              "step": 900,
+              "hex": "#28094C"
+            }
+          ]
+        },
+        {
+          "name": "Mint",
+          "index": "10/20",
+          "tag": "FRESH",
+          "var": "--mint",
+          "hue": 168,
+          "stops": [
+            {
+              "step": 100,
+              "hex": "#D7F2EB"
+            },
+            {
+              "step": 200,
+              "hex": "#ADDDCF"
+            },
+            {
+              "step": 300,
+              "hex": "#82C8B0"
+            },
+            {
+              "step": 400,
+              "hex": "#4EAD8F"
+            },
+            {
+              "step": 500,
+              "hex": "#00906D"
+            },
+            {
+              "step": 600,
+              "hex": "#006E51"
+            },
+            {
+              "step": 700,
+              "hex": "#005339"
+            },
+            {
+              "step": 800,
+              "hex": "#003B25"
+            },
+            {
+              "step": 900,
+              "hex": "#002715"
+            }
+          ]
+        },
+        {
+          "name": "Clay",
+          "index": "11/20",
+          "tag": "EARTH",
+          "var": "--clay",
+          "hue": 48,
+          "stops": [
+            {
+              "step": 100,
+              "hex": "#F9E6E0"
+            },
+            {
+              "step": 200,
+              "hex": "#E6CABE"
+            },
+            {
+              "step": 300,
+              "hex": "#D5AF9C"
+            },
+            {
+              "step": 400,
+              "hex": "#BC8C75"
+            },
+            {
+              "step": 500,
+              "hex": "#A26C50"
+            },
+            {
+              "step": 600,
+              "hex": "#7E5036"
+            },
+            {
+              "step": 700,
+              "hex": "#603A25"
+            },
+            {
+              "step": 800,
+              "hex": "#452818"
+            },
+            {
+              "step": 900,
+              "hex": "#2D1A0C"
+            }
+          ]
+        },
+        {
+          "name": "Glacier",
+          "index": "12/20",
+          "tag": "COOL",
+          "var": "--glacier",
+          "hue": 228,
+          "stops": [
+            {
+              "step": 100,
+              "hex": "#DFEEF5"
+            },
+            {
+              "step": 200,
+              "hex": "#BBD6DF"
+            },
+            {
+              "step": 300,
+              "hex": "#99BECE"
+            },
+            {
+              "step": 400,
+              "hex": "#70A0B4"
+            },
+            {
+              "step": 500,
+              "hex": "#4C829A"
+            },
+            {
+              "step": 600,
+              "hex": "#31657B"
+            },
+            {
+              "step": 700,
+              "hex": "#214A5E"
+            },
+            {
+              "step": 800,
+              "hex": "#173444"
+            },
+            {
+              "step": 900,
+              "hex": "#0E222D"
+            }
+          ]
+        },
+        {
+          "name": "Acid Lime",
+          "index": "13/20",
+          "tag": "ACID",
+          "var": "--acid-lime",
+          "hue": 125,
+          "stops": [
+            {
+              "step": 100,
+              "hex": "#E1F2CE"
+            },
+            {
+              "step": 200,
+              "hex": "#BEDF9A"
+            },
+            {
+              "step": 300,
+              "hex": "#9FC862"
+            },
+            {
+              "step": 400,
+              "hex": "#7CAA00"
+            },
+            {
+              "step": 500,
+              "hex": "#688801"
+            },
+            {
+              "step": 600,
+              "hex": "#4F6800"
+            },
+            {
+              "step": 700,
+              "hex": "#3C4C01"
+            },
+            {
+              "step": 800,
+              "hex": "#2C3602"
+            },
+            {
+              "step": 900,
+              "hex": "#1C2400"
+            }
+          ]
+        },
+        {
+          "name": "Coral",
+          "index": "14/20",
+          "tag": "WARM",
+          "var": "--coral",
+          "hue": 28,
+          "stops": [
+            {
+              "step": 100,
+              "hex": "#FFE4DD"
+            },
+            {
+              "step": 200,
+              "hex": "#FEC0B1"
+            },
+            {
+              "step": 300,
+              "hex": "#F59C8E"
+            },
+            {
+              "step": 400,
+              "hex": "#E37262"
+            },
+            {
+              "step": 500,
+              "hex": "#C8483F"
+            },
+            {
+              "step": 600,
+              "hex": "#A62927"
+            },
+            {
+              "step": 700,
+              "hex": "#7E1A1C"
+            },
+            {
+              "step": 800,
+              "hex": "#5C0D13"
+            },
+            {
+              "step": 900,
+              "hex": "#41060C"
+            }
+          ]
+        },
+        {
+          "name": "Midnight",
+          "index": "15/20",
+          "tag": "DEEP",
+          "var": "--midnight",
+          "hue": 272,
+          "stops": [
+            {
+              "step": 100,
+              "hex": "#E7E9FE"
+            },
+            {
+              "step": 200,
+              "hex": "#C9CFEF"
+            },
+            {
+              "step": 300,
+              "hex": "#AAB5E2"
+            },
+            {
+              "step": 400,
+              "hex": "#8695CC"
+            },
+            {
+              "step": 500,
+              "hex": "#6776B7"
+            },
+            {
+              "step": 600,
+              "hex": "#4A5B91"
+            },
+            {
+              "step": 700,
+              "hex": "#34426F"
+            },
+            {
+              "step": 800,
+              "hex": "#212E51"
+            },
+            {
+              "step": 900,
+              "hex": "#141E37"
+            }
+          ]
+        },
+        {
+          "name": "Pistachio",
+          "index": "16/20",
+          "tag": "NATURAL",
+          "var": "--pistachio",
+          "hue": 112,
+          "stops": [
+            {
+              "step": 100,
+              "hex": "#EEEBD8"
+            },
+            {
+              "step": 200,
+              "hex": "#D6D3B0"
+            },
+            {
+              "step": 300,
+              "hex": "#BCBB8D"
+            },
+            {
+              "step": 400,
+              "hex": "#9B9D5E"
+            },
+            {
+              "step": 500,
+              "hex": "#7C8131"
+            },
+            {
+              "step": 600,
+              "hex": "#5D631B"
+            },
+            {
+              "step": 700,
+              "hex": "#424A0F"
+            },
+            {
+              "step": 800,
+              "hex": "#2D3408"
+            },
+            {
+              "step": 900,
+              "hex": "#1C2304"
+            }
+          ]
+        },
+        {
+          "name": "Magenta",
+          "index": "17/20",
+          "tag": "VIVID",
+          "var": "--magenta",
+          "hue": 352,
+          "stops": [
+            {
+              "step": 100,
+              "hex": "#FEE3EA"
+            },
+            {
+              "step": 200,
+              "hex": "#FEBAD1"
+            },
+            {
+              "step": 300,
+              "hex": "#FF8EBC"
+            },
+            {
+              "step": 400,
+              "hex": "#EA5DA1"
+            },
+            {
+              "step": 500,
+              "hex": "#D22388"
+            },
+            {
+              "step": 600,
+              "hex": "#A9006C"
+            },
+            {
+              "step": 700,
+              "hex": "#7C0151"
+            },
+            {
+              "step": 800,
+              "hex": "#5A003D"
+            },
+            {
+              "step": 900,
+              "hex": "#3E0029"
+            }
+          ]
+        },
+        {
+          "name": "Sand",
+          "index": "18/20",
+          "tag": "NEUTRAL",
+          "var": "--sand",
+          "hue": 72,
+          "stops": [
+            {
+              "step": 100,
+              "hex": "#EFEAE4"
+            },
+            {
+              "step": 200,
+              "hex": "#D9CFC5"
+            },
+            {
+              "step": 300,
+              "hex": "#C4B4A5"
+            },
+            {
+              "step": 400,
+              "hex": "#A69583"
+            },
+            {
+              "step": 500,
+              "hex": "#897761"
+            },
+            {
+              "step": 600,
+              "hex": "#6B5A46"
+            },
+            {
+              "step": 700,
+              "hex": "#524232"
+            },
+            {
+              "step": 800,
+              "hex": "#382E22"
+            },
+            {
+              "step": 900,
+              "hex": "#251E14"
+            }
+          ]
+        },
+        {
+          "name": "Teal",
+          "index": "19/20",
+          "tag": "DEEP",
+          "var": "--teal",
+          "hue": 188,
+          "stops": [
+            {
+              "step": 100,
+              "hex": "#D8F3EC"
+            },
+            {
+              "step": 200,
+              "hex": "#AEDCD2"
+            },
+            {
+              "step": 300,
+              "hex": "#81C7BD"
+            },
+            {
+              "step": 400,
+              "hex": "#49AAA1"
+            },
+            {
+              "step": 500,
+              "hex": "#018C85"
+            },
+            {
+              "step": 600,
+              "hex": "#006C67"
+            },
+            {
+              "step": 700,
+              "hex": "#00504D"
+            },
+            {
+              "step": 800,
+              "hex": "#013938"
+            },
+            {
+              "step": 900,
+              "hex": "#002625"
+            }
+          ]
+        },
+        {
+          "name": "Aurora",
+          "index": "20/20",
+          "tag": "SPECTRAL",
+          "var": "--aurora",
+          "hue": 160,
+          "stops": [
+            {
+              "step": 100,
+              "hex": "#E6F0D5"
+            },
+            {
+              "step": 200,
+              "hex": "#BFDAAD"
+            },
+            {
+              "step": 300,
+              "hex": "#93C890"
+            },
+            {
+              "step": 400,
+              "hex": "#55AD70"
+            },
+            {
+              "step": 500,
+              "hex": "#02905E"
+            },
+            {
+              "step": 600,
+              "hex": "#026E54"
+            },
+            {
+              "step": 700,
+              "hex": "#005145"
+            },
+            {
+              "step": 800,
+              "hex": "#003933"
+            },
+            {
+              "step": 900,
+              "hex": "#002625"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "heyyashd",
       "series": "duotone-gradients",
       "handle": "heyyashd",
