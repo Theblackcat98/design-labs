@@ -203,7 +203,7 @@
       {
         "path": "palettes/README.md",
         "kind": "md",
-        "bytes": 5174
+        "bytes": 5584
       },
       {
         "path": "palettes/build.py",
@@ -259,6 +259,11 @@
         "path": "palettes/palettes.json",
         "kind": "text",
         "bytes": 91257
+      },
+      {
+        "path": "palettes/plates.py",
+        "kind": "py",
+        "bytes": 15688
       },
       {
         "path": "palettes/tokens.json",
