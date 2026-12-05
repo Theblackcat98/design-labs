@@ -1,4 +1,4 @@
-/* Palettes copied from five X posts, 2026-11-30.
+/* Palettes copied from 8 X posts, 2026-11-30 to 2026-12-05.
    Generated from palettes.json - edit the JSON and regenerate, not this file. */
 :root {
 
@@ -825,4 +825,56 @@
   --duotone-gradients-champagne-haze-800-b: #6E648A;
   --duotone-gradients-champagne-haze-900-a: #6D676A;
   --duotone-gradients-champagne-haze-900-b: #524B6B;
+
+  /* Halftone ink palettes - @zahragr8r */
+  --halftone-inks-ember-halftone-p0: #FCF3EC;
+  --halftone-inks-ember-halftone-p25: #F8C9AF;
+  --halftone-inks-ember-halftone-p50: #F07A4A;
+  --halftone-inks-ember-halftone-p75: #FD370A;
+  --halftone-inks-ember-halftone-p100: #3A0E05;
+  --halftone-inks-sage-screen-p0: #F1F4ED;
+  --halftone-inks-sage-screen-p25: #D2E0C9;
+  --halftone-inks-sage-screen-p50: #90B08B;
+  --halftone-inks-sage-screen-p75: #3F6B47;
+  --halftone-inks-sage-screen-p100: #15261A;
+  --halftone-inks-indigo-grid-p0: #F2F2FA;
+  --halftone-inks-indigo-grid-p25: #C9CBF2;
+  --halftone-inks-indigo-grid-p50: #7B7FE0;
+  --halftone-inks-indigo-grid-p75: #3A3DB8;
+  --halftone-inks-indigo-grid-p100: #12133D;
+  --halftone-inks-mono-plus-p0: #F6F5F1;
+  --halftone-inks-mono-plus-p25: #E2DFD8;
+  --halftone-inks-mono-plus-p50: #9A9A9A;
+  --halftone-inks-mono-plus-p75: #3D3D3D;
+  --halftone-inks-mono-plus-p100: #111111;
+  --halftone-inks-rose-ring-p0: #FDF1F1;
+  --halftone-inks-rose-ring-p25: #F5C6CC;
+  --halftone-inks-rose-ring-p50: #E17C8C;
+  --halftone-inks-rose-ring-p75: #A43A51;
+  --halftone-inks-rose-ring-p100: #390F1B;
+  --halftone-inks-ocean-dither-p0: #EFF8F9;
+  --halftone-inks-ocean-dither-p25: #B8E2E6;
+  --halftone-inks-ocean-dither-p50: #4FB3BF;
+  --halftone-inks-ocean-dither-p75: #1B6F7E;
+  --halftone-inks-ocean-dither-p100: #0A2A33;
+  --halftone-inks-sunset-diamond-p0: #FFF6E5;
+  --halftone-inks-sunset-diamond-p25: #FFD38A;
+  --halftone-inks-sunset-diamond-p50: #F59E3B;
+  --halftone-inks-sunset-diamond-p75: #C2410C;
+  --halftone-inks-sunset-diamond-p100: #3B1305;
+  --halftone-inks-night-halftone-p0: #0B0D1A;
+  --halftone-inks-night-halftone-p25: #1E2A5A;
+  --halftone-inks-night-halftone-p50: #3A6BE1;
+  --halftone-inks-night-halftone-p75: #8FD3FF;
+  --halftone-inks-night-halftone-p100: #E6F7FF;
+  --halftone-inks-lilac-hatch-p0: #F7F2FB;
+  --halftone-inks-lilac-hatch-p25: #DCC7EE;
+  --halftone-inks-lilac-hatch-p50: #A985D6;
+  --halftone-inks-lilac-hatch-p75: #6A43A8;
+  --halftone-inks-lilac-hatch-p100: #24123F;
+  --halftone-inks-moss-triangle-p0: #F3F0E7;
+  --halftone-inks-moss-triangle-p25: #D8D2AE;
+  --halftone-inks-moss-triangle-p50: #A49A55;
+  --halftone-inks-moss-triangle-p75: #5E5A26;
+  --halftone-inks-moss-triangle-p100: #1E1D0B;
 }

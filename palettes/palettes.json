@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-01",
-  "source": "X posts, saved 2026-11-30",
+  "generated": "2026-12-05",
+  "source": "X posts, saved 2026-11-30 to 2026-12-05",
   "sets": [
     {
       "id": "aecyydesign",
@@ -10,7 +10,6 @@
       "tweet": "https://x.com/aecyydesign/status/2127416232051613829",
       "title": "Metal gradient library",
       "note": "Gradient ramps, four printed stops each at 0/33/67/100 %, plus a six-chip sampled strip. Posted as metal_gradient_library.exe.",
-      "kind": "ramp",
       "count": 10,
       "palettes": [
         {
@@ -243,7 +242,8 @@
             }
           ]
         }
-      ]
+      ],
+      "kind": "gradient"
     },
     {
       "id": "yahyavision",
@@ -253,7 +253,6 @@
       "tweet": "https://x.com/yahyavision/status/2127408073782284443",
       "title": "Gradient color palettes",
       "note": "Twenty gradients, five stops each. Stops read from the card left rail; FROM / VIA / TO printed in the footer.",
-      "kind": "gradient",
       "count": 20,
       "palettes": [
         {
@@ -816,7 +815,8 @@
             }
           ]
         }
-      ]
+      ],
+      "kind": "gradient"
     },
     {
       "id": "volkanakielle",
@@ -826,7 +826,6 @@
       "tweet": "https://x.com/volkanakielle/status/2127090722142892328",
       "title": "Semantic token ramps",
       "note": "Ten product palettes, each a 50-900 ramp with a role tag (canvas, surface, ink, accent, danger...).",
-      "kind": "ramp",
       "count": 10,
       "palettes": [
         {
@@ -1319,7 +1318,8 @@
             }
           ]
         }
-      ]
+      ],
+      "kind": "ramp"
     },
     {
       "id": "double_burger_2",
@@ -1329,7 +1329,6 @@
       "tweet": "https://x.com/double_burger_2/status/2127307614195454169",
       "title": "Flexoki token cards",
       "note": "Ten cards over the Flexoki palette (Steph Ango, MIT): light and dark base plus red, orange, yellow, green, cyan, blue, purple, magenta ramps.",
-      "kind": "ramp",
       "count": 10,
       "palettes": [
         {
@@ -1812,7 +1811,8 @@
             }
           ]
         }
-      ]
+      ],
+      "kind": "ramp"
     },
     {
       "id": "seanaiux",
@@ -1822,7 +1822,6 @@
       "tweet": "https://x.com/seanaiux/status/2127383643807240392",
       "title": "OKLCH hue scales",
       "note": "Ten hue families generated in OKLCH at L 0.92 / 0.56 / 0.26. Swatches sampled from the card; hex not printed on the source.",
-      "kind": "ramp",
       "count": 10,
       "palettes": [
         {
@@ -2275,7 +2274,8 @@
             }
           ]
         }
-      ]
+      ],
+      "kind": "ramp"
     },
     {
       "id": "houssamdesigner",
@@ -2285,7 +2285,6 @@
       "tweet": "https://x.com/HoussamDesigner/status/2127445154399408613",
       "title": "Hue families",
       "note": "Twenty nine-step ramps (100-900). No hex is printed on the source cards, so every swatch below is sampled from the pill; lightness is pinned at oklch 0.94 / 0.58 / 0.24 and hue drifts across each ramp.",
-      "kind": "ramp",
       "count": 20,
       "palettes": [
         {
@@ -3188,7 +3187,8 @@
             }
           ]
         }
-      ]
+      ],
+      "kind": "ramp"
     },
     {
       "id": "heyyashd",
@@ -3198,7 +3198,6 @@
       "tweet": "https://x.com/heyyashd/status/2127440115970801680",
       "title": "Duotone gradient ramps",
       "note": "Ten ramps where every step is itself a two-tone gradient: 50-900, with the row's left and right hex printed on the card.",
-      "kind": "duotone",
       "count": 10,
       "palettes": [
         {
@@ -3781,7 +3780,331 @@
             }
           ]
         }
-      ]
+      ],
+      "kind": "duotone"
+    },
+    {
+      "id": "zahragr8r",
+      "series": "halftone-inks",
+      "handle": "zahragr8r",
+      "name": "Zahra",
+      "tweet": "https://x.com/zahragr8r/status/2128709793938600437",
+      "title": "Halftone ink palettes",
+      "note": "Ten halftone studies from gr8r color lab: five inks each (paper plus four inks) printed with hex and OKLCH, a 0-100 % tone scale and the dot spec used to build the pattern. Ink values are the card's ink bar - Night Halftone runs dark to light, everyone else runs paper to black.",
+      "count": 10,
+      "palettes": [
+        {
+          "name": "Ember Halftone",
+          "slug": "ember-halftone",
+          "index": "01/10",
+          "tag": "HALFTONE",
+          "shape": "Round dot",
+          "cell": 6,
+          "angle": 45,
+          "stops": [
+            {
+              "pos": 0,
+              "hex": "#FCF3EC"
+            },
+            {
+              "pos": 25,
+              "hex": "#F8C9AF"
+            },
+            {
+              "pos": 50,
+              "hex": "#F07A4A"
+            },
+            {
+              "pos": 75,
+              "hex": "#FD370A"
+            },
+            {
+              "pos": 100,
+              "hex": "#3A0E05"
+            }
+          ]
+        },
+        {
+          "name": "Sage Screen",
+          "slug": "sage-screen",
+          "index": "02/10",
+          "tag": "LINE SCREEN",
+          "shape": "Line screen",
+          "cell": 7,
+          "angle": 0,
+          "stops": [
+            {
+              "pos": 0,
+              "hex": "#F1F4ED"
+            },
+            {
+              "pos": 25,
+              "hex": "#D2E0C9"
+            },
+            {
+              "pos": 50,
+              "hex": "#90B08B"
+            },
+            {
+              "pos": 75,
+              "hex": "#3F6B47"
+            },
+            {
+              "pos": 100,
+              "hex": "#15261A"
+            }
+          ]
+        },
+        {
+          "name": "Indigo Grid",
+          "slug": "indigo-grid",
+          "index": "03/10",
+          "tag": "SQUARE DOT",
+          "shape": "Square dot",
+          "cell": 7,
+          "angle": 15,
+          "stops": [
+            {
+              "pos": 0,
+              "hex": "#F2F2FA"
+            },
+            {
+              "pos": 25,
+              "hex": "#C9CBF2"
+            },
+            {
+              "pos": 50,
+              "hex": "#7B7FE0"
+            },
+            {
+              "pos": 75,
+              "hex": "#3A3DB8"
+            },
+            {
+              "pos": 100,
+              "hex": "#12133D"
+            }
+          ]
+        },
+        {
+          "name": "Mono Plus",
+          "slug": "mono-plus",
+          "index": "04/10",
+          "tag": "CROSS DOT",
+          "shape": "Plus sign",
+          "cell": 8,
+          "angle": 0,
+          "stops": [
+            {
+              "pos": 0,
+              "hex": "#F6F5F1"
+            },
+            {
+              "pos": 25,
+              "hex": "#E2DFD8"
+            },
+            {
+              "pos": 50,
+              "hex": "#9A9A9A"
+            },
+            {
+              "pos": 75,
+              "hex": "#3D3D3D"
+            },
+            {
+              "pos": 100,
+              "hex": "#111111"
+            }
+          ]
+        },
+        {
+          "name": "Rose Ring",
+          "slug": "rose-ring",
+          "index": "05/10",
+          "tag": "RING",
+          "shape": "Open ring",
+          "cell": 8,
+          "angle": 30,
+          "stops": [
+            {
+              "pos": 0,
+              "hex": "#FDF1F1"
+            },
+            {
+              "pos": 25,
+              "hex": "#F5C6CC"
+            },
+            {
+              "pos": 50,
+              "hex": "#E17C8C"
+            },
+            {
+              "pos": 75,
+              "hex": "#A43A51"
+            },
+            {
+              "pos": 100,
+              "hex": "#390F1B"
+            }
+          ]
+        },
+        {
+          "name": "Ocean Dither",
+          "slug": "ocean-dither",
+          "index": "06/10",
+          "tag": "DITHER",
+          "shape": "Bayer 4x4",
+          "cell": 6,
+          "angle": 0,
+          "stops": [
+            {
+              "pos": 0,
+              "hex": "#EFF8F9"
+            },
+            {
+              "pos": 25,
+              "hex": "#B8E2E6"
+            },
+            {
+              "pos": 50,
+              "hex": "#4FB3BF"
+            },
+            {
+              "pos": 75,
+              "hex": "#1B6F7E"
+            },
+            {
+              "pos": 100,
+              "hex": "#0A2A33"
+            }
+          ]
+        },
+        {
+          "name": "Sunset Diamond",
+          "slug": "sunset-diamond",
+          "index": "07/10",
+          "tag": "DIAMOND",
+          "shape": "Diamond",
+          "cell": 8,
+          "angle": 0,
+          "stops": [
+            {
+              "pos": 0,
+              "hex": "#FFF6E5"
+            },
+            {
+              "pos": 25,
+              "hex": "#FFD38A"
+            },
+            {
+              "pos": 50,
+              "hex": "#F59E3B"
+            },
+            {
+              "pos": 75,
+              "hex": "#C2410C"
+            },
+            {
+              "pos": 100,
+              "hex": "#3B1305"
+            }
+          ]
+        },
+        {
+          "name": "Night Halftone",
+          "slug": "night-halftone",
+          "index": "08/10",
+          "tag": "HALFTONE",
+          "shape": "Round dot",
+          "cell": 5,
+          "angle": 30,
+          "stops": [
+            {
+              "pos": 0,
+              "hex": "#0B0D1A"
+            },
+            {
+              "pos": 25,
+              "hex": "#1E2A5A"
+            },
+            {
+              "pos": 50,
+              "hex": "#3A6BE1"
+            },
+            {
+              "pos": 75,
+              "hex": "#8FD3FF"
+            },
+            {
+              "pos": 100,
+              "hex": "#E6F7FF"
+            }
+          ]
+        },
+        {
+          "name": "Lilac Hatch",
+          "slug": "lilac-hatch",
+          "index": "09/10",
+          "tag": "HATCH",
+          "shape": "Diagonal hatch",
+          "cell": 7,
+          "angle": 45,
+          "stops": [
+            {
+              "pos": 0,
+              "hex": "#F7F2FB"
+            },
+            {
+              "pos": 25,
+              "hex": "#DCC7EE"
+            },
+            {
+              "pos": 50,
+              "hex": "#A985D6"
+            },
+            {
+              "pos": 75,
+              "hex": "#6A43A8"
+            },
+            {
+              "pos": 100,
+              "hex": "#24123F"
+            }
+          ]
+        },
+        {
+          "name": "Moss Triangle",
+          "slug": "moss-triangle",
+          "index": "10/10",
+          "tag": "TRIANGLE",
+          "shape": "Triangle",
+          "cell": 9,
+          "angle": 0,
+          "stops": [
+            {
+              "pos": 0,
+              "hex": "#F3F0E7"
+            },
+            {
+              "pos": 25,
+              "hex": "#D8D2AE"
+            },
+            {
+              "pos": 50,
+              "hex": "#A49A55"
+            },
+            {
+              "pos": 75,
+              "hex": "#5E5A26"
+            },
+            {
+              "pos": 100,
+              "hex": "#1E1D0B"
+            }
+          ]
+        }
+      ],
+      "kind": "gradient"
     }
   ]
 }

@@ -203,7 +203,12 @@
       {
         "path": "palettes/README.md",
         "kind": "md",
-        "bytes": 4232
+        "bytes": 5174
+      },
+      {
+        "path": "palettes/build.py",
+        "kind": "py",
+        "bytes": 16051
       },
       {
         "path": "palettes/duotone-gradients.json",
@@ -221,6 +226,11 @@
         "bytes": 10014
       },
       {
+        "path": "palettes/halftone-inks.json",
+        "kind": "text",
+        "bytes": 4847
+      },
+      {
         "path": "palettes/hue-families.json",
         "kind": "text",
         "bytes": 16261
@@ -228,7 +238,7 @@
       {
         "path": "palettes/index.html",
         "kind": "html",
-        "bytes": 44283
+        "bytes": 47577
       },
       {
         "path": "palettes/metal-ramps.json",
@@ -243,12 +253,12 @@
       {
         "path": "palettes/palettes.css",
         "kind": "text",
-        "bytes": 32676
+        "bytes": 34971
       },
       {
         "path": "palettes/palettes.json",
         "kind": "text",
-        "bytes": 83857
+        "bytes": 91257
       },
       {
         "path": "palettes/tokens.json",
@@ -287,12 +297,12 @@
       {
         "path": "loaders/index.html",
         "kind": "html",
-        "bytes": 278370
+        "bytes": 278372
       },
       {
         "path": "loaders/shell.html",
         "kind": "html",
-        "bytes": 28808
+        "bytes": 28810
       },
       {
         "path": "loaders/sources/bespoke-lab.html",

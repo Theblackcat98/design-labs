@@ -9,7 +9,7 @@ UI kits, desktop skins, and generative wallpaper studies.
 | [`ui-kit/`](ui-kit/) | Tactile UI specification (`ui-brief.md`), a live component gallery (`index.html`) and an app-agnostic starter shell (`template.html`) |
 | [`hermesdesktop/`](hermesdesktop/) | Hermes Desktop and CLI skin themes: `ag1.yaml`, `ag2.yaml`, `ag3.yaml`, `antigravity-onyx.yaml` |
 | [`herdr-app/`](herdr-app/) | Procedural wallpaper generators written with Python and Pillow, and their rendered 2400x1400 PNGs |
-| [`palettes/`](palettes/) | 90 palettes (810 colours) copied from seven design posts — ramps, gradients, semantic tokens, Flexoki, OKLCH scales, hue families, duotone ramps — as JSON, CSS variables, and a browsable shelf |
+| [`palettes/`](palettes/) | 100 palettes (860 colours) copied from eight design posts — ramps, gradients, semantic tokens, Flexoki, OKLCH scales, hue families, duotone ramps, halftone inks — as JSON, CSS variables, and a browsable shelf |
 | [`loaders/`](loaders/) | Loader Atlas: 97 procedural loading animations on Canvas 2D, deduplicated from seven galleries into one self-contained `index.html` (272 KB, zero dependencies) |
 
 ## Wallpapers

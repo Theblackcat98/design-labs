@@ -1,6 +1,6 @@
 # Palettes
 
-90 palettes (810 colours) lifted from seven design posts. Open
+100 palettes (860 colours) lifted from eight design posts. Open
 [`index.html`](index.html) for the shelf: one self-contained page, no server, no
 network.
 
@@ -13,12 +13,17 @@ network.
 | [`oklch-scales.json`](oklch-scales.json) | Ten hue families generated in OKLCH at L 0.92 / 0.56 / 0.26 | 10 |
 | [`hue-families.json`](hue-families.json) | Twenty nine-step hue ramps (100–900), tagged spectral / vivid / neutral / warm / cool / deep / natural | 20 |
 | [`duotone-gradients.json`](duotone-gradients.json) | Ten duotone ramps where every step is itself a left→right gradient, two hexes per step | 10 |
+| [`halftone-inks.json`](halftone-inks.json) | Ten halftone studies, five inks each (paper + four inks) with the dot shape and cell size printed on the card — Ember Halftone, Sage Screen, Indigo Grid, Mono Plus, Rose Ring, Ocean Dither, Sunset Diamond, Night Halftone, Lilac Hatch, Moss Triangle | 10 |
 
 Also here:
 
 - [`palettes.json`](palettes.json) — every set in one document, with source URLs.
 - [`palettes.css`](palettes.css) — the whole shelf as `:root` custom properties
-  (`--metal-ramps-graphite-p0`, `--tokens-paper-50`, `--gradient-midnight-bloom-p50`, …).
+  (`--metal-ramps-graphite-p0`, `--tokens-paper-50`, `--gradient-midnight-bloom-p50`,
+  `--halftone-inks-ember-halftone-p0`, …).
+- [`build.py`](build.py) — the generator. `python3 build.py` merges the per-post
+  JSON into `palettes.json` and re-renders `index.html` + `palettes.css`. The page's
+  counts are emitted from the data, so never hand-edit those three files.
 
 ## How the values were read
 
@@ -41,7 +46,9 @@ Shape conventions: ramps carry `{"step": n, "hex": …}`, gradients carry
 ramps carry `{"step": n, "from": …, "to": …}` — the two ends of that step's own
 horizontal gradient. The duotone cards also print a FROM / TO / ANGLE block, but
 those three rows are the same colour written as hex, RGB and OKLCH, so it is
-decoration, not gradient geometry.
+decoration, not gradient geometry. The halftone cards are five inks per card,
+also `{"pos": pct, "hex": …}` at 0 / 25 / 50 / 75 / 100 %, plus the dot shape,
+cell size and screen angle the card prints above the ink bar.
 
 ## Sources
 
@@ -54,12 +61,13 @@ decoration, not gradient geometry.
 | [modern gradients](https://x.com/seanaiux/status/2127383643807240392) | [@seanaiux](https://x.com/seanaiux) | 10 OKLCH scales |
 | [a gradient palette worth saving](https://x.com/HoussamDesigner/status/2127445154399408613) | [@HoussamDesigner](https://x.com/HoussamDesigner) | 20 hue ramps |
 | [gradients bring it to life](https://x.com/heyyashd/status/2127440115970801680) | [@heyyashd](https://x.com/heyyashd) | 10 duotone ramps |
+| [absolutely loving these gradient color palettes](https://x.com/zahragr8r/status/2128709793938600437) | [@zahragr8r](https://x.com/zahragr8r) | 10 halftone ink sets |
 
 One more post from the same batch
 ([@athrix_codes](https://x.com/athrix_codes/status/2127262050686841286)) is six
 typefaces, not colour, so it is not in here.
 
 Flexoki is MIT, © Steph Ango — the cards are a re-spec of that published palette,
-so those hexes are the official ones. The other four sets are the posters' own
+so those hexes are the official ones. The other five sets are the posters' own
 work; this folder keeps the colour data with a link back to each post rather than
 redistributing their images.
