@@ -23,6 +23,7 @@ SET_FILES = [
     "hue-families.json",
     "duotone-gradients.json",
     "halftone-inks.json",
+    "halftone-motion.json",
 ]
 
 # CSS prefix per series where the singular reads better than the plural.

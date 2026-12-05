@@ -180,8 +180,14 @@ def fit_lines(text, fnt, maxw, d):
     return lines
 
 def render(pal, out_path):
+    _orig_keys = set(pal)
     pal = dict(pal)
     pal.setdefault('var', '--halftone-' + pal['slug'])
+    pal.setdefault('credit', 'GR8RSTUDIO.COM')
+    pal.setdefault('shape', 'Round dot')
+    pal.setdefault('cell', 6)
+    pal.setdefault('angle', 45)
+    given = 'shape' in pal and pal.get('shape')
     stops = pal['stops']
     paper = hex2rgb(stops[0]['hex'])
     inks = [hex2rgb(s['hex']) for s in stops]
@@ -233,9 +239,14 @@ def render(pal, out_path):
     d.line([LEFT_X0 * SS, y * SS, LEFT_X1 * SS, y * SS], fill=faint, width=SS)
 
     # ---- spec rows ----
-    rows = [('SHAPE', pal['shape']),
-            ('CELL · ANGLE', '%d px · %d°' % (pal['cell'], pal['angle'])),
-            ('MAPPED', '5 inks · OKLab')]
+    if 'shape' in _orig_keys:
+        rows = [('SHAPE', pal['shape']),
+                ('CELL · ANGLE', '%d px · %d°' % (pal['cell'], pal['angle'])),
+                ('MAPPED', '5 inks · OKLab')]
+    else:
+        rows = [('FAMILY', 'Halftone'),
+                ('LOOP', '20 s · seamless'),
+                ('MAPPED', '5 inks · OKLCH')]
     sy = 412
     for lab, val in rows:
         tracked(d, (LEFT_X0 * SS, sy * SS), lab, f_lab, muted, 1.7)
@@ -280,7 +291,7 @@ def render(pal, out_path):
     # ---- footer ----
     fy = H - M + 4
     d.text((LEFT_X0 * SS, fy * SS), pal['var'], font=f_foot, fill=muted)
-    right = 'GR8RSTUDIO.COM'
+    right = pal['credit']
     rw = sum(d.textlength(c, font=f_foot) + 1.4 * SS for c in right)
     tracked(d, ((W - M) * SS - rw, fy * SS), right, f_foot, muted, 1.4)
 
@@ -364,10 +375,19 @@ def draw_flat_screen(img, box, stops, shape, cell, angle_deg, bg, tone, pitch=No
 
 if __name__ == '__main__':
     import sys
-    data = json.loads((HERE / 'halftone-inks.json').read_text())
-    outdir = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / 'plates'
+    src = next((a for a in sys.argv[1:] if a.endswith('.json')), None)
+    data = json.loads((HERE / (src or 'halftone-inks.json')).read_text())
+    args = sys.argv[1:]
+    outdir = HERE / 'plates'
+    only = None
+    for a in args:
+        if a.endswith('.json'):      # source data file
+            continue
+        if a.endswith('/') or pathlib.Path(a).is_absolute():
+            outdir = pathlib.Path(a)
+        else:
+            only = a
     outdir.mkdir(parents=True, exist_ok=True)
-    only = sys.argv[1] if len(sys.argv) > 1 else None
     for pal in data['palettes']:
         if only and pal['slug'] != only:
             continue

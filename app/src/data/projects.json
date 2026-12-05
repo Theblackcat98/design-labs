@@ -208,7 +208,7 @@
       {
         "path": "palettes/build.py",
         "kind": "py",
-        "bytes": 16051
+        "bytes": 16079
       },
       {
         "path": "palettes/duotone-gradients.json",
@@ -228,7 +228,12 @@
       {
         "path": "palettes/halftone-inks.json",
         "kind": "text",
-        "bytes": 4847
+        "bytes": 5525
+      },
+      {
+        "path": "palettes/halftone-motion.json",
+        "kind": "text",
+        "bytes": 5090
       },
       {
         "path": "palettes/hue-families.json",
@@ -238,7 +243,7 @@
       {
         "path": "palettes/index.html",
         "kind": "html",
-        "bytes": 47577
+        "bytes": 51684
       },
       {
         "path": "palettes/metal-ramps.json",
@@ -253,17 +258,22 @@
       {
         "path": "palettes/palettes.css",
         "kind": "text",
-        "bytes": 34971
+        "bytes": 37420
       },
       {
         "path": "palettes/palettes.json",
         "kind": "text",
-        "bytes": 91257
+        "bytes": 99630
+      },
+      {
+        "path": "palettes/plate_sets.py",
+        "kind": "py",
+        "bytes": 20363
       },
       {
         "path": "palettes/plates.py",
         "kind": "py",
-        "bytes": 15688
+        "bytes": 16337
       },
       {
         "path": "palettes/setplates.py",

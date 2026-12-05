@@ -1,0 +1,312 @@
+{
+ "id": "amananimates",
+ "series": "halftone-motion",
+ "handle": "amananimates",
+ "name": "Aman",
+ "tweet": "https://x.com/amananimates/status/2128864084837929150",
+ "title": "Halftone motion studies",
+ "note": "Ten cards from an animated-gradient set: five inks each, printed with hex and OKLCH on the card, and a spec block naming the family (Halftone), a 20 s seamless loop, and the formats it ships as (React, MP4, PNG, prompt). The cards are motion pieces rather than print specs, so they print no screen cell or angle - the plate uses a round-dot screen as our own rendering choice, and the ink bar is the data the card actually gives.",
+ "count": 10,
+ "palettes": [
+  {
+   "name": "Halftone Sun",
+   "slug": "halftone-sun",
+   "index": "01/10",
+   "tag": "HALFTONE",
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#FFF4E0"
+    },
+    {
+     "pos": 25,
+     "hex": "#FFE9C4"
+    },
+    {
+     "pos": 50,
+     "hex": "#FFD33F"
+    },
+    {
+     "pos": 75,
+     "hex": "#EF6F26"
+    },
+    {
+     "pos": 100,
+     "hex": "#A42D0D"
+    }
+   ],
+   "var": "<HalftoneSun />",
+   "credit": "@amananimates"
+  },
+  {
+   "name": "Ember Halftone",
+   "slug": "ember-halftone",
+   "index": "02/10",
+   "tag": "HALFTONE",
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#FEE1B7"
+    },
+    {
+     "pos": 25,
+     "hex": "#FF9B3D"
+    },
+    {
+     "pos": 50,
+     "hex": "#FF5A20"
+    },
+    {
+     "pos": 75,
+     "hex": "#1A0B06"
+    },
+    {
+     "pos": 100,
+     "hex": "#120806"
+    }
+   ],
+   "var": "<EmberHalftone />",
+   "credit": "@amananimates"
+  },
+  {
+   "name": "Halftone Tide",
+   "slug": "halftone-tide",
+   "index": "03/10",
+   "tag": "HALFTONE",
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#F3EDE1"
+    },
+    {
+     "pos": 25,
+     "hex": "#EEE2CC"
+    },
+    {
+     "pos": 50,
+     "hex": "#FFD33F"
+    },
+    {
+     "pos": 75,
+     "hex": "#E1452F"
+    },
+    {
+     "pos": 100,
+     "hex": "#1A2340"
+    }
+   ],
+   "var": "<HalftoneTide />",
+   "credit": "@amananimates"
+  },
+  {
+   "name": "Riso Halftone",
+   "slug": "riso-halftone",
+   "index": "04/10",
+   "tag": "HALFTONE",
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#F5F1E6"
+    },
+    {
+     "pos": 25,
+     "hex": "#F1EADA"
+    },
+    {
+     "pos": 50,
+     "hex": "#FEB800"
+    },
+    {
+     "pos": 75,
+     "hex": "#FF507B"
+    },
+    {
+     "pos": 100,
+     "hex": "#3A5BFF"
+    }
+   ],
+   "var": "<RisoHalftone />",
+   "credit": "@amananimates"
+  },
+  {
+   "name": "Halftone Cyan",
+   "slug": "halftone-cyan",
+   "index": "05/10",
+   "tag": "HALFTONE",
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#FFFFFF"
+    },
+    {
+     "pos": 25,
+     "hex": "#EEF7FF"
+    },
+    {
+     "pos": 50,
+     "hex": "#FF5CAD"
+    },
+    {
+     "pos": 75,
+     "hex": "#00A2D9"
+    },
+    {
+     "pos": 100,
+     "hex": "#0B3E91"
+    }
+   ],
+   "var": "<HalftoneCyan />",
+   "credit": "@amananimates"
+  },
+  {
+   "name": "Night Halftone",
+   "slug": "night-halftone",
+   "index": "06/10",
+   "tag": "HALFTONE",
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#D9FAFF"
+    },
+    {
+     "pos": 25,
+     "hex": "#48C6FF"
+    },
+    {
+     "pos": 50,
+     "hex": "#1E3FFE"
+    },
+    {
+     "pos": 75,
+     "hex": "#0F1219"
+    },
+    {
+     "pos": 100,
+     "hex": "#08090D"
+    }
+   ],
+   "var": "<NightHalftone />",
+   "credit": "@amananimates"
+  },
+  {
+   "name": "Sage Halftone",
+   "slug": "sage-halftone",
+   "index": "07/10",
+   "tag": "HALFTONE",
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#EEF0E5"
+    },
+    {
+     "pos": 25,
+     "hex": "#E3E7D6"
+    },
+    {
+     "pos": 50,
+     "hex": "#A8C79B"
+    },
+    {
+     "pos": 75,
+     "hex": "#5D8A6B"
+    },
+    {
+     "pos": 100,
+     "hex": "#2F4A3B"
+    }
+   ],
+   "var": "<SageHalftone />",
+   "credit": "@amananimates"
+  },
+  {
+   "name": "Halftone Forest",
+   "slug": "halftone-forest",
+   "index": "08/10",
+   "tag": "HALFTONE",
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#EFF3E4"
+    },
+    {
+     "pos": 25,
+     "hex": "#DFE9D0"
+    },
+    {
+     "pos": 50,
+     "hex": "#B8E04B"
+    },
+    {
+     "pos": 75,
+     "hex": "#2F7944"
+    },
+    {
+     "pos": 100,
+     "hex": "#173420"
+    }
+   ],
+   "var": "<HalftoneForest />",
+   "credit": "@amananimates"
+  },
+  {
+   "name": "Halftone Mono",
+   "slug": "halftone-mono",
+   "index": "09/10",
+   "tag": "HALFTONE",
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#F6F5F1"
+    },
+    {
+     "pos": 25,
+     "hex": "#ECE9E2"
+    },
+    {
+     "pos": 50,
+     "hex": "#9A9A9A"
+    },
+    {
+     "pos": 75,
+     "hex": "#3D3D3D"
+    },
+    {
+     "pos": 100,
+     "hex": "#111111"
+    }
+   ],
+   "var": "<HalftoneMono />",
+   "credit": "@amananimates"
+  },
+  {
+   "name": "Dot Screen",
+   "slug": "dot-screen",
+   "index": "10/10",
+   "tag": "DOT SCREEN",
+   "stops": [
+    {
+     "pos": 0,
+     "hex": "#F3EFE6"
+    },
+    {
+     "pos": 25,
+     "hex": "#E8E2D4"
+    },
+    {
+     "pos": 50,
+     "hex": "#3A3A3A"
+    },
+    {
+     "pos": 75,
+     "hex": "#2B2B2B"
+    },
+    {
+     "pos": 100,
+     "hex": "#1A1A1A"
+    }
+   ],
+   "var": "<DotScreen />",
+   "credit": "@amananimates"
+  }
+ ]
+}

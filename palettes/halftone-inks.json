@@ -37,7 +37,9 @@
      "pos": 100,
      "hex": "#3A0E05"
     }
-   ]
+   ],
+   "var": "--halftone-ember-halftone",
+   "credit": "GR8RSTUDIO.COM"
   },
   {
    "name": "Sage Screen",
@@ -68,7 +70,9 @@
      "pos": 100,
      "hex": "#15261A"
     }
-   ]
+   ],
+   "var": "--halftone-sage-screen",
+   "credit": "GR8RSTUDIO.COM"
   },
   {
    "name": "Indigo Grid",
@@ -99,7 +103,9 @@
      "pos": 100,
      "hex": "#12133D"
     }
-   ]
+   ],
+   "var": "--halftone-indigo-grid",
+   "credit": "GR8RSTUDIO.COM"
   },
   {
    "name": "Mono Plus",
@@ -130,7 +136,9 @@
      "pos": 100,
      "hex": "#111111"
     }
-   ]
+   ],
+   "var": "--halftone-mono-plus",
+   "credit": "GR8RSTUDIO.COM"
   },
   {
    "name": "Rose Ring",
@@ -161,7 +169,9 @@
      "pos": 100,
      "hex": "#390F1B"
     }
-   ]
+   ],
+   "var": "--halftone-rose-ring",
+   "credit": "GR8RSTUDIO.COM"
   },
   {
    "name": "Ocean Dither",
@@ -192,7 +202,9 @@
      "pos": 100,
      "hex": "#0A2A33"
     }
-   ]
+   ],
+   "var": "--halftone-ocean-dither",
+   "credit": "GR8RSTUDIO.COM"
   },
   {
    "name": "Sunset Diamond",
@@ -223,7 +235,9 @@
      "pos": 100,
      "hex": "#3B1305"
     }
-   ]
+   ],
+   "var": "--halftone-sunset-diamond",
+   "credit": "GR8RSTUDIO.COM"
   },
   {
    "name": "Night Halftone",
@@ -254,7 +268,9 @@
      "pos": 100,
      "hex": "#E6F7FF"
     }
-   ]
+   ],
+   "var": "--halftone-night-halftone",
+   "credit": "GR8RSTUDIO.COM"
   },
   {
    "name": "Lilac Hatch",
@@ -285,7 +301,9 @@
      "pos": 100,
      "hex": "#24123F"
     }
-   ]
+   ],
+   "var": "--halftone-lilac-hatch",
+   "credit": "GR8RSTUDIO.COM"
   },
   {
    "name": "Moss Triangle",
@@ -316,7 +334,9 @@
      "pos": 100,
      "hex": "#1E1D0B"
     }
-   ]
+   ],
+   "var": "--halftone-moss-triangle",
+   "credit": "GR8RSTUDIO.COM"
   }
  ]
 }
