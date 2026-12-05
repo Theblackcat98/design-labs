@@ -6,3 +6,7 @@ __pycache__/
 app/node_modules/
 app/dist/
 app/public/repo/
+
+# rendered plates (regenerate with palettes/setplates.py / palettes/plates.py)
+palettes/setplates/
+palettes/plates/

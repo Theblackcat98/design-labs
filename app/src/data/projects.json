@@ -198,12 +198,12 @@
     ],
     "featured": false,
     "order": 7,
-    "cover": null,
+    "cover": "palettes/setplates/duotone-gradients.webp",
     "files": [
       {
         "path": "palettes/README.md",
         "kind": "md",
-        "bytes": 5584
+        "bytes": 5896
       },
       {
         "path": "palettes/build.py",
@@ -264,6 +264,11 @@
         "path": "palettes/plates.py",
         "kind": "py",
         "bytes": 15688
+      },
+      {
+        "path": "palettes/setplates.py",
+        "kind": "py",
+        "bytes": 10228
       },
       {
         "path": "palettes/tokens.json",

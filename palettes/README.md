@@ -24,6 +24,10 @@ Also here:
 - [`build.py`](build.py) — the generator. `python3 build.py` merges the per-post
   JSON into `palettes.json` and re-renders `index.html` + `palettes.css`. The page's
   counts are emitted from the data, so never hand-edit those three files.
+- [`setplates.py`](setplates.py) — one landscape plate per set (the whole set in
+  its own idiom: brushed metal bands, glow bands, 50-900 blocks, duotone slices).
+  `python3 setplates.py` writes `setplates/`, `python3 setplates.py <series> <dir>`
+  one file. The seven plates on the shelf page came from this.
 - [`plates.py`](plates.py) — the halftone plate renderer. One 1440x900 horizontal
   plate per palette (real screen at the card's own shape/cell/angle, five inks
   interpolated in linear light, ten-step tone scale, ink bar, spec block):
