@@ -13,6 +13,7 @@ network.
 | [`oklch-scales.json`](oklch-scales.json) | Ten hue families generated in OKLCH at L 0.92 / 0.56 / 0.26 | 10 |
 | [`hue-families.json`](hue-families.json) | Twenty nine-step hue ramps (100–900), tagged spectral / vivid / neutral / warm / cool / deep / natural | 20 |
 | [`duotone-gradients.json`](duotone-gradients.json) | Ten duotone ramps where every step is itself a left→right gradient, two hexes per step | 10 |
+| [`halftone-motion.json`](halftone-motion.json) | Ten motion-loop cards from @amananimates, five inks each, FAMILY / LOOP spec instead of a screen | 10 |
 | [`halftone-inks.json`](halftone-inks.json) | Ten halftone studies, five inks each (paper + four inks) with the dot shape and cell size printed on the card — Ember Halftone, Sage Screen, Indigo Grid, Mono Plus, Rose Ring, Ocean Dither, Sunset Diamond, Night Halftone, Lilac Hatch, Moss Triangle | 10 |
 
 Also here:
@@ -24,7 +25,13 @@ Also here:
 - [`build.py`](build.py) — the generator. `python3 build.py` merges the per-post
   JSON into `palettes.json` and re-renders `index.html` + `palettes.css`. The page's
   counts are emitted from the data, so never hand-edit those three files.
-- [`setplates.py`](setplates.py) — one landscape plate per set (the whole set in
+- [`plate_sets.py`](plate_sets.py) — one landscape plate per palette, in that set's
+  own card idiom (metal spec column, gradient sidebar, token-as-page, Flexoki spec
+  sheet, gradient pages with vertical ramps, duotone rows). `python3 plate_sets.py`
+  writes `plates/<series>/`, `python3 plate_sets.py <series> 3 <dir>` renders three
+  for review. These are the plates on the eight collection pages.
+- [`setplates.py`](setplates.py) — one landscape plate per set (superseded by
+  `plate_sets.py` for the site; kept for the one-plate-per-set view) (the whole set in
   its own idiom: brushed metal bands, glow bands, 50-900 blocks, duotone slices).
   `python3 setplates.py` writes `setplates/`, `python3 setplates.py <series> <dir>`
   one file. The seven plates on the shelf page came from this.
