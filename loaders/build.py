@@ -4,7 +4,7 @@
     python3 loaders/build.py            # regenerate from sources/
     python3 loaders/build.py --check    # regenerate in memory, diff against index.html
 
-The six galleries in sources/ hold 115 animations between them; 26 of those are
+The seven galleries in sources/ hold 123 animations between them; 26 of those are
 the same concept built twice. KEEP lists the survivor of every concept, so the
 output has exactly one tile per animation. Regenerating with unchanged sources
 reproduces index.html byte for byte — that is the contract, and --check enforces
@@ -29,6 +29,7 @@ FILES = {
     "f5": SRC / "loader-studio-vol2.html",
     "f6": SRC / "fusion-lab.html",
     "f7": SRC / "bespoke-lab.html",
+    "f8": SRC / "ui-moments.html",
 }
 
 # Provenance label shown in the inspector.
@@ -39,6 +40,7 @@ PROV = {
     "f5": "loader studio vol.2",
     "f6": "5★ fusion lab",
     "f7": "bespoke 5★ lab",
+    "f8": "ui moments · @guanmo_ai",
 }
 
 # (source, 1-based index in that source, canonical category).
@@ -81,6 +83,10 @@ KEEP = [
     # bespoke lab (f7)
     ("f7", 1, "isometric"), ("f7", 2, "spatial"), ("f7", 3, "optical"),
     ("f7", 4, "fluid"), ("f7", 5, "celestial"),
+    # UI Moments (f8): eight state marks sampled from @guanmo_ai's clip
+    ("f8", 1, "minimal"), ("f8", 2, "organic"), ("f8", 3, "optical"),
+    ("f8", 4, "minimal"), ("f8", 5, "fluid"), ("f8", 6, "kinetic"),
+    ("f8", 7, "fluid"), ("f8", 8, "minimal"),
 ]
 
 CAT_ORDER = ["minimal", "fluid", "kinetic", "isometric", "spatial", "optical",

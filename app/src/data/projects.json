@@ -261,7 +261,7 @@
     "id": "loaders",
     "folder": "loaders",
     "title": "Loader Atlas",
-    "description": "89 procedural loading animations drawn with Canvas 2D — six galleries merged into one self-contained page with the duplicates collapsed, behind category filters, name search, an inspector and an Ember Wave palette swap.",
+    "description": "97 procedural loading animations drawn with Canvas 2D — seven galleries merged into one self-contained page with the duplicates collapsed, behind category filters, name search, an inspector and an Ember Wave palette swap.",
     "status": "shipped",
     "tags": [
       "canvas",
@@ -277,22 +277,22 @@
       {
         "path": "loaders/README.md",
         "kind": "md",
-        "bytes": 3361
+        "bytes": 4245
       },
       {
         "path": "loaders/build.py",
         "kind": "py",
-        "bytes": 8887
+        "bytes": 9218
       },
       {
         "path": "loaders/index.html",
         "kind": "html",
-        "bytes": 249823
+        "bytes": 278370
       },
       {
         "path": "loaders/shell.html",
         "kind": "html",
-        "bytes": 26771
+        "bytes": 28808
       },
       {
         "path": "loaders/sources/bespoke-lab.html",
@@ -323,6 +323,11 @@
         "path": "loaders/sources/remastered-v2.html",
         "kind": "html",
         "bytes": 79933
+      },
+      {
+        "path": "loaders/sources/ui-moments.html",
+        "kind": "html",
+        "bytes": 26218
       }
     ]
   }
