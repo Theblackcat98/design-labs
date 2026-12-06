@@ -1,0 +1,2004 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f1f2f3">
+  <meta name="description" content="Interactive procedural Three.js model of the Toyota 1ZZ-FE engine from the 2007 Corolla S.">
+  <title>1ZZ-FE — Mechanical Study 01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --page: #fafafb;
+      --canvas: #f1f2f3;
+      --surface: #ffffff;
+      --inset: #f7f8f9;
+      --hover: #f4f5f6;
+      --hover-2: #e7e9eb;
+      --field: #f2f2f3;
+      --ink: #1f2124;
+      --ink-2: #62656b;
+      --ink-3: #9a9da3;
+      --line: #ecedef;
+      --line-strong: #e0e2e5;
+      --line-soft: #f3f4f5;
+      --grid-line: color-mix(in srgb, var(--line) 78%, transparent);
+      --accent: #0285ff;
+      --accent-ink: #0070dd;
+      --accent-tint: #e9f3ff;
+      --green: #199a4d;
+      --green-tint: #e8f5ed;
+      --orange: #ef720d;
+      --orange-tint: #fdf1e5;
+      --red: #e3474c;
+      --red-tint: #fcecec;
+      --radius-chip: 6px;
+      --radius-control: 8px;
+      --radius-card: 10px;
+      --radius-window: 14px;
+      --shadow-xs: 0 0 4px 0 rgba(0,0,0,0.04);
+      --shadow-sm: 0 18px 47px 0 rgba(0,0,0,0.03), 0 7.5px 19px 0 rgba(0,0,0,0.02), 0 4px 10.5px 0 rgba(0,0,0,0.02), 0 2.3px 5.8px 0 rgba(0,0,0,0.01), 0 1.2px 3.1px 0 rgba(0,0,0,0.01), 0 0.5px 1.3px 0 rgba(0,0,0,0.01);
+      --shadow-md: 0 17.54px 23.39px 0 rgba(0,0,0,0.04), 0 9.4px 12.5px 0 rgba(0,0,0,0.03), 0 5.25px 7px 0 rgba(0,0,0,0.02), 0 2.79px 3.72px -2px rgba(0,0,0,0.01), 0 1.16px 1.5px 0 rgba(0,0,0,0.01);
+      --shadow-lg: 0 25px 50px 0 rgba(0,0,0,0.05), 0 12px 24px 0 rgba(0,0,0,0.04), 0 6px 12px 0 rgba(0,0,0,0.03), 0 3px 6px 0 rgba(0,0,0,0.02), 0 1.5px 3px 0 rgba(0,0,0,0.02);
+      --shadow-hairline: 0 0 0 1px var(--line);
+      --shadow-btn: 0 0 0 1px var(--line-strong), var(--shadow-xs);
+      --shadow-card: 0 0 0 1px var(--line), var(--shadow-sm);
+      --shadow-raised: 0 0 0 1px var(--line), var(--shadow-md);
+      --shadow-overlay: 0 0 0 1px var(--line), var(--shadow-lg);
+      --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-link: cubic-bezier(0.16, 1, 0.3, 1);
+      --mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+      --sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      font-feature-settings: "cv11" "ss01";
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    ::selection { background: var(--accent-tint); color: var(--ink); }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 20;
+      height: 72px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 24px;
+      background: var(--page);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: var(--radius-control);
+      background: var(--ink);
+      color: var(--surface);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+    .brand-copy { display: grid; gap: 1px; }
+    .brand-copy strong { font-size: 12px; font-weight: 600; }
+    .brand-copy span {
+      color: var(--ink-2);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .title-lockup { text-align: center; }
+    .title-lockup h1 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .title-lockup p {
+      margin: 2px 0 0;
+      color: var(--ink-2);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .top-meta {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--ink-2);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px var(--green-tint);
+    }
+
+    #viewport {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: var(--canvas);
+    }
+    #viewport::before {
+      content: "";
+      position: absolute;
+      inset: 72px 0 88px;
+      pointer-events: none;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+      opacity: 0.5;
+    }
+    #scene-canvas {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    .watermark {
+      position: absolute;
+      left: 50%;
+      top: 47%;
+      z-index: 0;
+      transform: translate(-50%, -50%);
+      color: var(--line);
+      font-size: clamp(150px, 24vw, 390px);
+      font-weight: 500;
+      line-height: 0.8;
+      letter-spacing: -0.09em;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .stage-index {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      top: 94px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink-2);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .stage-index::before,
+    .stage-index::after {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: var(--line-strong);
+    }
+
+    .panel {
+      position: fixed;
+      z-index: 10;
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+    }
+    .parts-panel {
+      left: 24px;
+      top: 96px;
+      width: 218px;
+      padding: 16px 12px 12px;
+    }
+    .panel-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5px;
+      margin-bottom: 12px;
+      color: var(--ink-2);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .panel-kicker span:last-child { color: var(--ink-3); }
+    .part-list { display: grid; gap: 3px; }
+    .part-button {
+      position: relative;
+      width: 100%;
+      min-height: 39px;
+      display: grid;
+      grid-template-columns: 25px 1fr 12px;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 8px;
+      border: 0;
+      border-radius: var(--radius-control);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      transition: background 120ms ease-out, color 120ms ease-out;
+    }
+    .part-button:hover { background: var(--hover); }
+    .part-button .num {
+      color: var(--ink-3);
+      font-family: var(--mono);
+      font-size: 9px;
+      font-variant-numeric: tabular-nums;
+    }
+    .part-button .name { font-size: 11.5px; font-weight: 500; }
+    .part-button .arrow {
+      color: var(--ink-3);
+      font-size: 13px;
+      opacity: 0;
+      transform: translateX(-3px);
+      transition: opacity 120ms ease-out, transform 140ms var(--ease-out-strong);
+    }
+    .part-button:hover .arrow,
+    .part-button[aria-pressed="true"] .arrow { opacity: 1; transform: translateX(0); }
+    .part-button[aria-pressed="true"] { background: var(--accent-tint); color: var(--accent-ink); }
+    .part-button[aria-pressed="true"] .num { color: var(--accent-ink); }
+    .parts-foot {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 12px 5px 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--ink-3);
+      font-family: var(--mono);
+      font-size: 8px;
+      line-height: 1.45;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .mouse-icon {
+      width: 13px;
+      height: 18px;
+      flex: 0 0 auto;
+      border: 1px solid var(--ink-3);
+      border-radius: 7px;
+      position: relative;
+    }
+    .mouse-icon::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 3px;
+      width: 1px;
+      height: 4px;
+      background: var(--ink-3);
+    }
+
+    .info-panel {
+      right: 24px;
+      top: 96px;
+      width: 272px;
+      padding: 18px;
+    }
+    .info-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--accent-ink);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .part-chip {
+      padding: 3px 6px;
+      border-radius: var(--radius-chip);
+      background: var(--accent-tint);
+      color: var(--accent-ink);
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 0.04em;
+    }
+    .info-panel h2 {
+      margin: 18px 0 3px;
+      font-size: 23px;
+      line-height: 1.15;
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+    .info-subtitle {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 11.5px;
+    }
+    .info-description {
+      min-height: 72px;
+      margin: 16px 0;
+      color: var(--ink-2);
+      font-size: 11.5px;
+      line-height: 1.65;
+      text-wrap: pretty;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      overflow: hidden;
+      border-radius: var(--radius-control);
+      background: var(--line);
+    }
+    .info-cell {
+      min-height: 55px;
+      padding: 10px;
+      background: var(--inset);
+    }
+    .info-cell span {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--ink-3);
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .info-cell strong { font-size: 10.5px; font-weight: 500; line-height: 1.35; }
+    .focus-button {
+      width: 100%;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      border: 0;
+      border-radius: var(--radius-control);
+      background: var(--field);
+      box-shadow: var(--shadow-btn);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 120ms ease-out, transform 140ms var(--ease-out-strong);
+    }
+    .focus-button:hover { background: var(--hover-2); }
+    .focus-button:active { transform: translateY(1px); }
+    .focus-icon {
+      width: 13px;
+      height: 13px;
+      border: 1px solid var(--ink-2);
+      border-radius: 50%;
+      position: relative;
+    }
+    .focus-icon::before,
+    .focus-icon::after {
+      content: "";
+      position: absolute;
+      background: var(--ink-2);
+    }
+    .focus-icon::before { width: 5px; height: 1px; left: 3px; top: 5px; }
+    .focus-icon::after { width: 1px; height: 5px; left: 5px; top: 3px; }
+    .model-note {
+      margin: 13px 1px 0;
+      color: var(--ink-3);
+      font-family: var(--mono);
+      font-size: 8px;
+      line-height: 1.55;
+      letter-spacing: 0.02em;
+    }
+
+    #labels { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+    .callout {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 7px;
+      border: 0;
+      border-radius: var(--radius-chip);
+      background: var(--surface);
+      box-shadow: var(--shadow-btn);
+      color: var(--ink-2);
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: auto;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 120ms ease-out, color 120ms ease-out, background 120ms ease-out;
+      will-change: transform, left, top;
+    }
+    .callout::before {
+      content: "";
+      position: absolute;
+      right: 100%;
+      top: 50%;
+      width: 24px;
+      height: 1px;
+      background: var(--line-strong);
+    }
+    .callout::after {
+      content: "";
+      position: absolute;
+      right: calc(100% + 23px);
+      top: calc(50% - 2px);
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-tint);
+    }
+    .callout:hover,
+    .callout.active { color: var(--accent-ink); background: var(--accent-tint); }
+    .callout .callout-num { color: var(--ink-3); font-size: 7px; }
+
+    .toolbar {
+      position: fixed;
+      z-index: 15;
+      left: 50%;
+      bottom: 108px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: var(--radius-window);
+      background: var(--surface);
+      box-shadow: var(--shadow-overlay);
+    }
+    .tool-button {
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 11px;
+      border: 0;
+      border-radius: var(--radius-control);
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 10.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 120ms ease-out, background 120ms ease-out, transform 140ms var(--ease-out-strong);
+    }
+    .tool-button:hover { background: var(--hover); color: var(--ink); }
+    .tool-button:active { transform: translateY(1px); }
+    .tool-button[aria-pressed="true"] { background: var(--accent-tint); color: var(--accent-ink); }
+    .tool-button.primary { background: var(--accent); color: var(--surface); }
+    .tool-button.primary:hover { background: var(--accent-ink); color: var(--surface); }
+    .toolbar-divider { width: 1px; height: 20px; margin: 0 3px; background: var(--line); }
+    .view-button {
+      width: 34px;
+      padding: 0;
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 0.02em;
+    }
+    .tool-icon {
+      width: 13px;
+      height: 13px;
+      display: inline-grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .specbar {
+      position: fixed;
+      z-index: 18;
+      inset: auto 0 0 0;
+      height: 88px;
+      display: grid;
+      grid-template-columns: 1.1fr repeat(5, 1fr) 1.25fr;
+      align-items: stretch;
+      padding: 0 24px;
+      background: var(--page);
+      border-top: 1px solid var(--line);
+    }
+    .spec-intro { display: flex; flex-direction: column; justify-content: center; gap: 3px; }
+    .spec-intro strong { font-size: 12px; font-weight: 600; }
+    .spec-intro span,
+    .spec-item span {
+      color: var(--ink-3);
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      padding-left: 20px;
+      border-left: 1px solid var(--line);
+    }
+    .spec-item strong {
+      font-size: 16px;
+      line-height: 1.1;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+    }
+    .spec-item strong small { color: var(--ink-2); font-size: 9px; font-weight: 400; letter-spacing: 0; }
+    .spec-end {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-left: 20px;
+      border-left: 1px solid var(--line);
+      color: var(--ink-2);
+      font-family: var(--mono);
+      font-size: 8px;
+      line-height: 1.55;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .axis-glyph { width: 30px; height: 30px; flex: 0 0 auto; position: relative; }
+    .axis-glyph i { position: absolute; left: 14px; top: 14px; width: 11px; height: 1px; transform-origin: left center; background: var(--ink-3); }
+    .axis-glyph i:nth-child(1) { transform: rotate(-90deg); background: var(--accent); }
+    .axis-glyph i:nth-child(2) { transform: rotate(25deg); }
+    .axis-glyph i:nth-child(3) { transform: rotate(150deg); }
+
+    .loading {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      background: var(--canvas);
+      transition: opacity 280ms var(--ease-out-strong), visibility 280ms;
+    }
+    .loading.done { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loading-card {
+      width: min(330px, calc(100vw - 40px));
+      padding: 24px;
+      border-radius: var(--radius-card);
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+    .loading-mark {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 15px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-control);
+      background: var(--ink);
+      color: var(--surface);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      animation: pop-in 160ms var(--ease-out-strong) both;
+    }
+    .loading-card strong { display: block; font-size: 13px; font-weight: 500; }
+    .loading-card p { margin: 5px 0 0; color: var(--ink-2); font-size: 11px; }
+    .loading-line {
+      width: 100%;
+      height: 2px;
+      margin-top: 18px;
+      overflow: hidden;
+      border-radius: 2px;
+      background: var(--line);
+    }
+    .loading-line::after {
+      content: "";
+      display: block;
+      width: 45%;
+      height: 100%;
+      background: var(--accent);
+      animation: loading-slide 1.1s ease-in-out infinite;
+    }
+    .loading.error .loading-line { display: none; }
+    .loading.error .loading-card p { color: var(--red); }
+
+    @keyframes pop-in { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes loading-slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(330%); } }
+    .info-changing { animation: fade-up 160ms var(--ease-out-strong) both; }
+
+    @media (max-width: 1120px) {
+      .parts-panel { width: 194px; left: 16px; }
+      .info-panel { width: 244px; right: 16px; padding: 16px; }
+      .topbar { padding: 0 16px; }
+      .specbar { padding: 0 16px; grid-template-columns: 1fr repeat(5, 1fr); }
+      .spec-end { display: none; }
+      .spec-item { padding-left: 14px; }
+      .tool-button { padding: 0 9px; }
+    }
+    @media (max-width: 860px) {
+      .parts-panel { display: none; }
+      .info-panel { top: auto; right: 12px; bottom: 162px; width: 210px; padding: 13px; }
+      .info-panel h2 { margin-top: 10px; font-size: 18px; }
+      .info-description, .info-grid, .model-note { display: none; }
+      .focus-button { margin-top: 10px; min-height: 32px; }
+      .stage-index { top: 84px; }
+      .toolbar { bottom: 99px; max-width: calc(100vw - 24px); overflow-x: auto; scrollbar-width: none; }
+      .toolbar::-webkit-scrollbar { display: none; }
+      .tool-button { flex: 0 0 auto; }
+      .specbar { height: 78px; grid-template-columns: repeat(4, 1fr); padding: 0 12px; }
+      .spec-item:last-of-type { display: none; }
+      .spec-intro { display: none; }
+      .spec-item { padding-left: 10px; }
+      .spec-item:nth-of-type(2) { border-left: 0; }
+      .spec-item strong { font-size: 14px; }
+      .top-meta { display: none; }
+      .topbar { grid-template-columns: 1fr auto; }
+      .title-lockup { text-align: right; }
+      .brand-copy span { display: none; }
+    }
+    @media (max-width: 560px) {
+      .topbar { height: 62px; padding: 0 12px; }
+      .brand-mark { width: 30px; height: 30px; }
+      .brand-copy strong { font-size: 11px; }
+      .title-lockup h1 { font-size: 12px; }
+      .title-lockup p { font-size: 7px; }
+      #viewport::before { inset: 62px 0 78px; background-size: 36px 36px; }
+      .stage-index { top: 74px; font-size: 7px; }
+      .info-panel { right: 10px; bottom: 151px; width: 176px; }
+      .info-panel h2 { font-size: 16px; }
+      .info-subtitle { font-size: 10px; }
+      .part-chip { display: none; }
+      .toolbar { bottom: 88px; gap: 2px; padding: 4px; }
+      .tool-button { min-height: 32px; padding: 0 8px; font-size: 9px; }
+      .tool-button .tool-label.optional { display: none; }
+      .view-button { width: 29px; }
+      .specbar { height: 72px; }
+      .spec-item strong { font-size: 12px; }
+      .spec-item span { font-size: 7px; }
+      #labels { display: none; }
+      .watermark { font-size: 44vw; }
+    }
+    @media (hover: none) {
+      .part-button:hover, .tool-button:hover, .focus-button:hover, .callout:hover { background: transparent; }
+      .part-button[aria-pressed="true"] { background: var(--accent-tint); }
+      .tool-button[aria-pressed="true"], .tool-button.primary { background: var(--accent-tint); }
+      .tool-button.primary { color: var(--accent-ink); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="viewport">
+    <div class="watermark" aria-hidden="true">1ZZ</div>
+    <canvas id="scene-canvas" aria-label="Interactive 3D model of a Toyota 1ZZ-FE engine. Drag to orbit, scroll to zoom, and click a component to inspect it."></canvas>
+    <div class="stage-index"><span id="assembly-state">Assembled</span><span>/</span><span>North American specification</span></div>
+    <div id="labels" aria-label="Engine component labels"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">DL</div>
+      <div class="brand-copy">
+        <strong>Mechanical Studies</strong>
+        <span>Design Labs / Powertrain Archive</span>
+      </div>
+    </div>
+    <div class="title-lockup">
+      <h1>Toyota 1ZZ-FE</h1>
+      <p>2007 Corolla S · Engine only</p>
+    </div>
+    <div class="top-meta"><span class="status-dot" aria-hidden="true"></span><span>Interactive model / 01</span></div>
+  </header>
+
+  <aside class="panel parts-panel" aria-label="Engine components">
+    <div class="panel-kicker"><span>Assembly index</span><span>09 parts</span></div>
+    <div class="part-list" id="part-list"></div>
+    <div class="parts-foot"><span class="mouse-icon" aria-hidden="true"></span><span>Drag to orbit<br>Scroll to zoom</span></div>
+  </aside>
+
+  <aside class="panel info-panel" id="info-panel" aria-live="polite" aria-label="Selected component details">
+    <div class="info-topline"><span id="part-number">Part 01 / 09</span><span class="part-chip" id="part-system">Top end</span></div>
+    <h2 id="part-title">Valve cover</h2>
+    <p class="info-subtitle" id="part-subtitle">Composite cam cover</p>
+    <p class="info-description" id="part-description"></p>
+    <div class="info-grid">
+      <div class="info-cell"><span>Material</span><strong id="part-material">Composite</strong></div>
+      <div class="info-cell"><span>Function</span><strong id="part-function">Seals valvetrain</strong></div>
+    </div>
+    <button class="focus-button" id="focus-button" type="button"><span class="focus-icon" aria-hidden="true"></span>Focus component</button>
+    <p class="model-note">Interpretive procedural model. Exterior proportions and component placement follow the North American 1ZZ-FE; internal geometry is simplified.</p>
+  </aside>
+
+  <nav class="toolbar" aria-label="Model controls">
+    <button class="tool-button primary" id="explode-button" type="button" aria-pressed="false"><span class="tool-icon" aria-hidden="true">↗</span><span class="tool-label" id="explode-label">Explode</span></button>
+    <button class="tool-button" id="motion-button" type="button" aria-pressed="false"><span class="tool-icon" aria-hidden="true">▶</span><span class="tool-label optional">Motion</span></button>
+    <button class="tool-button" id="rotate-button" type="button" aria-pressed="false"><span class="tool-icon" aria-hidden="true">⟳</span><span class="tool-label optional">Rotate</span></button>
+    <button class="tool-button" id="labels-button" type="button" aria-pressed="true"><span class="tool-icon" aria-hidden="true">⊙</span><span class="tool-label optional">Labels</span></button>
+    <span class="toolbar-divider" aria-hidden="true"></span>
+    <button class="tool-button view-button" type="button" data-view="iso" aria-label="Isometric view" aria-pressed="true">ISO</button>
+    <button class="tool-button view-button" type="button" data-view="top" aria-label="Top view" aria-pressed="false">TOP</button>
+    <button class="tool-button view-button" type="button" data-view="side" aria-label="Side view" aria-pressed="false">SIDE</button>
+    <button class="tool-button view-button" type="button" data-view="front" aria-label="Front view" aria-pressed="false">END</button>
+    <span class="toolbar-divider" aria-hidden="true"></span>
+    <button class="tool-button" id="reset-button" type="button"><span class="tool-icon" aria-hidden="true">↺</span><span class="tool-label optional">Reset</span></button>
+  </nav>
+
+  <footer class="specbar" aria-label="Engine specifications">
+    <div class="spec-intro"><strong>1ZZ-FE</strong><span>Engine specification</span></div>
+    <div class="spec-item"><span>Displacement</span><strong>1,794 <small>cc</small></strong></div>
+    <div class="spec-item"><span>Bore × stroke</span><strong>79 × 91.5 <small>mm</small></strong></div>
+    <div class="spec-item"><span>Compression</span><strong>10.0 <small>: 1</small></strong></div>
+    <div class="spec-item"><span>Power</span><strong>130 <small>hp</small></strong></div>
+    <div class="spec-item"><span>Torque</span><strong>126 <small>lb-ft</small></strong></div>
+    <div class="spec-end"><span class="axis-glyph" aria-hidden="true"><i></i><i></i><i></i></span><span>DOHC · 16 valves<br>Chain-driven VVT-i</span></div>
+  </footer>
+
+  <div class="loading" id="loading" role="status">
+    <div class="loading-card">
+      <div class="loading-mark">1ZZ</div>
+      <strong id="loading-title">Assembling powertrain study</strong>
+      <p id="loading-message">Building block, top end, manifolds and front accessories…</p>
+      <div class="loading-line" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const $ = (selector) => document.querySelector(selector);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const loading = $('#loading');
+    const canvas = $('#scene-canvas');
+
+    const partInfo = {
+      cover: {
+        number: '01', name: 'Valve cover', short: 'Valve cover', system: 'Top end',
+        subtitle: 'Ribbed composite cam cover',
+        description: 'The black 1ZZ-FE cover seals the twin camshafts and carries the VVT-i / 16 VALVE identification. Four coil packs sit above the spark-plug tubes.',
+        material: 'Glass-filled composite', function: 'Seals valvetrain', anchor: [0, 3.55, 0.15], labelOffset: [35, -42]
+      },
+      intake: {
+        number: '02', name: 'Intake system', short: 'Intake manifold', system: 'Air & fuel',
+        subtitle: 'Four-runner manifold and throttle body',
+        description: 'Four tuned runners feed the intake ports from a compact plenum. The fuel rail, injectors and electronically controlled throttle body sit on this side of the head.',
+        material: 'Composite / aluminum', function: 'Meters intake charge', anchor: [0.25, 2.45, 2.4], labelOffset: [38, 4]
+      },
+      head: {
+        number: '03', name: 'Cylinder head', short: 'Cylinder head', system: 'Top end',
+        subtitle: 'Aluminum DOHC, 16-valve head',
+        description: 'Two chain-driven camshafts operate 16 valves through shim-over-bucket tappets. The intake cam carries the VVT-i phaser; the head uses four valves per cylinder.',
+        material: 'Cast aluminum', function: 'Controls gas flow', anchor: [-0.7, 2.35, 0.55], labelOffset: [-122, -48]
+      },
+      block: {
+        number: '04', name: 'Cylinder block', short: 'Cylinder block', system: 'Bottom end',
+        subtitle: 'Die-cast aluminum block and liners',
+        description: 'The transverse inline-four block uses thin cast-iron cylinder liners. Its long crankcase supports five main bearings and the forged steel crankshaft.',
+        material: 'Aluminum / iron liners', function: 'Holds cylinders', anchor: [0.1, 0.85, 1.28], labelOffset: [-128, 22]
+      },
+      rotating: {
+        number: '05', name: 'Crankshaft & pistons', short: 'Rotating assembly', system: 'Bottom end',
+        subtitle: 'Forged crank, rods and aluminum pistons',
+        description: 'A five-main-bearing crankshaft converts piston travel into rotation. The 79 mm bore and 91.5 mm stroke produce 1,794 cc across four cylinders.',
+        material: 'Forged steel / aluminum', function: 'Converts reciprocation', anchor: [0.2, 1.1, 0], labelOffset: [-125, -10]
+      },
+      timing: {
+        number: '06', name: 'Timing drive', short: 'Timing drive', system: 'Valvetrain',
+        subtitle: 'Chain, sprockets and VVT-i phaser',
+        description: 'A roller chain drives both camshafts from the crankshaft. The intake-cam phaser advances valve timing while the hydraulic tensioner maintains chain tension.',
+        material: 'Hardened steel', function: 'Synchronizes camshafts', anchor: [-3.05, 2.2, 0], labelOffset: [-125, -24]
+      },
+      exhaust: {
+        number: '07', name: 'Exhaust manifold', short: 'Exhaust manifold', system: 'Exhaust',
+        subtitle: 'Four-into-one tubular manifold',
+        description: 'Four short steel runners collect exhaust from the front side of the head and merge into one outlet. A heat shield limits radiated heat into the engine bay.',
+        material: 'Tubular steel', function: 'Collects exhaust', anchor: [-0.4, 0.65, -1.85], labelOffset: [-128, -12]
+      },
+      accessories: {
+        number: '08', name: 'Accessory drive', short: 'Accessory drive', system: 'Ancillaries',
+        subtitle: 'Alternator, compressor and serpentine belt',
+        description: 'The ribbed belt wraps the crank pulley, alternator, A/C compressor and idlers. The accessory end faces opposite the timing-chain cover.',
+        material: 'Aluminum / rubber', function: 'Drives auxiliaries', anchor: [3.45, 1.2, -0.25], labelOffset: [38, 18]
+      },
+      oil: {
+        number: '09', name: 'Oil system', short: 'Oil pan & filter', system: 'Lubrication',
+        subtitle: 'Ribbed sump, filter and dipstick',
+        description: 'The stamped sump stores engine oil below the crankcase. A canister filter, pickup, pressure sensor and dipstick complete the external lubrication circuit.',
+        material: 'Stamped steel / composite', function: 'Stores and filters oil', anchor: [0.4, -0.8, 1.0], labelOffset: [38, 25]
+      }
+    };
+
+    const partOrder = ['cover', 'intake', 'head', 'block', 'rotating', 'timing', 'exhaust', 'accessories', 'oil'];
+    const partList = $('#part-list');
+    for (const id of partOrder) {
+      const info = partInfo[id];
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'part-button';
+      button.dataset.part = id;
+      button.setAttribute('aria-pressed', id === 'cover' ? 'true' : 'false');
+      button.innerHTML = `<span class="num">${info.number}</span><span class="name">${info.short}</span><span class="arrow" aria-hidden="true">›</span>`;
+      button.addEventListener('click', () => selectPart(id, true));
+      partList.appendChild(button);
+    }
+
+    function showError(error) {
+      console.error(error);
+      loading.classList.remove('done');
+      loading.classList.add('error');
+      $('#loading-title').textContent = 'The 3D view could not start';
+      $('#loading-message').textContent = error?.message || 'WebGL or the Three.js CDN is unavailable.';
+    }
+    window.addEventListener('error', (event) => {
+      if (!loading.classList.contains('done')) showError(event.error || new Error(event.message));
+    });
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+    } catch (error) {
+      showError(error);
+      throw error;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 560 ? 1.5 : 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.setClearColor(0xf1f2f3, 1);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xf1f2f3);
+    scene.fog = new THREE.Fog(0xf1f2f3, 24, 52);
+
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
+    const isoPosition = new THREE.Vector3(10.6, 7.4, 11.2);
+    function getIsoPosition() {
+      if (window.innerWidth < 560) return new THREE.Vector3(16.4, 11.1, 17.3);
+      if (window.innerWidth < 860) return new THREE.Vector3(12.8, 8.9, 13.5);
+      return isoPosition.clone();
+    }
+    camera.position.copy(getIsoPosition());
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.target.set(0, 0.9, 0);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.enablePan = false;
+    controls.minDistance = 7;
+    controls.maxDistance = 34;
+    controls.minPolarAngle = 0.05;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.autoRotateSpeed = 0.55;
+    controls.update();
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const room = new RoomEnvironment();
+    scene.environment = pmrem.fromScene(room, 0.035).texture;
+    room.dispose();
+    pmrem.dispose();
+
+    const hemi = new THREE.HemisphereLight(0xffffff, 0x62656b, 2.0);
+    scene.add(hemi);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
+    keyLight.position.set(6, 11, 8);
+    keyLight.castShadow = true;
+    const shadowResolution = window.innerWidth < 560 ? 1024 : 2048;
+    keyLight.shadow.mapSize.set(shadowResolution, shadowResolution);
+    keyLight.shadow.camera.left = -10;
+    keyLight.shadow.camera.right = 10;
+    keyLight.shadow.camera.top = 10;
+    keyLight.shadow.camera.bottom = -10;
+    keyLight.shadow.camera.near = 0.5;
+    keyLight.shadow.camera.far = 35;
+    keyLight.shadow.bias = -0.00035;
+    keyLight.shadow.normalBias = 0.025;
+    scene.add(keyLight);
+    const fillLight = new THREE.DirectionalLight(0xffffff, 1.4);
+    fillLight.position.set(-8, 5, -7);
+    scene.add(fillLight);
+    const rimLight = new THREE.DirectionalLight(0xffffff, 1.7);
+    rimLight.position.set(1, 8, -10);
+    scene.add(rimLight);
+
+    function seededRandom(seed) {
+      let value = seed >>> 0;
+      return () => {
+        value = (value * 1664525 + 1013904223) >>> 0;
+        return value / 4294967296;
+      };
+    }
+
+    function makeNoiseTexture() {
+      const size = 128;
+      const textureCanvas = document.createElement('canvas');
+      textureCanvas.width = textureCanvas.height = size;
+      const ctx = textureCanvas.getContext('2d');
+      const image = ctx.createImageData(size, size);
+      const random = seededRandom(54018);
+      for (let i = 0; i < image.data.length; i += 4) {
+        const v = 90 + Math.floor(random() * 110);
+        image.data[i] = image.data[i + 1] = image.data[i + 2] = v;
+        image.data[i + 3] = 255;
+      }
+      ctx.putImageData(image, 0, 0);
+      const texture = new THREE.CanvasTexture(textureCanvas);
+      texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+      texture.repeat.set(5, 5);
+      return texture;
+    }
+
+    const noiseTexture = makeNoiseTexture();
+    const materials = {
+      cast: new THREE.MeshStandardMaterial({ color: 0x9a9da3, metalness: 0.76, roughness: 0.52, bumpMap: noiseTexture, bumpScale: 0.035 }),
+      aluminum: new THREE.MeshStandardMaterial({ color: 0xe0e2e5, metalness: 0.86, roughness: 0.29, bumpMap: noiseTexture, bumpScale: 0.012 }),
+      machined: new THREE.MeshStandardMaterial({ color: 0xf7f8f9, metalness: 0.9, roughness: 0.22 }),
+      steel: new THREE.MeshStandardMaterial({ color: 0x62656b, metalness: 0.88, roughness: 0.3 }),
+      darkSteel: new THREE.MeshStandardMaterial({ color: 0x494949, metalness: 0.78, roughness: 0.43 }),
+      black: new THREE.MeshStandardMaterial({ color: 0x1f2124, metalness: 0.12, roughness: 0.58, bumpMap: noiseTexture, bumpScale: 0.018 }),
+      rubber: new THREE.MeshStandardMaterial({ color: 0x25272b, metalness: 0.02, roughness: 0.88 }),
+      liner: new THREE.MeshStandardMaterial({ color: 0x62656b, metalness: 0.8, roughness: 0.36, side: THREE.DoubleSide }),
+      accent: new THREE.MeshStandardMaterial({ color: 0x0285ff, metalness: 0.45, roughness: 0.32 }),
+      white: new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.05, roughness: 0.55 }),
+      ceramic: new THREE.MeshStandardMaterial({ color: 0xf7f8f9, metalness: 0.05, roughness: 0.3 })
+    };
+
+    const engine = new THREE.Group();
+    engine.rotation.y = -0.08;
+    scene.add(engine);
+
+    const parts = new Map();
+    const extraExploders = [];
+    const dynamic = {
+      crankSpin: null,
+      camIntake: null,
+      camExhaust: null,
+      timingIntake: null,
+      timingExhaust: null,
+      timingCrank: null,
+      pulleys: [],
+      pistons: [],
+      rods: [],
+      chain: null,
+      chainCurve: null,
+      chainDummy: new THREE.Object3D()
+    };
+    const cylinderX = [-2.02, -0.67, 0.67, 2.02];
+    const crankPhases = [0, Math.PI, Math.PI, 0];
+
+    function createPart(id, explode) {
+      const group = new THREE.Group();
+      group.name = id;
+      group.userData.partId = id;
+      group.userData.materialCache = new Map();
+      engine.add(group);
+      parts.set(id, {
+        id,
+        group,
+        base: new THREE.Vector3(),
+        explode: new THREE.Vector3(...explode),
+        info: partInfo[id]
+      });
+      return group;
+    }
+
+    function materialFor(parent, baseMaterial) {
+      let node = parent;
+      while (node && !node.userData.partId) node = node.parent;
+      if (!node) return baseMaterial;
+      const cache = node.userData.materialCache;
+      if (!cache.has(baseMaterial.uuid)) cache.set(baseMaterial.uuid, baseMaterial.clone());
+      return cache.get(baseMaterial.uuid);
+    }
+
+    function addMesh(parent, geometry, material, position = [0, 0, 0], rotation = [0, 0, 0], shadows = true) {
+      const mesh = new THREE.Mesh(geometry, materialFor(parent, material));
+      mesh.position.set(...position);
+      mesh.rotation.set(...rotation);
+      mesh.castShadow = shadows;
+      mesh.receiveShadow = shadows;
+      parent.add(mesh);
+      return mesh;
+    }
+
+    function rounded(width, height, depth, radius = 0.08, segments = 3) {
+      return new RoundedBoxGeometry(width, height, depth, segments, Math.min(radius, width / 3, height / 3, depth / 3));
+    }
+
+    function cylinder(parent, radius, height, material, position, rotation = [0, 0, 0], segments = 32, open = false) {
+      return addMesh(parent, new THREE.CylinderGeometry(radius, radius, height, segments, 1, open), material, position, rotation);
+    }
+
+    function torus(parent, radius, tubeRadius, material, position, rotation = [0, 0, 0], radialSegments = 8, tubularSegments = 40) {
+      return addMesh(parent, new THREE.TorusGeometry(radius, tubeRadius, radialSegments, tubularSegments), material, position, rotation);
+    }
+
+    function tube(parent, points, radius, material, closed = false, tubularSegments = 64, radialSegments = 10) {
+      const vectors = points.map((point) => new THREE.Vector3(...point));
+      const curve = new THREE.CatmullRomCurve3(vectors, closed, 'centripetal');
+      const mesh = addMesh(parent, new THREE.TubeGeometry(curve, tubularSegments, radius, radialSegments, closed), material);
+      mesh.userData.curve = curve;
+      return mesh;
+    }
+
+    function bolt(parent, position, axis = 'y', radius = 0.065, material = materials.steel) {
+      const rotation = axis === 'x' ? [0, 0, Math.PI / 2] : axis === 'z' ? [Math.PI / 2, 0, 0] : [0, 0, 0];
+      return cylinder(parent, radius, 0.055, material, position, rotation, 6);
+    }
+
+    function makeSpring(radius = 0.095, height = 0.34, turns = 5) {
+      const points = [];
+      const count = 56;
+      for (let i = 0; i <= count; i++) {
+        const t = i / count;
+        const angle = t * turns * Math.PI * 2;
+        points.push(new THREE.Vector3(Math.cos(angle) * radius, t * height - height / 2, Math.sin(angle) * radius));
+      }
+      return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 56, 0.012, 5, false);
+    }
+
+    function makeTextTexture(lines, options = {}) {
+      const width = options.width || 1024;
+      const height = options.height || 512;
+      const textureCanvas = document.createElement('canvas');
+      textureCanvas.width = width;
+      textureCanvas.height = height;
+      const ctx = textureCanvas.getContext('2d');
+      ctx.clearRect(0, 0, width, height);
+      if (options.background) {
+        ctx.fillStyle = options.background;
+        ctx.fillRect(0, 0, width, height);
+      }
+      ctx.textAlign = options.align || 'center';
+      ctx.textBaseline = 'middle';
+      const x = options.align === 'left' ? 40 : width / 2;
+      for (const line of lines) {
+        ctx.font = `${line.weight || 500} ${line.size || 48}px ${line.mono ? '"JetBrains Mono", monospace' : 'Inter, Arial, sans-serif'}`;
+        ctx.fillStyle = line.color || '#e0e2e5';
+        ctx.fillText(line.text, line.x ?? x, line.y);
+      }
+      const texture = new THREE.CanvasTexture(textureCanvas);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
+      return texture;
+    }
+
+    function makeCoverTexture() {
+      const textureCanvas = document.createElement('canvas');
+      textureCanvas.width = 1400;
+      textureCanvas.height = 520;
+      const ctx = textureCanvas.getContext('2d');
+      ctx.clearRect(0, 0, 1400, 520);
+      ctx.strokeStyle = '#e0e2e5';
+      ctx.fillStyle = '#e0e2e5';
+      ctx.lineWidth = 13;
+
+      ctx.save();
+      ctx.translate(230, 245);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 154, 108, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 105, 72, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 34, 83, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(0, -53, 91, 27, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.font = '600 56px Inter, Arial, sans-serif';
+      ctx.fillText('TOYOTA', 460, 155);
+      ctx.font = '600 116px Inter, Arial, sans-serif';
+      ctx.fillText('VVT-i', 452, 272);
+      ctx.font = '500 54px "JetBrains Mono", monospace';
+      ctx.fillText('16 VALVE', 460, 382);
+      const texture = new THREE.CanvasTexture(textureCanvas);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
+      return texture;
+    }
+
+    function addDecal(parent, texture, width, height, position, rotation = [-Math.PI / 2, 0, 0]) {
+      const material = new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, height), materialFor(parent, material));
+      mesh.position.set(...position);
+      mesh.rotation.set(...rotation);
+      parent.add(mesh);
+      return mesh;
+    }
+
+    function buildBlock() {
+      const g = createPart('block', [0, 0, 0]);
+      addMesh(g, rounded(5.5, 1.82, 0.3, 0.1), materials.cast, [0, 0.72, 1.19]);
+      addMesh(g, rounded(5.5, 1.82, 0.3, 0.1), materials.cast, [0, 0.72, -1.19]);
+      addMesh(g, rounded(0.32, 1.82, 2.35, 0.1), materials.cast, [-2.66, 0.72, 0]);
+      addMesh(g, rounded(0.32, 1.82, 2.35, 0.1), materials.cast, [2.66, 0.72, 0]);
+      addMesh(g, rounded(5.2, 0.42, 2.3, 0.1), materials.cast, [0, -0.28, 0]);
+      addMesh(g, rounded(5.45, 0.16, 2.42, 0.04), materials.aluminum, [0, -0.5, 0]);
+
+      for (let i = 0; i < cylinderX.length; i++) {
+        const x = cylinderX[i];
+        cylinder(g, 0.59, 1.68, materials.liner, [x, 0.94, 0], [0, 0, 0], 48, true);
+        torus(g, 0.595, 0.045, materials.machined, [x, 1.79, 0], [Math.PI / 2, 0, 0], 8, 48);
+        addMesh(g, rounded(0.18, 1.15, 0.12, 0.035), materials.cast, [x, 0.65, 1.37]);
+        addMesh(g, rounded(0.18, 1.15, 0.12, 0.035), materials.cast, [x, 0.65, -1.37]);
+        cylinder(g, 0.16, 0.045, materials.darkSteel, [x, 0.45, 1.37], [Math.PI / 2, 0, 0], 32);
+        cylinder(g, 0.16, 0.045, materials.darkSteel, [x, 0.45, -1.37], [Math.PI / 2, 0, 0], 32);
+      }
+
+      for (const x of [-2.45, -1.25, 0, 1.25, 2.45]) {
+        addMesh(g, rounded(0.22, 0.56, 1.9, 0.06), materials.cast, [x, -0.12, 0]);
+        bolt(g, [x, 0.18, 1.39], 'z', 0.07);
+      }
+
+      for (const x of [-2.72, 2.72]) {
+        for (const z of [-0.82, 0.82]) {
+          addMesh(g, rounded(0.38, 0.58, 0.55, 0.08), materials.rubber, [x, -0.4, z]);
+          cylinder(g, 0.12, 0.45, materials.steel, [x, -0.4, z], [0, 0, Math.PI / 2], 20);
+        }
+      }
+
+      const codeTexture = makeTextTexture([
+        { text: '1ZZ-FE', y: 92, size: 64, color: '#494949', mono: true },
+        { text: '54018', y: 158, size: 34, color: '#62656b', mono: true }
+      ], { width: 512, height: 256, background: '#e0e2e5' });
+      addDecal(g, codeTexture, 0.95, 0.48, [-0.75, 0.75, 1.365], [0, 0, 0]);
+
+      const edgeMaterial = new THREE.LineBasicMaterial({ color: 0x62656b, transparent: true, opacity: 0.2 });
+      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(rounded(5.5, 1.82, 0.3, 0.1), 32), edgeMaterial);
+      edges.position.set(0, 0.72, 1.19);
+      g.add(edges);
+    }
+
+    function buildRotatingAssembly() {
+      const g = createPart('rotating', [0, -0.12, 0]);
+      const crank = new THREE.Group();
+      crank.position.y = 0.34;
+      g.add(crank);
+      dynamic.crankSpin = crank;
+
+      cylinder(crank, 0.15, 5.75, materials.steel, [0, 0, 0], [0, 0, Math.PI / 2], 32);
+      for (let i = 0; i < cylinderX.length; i++) {
+        const x = cylinderX[i];
+        const phase = crankPhases[i];
+        const py = Math.cos(phase) * 0.32;
+        const pz = Math.sin(phase) * 0.32;
+        addMesh(crank, rounded(0.14, 0.88, 0.7, 0.12), materials.steel, [x - 0.2, -0.08, 0], [phase, 0, 0]);
+        addMesh(crank, rounded(0.14, 0.88, 0.7, 0.12), materials.steel, [x + 0.2, -0.08, 0], [phase, 0, 0]);
+        cylinder(crank, 0.115, 0.47, materials.machined, [x, py, pz], [0, 0, Math.PI / 2], 24);
+        cylinder(crank, 0.22, 0.12, materials.steel, [x - 0.48, 0, 0], [0, 0, Math.PI / 2], 28);
+      }
+
+      for (let i = 0; i < cylinderX.length; i++) {
+        const piston = new THREE.Group();
+        piston.position.x = cylinderX[i];
+        g.add(piston);
+        cylinder(piston, 0.48, 0.5, materials.aluminum, [0, 0, 0], [0, 0, 0], 40);
+        cylinder(piston, 0.455, 0.06, materials.machined, [0, 0.27, 0], [0, 0, 0], 40);
+        for (const y of [0.13, 0.07, 0.01]) {
+          torus(piston, 0.475, 0.014, materials.darkSteel, [0, y, 0], [Math.PI / 2, 0, 0], 6, 40);
+        }
+        cylinder(piston, 0.07, 0.92, materials.steel, [0, -0.08, 0], [Math.PI / 2, 0, 0], 18);
+        dynamic.pistons.push(piston);
+
+        const rod = cylinder(g, 0.072, 1, materials.steel, [cylinderX[i], 0.8, 0], [0, 0, 0], 16);
+        const bigEnd = torus(g, 0.14, 0.038, materials.steel, [cylinderX[i], 0.34, 0], [0, Math.PI / 2, 0], 7, 24);
+        const smallEnd = torus(g, 0.085, 0.026, materials.steel, [cylinderX[i], 1.3, 0], [0, 0, 0], 7, 24);
+        dynamic.rods.push({ rod, bigEnd, smallEnd, x: cylinderX[i], phase: crankPhases[i] });
+      }
+      updateRotatingAssembly(0.38);
+    }
+
+    function updateRotatingAssembly(angle) {
+      if (!dynamic.crankSpin) return;
+      dynamic.crankSpin.rotation.x = angle;
+      const crankY = 0.34;
+      const radius = 0.32;
+      const rodLength = 1.02;
+      for (let i = 0; i < dynamic.rods.length; i++) {
+        const item = dynamic.rods[i];
+        const theta = angle + item.phase;
+        const pinY = crankY + Math.cos(theta) * radius;
+        const pinZ = Math.sin(theta) * radius;
+        const pistonY = pinY + Math.sqrt(rodLength * rodLength - pinZ * pinZ);
+        const piston = dynamic.pistons[i];
+        piston.position.y = pistonY;
+        const endY = pistonY - 0.08;
+        const start = new THREE.Vector3(item.x, pinY, pinZ);
+        const end = new THREE.Vector3(item.x, endY, 0);
+        const direction = end.clone().sub(start);
+        const length = direction.length();
+        item.rod.position.copy(start).add(end).multiplyScalar(0.5);
+        item.rod.scale.set(1, length, 1);
+        item.rod.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize());
+        item.bigEnd.position.copy(start);
+        item.smallEnd.position.copy(end);
+      }
+    }
+
+    function buildHead() {
+      const g = createPart('head', [0, 1.08, 0]);
+      addMesh(g, rounded(5.42, 0.62, 2.34, 0.1), materials.aluminum, [0, 2.18, 0]);
+      addMesh(g, rounded(5.5, 0.12, 2.42, 0.035), materials.cast, [0, 1.86, 0]);
+      addMesh(g, rounded(5.08, 0.09, 2.1, 0.03), materials.machined, [0, 2.51, 0]);
+
+      for (const x of cylinderX) {
+        cylinder(g, 0.45, 0.06, materials.darkSteel, [x, 1.79, 0], [0, 0, 0], 36);
+        cylinder(g, 0.12, 0.56, materials.steel, [x, 2.55, 0], [0, 0, 0], 20);
+      }
+
+      for (let cylinderIndex = 0; cylinderIndex < cylinderX.length; cylinderIndex++) {
+        const cx = cylinderX[cylinderIndex];
+        for (let valveIndex = 0; valveIndex < 4; valveIndex++) {
+          const intake = valveIndex >= 2;
+          const x = cx + (valveIndex % 2 === 0 ? -0.17 : 0.17);
+          const z = intake ? 0.47 : -0.47;
+          const valveGroup = new THREE.Group();
+          valveGroup.position.set(x, 2.14, z);
+          valveGroup.rotation.x = intake ? -0.16 : 0.16;
+          g.add(valveGroup);
+          cylinder(valveGroup, 0.031, 0.62, materials.steel, [0, 0.06, 0], [0, 0, 0], 12);
+          cylinder(valveGroup, 0.115, 0.045, materials.machined, [0, -0.27, 0], [0, 0, 0], 24);
+          cylinder(valveGroup, 0.105, 0.16, materials.steel, [0, 0.36, 0], [0, 0, 0], 24);
+          addMesh(valveGroup, makeSpring(), materials.steel, [0, 0.16, 0]);
+          cylinder(valveGroup, 0.12, 0.035, materials.machined, [0, 0.35, 0], [0, 0, 0], 24);
+        }
+      }
+
+      for (const z of [-0.55, 0.55]) {
+        for (const x of [-2.5, -1.25, 0, 1.25, 2.5]) {
+          addMesh(g, rounded(0.2, 0.22, 0.38, 0.045), materials.cast, [x, 2.56, z]);
+          bolt(g, [x, 2.69, z], 'y', 0.055);
+        }
+      }
+
+      const intakeCam = new THREE.Group();
+      intakeCam.position.set(0, 2.66, 0.55);
+      g.add(intakeCam);
+      const exhaustCam = new THREE.Group();
+      exhaustCam.position.set(0, 2.66, -0.55);
+      g.add(exhaustCam);
+      dynamic.camIntake = intakeCam;
+      dynamic.camExhaust = exhaustCam;
+
+      for (const cam of [intakeCam, exhaustCam]) {
+        cylinder(cam, 0.075, 5.45, materials.steel, [0, 0, 0], [0, 0, Math.PI / 2], 24);
+        for (let i = 0; i < cylinderX.length; i++) {
+          for (const offset of [-0.17, 0.17]) {
+            const lobe = cylinder(cam, 0.145, 0.13, materials.steel, [cylinderX[i] + offset, 0.075, 0], [0, 0, Math.PI / 2], 24);
+            lobe.scale.z = 1.42;
+          }
+        }
+      }
+
+      const phaser = new THREE.Group();
+      phaser.position.set(-2.78, 2.66, 0.55);
+      phaser.rotation.y = Math.PI / 2;
+      g.add(phaser);
+      torus(phaser, 0.37, 0.065, materials.darkSteel, [0, 0, 0], [0, 0, 0], 8, 40);
+      cylinder(phaser, 0.13, 0.16, materials.steel, [0, 0, 0], [Math.PI / 2, 0, 0], 24);
+      for (let i = 0; i < 5; i++) {
+        const a = i / 5 * Math.PI * 2;
+        addMesh(phaser, rounded(0.08, 0.52, 0.07, 0.02), materials.steel, [Math.cos(a) * 0.2, Math.sin(a) * 0.2, 0], [0, 0, a - Math.PI / 2]);
+      }
+
+      for (const x of [-2.35, -1.15, 0, 1.15, 2.35]) {
+        bolt(g, [x, 2.54, 1.1], 'y', 0.07);
+        bolt(g, [x, 2.54, -1.1], 'y', 0.07);
+      }
+    }
+
+    function buildValveCover() {
+      const g = createPart('cover', [0, 2.72, 0]);
+      addMesh(g, rounded(5.12, 0.16, 2.24, 0.07), materials.rubber, [0, 2.79, 0]);
+      addMesh(g, rounded(5.0, 0.54, 2.12, 0.18), materials.black, [0, 3.08, 0]);
+      addMesh(g, rounded(4.52, 0.17, 1.32, 0.08), materials.black, [0, 3.39, 0.15]);
+
+      for (const z of [-0.67, 0.77]) {
+        addMesh(g, rounded(4.35, 0.075, 0.085, 0.025), materials.black, [0, 3.49, z]);
+      }
+      addMesh(g, rounded(4.15, 0.055, 0.055, 0.02), materials.darkSteel, [0, 3.49, -0.39]);
+      addMesh(g, rounded(4.15, 0.055, 0.055, 0.02), materials.darkSteel, [0, 3.49, 0.43]);
+
+      addDecal(g, makeCoverTexture(), 3.82, 1.42, [0.12, 3.526, 0.16], [-Math.PI / 2, 0, 0]);
+
+      for (let i = 0; i < cylinderX.length; i++) {
+        const coil = new THREE.Group();
+        coil.position.set(cylinderX[i], 3.52, -0.7);
+        g.add(coil);
+        addMesh(coil, rounded(0.5, 0.2, 0.37, 0.055), materials.rubber, [0, 0, 0]);
+        addMesh(coil, rounded(0.32, 0.08, 0.26, 0.025), materials.black, [0, 0.13, 0]);
+        addMesh(coil, rounded(0.2, 0.13, 0.14, 0.03), materials.black, [0.29, -0.02, 0]);
+        for (const z of [-0.11, 0, 0.11]) addMesh(coil, rounded(0.34, 0.035, 0.025, 0.01), materials.darkSteel, [0, 0.14, z]);
+      }
+
+      cylinder(g, 0.31, 0.16, materials.rubber, [-1.82, 3.5, 0.72], [0, 0, 0], 32);
+      torus(g, 0.25, 0.025, materials.darkSteel, [-1.82, 3.59, 0.72], [Math.PI / 2, 0, 0], 7, 32);
+      cylinder(g, 0.09, 0.28, materials.black, [-2.42, 2.98, -1.1], [Math.PI / 2, 0, 0], 20);
+      tube(g, [[-2.42, 2.98, -1.22], [-2.15, 2.78, -1.5], [-1.55, 2.48, -1.65]], 0.045, materials.rubber, false, 28, 8);
+
+      for (const x of [-2.28, -1.14, 0, 1.14, 2.28]) {
+        bolt(g, [x, 3.36, 0.99], 'y', 0.055);
+        bolt(g, [x, 3.36, -0.99], 'y', 0.055);
+      }
+    }
+
+    function addCorrugatedHose(parent, curve, radius, ringCount) {
+      addMesh(parent, new THREE.TubeGeometry(curve, 64, radius, 16, false), materials.rubber);
+      const up = new THREE.Vector3(0, 0, 1);
+      for (let i = 1; i < ringCount; i++) {
+        const t = i / ringCount;
+        const point = curve.getPointAt(t);
+        const tangent = curve.getTangentAt(t).normalize();
+        const ring = torus(parent, radius * 1.015, 0.024, materials.rubber, [point.x, point.y, point.z], [0, 0, 0], 6, 28);
+        ring.quaternion.setFromUnitVectors(up, tangent);
+      }
+    }
+
+    function buildIntake() {
+      const g = createPart('intake', [0, 0.45, 2.05]);
+      addMesh(g, rounded(4.45, 0.64, 0.82, 0.18), materials.black, [-0.05, 2.52, 2.0]);
+      addMesh(g, rounded(4.12, 0.13, 0.72, 0.05), materials.darkSteel, [-0.05, 2.17, 1.98]);
+      addMesh(g, rounded(4.8, 0.1, 0.34, 0.03), materials.aluminum, [0, 1.94, 1.22]);
+
+      for (const x of cylinderX) {
+        tube(g, [[x, 2.31, 1.85], [x, 2.12, 1.69], [x, 1.94, 1.38], [x, 1.93, 1.17]], 0.245, materials.black, false, 34, 14);
+        torus(g, 0.25, 0.035, materials.black, [x, 1.94, 1.18], [Math.PI / 2, 0, 0], 7, 32);
+      }
+
+      cylinder(g, 0.074, 4.55, materials.aluminum, [0, 2.19, 1.49], [0, 0, Math.PI / 2], 20);
+      for (const x of cylinderX) {
+        const injector = new THREE.Group();
+        injector.position.set(x, 2.13, 1.53);
+        injector.rotation.x = -0.46;
+        g.add(injector);
+        cylinder(injector, 0.07, 0.42, materials.steel, [0, 0, 0], [0, 0, 0], 16);
+        addMesh(injector, rounded(0.19, 0.18, 0.18, 0.035), materials.black, [0, 0.23, 0]);
+      }
+
+      const throttle = new THREE.Group();
+      throttle.position.set(2.37, 2.54, 2.28);
+      g.add(throttle);
+      cylinder(throttle, 0.37, 0.56, materials.aluminum, [0, 0, 0], [Math.PI / 2, 0, 0], 36);
+      torus(throttle, 0.35, 0.045, materials.machined, [0, 0, 0.31], [0, 0, 0], 8, 36);
+      cylinder(throttle, 0.29, 0.025, materials.darkSteel, [0, 0, 0.34], [Math.PI / 2, 0, 0], 32);
+      addMesh(throttle, rounded(0.38, 0.34, 0.22, 0.06), materials.black, [0.4, 0, -0.03]);
+
+      const hoseCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(2.36, 2.54, 2.58),
+        new THREE.Vector3(2.55, 2.58, 2.9),
+        new THREE.Vector3(2.92, 2.52, 3.17),
+        new THREE.Vector3(3.28, 2.42, 3.24)
+      ], false, 'centripetal');
+      addCorrugatedHose(g, hoseCurve, 0.38, 12);
+
+      cylinder(g, 0.13, 0.28, materials.black, [-2.43, 2.04, 1.52], [Math.PI / 2, 0, 0], 20);
+      addMesh(g, rounded(0.3, 0.27, 0.3, 0.055), materials.black, [-2.43, 2.04, 1.72]);
+      tube(g, [[-1.82, 3.46, 0.72], [-2.13, 3.35, 1.1], [-2.38, 2.8, 1.48], [-2.43, 2.04, 1.72]], 0.055, materials.rubber, false, 44, 8);
+    }
+
+    function buildExhaust() {
+      const g = createPart('exhaust', [0, -0.08, -2.1]);
+      for (const x of cylinderX) {
+        addMesh(g, rounded(0.62, 0.16, 0.48, 0.045), materials.darkSteel, [x, 1.68, -1.25]);
+        tube(g, [[x, 1.64, -1.29], [x, 1.25, -1.53], [x * 0.94, 0.69, -1.69], [x * 0.86, 0.29, -1.78]], 0.18, materials.darkSteel, false, 38, 12);
+      }
+      cylinder(g, 0.29, 4.5, materials.darkSteel, [0.1, 0.22, -1.8], [0, 0, Math.PI / 2], 32);
+      tube(g, [[1.95, 0.22, -1.8], [2.45, 0.12, -1.82], [2.68, -0.16, -1.78]], 0.3, materials.darkSteel, false, 28, 14);
+      torus(g, 0.3, 0.035, materials.steel, [2.68, -0.16, -1.78], [0, Math.PI / 2, 0], 7, 32);
+      addMesh(g, rounded(4.35, 0.08, 0.74, 0.035), materials.aluminum, [0.05, 0.58, -1.62]);
+      for (const x of [-1.7, 1.7]) bolt(g, [x, 0.64, -1.62], 'y', 0.05, materials.steel);
+      cylinder(g, 0.07, 0.3, materials.steel, [1.1, 0.48, -1.76], [Math.PI / 2, 0, 0], 16);
+      tube(g, [[1.1, 0.48, -1.9], [1.4, 0.65, -2.06], [1.8, 0.72, -2.02]], 0.025, materials.rubber, false, 20, 6);
+    }
+
+    function makeSprocket(radius, width, teeth) {
+      const group = new THREE.Group();
+      cylinder(group, radius * 0.82, width, materials.darkSteel, [0, 0, 0], [0, 0, Math.PI / 2], 32);
+      torus(group, radius * 0.82, 0.045, materials.steel, [0, 0, 0], [0, Math.PI / 2, 0], 7, 36);
+      cylinder(group, radius * 0.22, width * 1.3, materials.steel, [0, 0, 0], [0, 0, Math.PI / 2], 20);
+      for (let i = 0; i < 5; i++) {
+        const a = i / 5 * Math.PI * 2;
+        addMesh(group, rounded(width, radius * 1.3, 0.07, 0.018), materials.steel, [0, Math.cos(a) * radius * 0.42, Math.sin(a) * radius * 0.42], [a, 0, 0]);
+      }
+      for (let i = 0; i < teeth; i++) {
+        const a = i / teeth * Math.PI * 2;
+        addMesh(group, rounded(width * 1.08, 0.09, 0.085, 0.012), materials.steel, [0, Math.cos(a) * radius, Math.sin(a) * radius], [a, 0, 0]);
+      }
+      return group;
+    }
+
+    function buildTiming() {
+      const g = createPart('timing', [-0.42, 0, 0]);
+      const chainGroup = new THREE.Group();
+      chainGroup.position.x = -3.02;
+      g.add(chainGroup);
+
+      const intakeSprocket = makeSprocket(0.4, 0.13, 18);
+      intakeSprocket.position.set(0, 2.66, 0.55);
+      chainGroup.add(intakeSprocket);
+      const exhaustSprocket = makeSprocket(0.4, 0.13, 18);
+      exhaustSprocket.position.set(0, 2.66, -0.55);
+      chainGroup.add(exhaustSprocket);
+      const crankSprocket = makeSprocket(0.25, 0.15, 14);
+      crankSprocket.position.set(0, 0.34, 0);
+      chainGroup.add(crankSprocket);
+      dynamic.timingIntake = intakeSprocket;
+      dynamic.timingExhaust = exhaustSprocket;
+      dynamic.timingCrank = crankSprocket;
+
+      const chainCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 0.05, 0),
+        new THREE.Vector3(0, 0.23, -0.28),
+        new THREE.Vector3(0, 2.21, -0.96),
+        new THREE.Vector3(0, 2.98, -0.56),
+        new THREE.Vector3(0, 3.02, 0.56),
+        new THREE.Vector3(0, 2.21, 0.96),
+        new THREE.Vector3(0, 0.23, 0.28)
+      ], true, 'centripetal');
+      dynamic.chainCurve = chainCurve;
+      const linkGeometry = new THREE.TorusGeometry(0.068, 0.017, 5, 12);
+      const linkMaterial = materialFor(g, materials.steel);
+      const links = new THREE.InstancedMesh(linkGeometry, linkMaterial, 72);
+      links.castShadow = true;
+      links.receiveShadow = true;
+      chainGroup.add(links);
+      dynamic.chain = links;
+
+      const tensioner = new THREE.Group();
+      tensioner.position.set(0, 1.32, 0.92);
+      chainGroup.add(tensioner);
+      cylinder(tensioner, 0.17, 0.18, materials.darkSteel, [0, 0, 0], [0, 0, Math.PI / 2], 24);
+      addMesh(tensioner, rounded(0.18, 0.52, 0.18, 0.04), materials.black, [0, -0.18, 0.08], [0.2, 0, 0]);
+
+      const coverGroup = new THREE.Group();
+      coverGroup.position.set(-3.18, 0, 0);
+      coverGroup.userData.extraExplode = new THREE.Vector3(-1.2, 0, 0);
+      g.add(coverGroup);
+      extraExploders.push(coverGroup);
+      addMesh(coverGroup, rounded(0.32, 3.18, 2.36, 0.12), materials.cast, [0, 1.02, 0]);
+      addMesh(coverGroup, rounded(0.32, 1.14, 1.82, 0.12), materials.cast, [0, 2.58, 0]);
+      addMesh(coverGroup, rounded(0.38, 2.75, 2.02, 0.1), materials.darkSteel, [0, 1.0, 0]);
+      for (const y of [-0.28, 0.48, 1.28, 2.08, 2.78]) {
+        for (const z of [-0.93, 0.93]) bolt(coverGroup, [-0.2, y, z], 'x', 0.06);
+      }
+      cylinder(coverGroup, 0.42, 0.08, materials.darkSteel, [-0.21, 0.34, 0], [0, 0, Math.PI / 2], 36);
+      torus(coverGroup, 0.34, 0.035, materials.steel, [-0.26, 0.34, 0], [0, Math.PI / 2, 0], 7, 36);
+
+      updateChain(0.38);
+    }
+
+    function updateChain(angle) {
+      if (!dynamic.chain || !dynamic.chainCurve) return;
+      const offset = (angle * 0.025) % 1;
+      const count = dynamic.chain.count;
+      for (let i = 0; i < count; i++) {
+        const t = (i / count + offset + 1) % 1;
+        const point = dynamic.chainCurve.getPointAt(t);
+        const tangent = dynamic.chainCurve.getTangentAt(t).normalize();
+        dynamic.chainDummy.position.copy(point);
+        dynamic.chainDummy.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), tangent);
+        dynamic.chainDummy.rotateZ(i % 2 === 0 ? 0 : Math.PI / 2);
+        dynamic.chainDummy.scale.setScalar(i % 2 === 0 ? 0.88 : 1.05);
+        dynamic.chainDummy.updateMatrix();
+        dynamic.chain.setMatrixAt(i, dynamic.chainDummy.matrix);
+      }
+      dynamic.chain.instanceMatrix.needsUpdate = true;
+    }
+
+    function addPulley(parent, position, radius, material = materials.darkSteel, ratio = 1) {
+      const group = new THREE.Group();
+      group.position.set(...position);
+      parent.add(group);
+      cylinder(group, radius, 0.16, material, [0, 0, 0], [0, 0, Math.PI / 2], 36);
+      for (const x of [-0.06, 0, 0.06]) torus(group, radius * 0.93, 0.018, materials.rubber, [x, 0, 0], [0, Math.PI / 2, 0], 6, 36);
+      cylinder(group, radius * 0.18, 0.2, materials.steel, [0, 0, 0], [0, 0, Math.PI / 2], 16);
+      bolt(group, [0.12, 0, 0], 'x', radius * 0.09, materials.machined);
+      dynamic.pulleys.push({ group, ratio });
+      return group;
+    }
+
+    function makeBeltCurve(pulleys) {
+      const points = [];
+      for (let i = 0; i < pulleys.length; i++) {
+        const current = pulleys[i];
+        const next = pulleys[(i + 1) % pulleys.length];
+        const dy = next.y - current.y;
+        const dz = next.z - current.z;
+        const distance = Math.hypot(dy, dz);
+        const ny = -dz / distance;
+        const nz = dy / distance;
+        const a = (current.r - next.r) / distance;
+        const b = Math.sqrt(Math.max(0, 1 - a * a));
+        const candidates = [
+          { y: (dy / distance) * a + ny * b, z: (dz / distance) * a + nz * b },
+          { y: (dy / distance) * a - ny * b, z: (dz / distance) * a - nz * b }
+        ];
+        const normal = candidates.reduce((best, item) => item.y * ny + item.z * nz > best.y * ny + best.z * nz ? item : best);
+        points.push(new THREE.Vector3(3.39, current.y + normal.y * current.r, current.z + normal.z * current.r));
+        const startAngle = Math.atan2(normal.z, normal.y);
+        const nextDy = pulleys[(i + 2) % pulleys.length].y - next.y;
+        const nextDz = pulleys[(i + 2) % pulleys.length].z - next.z;
+        const nextDistance = Math.hypot(nextDy, nextDz);
+        const nextNy = -nextDz / nextDistance;
+        const nextNz = nextDy / nextDistance;
+        const nextA = (next.r - pulleys[(i + 2) % pulleys.length].r) / nextDistance;
+        const nextB = Math.sqrt(Math.max(0, 1 - nextA * nextA));
+        const nextCandidates = [
+          { y: (nextDy / nextDistance) * nextA + nextNy * nextB, z: (nextDz / nextDistance) * nextA + nextNz * nextB },
+          { y: (nextDy / nextDistance) * nextA - nextNy * nextB, z: (nextDz / nextDistance) * nextA - nextNz * nextB }
+        ];
+        const nextNormal = nextCandidates.reduce((best, item) => item.y * nextNy + item.z * nextNz > best.y * nextNy + best.z * nextNz ? item : best);
+        const endAngle = Math.atan2(nextNormal.z, nextNormal.y);
+        let delta = endAngle - startAngle;
+        while (delta > 0) delta -= Math.PI * 2;
+        while (delta < -Math.PI * 2) delta += Math.PI * 2;
+        for (let s = 1; s <= 10; s++) {
+          const angle = startAngle + delta * s / 10;
+          points.push(new THREE.Vector3(3.39, next.y + Math.cos(angle) * next.r, next.z + Math.sin(angle) * next.r));
+        }
+      }
+      return new THREE.CatmullRomCurve3(points, true, 'centripetal');
+    }
+
+    function buildAccessories() {
+      const g = createPart('accessories', [1.75, 0.08, 0]);
+      addMesh(g, rounded(0.2, 2.9, 3.02, 0.08), materials.cast, [2.92, 1.0, -0.1]);
+      addMesh(g, rounded(0.26, 0.5, 3.2, 0.07), materials.cast, [3.0, -0.36, -0.1]);
+
+      const alternator = new THREE.Group();
+      alternator.position.set(3.16, 1.58, -1.0);
+      g.add(alternator);
+      cylinder(alternator, 0.41, 0.82, materials.aluminum, [0, 0, 0], [0, 0, Math.PI / 2], 36);
+      cylinder(alternator, 0.43, 0.14, materials.darkSteel, [0.46, 0, 0], [0, 0, Math.PI / 2], 36);
+      cylinder(alternator, 0.31, 0.15, materials.darkSteel, [-0.47, 0, 0], [0, 0, Math.PI / 2], 32);
+      for (let i = 0; i < 12; i++) {
+        const a = i / 12 * Math.PI * 2;
+        addMesh(alternator, rounded(0.48, 0.055, 0.08, 0.015), materials.darkSteel, [0.04, Math.cos(a) * 0.405, Math.sin(a) * 0.405], [a, 0, 0]);
+      }
+      addPulley(g, [3.64, 1.58, -1.0], 0.34, materials.darkSteel, 1.8);
+
+      const compressor = new THREE.Group();
+      compressor.position.set(3.18, 0.6, 1.22);
+      g.add(compressor);
+      cylinder(compressor, 0.46, 0.88, materials.cast, [0, 0, 0], [0, 0, Math.PI / 2], 36);
+      cylinder(compressor, 0.38, 0.16, materials.darkSteel, [0.5, 0, 0], [0, 0, Math.PI / 2], 32);
+      addMesh(compressor, rounded(0.46, 0.24, 0.3, 0.05), materials.black, [-0.1, 0.45, 0]);
+      addPulley(g, [3.69, 0.6, 1.22], 0.46, materials.darkSteel, 1.15);
+
+      const psPump = new THREE.Group();
+      psPump.position.set(3.15, 1.2, -1.82);
+      g.add(psPump);
+      cylinder(psPump, 0.31, 0.62, materials.cast, [0, 0, 0], [0, 0, Math.PI / 2], 32);
+      cylinder(psPump, 0.23, 0.2, materials.darkSteel, [0.4, 0, 0], [0, 0, Math.PI / 2], 28);
+      addPulley(g, [3.54, 1.2, -1.82], 0.25, materials.darkSteel, 1.3);
+
+      addPulley(g, [3.38, 2.08, 0.48], 0.18, materials.steel, 2.0);
+      addPulley(g, [3.38, 0.1, -0.62], 0.18, materials.steel, 2.1);
+      addPulley(g, [3.39, 0.34, 0], 0.56, materials.darkSteel, 1.0);
+
+      const beltPulleys = [
+        { y: 0.34, z: 0, r: 0.57 },
+        { y: 0.6, z: 1.22, r: 0.47 },
+        { y: 2.08, z: 0.48, r: 0.19 },
+        { y: 1.58, z: -1.0, r: 0.35 },
+        { y: 1.2, z: -1.82, r: 0.26 },
+        { y: 0.1, z: -0.62, r: 0.19 }
+      ];
+      const beltCurve = makeBeltCurve(beltPulleys);
+      addMesh(g, new THREE.TubeGeometry(beltCurve, 260, 0.055, 7, true), materials.rubber);
+
+      const beltTexture = makeTextTexture([{ text: 'DOHC 16V', y: 128, size: 62, color: '#e0e2e5', mono: true }], { width: 512, height: 256, background: '#1f2124' });
+      addDecal(g, beltTexture, 0.75, 0.38, [3.67, 0.6, 1.22], [0, Math.PI / 2, 0]);
+    }
+
+    function buildOilSystem() {
+      const g = createPart('oil', [0, -1.12, 0]);
+      addMesh(g, rounded(4.94, 0.16, 2.34, 0.05), materials.aluminum, [0, -0.55, 0]);
+      addMesh(g, rounded(4.72, 0.7, 2.18, 0.18), materials.black, [0, -0.94, 0]);
+      for (const z of [-0.74, 0, 0.74]) addMesh(g, rounded(4.2, 0.07, 0.08, 0.02), materials.darkSteel, [0, -1.31, z]);
+      for (const x of [-2.18, 2.18]) bolt(g, [x, -0.47, 1.05], 'y', 0.065);
+      cylinder(g, 0.11, 0.08, materials.steel, [1.55, -1.31, 0.4], [0, 0, 0], 6);
+
+      const filter = new THREE.Group();
+      filter.position.set(-2.42, 0.16, 1.72);
+      filter.rotation.z = -0.18;
+      g.add(filter);
+      cylinder(filter, 0.31, 0.82, materials.black, [0, 0, 0], [0, 0, 0], 36);
+      cylinder(filter, 0.32, 0.42, materials.white, [0, -0.02, 0], [0, 0, 0], 36);
+      cylinder(filter, 0.27, 0.06, materials.darkSteel, [0, 0.44, 0], [0, 0, 0], 32);
+      const filterTexture = makeTextTexture([
+        { text: 'TOYOTA', y: 86, size: 54, color: '#1f2124' },
+        { text: '5W-30', y: 162, size: 46, color: '#1f2124', mono: true }
+      ], { width: 512, height: 256, background: '#ffffff' });
+      addDecal(filter, filterTexture, 0.46, 0.24, [0, -0.03, 0.314], [0, 0, 0]);
+
+      tube(g, [[2.1, 0.5, 1.42], [2.3, 0.92, 1.48], [2.42, 1.12, 1.48]], 0.035, materials.steel, false, 24, 7);
+      const dipstick = torus(g, 0.17, 0.04, materials.darkSteel, [2.43, 1.18, 1.48], [Math.PI / 2, 0, 0], 7, 28);
+      dipstick.scale.x = 1.3;
+      cylinder(g, 0.1, 0.16, materials.steel, [-1.82, -0.1, 1.44], [Math.PI / 2, 0, 0], 20);
+      tube(g, [[-1.82, -0.1, 1.5], [-1.45, 0.02, 1.67], [-1.05, 0.12, 1.72]], 0.045, materials.rubber, false, 24, 7);
+    }
+
+    buildBlock();
+    buildRotatingAssembly();
+    buildHead();
+    buildValveCover();
+    buildIntake();
+    buildExhaust();
+    buildTiming();
+    buildAccessories();
+    buildOilSystem();
+
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), new THREE.MeshStandardMaterial({ color: 0xf1f2f3, roughness: 1, metalness: 0 }));
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -1.72;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    const grid = new THREE.GridHelper(48, 48, 0xe0e2e5, 0xecedef);
+    grid.position.y = -1.715;
+    grid.material.transparent = true;
+    grid.material.opacity = 0.45;
+    scene.add(grid);
+
+    const plinth = new THREE.Mesh(new THREE.CylinderGeometry(4.45, 4.55, 0.14, 96), new THREE.MeshStandardMaterial({ color: 0xfafafb, roughness: 0.8, metalness: 0.05 }));
+    plinth.position.y = -1.64;
+    plinth.receiveShadow = true;
+    plinth.castShadow = true;
+    scene.add(plinth);
+    const plinthRing = new THREE.Mesh(new THREE.TorusGeometry(4.34, 0.012, 6, 128), new THREE.MeshBasicMaterial({ color: 0x0285ff, transparent: true, opacity: 0.45 }));
+    plinthRing.rotation.x = Math.PI / 2;
+    plinthRing.position.y = -1.562;
+    scene.add(plinthRing);
+
+    const labelElements = new Map();
+    for (const id of ['cover', 'intake', 'block', 'timing', 'exhaust', 'accessories']) {
+      const info = partInfo[id];
+      const label = document.createElement('button');
+      label.type = 'button';
+      label.className = 'callout';
+      label.dataset.part = id;
+      label.innerHTML = `<span class="callout-num">${info.number}</span><span>${info.short}</span>`;
+      label.addEventListener('click', () => selectPart(id, true));
+      $('#labels').appendChild(label);
+      labelElements.set(id, label);
+    }
+
+    let selectedPart = 'cover';
+    let exploded = false;
+    let explodeValue = 0;
+    let motionEnabled = false;
+    let motionAngle = 0.38;
+    let labelsEnabled = true;
+    let autoRotateEnabled = false;
+    let cameraTween = null;
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let pointerStart = null;
+    const clock = new THREE.Clock();
+
+    function clearHighlight() {
+      const part = parts.get(selectedPart);
+      if (!part) return;
+      part.group.traverse((object) => {
+        if (!object.isMesh || !object.material?.emissive) return;
+        object.material.emissive.setHex(0x000000);
+        object.material.emissiveIntensity = 0;
+      });
+    }
+
+    function applyHighlight() {
+      const part = parts.get(selectedPart);
+      if (!part) return;
+      part.group.traverse((object) => {
+        if (!object.isMesh || !object.material?.emissive) return;
+        object.material.emissive.setHex(0x0285ff);
+        object.material.emissiveIntensity = 0.012;
+      });
+    }
+
+    function selectPart(id, focus = false) {
+      if (!parts.has(id)) return;
+      clearHighlight();
+      selectedPart = id;
+      applyHighlight();
+      const info = partInfo[id];
+      $('#part-number').textContent = `Part ${info.number} / 09`;
+      $('#part-system').textContent = info.system;
+      $('#part-title').textContent = info.name;
+      $('#part-subtitle').textContent = info.subtitle;
+      $('#part-description').textContent = info.description;
+      $('#part-material').textContent = info.material;
+      $('#part-function').textContent = info.function;
+      document.querySelectorAll('.part-button').forEach((button) => button.setAttribute('aria-pressed', button.dataset.part === id ? 'true' : 'false'));
+      document.querySelectorAll('.callout').forEach((button) => button.classList.toggle('active', button.dataset.part === id));
+      const panel = $('#info-panel');
+      panel.classList.remove('info-changing');
+      void panel.offsetWidth;
+      panel.classList.add('info-changing');
+      if (focus) focusPart(id);
+    }
+
+    function setCameraTween(position, target) {
+      cameraTween = {
+        startPosition: camera.position.clone(),
+        endPosition: position.clone(),
+        startTarget: controls.target.clone(),
+        endTarget: target.clone(),
+        progress: 0
+      };
+    }
+
+    function frameAssembly(isExploded) {
+      const target = new THREE.Vector3(0, isExploded ? 1.0 : 0.9, 0);
+      const position = isExploded
+        ? (window.innerWidth < 560 ? new THREE.Vector3(19.4, 13.4, 20.5) : new THREE.Vector3(13.8, 10.1, 15.2))
+        : getIsoPosition();
+      setCameraTween(position, target);
+    }
+
+    function focusPart(id) {
+      const part = parts.get(id);
+      if (!part) return;
+      engine.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(part.group);
+      if (box.isEmpty()) return;
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+      const maxDimension = Math.max(size.x, size.y, size.z);
+      const distance = Math.max(6.5, maxDimension / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) * 1.5);
+      const direction = camera.position.clone().sub(controls.target).normalize();
+      if (direction.lengthSq() < 0.01) direction.set(1, 0.65, 1).normalize();
+      setCameraTween(center.clone().addScaledVector(direction, distance), center);
+    }
+
+    function setExploded(value) {
+      exploded = value;
+      $('#explode-button').setAttribute('aria-pressed', String(value));
+      $('#explode-label').textContent = value ? 'Assemble' : 'Explode';
+      $('#assembly-state').textContent = value ? 'Exploded assembly' : 'Assembled';
+      frameAssembly(value);
+    }
+
+    function setMotion(value) {
+      motionEnabled = value;
+      $('#motion-button').setAttribute('aria-pressed', String(value));
+      $('#motion-button .tool-icon').textContent = value ? '❚❚' : '▶';
+      if (value && !exploded) setExploded(true);
+    }
+
+    function setRotate(value) {
+      autoRotateEnabled = value;
+      controls.autoRotate = value && !reducedMotion;
+      $('#rotate-button').setAttribute('aria-pressed', String(value));
+    }
+
+    function setLabels(value) {
+      labelsEnabled = value;
+      $('#labels-button').setAttribute('aria-pressed', String(value));
+      $('#labels').style.display = value ? '' : 'none';
+    }
+
+    function setView(name) {
+      const target = new THREE.Vector3(0, exploded ? 1.0 : 0.9, 0);
+      const views = {
+        iso: exploded
+          ? (window.innerWidth < 560 ? new THREE.Vector3(19.4, 13.4, 20.5) : new THREE.Vector3(13.8, 10.1, 15.2))
+          : getIsoPosition(),
+        top: new THREE.Vector3(0.01, (exploded ? 24 : window.innerWidth < 560 ? 25 : 18.5), 0.01),
+        side: new THREE.Vector3(0, exploded ? 5.4 : 3.8, (exploded ? 23 : window.innerWidth < 560 ? 26 : 16.8)),
+        front: new THREE.Vector3(exploded ? 23 : window.innerWidth < 560 ? 26 : 16.8, exploded ? 5.4 : 3.8, 0)
+      };
+      setCameraTween(views[name] || views.iso, target);
+      document.querySelectorAll('[data-view]').forEach((button) => button.setAttribute('aria-pressed', button.dataset.view === name ? 'true' : 'false'));
+    }
+
+    function resetModel() {
+      setExploded(false);
+      setMotion(false);
+      setRotate(false);
+      setLabels(true);
+      motionAngle = 0.38;
+      updateRotatingAssembly(motionAngle);
+      updateChain(motionAngle);
+      selectPart('cover');
+      setView('iso');
+    }
+
+    $('#explode-button').addEventListener('click', () => setExploded(!exploded));
+    $('#motion-button').addEventListener('click', () => setMotion(!motionEnabled));
+    $('#rotate-button').addEventListener('click', () => setRotate(!autoRotateEnabled));
+    $('#labels-button').addEventListener('click', () => setLabels(!labelsEnabled));
+    $('#reset-button').addEventListener('click', resetModel);
+    $('#focus-button').addEventListener('click', () => focusPart(selectedPart));
+    document.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => setView(button.dataset.view)));
+
+    function updatePointer(event) {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+    }
+
+    function partFromIntersection(intersection) {
+      let node = intersection?.object;
+      while (node && !node.userData.partId) node = node.parent;
+      return node?.userData.partId || null;
+    }
+
+    canvas.addEventListener('pointerdown', (event) => {
+      pointerStart = { x: event.clientX, y: event.clientY };
+    });
+    canvas.addEventListener('pointerup', (event) => {
+      if (!pointerStart) return;
+      const distance = Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y);
+      pointerStart = null;
+      if (distance > 5) return;
+      updatePointer(event);
+      const hits = raycaster.intersectObjects(engine.children, true);
+      if (hits.length) {
+        const id = partFromIntersection(hits[0]);
+        if (id) selectPart(id);
+      }
+    });
+    canvas.addEventListener('pointermove', (event) => {
+      if (event.buttons) return;
+      updatePointer(event);
+      const hits = raycaster.intersectObjects(engine.children, true);
+      canvas.style.cursor = hits.length ? 'pointer' : 'grab';
+    });
+    canvas.addEventListener('pointerleave', () => { canvas.style.cursor = 'grab'; });
+    canvas.style.cursor = 'grab';
+
+    controls.addEventListener('start', () => { cameraTween = null; });
+
+    window.addEventListener('keydown', (event) => {
+      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
+      const key = event.key.toLowerCase();
+      if (key === 'e') setExploded(!exploded);
+      if (key === 'l') setLabels(!labelsEnabled);
+      if (key === 'r') resetModel();
+      if (key === ' ') {
+        event.preventDefault();
+        setRotate(!autoRotateEnabled);
+      }
+      if (key === 'escape') selectPart('cover');
+    });
+
+    function updateLabels() {
+      if (!labelsEnabled || window.innerWidth <= 560) return;
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      engine.updateMatrixWorld(true);
+      for (const [id, element] of labelElements) {
+        const part = parts.get(id);
+        const anchor = new THREE.Vector3(...part.info.anchor);
+        part.group.localToWorld(anchor);
+        anchor.project(camera);
+        const x = (anchor.x * 0.5 + 0.5) * width + part.info.labelOffset[0];
+        const y = (-anchor.y * 0.5 + 0.5) * height + part.info.labelOffset[1];
+        const inFrame = anchor.z > -1 && anchor.z < 1 && x > 12 && x < width - 140 && y > 126 && y < height - 155;
+        element.style.left = `${x}px`;
+        element.style.top = `${y}px`;
+        element.style.opacity = inFrame ? '1' : '0';
+        element.style.pointerEvents = inFrame ? 'auto' : 'none';
+      }
+    }
+
+    function updateCameraTween(delta) {
+      if (!cameraTween) return;
+      cameraTween.progress = Math.min(1, cameraTween.progress + delta / (reducedMotion ? 0.01 : 0.72));
+      const t = cameraTween.progress;
+      const eased = 1 - Math.pow(1 - t, 4);
+      camera.position.lerpVectors(cameraTween.startPosition, cameraTween.endPosition, eased);
+      controls.target.lerpVectors(cameraTween.startTarget, cameraTween.endTarget, eased);
+      if (t >= 1) cameraTween = null;
+    }
+
+    function animate() {
+      const delta = Math.min(clock.getDelta(), 0.05);
+      explodeValue = THREE.MathUtils.damp(explodeValue, exploded ? 1 : 0, reducedMotion ? 100 : 5.4, delta);
+      for (const part of parts.values()) {
+        part.group.position.copy(part.base).addScaledVector(part.explode, explodeValue);
+      }
+      for (const object of extraExploders) {
+        object.position.set(0, 0, 0).addScaledVector(object.userData.extraExplode, explodeValue);
+      }
+
+      if (motionEnabled) {
+        motionAngle += delta * 3.4;
+        updateRotatingAssembly(motionAngle);
+        updateChain(motionAngle);
+        dynamic.camIntake.rotation.x = motionAngle * 0.5;
+        dynamic.camExhaust.rotation.x = motionAngle * 0.5;
+        dynamic.timingIntake.rotation.x = motionAngle * 0.5;
+        dynamic.timingExhaust.rotation.x = motionAngle * 0.5;
+        dynamic.timingCrank.rotation.x = motionAngle;
+        for (const pulley of dynamic.pulleys) pulley.group.rotation.x = motionAngle * pulley.ratio;
+      }
+
+      updateCameraTween(delta);
+      controls.update();
+      updateLabels();
+      renderer.render(scene, camera);
+    }
+
+    function onResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.fov = window.innerWidth < 560 ? 42 : window.innerWidth < 860 ? 38 : 34;
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 560 ? 1.5 : 2));
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+    }
+    window.addEventListener('resize', onResize);
+
+    onResize();
+    camera.position.copy(getIsoPosition());
+    controls.update();
+    selectPart('cover');
+    renderer.setAnimationLoop(animate);
+    renderer.render(scene, camera);
+    requestAnimationFrame(() => {
+      loading.classList.add('done');
+      setTimeout(() => loading.remove(), 320);
+    });
+  </script>
+</body>
+</html>

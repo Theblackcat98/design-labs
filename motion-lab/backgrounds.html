@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KINETIC PLATES — Fullscreen Motion Patterns &amp; Generative Backgrounds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root,
+  [data-theme="graphite"] {
+    --ink: #efece6;
+    --paper: #0e1013;
+    --accent: #ff6b4a;
+    --accent-2: #38bdf8;
+    --accent-3: #facc15;
+    --green: #22c55e;
+    --line: #efece6;
+    --lift: #ffffff;
+    --rim: rgba(255, 255, 255, 0.12);
+  }
+
+  [data-theme="linen"] {
+    --ink: #1d1c1a;
+    --paper: #ebe6dc;
+    --accent: #e54d2e;
+    --accent-2: #0284c7;
+    --accent-3: #d97706;
+    --green: #16a34a;
+    --line: #3a352d;
+    --lift: #ffffff;
+    --rim: rgba(255, 255, 255, 0.65);
+  }
+
+  [data-theme="blueprint"] {
+    --ink: #eef4ff;
+    --paper: #102554;
+    --accent: #ffd166;
+    --accent-2: #5eead4;
+    --accent-3: #ff7a59;
+    --green: #34d399;
+    --line: #9ab4ea;
+    --lift: #ffffff;
+    --rim: rgba(255, 255, 255, 0.18);
+  }
+
+  [data-theme="paper"] {
+    --ink: #18181b;
+    --paper: #f4f4f6;
+    --accent: #2563eb;
+    --accent-2: #e11d48;
+    --accent-3: #059669;
+    --green: #16a34a;
+    --line: #27272a;
+    --lift: #ffffff;
+    --rim: rgba(255, 255, 255, 0.8);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    transition: background-color 450ms cubic-bezier(0.4, 0, 0.2, 1),
+                color 450ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  #plate-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+  }
+
+  /* Floating Top Dock */
+  .top-dock-wrap {
+    position: fixed;
+    top: 16px;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    display: flex;
+    justify-content: center;
+    padding: 0 18px;
+    pointer-events: none;
+  }
+
+  .top-dock {
+    pointer-events: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 16px;
+    background: color-mix(in oklab, var(--paper) 74%, var(--lift));
+    backdrop-filter: blur(20px) saturate(1.5);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    box-shadow:
+      0 0 0 0.5px color-mix(in oklab, var(--ink) 20%, transparent),
+      inset 0 1px 0 0 var(--rim),
+      0 18px 38px -16px color-mix(in oklab, var(--ink) 48%, transparent);
+  }
+
+  .dock-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, var(--ink) 52%, transparent);
+    padding: 0 6px;
+  }
+
+  .dock-sep {
+    width: 1px;
+    height: 22px;
+    background: color-mix(in oklab, var(--ink) 15%, transparent);
+    margin: 0 4px;
+  }
+
+  .pill-btn {
+    appearance: none;
+    border: none;
+    text-decoration: none;
+    background: color-mix(in oklab, var(--ink) 8%, transparent);
+    color: color-mix(in oklab, var(--ink) 86%, transparent);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition:
+      transform 85ms cubic-bezier(0.2, 0, 0, 1),
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .pill-btn:hover {
+    background: color-mix(in oklab, var(--ink) 15%, transparent);
+    color: var(--ink);
+    transform: translateY(-1px) scale(1.03);
+  }
+
+  .pill-btn:active {
+    transform: scale(0.95);
+  }
+
+  .pill-btn.is-active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 14px -2px color-mix(in oklab, var(--accent) 55%, transparent);
+  }
+
+  .pill-btn.theme-btn.is-active {
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: none;
+  }
+
+  /* Bottom Plate Info & Controls Placard */
+  .plate-placard {
+    position: fixed;
+    bottom: 20px;
+    left: 24px;
+    right: 24px;
+    z-index: 40;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    pointer-events: none;
+    gap: 16px;
+  }
+
+  @media (max-width: 780px) {
+    .plate-placard {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  .placard-card {
+    pointer-events: auto;
+    max-width: 540px;
+    padding: 18px 22px;
+    border-radius: 20px;
+    background: color-mix(in oklab, var(--paper) 78%, var(--lift));
+    backdrop-filter: blur(20px) saturate(1.5);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    box-shadow:
+      0 0 0 0.5px color-mix(in oklab, var(--ink) 18%, transparent),
+      inset 0 1px 0 0 var(--rim),
+      0 20px 44px -18px color-mix(in oklab, var(--ink) 50%, transparent);
+    transition: transform 320ms cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 250ms ease;
+  }
+
+  .placard-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .placard-title {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+
+  .placard-desc {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: color-mix(in oklab, var(--ink) 74%, transparent);
+  }
+
+  .placard-specs {
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px dashed color-mix(in oklab, var(--ink) 15%, transparent);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    color: color-mix(in oklab, var(--ink) 62%, transparent);
+  }
+
+  .placard-actions {
+    pointer-events: auto;
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: color-mix(in oklab, var(--paper) 78%, var(--lift));
+    backdrop-filter: blur(20px) saturate(1.5);
+    box-shadow:
+      0 0 0 0.5px color-mix(in oklab, var(--ink) 18%, transparent),
+      inset 0 1px 0 0 var(--rim),
+      0 18px 36px -16px color-mix(in oklab, var(--ink) 45%, transparent);
+  }
+</style>
+</head>
+<body data-theme="graphite">
+
+  <canvas id="plate-canvas"></canvas>
+
+  <!-- FLOATING TOP DOCK -->
+  <div class="top-dock-wrap">
+    <nav class="top-dock" aria-label="Kinetic Plate Selector">
+      <a href="index.html" class="pill-btn" title="Back to the 6 Interactive Motion Specimens">
+        ← Atelier Specimens
+      </a>
+
+      <div class="dock-sep"></div>
+
+      <span class="dock-label">Kinetic Plate</span>
+      <button class="pill-btn is-active" data-plate="pinball">01. Squash &amp; Stretch Pinball</button>
+      <button class="pill-btn" data-plate="tessellation">02. Bauhaus Stagger Quilt</button>
+      <button class="pill-btn" data-plate="harp">03. Elastic Topographic Harp</button>
+      <button class="pill-btn" data-plate="orrery">04. Counter-Orbital Orrery</button>
+      <button class="pill-btn" data-plate="poster">05. Kinetic Type Poster</button>
+
+      <div class="dock-sep"></div>
+
+      <span class="dock-label">Palette</span>
+      <button class="pill-btn theme-btn is-active" data-theme-btn="graphite">Graphite</button>
+      <button class="pill-btn theme-btn" data-theme-btn="linen">Linen</button>
+      <button class="pill-btn theme-btn" data-theme-btn="blueprint">Blueprint</button>
+      <button class="pill-btn theme-btn" data-theme-btn="paper">Paper</button>
+    </nav>
+  </div>
+
+  <!-- BOTTOM PLACARD -->
+  <div class="plate-placard">
+    <div class="placard-card" id="placard-card">
+      <div class="placard-tag" id="p-tag">PLATE 01 // DISNEY'S 12 PRINCIPLES IN REALTIME</div>
+      <h1 class="placard-title" id="p-title">Squash, Stretch &amp; Follow-Through Pinball Symphony</h1>
+      <p class="placard-desc" id="p-desc">
+        Autonomous expressive orbs leap along parabolic arcs, deform with volume-preserving squash &amp; stretch
+        on impact (<code>1.28 × 0.72</code>), trail overlapping follow-through tails (<code>+70ms</code>),
+        and trigger radial secondary shockwaves off elastic bumpers. Click anywhere to attract &amp; launch!
+      </p>
+      <div class="placard-specs" id="p-specs">
+        <span>PRIMARY: Arc Physics + Squash/Stretch</span>
+        <span>SECONDARY: +70ms Tail + Bumper Shockwave</span>
+        <span>AMBIENT: 15% Parallax Starfield</span>
+      </div>
+    </div>
+
+    <div class="placard-actions">
+      <button class="pill-btn" id="btn-impulse">⚡ Trigger Choreographed Impulse [Space]</button>
+      <button class="pill-btn" id="btn-slowmo">0.35× Slow-Mo Inspector</button>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const canvas = document.getElementById("plate-canvas");
+  const ctx = canvas.getContext("2d");
+
+  let W = window.innerWidth;
+  let H = window.innerHeight;
+  let currentPlate = "pinball";
+  let timeScale = 1.0;
+  let mouseX = W * 0.5;
+  let mouseY = H * 0.5;
+  let normX = 0;
+  let normY = 0;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    initTessellation();
+    initPinball();
+  }
+  window.addEventListener("resize", resize);
+
+  window.addEventListener("pointermove", e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    normX = (e.clientX / W - 0.5) * 2;
+    normY = (e.clientY / H - 0.5) * 2;
+  });
+
+  function getColors() {
+    const st = getComputedStyle(document.body);
+    return {
+      ink: st.getPropertyValue("--ink").trim() || "#efece6",
+      paper: st.getPropertyValue("--paper").trim() || "#0e1013",
+      accent: st.getPropertyValue("--accent").trim() || "#ff6b4a",
+      accent2: st.getPropertyValue("--accent-2").trim() || "#38bdf8",
+      accent3: st.getPropertyValue("--accent-3").trim() || "#facc15",
+      green: st.getPropertyValue("--green").trim() || "#22c55e"
+    };
+  }
+
+  /* ==========================================================================
+     PLATE METADATA
+     ========================================================================== */
+  const PLATES = {
+    pinball: {
+      tag: "PLATE 01 // DISNEY'S 12 PRINCIPLES IN REALTIME",
+      title: "Squash, Stretch & Follow-Through Pinball Symphony",
+      desc: "Expressive geometric creatures leap along parabolic arcs, deform with volume-preserving squash & stretch on impact (1.28 × 0.72), trail overlapping follow-through tails (+70ms), and trigger secondary shockwaves off elastic bumpers. Click anywhere to sling!",
+      specs: ["PRIMARY: Arc Physics + Squash/Stretch", "SECONDARY: +70ms Tail + Bumper Shockwave", "AMBIENT: 15% Counter-Drift Motes"]
+    },
+    tessellation: {
+      tag: "PLATE 02 // CHOREOGRAPHY & 1/3 RULE STAGGER",
+      title: "Metamorphic Bauhaus Stagger Quilt",
+      desc: "A living geometric quilt of Bauhaus tiles executing Center-Out, Wave, and Reading-Order cascades under a strict <450ms stagger budget. Each tile rotates with ease-out-back overshoot while its secondary shadow settles 55ms later.",
+      specs: ["PRIMARY: ease-out-back Tile Rotation", "SECONDARY: +55ms Delayed Shadow Plate", "STAGGER: 35ms Radial Wave (<450ms)"]
+    },
+    harp: {
+      tag: "PLATE 03 // AMBIENT CONTINUOUS + ELASTIC FOLLOW-THROUGH",
+      title: "Silk Aurora & Elastic Topographic Harp",
+      desc: "26 harmonic iso-contour ribbons breathing on desynchronized 9s–15s sine cycles. Sweeping your cursor across the strings plucks them with spring physics, sending secondary echo contours and floating bioluminescent motes across the field.",
+      specs: ["PRIMARY: Damped Spring Ribbon Pluck", "SECONDARY: +85ms Ghost Contour Echo", "AMBIENT: 12s Sine Breathing Field"]
+    },
+    orrery: {
+      tag: "PLATE 04 // COUNTER-MOTION & MULTI-GEAR CHRONOMETRY",
+      title: "Counter-Orbital Horological Orrery",
+      desc: "Nested planetary gear rings rotating at harmonic counter-motion ratios (CW foreground vs. 25% CCW ambient background) with pulsing perihelion sparks, orbital satellites, and mouse-driven 3-layer depth parallax.",
+      specs: ["PRIMARY: Harmonic Orbital Mechanics", "SECONDARY: Trailing Comet Arcs", "COUNTER-MOTION: CW vs. -0.25x CCW Drift"]
+    },
+    poster: {
+      tag: "PLATE 05 // EMOTION-TO-MOTION KINETIC TYPOGRAPHY",
+      title: "Kinetic Typography — Motion Is Emotion",
+      desc: "An interactive Swiss kinetic poster where every glyph orbits, breathes, and recoils from your cursor with elastic anticipation, directional squash, and staggered spring recovery.",
+      specs: ["PRIMARY: Magnetic Spring Repulsion", "SECONDARY: Chromatic Offset Ghost (+60ms)", "AMBIENT: Sine Wave Baseline Phase"]
+    }
+  };
+
+  /* ==========================================================================
+     PLATE 01: SQUASH & STRETCH PINBALL SYMPHONY
+     ========================================================================== */
+  let orbs = [];
+  let bumpers = [];
+  let shockwaves = [];
+
+  function initPinball() {
+    bumpers = [
+      { x: W * 0.25, y: H * 0.36, r: 42, scale: 1, vScale: 0, colorIdx: 0 },
+      { x: W * 0.50, y: H * 0.28, r: 52, scale: 1, vScale: 0, colorIdx: 1 },
+      { x: W * 0.75, y: H * 0.36, r: 42, scale: 1, vScale: 0, colorIdx: 2 },
+      { x: W * 0.37, y: H * 0.62, r: 46, scale: 1, vScale: 0, colorIdx: 2 },
+      { x: W * 0.63, y: H * 0.62, r: 46, scale: 1, vScale: 0, colorIdx: 0 }
+    ];
+
+    if (orbs.length === 0) {
+      for (let i = 0; i < 7; i++) {
+        orbs.push({
+          x: W * (0.2 + i * 0.1),
+          y: H * 0.18 + (i % 3) * 40,
+          vx: (Math.random() - 0.5) * 9,
+          vy: (Math.random() - 0.5) * 6,
+          r: 18 + (i % 3) * 4,
+          sx: 1,
+          sy: 1,
+          angle: 0,
+          colorIdx: i % 3,
+          history: []
+        });
+      }
+    }
+  }
+
+  function impulsePinball(tx = mouseX, ty = mouseY) {
+    orbs.forEach((o, idx) => {
+      const dx = tx - o.x;
+      const dy = ty - o.y;
+      const dist = Math.max(40, Math.hypot(dx, dy));
+      o.vx = (dx / dist) * (11 + (idx % 3) * 3) + (Math.random() - 0.5) * 4;
+      o.vy = (dy / dist) * (11 + (idx % 3) * 3) - 5;
+      // Anticipation squash before launch
+      o.sx = 1.32;
+      o.sy = 0.72;
+    });
+    shockwaves.push({ x: tx, y: ty, r: 10, alpha: 0.9 });
+  }
+
+  function drawPinball(dt, cols) {
+    const pal = [cols.accent, cols.accent2, cols.accent3];
+
+    // Draw Ambient Counter-Motion Constellation Grid
+    ctx.save();
+    ctx.globalAlpha = 0.14;
+    ctx.strokeStyle = cols.ink;
+    bumpers.forEach((b, i) => {
+      bumpers.slice(i + 1).forEach(b2 => {
+        ctx.beginPath();
+        ctx.moveTo(b.x - normX * 14, b.y - normY * 14);
+        ctx.lineTo(b2.x - normX * 14, b2.y - normY * 14);
+        ctx.stroke();
+      });
+    });
+    ctx.restore();
+
+    // Update & Draw Elastic Bumpers
+    bumpers.forEach(b => {
+      // Spring recovery on bumper scale
+      const force = (1 - b.scale) * 0.22;
+      b.vScale = (b.vScale + force) * 0.78;
+      b.scale += b.vScale * dt;
+
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.scale(b.scale, b.scale);
+
+      // Secondary shadow (+6px offset)
+      ctx.beginPath();
+      ctx.arc(0, 8, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = cols.ink;
+      ctx.globalAlpha = 0.12;
+      ctx.fill();
+
+      // Bumper ring
+      ctx.globalAlpha = 0.2;
+      ctx.fillStyle = pal[b.colorIdx];
+      ctx.beginPath();
+      ctx.arc(0, 0, b.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.globalAlpha = 0.85;
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = pal[b.colorIdx];
+      ctx.stroke();
+
+      // Inner core
+      ctx.beginPath();
+      ctx.arc(0, 0, b.r * 0.38, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Update & Draw Expressive Orbs
+    orbs.forEach(o => {
+      o.vy += 0.24 * dt; // Gravity for parabolic arcs
+      o.x += o.vx * dt;
+      o.y += o.vy * dt;
+
+      // Record history for Follow-Through Tail (+70ms overlapping action)
+      o.history.unshift({ x: o.x, y: o.y });
+      if (o.history.length > 10) o.history.pop();
+
+      const speed = Math.hypot(o.vx, o.vy);
+      const targetStretch = Math.min(1.34, 1 + speed * 0.018);
+      o.sx += (targetStretch - o.sx) * 0.22 * dt;
+      o.sy += ((1 / targetStretch) - o.sy) * 0.22 * dt;
+      o.angle = Math.atan2(o.vy, o.vx);
+
+      // Wall bounce with Volume-Preserving Squash & Stretch
+      const margin = o.r + 16;
+      if (o.x < margin) { o.x = margin; o.vx *= -0.88; o.sx = 0.72; o.sy = 1.32; }
+      if (o.x > W - margin) { o.x = W - margin; o.vx *= -0.88; o.sx = 0.72; o.sy = 1.32; }
+      if (o.y < margin + 60) { o.y = margin + 60; o.vy *= -0.88; o.sx = 0.72; o.sy = 1.32; }
+      if (o.y > H - margin - 20) {
+        o.y = H - margin - 20;
+        o.vy = -Math.max(Math.abs(o.vy) * 0.86, 8.5);
+        o.sx = 0.68;
+        o.sy = 1.38;
+        shockwaves.push({ x: o.x, y: o.y + o.r, r: 6, alpha: 0.55, color: pal[o.colorIdx] });
+      }
+
+      // Bumper collisions
+      bumpers.forEach(b => {
+        const dx = o.x - b.x;
+        const dy = o.y - b.y;
+        const dist = Math.hypot(dx, dy);
+        const minDist = o.r + b.r;
+        if (dist < minDist && dist > 0.01) {
+          const nx = dx / dist;
+          const ny = dy / dist;
+          o.x = b.x + nx * (minDist + 2);
+          o.y = b.y + ny * (minDist + 2);
+          const bounceSpeed = Math.max(speed * 1.05, 10.5);
+          o.vx = nx * bounceSpeed;
+          o.vy = ny * bounceSpeed;
+          // Squash on impact
+          o.sx = 0.66;
+          o.sy = 1.38;
+          // Bumper elastic overshoot pop
+          b.vScale = 0.34;
+          shockwaves.push({ x: b.x + nx * b.r, y: b.y + ny * b.r, r: 8, alpha: 0.85, color: pal[b.colorIdx] });
+        }
+      });
+
+      // Draw Secondary Follow-Through Ghost Trail
+      for (let i = o.history.length - 1; i >= 1; i--) {
+        const hPt = o.history[i];
+        ctx.beginPath();
+        ctx.arc(hPt.x, hPt.y, o.r * (1 - i / 12), 0, Math.PI * 2);
+        ctx.fillStyle = pal[o.colorIdx];
+        ctx.globalAlpha = (1 - i / 10) * 0.24;
+        ctx.fill();
+      }
+
+      // Draw Primary Squashed/Stretched Orb
+      ctx.save();
+      ctx.translate(o.x, o.y);
+      ctx.rotate(o.angle);
+      ctx.scale(o.sx, o.sy);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = pal[o.colorIdx];
+      ctx.beginPath();
+      ctx.arc(0, 0, o.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Expressive eyes looking along velocity vector
+      ctx.fillStyle = "#fff";
+      ctx.beginPath();
+      ctx.arc(o.r * 0.35, -o.r * 0.24, o.r * 0.22, 0, Math.PI * 2);
+      ctx.arc(o.r * 0.35,  o.r * 0.24, o.r * 0.22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Secondary Radial Shockwaves
+    for (let i = shockwaves.length - 1; i >= 0; i--) {
+      const sw = shockwaves[i];
+      sw.r += 4.2 * dt;
+      sw.alpha -= 0.026 * dt;
+      if (sw.alpha <= 0) {
+        shockwaves.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+      ctx.strokeStyle = sw.color || cols.accent;
+      ctx.globalAlpha = sw.alpha;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  /* ==========================================================================
+     PLATE 02: METAMORPHIC BAUHAUS STAGGER QUILT
+     ========================================================================== */
+  let tiles = [];
+  let tileCols = 0;
+  let tileRows = 0;
+  let tileSize = 86;
+
+  function initTessellation() {
+    tileSize = Math.max(68, Math.min(104, Math.floor(W / 14)));
+    tileCols = Math.ceil(W / tileSize) + 1;
+    tileRows = Math.ceil(H / tileSize) + 1;
+    tiles = [];
+    for (let r = 0; r < tileRows; r++) {
+      for (let c = 0; c < tileCols; c++) {
+        tiles.push({
+          r, c,
+          x: c * tileSize,
+          y: r * tileSize,
+          kind: (r * 3 + c * 5) % 4,
+          colorIdx: (r + c) % 3,
+          angle: ((r + c) % 4) * (Math.PI * 0.5),
+          targetAngle: ((r + c) % 4) * (Math.PI * 0.5),
+          vAngle: 0,
+          scale: 1,
+          vScale: 0,
+          delayTimer: 0
+        });
+      }
+    }
+  }
+
+  function impulseTessellation(ox = mouseX, oy = mouseY) {
+    // 1/3 Rule Stagger Wave from click point (<450ms total stagger budget)
+    const maxDist = Math.hypot(W, H);
+    tiles.forEach(t => {
+      const dist = Math.hypot(t.x + tileSize * 0.5 - ox, t.y + tileSize * 0.5 - oy);
+      // Convert <450ms stagger budget into frames (~27 frames at 60fps)
+      t.delayTimer = Math.round((dist / maxDist) * 26);
+    });
+  }
+
+  function drawTessellation(dt, now, cols) {
+    const pal = [cols.accent, cols.accent2, cols.accent3];
+
+    tiles.forEach(t => {
+      if (t.delayTimer > 0) {
+        t.delayTimer -= dt;
+        if (t.delayTimer <= 0) {
+          t.targetAngle += Math.PI * 0.5;
+          t.vScale = 0.22; // Playful overshoot pop
+        }
+      }
+
+      // Mouse proximity subtle magnetic reaction
+      const cx = t.x + tileSize * 0.5;
+      const cy = t.y + tileSize * 0.5;
+      const dMouse = Math.hypot(cx - mouseX, cy - mouseY);
+      const hoverBoost = dMouse < 140 ? (1 - dMouse / 140) * 0.12 : 0;
+
+      // Spring physics for ease-out-back rotation & scale
+      const aForce = (t.targetAngle - t.angle) * 0.16;
+      t.vAngle = (t.vAngle + aForce) * 0.74;
+      t.angle += t.vAngle * dt;
+
+      const sForce = (1 + hoverBoost - t.scale) * 0.2;
+      t.vScale = (t.vScale + sForce) * 0.76;
+      t.scale += t.vScale * dt;
+
+      const pad = 7;
+      const s = (tileSize - pad * 2) * t.scale;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      // Secondary Delayed Shadow Plate (arrives behind primary rotation)
+      ctx.save();
+      ctx.rotate(t.angle - t.vAngle * 2.4);
+      ctx.fillStyle = cols.ink;
+      ctx.globalAlpha = 0.08;
+      ctx.beginPath();
+      ctx.roundRect(-s * 0.5 + 4, -s * 0.5 + 5, s, s, 10);
+      ctx.fill();
+      ctx.restore();
+
+      // Primary Bauhaus Geometric Tile
+      ctx.rotate(t.angle);
+      ctx.fillStyle = cols.ink;
+      ctx.globalAlpha = 0.05;
+      ctx.beginPath();
+      ctx.roundRect(-s * 0.5, -s * 0.5, s, s, 10);
+      ctx.fill();
+
+      ctx.globalAlpha = 0.85;
+      ctx.fillStyle = pal[t.colorIdx];
+      ctx.strokeStyle = pal[t.colorIdx];
+      ctx.lineWidth = 2.4;
+
+      if (t.kind === 0) {
+        // Bauhaus Quarter-Circle Arc
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.42, -s * 0.42);
+        ctx.arc(-s * 0.42, -s * 0.42, s * 0.84, 0, Math.PI * 0.5);
+        ctx.closePath();
+        ctx.fill();
+      } else if (t.kind === 1) {
+        // Split Diagonal Triangle + Orbital Dot
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.4, -s * 0.4);
+        ctx.lineTo(s * 0.4, -s * 0.4);
+        ctx.lineTo(-s * 0.4, s * 0.4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = cols.ink;
+        ctx.beginPath();
+        ctx.arc(s * 0.2, s * 0.2, s * 0.13, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (t.kind === 2) {
+        // Concentric Target Rings
+        ctx.beginPath();
+        ctx.arc(0, 0, s * 0.36, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, s * 0.16, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Pill Capsule Pair
+        ctx.beginPath();
+        ctx.roundRect(-s * 0.38, -s * 0.34, s * 0.76, s * 0.26, 99);
+        ctx.fill();
+        ctx.fillStyle = cols.ink;
+        ctx.globalAlpha = 0.45;
+        ctx.beginPath();
+        ctx.roundRect(-s * 0.38, s * 0.08, s * 0.76, s * 0.26, 99);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    });
+  }
+
+  /* ==========================================================================
+     PLATE 03: SILK AURORA & ELASTIC TOPOGRAPHIC HARP
+     ========================================================================== */
+  const STRINGS = 24;
+  const stringWaves = Array.from({ length: STRINGS }, () => ({ amp: 0, vAmp: 0, centerX: W * 0.5 }));
+
+  function impulseHarp(ox = mouseX, oy = mouseY) {
+    stringWaves.forEach((sw, i) => {
+      const sy = (H / (STRINGS + 1)) * (i + 1);
+      const distY = Math.abs(sy - oy);
+      const force = Math.exp(-distY * 0.008) * 75 * (i % 2 === 0 ? 1 : -1);
+      sw.vAmp += force * 0.35;
+      sw.centerX = ox;
+    });
+  }
+
+  let prevMouseY = H * 0.5;
+  window.addEventListener("pointermove", e => {
+    if (currentPlate === "harp") {
+      const dy = e.clientY - prevMouseY;
+      stringWaves.forEach((sw, i) => {
+        const sy = (H / (STRINGS + 1)) * (i + 1);
+        if ((prevMouseY <= sy && e.clientY >= sy) || (prevMouseY >= sy && e.clientY <= sy)) {
+          sw.vAmp += Math.max(-28, Math.min(28, dy * 1.3));
+          sw.centerX = e.clientX;
+        }
+      });
+    }
+    prevMouseY = e.clientY;
+  });
+
+  function drawHarp(dt, now, cols) {
+    const t = now * 0.001;
+    const pal = [cols.accent, cols.accent2, cols.accent3];
+
+    stringWaves.forEach((sw, i) => {
+      // Damped harmonic spring oscillation
+      const f = -sw.amp * 0.14;
+      sw.vAmp = (sw.vAmp + f) * 0.88;
+      sw.amp += sw.vAmp * dt;
+
+      const baseY = (H / (STRINGS + 1)) * (i + 1);
+      const color = pal[i % 3];
+
+      // 1. Secondary Delayed Echo Contour (+85ms phase lag)
+      ctx.save();
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 22) {
+        const ambientY = Math.sin(x * 0.004 + (t - 0.085) * 1.3 + i * 0.35) * 20;
+        const pluckEnv = Math.exp(-Math.pow(x - sw.centerX, 2) / (2 * 180 * 180));
+        const y = baseY + ambientY + (sw.amp - sw.vAmp * 2.2) * pluckEnv;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = 0.22;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.restore();
+
+      // 2. Primary Harmonic String Contour
+      ctx.save();
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 18) {
+        const ambientY = Math.sin(x * 0.004 + t * 1.3 + i * 0.35) * 20
+                       + Math.cos(x * 0.009 - t * 0.8 + i * 0.2) * 10;
+        const pluckEnv = Math.exp(-Math.pow(x - sw.centerX, 2) / (2 * 160 * 160));
+        const y = baseY + ambientY + sw.amp * pluckEnv;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = i % 3 === 0 ? cols.accent : i % 3 === 1 ? cols.accent2 : cols.ink;
+      ctx.globalAlpha = 0.78;
+      ctx.lineWidth = i % 4 === 0 ? 2.4 : 1.4;
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+
+  /* ==========================================================================
+     PLATE 04: COUNTER-ORBITAL HOROLOGICAL ORRERY
+     ========================================================================== */
+  let orreryPulse = 1;
+  let orreryVPulse = 0;
+
+  function impulseOrrery() {
+    orreryVPulse = 0.28;
+  }
+
+  function drawOrrery(dt, now, cols) {
+    const t = now * 0.001 * timeScale;
+    const f = (1 - orreryPulse) * 0.16;
+    orreryVPulse = (orreryVPulse + f) * 0.8;
+    orreryPulse += orreryVPulse * dt;
+
+    const cx = W * 0.5;
+    const cy = H * 0.5;
+    const maxR = Math.min(W, H) * 0.42;
+    const pal = [cols.accent, cols.accent2, cols.accent3];
+
+    // Deep Ambient Counter-Rotating Starfield (-0.2x counter-motion)
+    ctx.save();
+    ctx.translate(cx - normX * 14, cy - normY * 14);
+    ctx.rotate(-t * 0.05);
+    ctx.globalAlpha = 0.22;
+    for (let i = 0; i < 36; i++) {
+      const a = (i / 36) * Math.PI * 2;
+      const r = maxR * (0.3 + ((i * 7) % 10) * 0.08);
+      ctx.fillStyle = cols.ink;
+      ctx.beginPath();
+      ctx.arc(Math.cos(a) * r, Math.sin(a) * r, (i % 3) + 1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 6 Nested Horological Gear & Satellite Rings
+    for (let ring = 1; ring <= 6; ring++) {
+      const r = (maxR / 6) * ring * orreryPulse;
+      const dir = ring % 2 === 1 ? 1 : -0.65; // Counter-rotation per choreography.md
+      const speed = (0.55 / ring) * dir;
+      const angle = t * speed * 2.2;
+      const parallaxFactor = ring * 4.5;
+
+      ctx.save();
+      ctx.translate(cx + normX * parallaxFactor, cy + normY * parallaxFactor);
+
+      // Orbit Track
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.strokeStyle = cols.ink;
+      ctx.globalAlpha = 0.16;
+      ctx.setLineDash(ring % 2 === 0 ? [4, 8] : []);
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Tick marks on even rings
+      if (ring % 2 === 0) {
+        const ticks = ring * 12;
+        ctx.save();
+        ctx.rotate(angle * 0.5);
+        ctx.strokeStyle = pal[ring % 3];
+        ctx.globalAlpha = 0.35;
+        for (let k = 0; k < ticks; k++) {
+          const ta = (k / ticks) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(ta) * (r - 5), Math.sin(ta) * (r - 5));
+          ctx.lineTo(Math.cos(ta) * (r + 5), Math.sin(ta) * (r + 5));
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Secondary Trailing Comet Tail Arc
+      ctx.beginPath();
+      ctx.arc(0, 0, r, angle - 0.65 * dir, angle, dir < 0);
+      ctx.strokeStyle = pal[ring % 3];
+      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      ctx.stroke();
+
+      // Primary Orbiting Planet
+      const px = Math.cos(angle) * r;
+      const py = Math.sin(angle) * r;
+      ctx.fillStyle = pal[ring % 3];
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.arc(px, py, 6 + (6 - ring) * 1.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Sub-moon follow-through satellite
+      const moonAngle = angle * 3.5;
+      const moonR = 16 + ring * 2;
+      ctx.fillStyle = cols.ink;
+      ctx.beginPath();
+      ctx.arc(px + Math.cos(moonAngle) * moonR, py + Math.sin(moonAngle) * moonR, 3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    // Breathing Sun Core
+    ctx.save();
+    ctx.translate(cx, cy);
+    const sunScale = (1 + Math.sin(t * 2.5) * 0.08) * orreryPulse;
+    ctx.scale(sunScale, sunScale);
+    ctx.fillStyle = cols.accent3;
+    ctx.beginPath();
+    ctx.arc(0, 0, 22, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  /* ==========================================================================
+     PLATE 05: KINETIC TYPOGRAPHY POSTER — MOTION IS EMOTION
+     ========================================================================== */
+  const WORDS = [
+    "ANTICIPATION",
+    "SQUASH & STRETCH",
+    "FOLLOW THROUGH",
+    "SLOW IN · SLOW OUT",
+    "CHOREOGRAPHY"
+  ];
+  let typeKick = 0;
+
+  function impulsePoster() {
+    typeKick = 1.0;
+  }
+
+  function drawPoster(dt, now, cols) {
+    const t = now * 0.001 * timeScale;
+    typeKick *= Math.pow(0.9, dt);
+    const pal = [cols.accent, cols.accent2, cols.accent3, cols.ink];
+
+    const rowH = Math.min(115, (H - 220) / WORDS.length);
+    const startY = H * 0.22;
+
+    ctx.save();
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    const fontSize = Math.max(28, Math.min(72, Math.floor(W / 18)));
+    ctx.font = `700 ${fontSize}px "Fraunces", Georgia, serif`;
+
+    WORDS.forEach((word, rIdx) => {
+      const chars = word.split("");
+      const charSpacing = fontSize * 0.74;
+      const totalW = (chars.length - 1) * charSpacing;
+      const baseX = W * 0.5 - totalW * 0.5;
+      const baseY = startY + rIdx * rowH;
+
+      chars.forEach((ch, cIdx) => {
+        if (ch === " ") return;
+        const origX = baseX + cIdx * charSpacing;
+        const phase = t * 2.4 + cIdx * 0.32 + rIdx * 0.85;
+
+        // Sine wave baseline choreography + mouse magnetic repulsion
+        const waveY = Math.sin(phase) * (10 + typeKick * 28);
+        const waveX = Math.cos(phase * 0.7) * 5;
+
+        const dx = origX - mouseX;
+        const dy = (baseY + waveY) - mouseY;
+        const dist = Math.hypot(dx, dy);
+        const repel = dist < 170 ? Math.pow(1 - dist / 170, 1.6) * 48 : 0;
+        const rx = dist > 1 ? (dx / dist) * repel : 0;
+        const ry = dist > 1 ? (dy / dist) * repel : 0;
+
+        const finalX = origX + waveX + rx;
+        const finalY = baseY + waveY + ry;
+        const rot = Math.sin(phase) * 0.08 + (rx * 0.008);
+        const sx = 1 + Math.sin(phase * 2) * 0.06 + (repel / 180);
+        const sy = 1 / sx; // Volume-preserving squash & stretch
+
+        // Secondary Delayed Ghost Glyph (+65ms lag)
+        const lagPhase = phase - 0.28;
+        const lagY = baseY + Math.sin(lagPhase) * (10 + typeKick * 28) + ry * 0.6;
+        ctx.save();
+        ctx.translate(origX + rx * 0.6, lagY + 4);
+        ctx.rotate(rot * 0.8);
+        ctx.fillStyle = pal[(rIdx + cIdx) % 3];
+        ctx.globalAlpha = 0.24;
+        ctx.fillText(ch, 0, 0);
+        ctx.restore();
+
+        // Primary Hero Glyph
+        ctx.save();
+        ctx.translate(finalX, finalY);
+        ctx.rotate(rot);
+        ctx.scale(sx, sy);
+        ctx.fillStyle = repel > 12 ? pal[(rIdx + cIdx) % 3] : cols.ink;
+        ctx.globalAlpha = 0.94;
+        ctx.fillText(ch, 0, 0);
+        ctx.restore();
+      });
+    });
+
+    ctx.restore();
+  }
+
+  /* ==========================================================================
+     MAIN ANIMATION LOOP & CONTROLS
+     ========================================================================== */
+  function triggerCurrentImpulse(x = mouseX, y = mouseY) {
+    if (currentPlate === "pinball") impulsePinball(x, y);
+    else if (currentPlate === "tessellation") impulseTessellation(x, y);
+    else if (currentPlate === "harp") impulseHarp(x, y);
+    else if (currentPlate === "orrery") impulseOrrery();
+    else if (currentPlate === "poster") impulsePoster();
+  }
+
+  canvas.addEventListener("pointerdown", e => {
+    triggerCurrentImpulse(e.clientX, e.clientY);
+  });
+
+  document.getElementById("btn-impulse").addEventListener("click", () => {
+    triggerCurrentImpulse(W * 0.5, H * 0.5);
+  });
+
+  window.addEventListener("keydown", e => {
+    if (e.code === "Space") {
+      e.preventDefault();
+      triggerCurrentImpulse(W * 0.5, H * 0.5);
+    }
+  });
+
+  const btnSlowmo = document.getElementById("btn-slowmo");
+  btnSlowmo.addEventListener("click", () => {
+    timeScale = timeScale === 1.0 ? 0.35 : 1.0;
+    btnSlowmo.classList.toggle("is-active", timeScale < 1.0);
+  });
+
+  // Plate switcher
+  document.querySelectorAll("[data-plate]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentPlate = btn.getAttribute("data-plate");
+      document.querySelectorAll("[data-plate]").forEach(b => b.classList.toggle("is-active", b === btn));
+      const meta = PLATES[currentPlate];
+      document.getElementById("p-tag").textContent = meta.tag;
+      document.getElementById("p-title").textContent = meta.title;
+      document.getElementById("p-desc").textContent = meta.desc;
+      document.getElementById("p-specs").innerHTML = meta.specs.map(s => `<span>${s}</span>`).join("");
+
+      const card = document.getElementById("placard-card");
+      card.animate([
+        { transform: "translateY(14px) scale(0.97)", opacity: 0.4 },
+        { transform: "translateY(0) scale(1)", opacity: 1 }
+      ], { duration: 280, easing: "cubic-bezier(0.175, 0.885, 0.32, 1.275)" });
+
+      triggerCurrentImpulse(W * 0.5, H * 0.5);
+    });
+  });
+
+  // Theme switcher
+  document.querySelectorAll("[data-theme-btn]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const theme = btn.getAttribute("data-theme-btn");
+      document.body.setAttribute("data-theme", theme);
+      document.querySelectorAll("[data-theme-btn]").forEach(b => b.classList.toggle("is-active", b === btn));
+    });
+  });
+
+  resize();
+
+  let lastTime = performance.now();
+  function loop(now) {
+    const rawDt = Math.min(32, now - lastTime) / 16.6667;
+    lastTime = now;
+    const dt = rawDt * timeScale;
+
+    ctx.clearRect(0, 0, W, H);
+    const cols = getColors();
+
+    if (currentPlate === "pinball") drawPinball(dt, cols);
+    else if (currentPlate === "tessellation") drawTessellation(dt, now, cols);
+    else if (currentPlate === "harp") drawHarp(dt, now, cols);
+    else if (currentPlate === "orrery") drawOrrery(dt, now, cols);
+    else if (currentPlate === "poster") drawPoster(dt, now, cols);
+
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

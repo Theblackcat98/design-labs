@@ -1,0 +1,3162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KINETIC ATELIER — Motion Design Skill Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ==========================================================================
+     1. TACTILE OKLAB MATERIAL TOKENS & MOTION PERSONALITY VARIABLES
+     ========================================================================== */
+  :root,
+  [data-theme="graphite"] {
+    --ink: #efece6;
+    --paper: #121316;
+    --accent: #ff6b4a;
+    --accent-2: #38bdf8;
+    --accent-3: #facc15;
+    --green: #22c55e;
+    --red: #f43f5e;
+    --line: #efece6;
+    --lift: #ffffff;
+    --rim: rgba(255, 255, 255, 0.11);
+  }
+
+  [data-theme="linen"] {
+    --ink: #1d1c1a;
+    --paper: #ebe6dc;
+    --accent: #e54d2e;
+    --accent-2: #0284c7;
+    --accent-3: #d97706;
+    --green: #16a34a;
+    --red: #e11d48;
+    --line: #3a352d;
+    --lift: #ffffff;
+    --rim: rgba(255, 255, 255, 0.65);
+  }
+
+  [data-theme="blueprint"] {
+    --ink: #eef4ff;
+    --paper: #132c63;
+    --accent: #ffd166;
+    --accent-2: #5eead4;
+    --accent-3: #ff7a59;
+    --green: #34d399;
+    --red: #fb7185;
+    --line: #9ab4ea;
+    --lift: #ffffff;
+    --rim: rgba(255, 255, 255, 0.18);
+  }
+
+  [data-theme="paper"] {
+    --ink: #18181b;
+    --paper: #f4f4f6;
+    --accent: #2563eb;
+    --accent-2: #e11d48;
+    --accent-3: #059669;
+    --green: #16a34a;
+    --red: #dc2626;
+    --line: #27272a;
+    --lift: #ffffff;
+    --rim: rgba(255, 255, 255, 0.8);
+  }
+
+  /* Motion Personality Archetypes (from motion-design/SKILL.md) */
+  :root,
+  [data-personality="playful"] {
+    --ease-signature: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --ease-enter: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+    --ease-onscreen: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --dur-quick: 160ms;
+    --dur-std: 260ms;
+    --dur-slow: 420ms;
+    --stagger-step: 55ms;
+    --overshoot-pct: 18%;
+    --arc-offset: 24px;
+  }
+
+  [data-personality="premium"] {
+    --ease-signature: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    --ease-onscreen: cubic-bezier(0.4, 0, 0.2, 1);
+    --dur-quick: 280ms;
+    --dur-std: 460ms;
+    --dur-slow: 680ms;
+    --stagger-step: 80ms;
+    --overshoot-pct: 0%;
+    --arc-offset: 12px;
+  }
+
+  [data-personality="corporate"] {
+    --ease-signature: cubic-bezier(0.2, 0, 0, 1);
+    --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+    --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+    --ease-onscreen: cubic-bezier(0.2, 0, 0, 1);
+    --dur-quick: 140ms;
+    --dur-std: 240ms;
+    --dur-slow: 360ms;
+    --stagger-step: 45ms;
+    --overshoot-pct: 2%;
+    --arc-offset: 5px;
+  }
+
+  [data-personality="energetic"] {
+    --ease-signature: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-enter: cubic-bezier(0.19, 1, 0.22, 1);
+    --ease-exit: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+    --ease-onscreen: cubic-bezier(0.22, 1.35, 0.36, 1);
+    --dur-quick: 110ms;
+    --dur-std: 185ms;
+    --dur-slow: 290ms;
+    --stagger-step: 30ms;
+    --overshoot-pct: 26%;
+    --arc-offset: 32px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color 450ms cubic-bezier(0.4, 0, 0.2, 1),
+                color 450ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ==========================================================================
+     2. AMBIENT GENERATIVE STAGE (THREE MOTION LAYERS: DEEP, MID, FOREGROUND)
+     ========================================================================== */
+  #ambient-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  body.zen-mode #ambient-stage {
+    pointer-events: auto;
+    cursor: crosshair;
+  }
+
+  /* Subtle slow gradient shift (8000-20000ms cycle per ambient-continuous.md) */
+  .ambient-wash {
+    position: absolute;
+    inset: -20%;
+    background:
+      radial-gradient(circle at 22% 28%, color-mix(in oklab, var(--accent) 16%, transparent) 0%, transparent 48%),
+      radial-gradient(circle at 78% 68%, color-mix(in oklab, var(--accent-2) 14%, transparent) 0%, transparent 52%),
+      radial-gradient(circle at 52% 85%, color-mix(in oklab, var(--accent-3) 10%, transparent) 0%, transparent 45%);
+    animation: ambientGradientShift 16s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+    will-change: transform;
+  }
+
+  @keyframes ambientGradientShift {
+    0%   { transform: translate3d(-3%, -2%, 0) rotate(-3deg) scale(1); }
+    50%  { transform: translate3d(2%, 3%, 0) rotate(2deg) scale(1.04); }
+    100% { transform: translate3d(4%, -3%, 0) rotate(5deg) scale(0.98); }
+  }
+
+  /* Architectural grid overlay */
+  .ambient-grid {
+    position: absolute;
+    inset: -60px;
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--line) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--line) 7%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+    transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  #bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Desynchronized Floating Motes (4000ms, 5500ms, 3500ms per ambient-continuous.md) */
+  .mote-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .mote {
+    position: absolute;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--ink) 18%, transparent);
+    background: color-mix(in oklab, var(--accent) 18%, transparent);
+    will-change: transform, opacity;
+  }
+  .mote.m1 { width: 14px; height: 14px; top: 18%; left: 12%; animation: floatA 4000ms ease-in-out infinite; }
+  .mote.m2 { width: 10px; height: 10px; top: 68%; left: 86%; animation: floatB 5500ms ease-in-out infinite -1650ms; background: color-mix(in oklab, var(--accent-2) 24%, transparent); }
+  .mote.m3 { width: 18px; height: 18px; top: 38%; left: 91%; animation: floatC 3500ms ease-in-out infinite -2100ms; border-radius: 4px; }
+  .mote.m4 { width: 8px;  height: 8px;  top: 82%; left: 16%; animation: floatA 4800ms ease-in-out infinite -900ms; }
+  .mote.m5 { width: 12px; height: 12px; top: 14%; left: 74%; animation: floatB 5200ms ease-in-out infinite -2800ms; border-radius: 3px; }
+
+  @keyframes floatA {
+    0%, 100% { transform: translate3d(0, -10px, 0) rotate(-3deg); opacity: 0.45; }
+    50%      { transform: translate3d(4px, 10px, 0) rotate(3deg); opacity: 0.85; }
+  }
+  @keyframes floatB {
+    0%, 100% { transform: translate3d(0, 8px, 0) rotate(2deg); opacity: 0.35; }
+    50%      { transform: translate3d(-5px, -8px, 0) rotate(-3deg); opacity: 0.75; }
+  }
+  @keyframes floatC {
+    0%, 100% { transform: translate3d(-3px, -12px, 0) rotate(-4deg); opacity: 0.4; }
+    50%      { transform: translate3d(3px, 12px, 0) rotate(4deg); opacity: 0.8; }
+  }
+
+  /* Layer Isolation Controls */
+  body.hide-ambient #ambient-stage {
+    opacity: 0.04;
+    transition: opacity 250ms ease;
+  }
+  body.hide-secondary .secondary-layer {
+    opacity: 0 !important;
+    transition: opacity 200ms ease;
+  }
+  body.xray-mode .xray-overlay {
+    opacity: 1 !important;
+  }
+
+  /* ==========================================================================
+     3. FLOATING TOP CONTROL DOCK & TELEMETRY BAR
+     ========================================================================== */
+  .top-dock-wrap {
+    position: sticky;
+    top: 14px;
+    z-index: 60;
+    display: flex;
+    justify-content: center;
+    padding: 0 20px;
+    pointer-events: none;
+  }
+
+  .top-dock {
+    pointer-events: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 16px;
+    background: color-mix(in oklab, var(--paper) 76%, var(--lift));
+    backdrop-filter: blur(20px) saturate(1.5);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    box-shadow:
+      0 0 0 0.5px color-mix(in oklab, var(--ink) 20%, transparent),
+      inset 0 1px 0 0 var(--rim),
+      0 18px 38px -16px color-mix(in oklab, var(--ink) 45%, transparent),
+      0 2px 6px -2px color-mix(in oklab, var(--ink) 14%, transparent);
+    max-width: 1360px;
+  }
+
+  .dock-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .dock-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, var(--ink) 52%, transparent);
+    padding: 0 6px;
+    user-select: none;
+  }
+
+  .dock-sep {
+    width: 1px;
+    height: 22px;
+    background: color-mix(in oklab, var(--ink) 15%, transparent);
+    margin: 0 4px;
+  }
+
+  .pill-btn {
+    appearance: none;
+    border: none;
+    background: color-mix(in oklab, var(--ink) 7%, transparent);
+    color: color-mix(in oklab, var(--ink) 84%, transparent);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition:
+      transform 90ms cubic-bezier(0.2, 0, 0, 1),
+      background-color 140ms ease,
+      color 140ms ease,
+      box-shadow 140ms ease;
+    user-select: none;
+  }
+
+  /* Hover <100ms, exit 160ms per state-feedback.md */
+  .pill-btn:hover {
+    background: color-mix(in oklab, var(--ink) 13%, transparent);
+    color: var(--ink);
+    transform: translateY(-1px) scale(1.02);
+  }
+
+  .pill-btn:active {
+    transform: translateY(0.5px) scale(0.96);
+    transition-duration: 55ms;
+  }
+
+  .pill-btn.is-active {
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: 0 4px 12px -3px color-mix(in oklab, var(--ink) 45%, transparent);
+  }
+
+  .pill-btn.is-accent.is-active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 14px -2px color-mix(in oklab, var(--accent) 55%, transparent);
+  }
+
+  .dot-indicator {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  .pill-btn.is-active .dot-indicator {
+    background: var(--accent);
+    opacity: 1;
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  /* ==========================================================================
+     4. MAIN EDITORIAL WORKSPACE & HERO HEADER
+     ========================================================================== */
+  main.atelier-shell {
+    position: relative;
+    z-index: 10;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 28px 24px 96px;
+    transition:
+      opacity 350ms var(--ease-exit),
+      transform 350ms var(--ease-exit);
+  }
+
+  body.zen-mode main.atelier-shell {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+    pointer-events: none;
+  }
+
+  .hero-header {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 24px;
+    align-items: end;
+    margin-bottom: 28px;
+    padding: 28px 32px;
+    border-radius: 24px;
+    background: color-mix(in oklab, var(--paper) 78%, var(--lift));
+    backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow:
+      0 0 0 0.5px color-mix(in oklab, var(--ink) 18%, transparent),
+      inset 0 1px 0 0 var(--rim),
+      0 22px 48px -22px color-mix(in oklab, var(--ink) 40%, transparent);
+  }
+
+  @media (max-width: 980px) {
+    .hero-header {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .eyebrow-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: ctaBreath 2400ms ease-in-out infinite;
+  }
+
+  @keyframes ctaBreath {
+    0%, 100% { transform: scale(0.92); opacity: 0.65; box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 45%, transparent); }
+    50%      { transform: scale(1.12); opacity: 1; box-shadow: 0 0 0 6px color-mix(in oklab, var(--accent) 0%, transparent); }
+  }
+
+  h1.hero-title {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(2.1rem, 3.6vw, 3.35rem);
+    font-weight: 650;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+  }
+
+  h1.hero-title em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .hero-subtitle {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: color-mix(in oklab, var(--ink) 74%, transparent);
+    max-width: 62ch;
+  }
+
+  /* Live Telemetry Readout Console */
+  .telemetry-card {
+    border-radius: 16px;
+    padding: 16px 18px;
+    background: color-mix(in oklab, var(--ink) 5%, var(--paper));
+    border: 0.5px solid color-mix(in oklab, var(--ink) 16%, transparent);
+    font-family: "JetBrains Mono", monospace;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .telemetry-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: color-mix(in oklab, var(--ink) 58%, transparent);
+    border-bottom: 1px dashed color-mix(in oklab, var(--ink) 14%, transparent);
+    padding-bottom: 8px;
+  }
+
+  .telemetry-badge {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: color-mix(in oklab, var(--accent) 16%, transparent);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 10.5px;
+  }
+
+  .telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 14px;
+    font-size: 11.5px;
+  }
+
+  .tele-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .tele-key {
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: color-mix(in oklab, var(--ink) 48%, transparent);
+  }
+
+  .tele-val {
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tele-layers {
+    display: flex;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .layer-tag {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: color-mix(in oklab, var(--ink) 9%, transparent);
+    color: color-mix(in oklab, var(--ink) 80%, transparent);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .layer-tag i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* ==========================================================================
+     5. SPECIMEN BENTO GRID & CARD ARCHITECTURE
+     ========================================================================== */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+  }
+
+  .specimen-card {
+    grid-column: span 6;
+    border-radius: 22px;
+    padding: 22px 24px;
+    background: color-mix(in oklab, var(--paper) 82%, var(--lift));
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow:
+      0 0 0 0.5px color-mix(in oklab, var(--ink) 18%, transparent),
+      inset 0 1px 0 0 var(--rim),
+      0 20px 42px -20px color-mix(in oklab, var(--ink) 45%, transparent),
+      0 2px 6px -2px color-mix(in oklab, var(--ink) 12%, transparent);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+    /* Entrance choreography */
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.97);
+    animation: cardEntrance var(--dur-slow) var(--ease-enter) forwards;
+  }
+
+  .specimen-card.span-7 { grid-column: span 7; }
+  .specimen-card.span-5 { grid-column: span 5; }
+  .specimen-card.span-12 { grid-column: span 12; }
+
+  @media (max-width: 1060px) {
+    .specimen-card,
+    .specimen-card.span-7,
+    .specimen-card.span-5 {
+      grid-column: span 12;
+    }
+  }
+
+  @keyframes cardEntrance {
+    0% {
+      opacity: 0;
+      transform: translate3d(-8px, 24px, 0) scale(0.96);
+    }
+    60% {
+      opacity: 1;
+      transform: translate3d(4px, -3px, 0) scale(1.005);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .card-num {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 3px;
+  }
+
+  .card-title {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .card-desc {
+    font-size: 12.5px;
+    color: color-mix(in oklab, var(--ink) 66%, transparent);
+    line-height: 1.45;
+    margin-top: 3px;
+  }
+
+  .card-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .mini-btn {
+    appearance: none;
+    border: 0.5px solid color-mix(in oklab, var(--ink) 18%, transparent);
+    background: color-mix(in oklab, var(--ink) 6%, transparent);
+    color: var(--ink);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition:
+      transform 80ms cubic-bezier(0.2, 0, 0, 1),
+      background-color 120ms ease,
+      border-color 120ms ease;
+  }
+
+  .mini-btn:hover {
+    background: color-mix(in oklab, var(--ink) 14%, transparent);
+    transform: translateY(-1px) scale(1.03);
+  }
+
+  .mini-btn:active {
+    transform: scale(0.95);
+  }
+
+  .mini-btn.is-on {
+    background: color-mix(in oklab, var(--accent) 18%, transparent);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Interactive Stage Well inside each Specimen Card */
+  .stage-well {
+    position: relative;
+    border-radius: 16px;
+    background: color-mix(in oklab, var(--ink) 5%, var(--paper));
+    border: 0.5px solid color-mix(in oklab, var(--ink) 14%, transparent);
+    box-shadow: inset 0 2px 10px -4px color-mix(in oklab, var(--ink) 25%, transparent);
+    min-height: 250px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .xray-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 200ms ease;
+    z-index: 5;
+  }
+
+  /* ==========================================================================
+     6. EXHIBIT 01: DISNEY'S 12 PRINCIPLES RIG (ORB + ARCS + SQUASH/STRETCH)
+     ========================================================================== */
+  #disney-well {
+    height: 270px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .disney-floor {
+    position: absolute;
+    bottom: 32px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--ink) 28%, transparent), transparent);
+  }
+
+  /* Secondary Layer: Delayed Dynamic Ground Shadow */
+  .orb-shadow {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    width: 68px;
+    height: 14px;
+    margin-left: -34px;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--ink) 38%, transparent);
+    filter: blur(4px);
+    transform-origin: center;
+    will-change: transform, opacity;
+  }
+
+  /* Secondary Layer: Overlapping Follow-Through Halo Rings */
+  .orb-trail-ring {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 1.5px dashed color-mix(in oklab, var(--accent) 55%, transparent);
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  .orb-trail-ring.r2 {
+    width: 82px;
+    height: 82px;
+    border-style: dotted;
+    border-color: color-mix(in oklab, var(--accent-2) 45%, transparent);
+  }
+
+  /* Primary Layer: The Expressive Kinetic Creature */
+  .kinetic-orb {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent) 65%, var(--accent-3)));
+    box-shadow:
+      inset 0 2px 4px rgba(255,255,255,0.45),
+      0 12px 24px -8px color-mix(in oklab, var(--accent) 60%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    will-change: transform;
+    z-index: 3;
+  }
+
+  .orb-eye {
+    width: 8px;
+    height: 12px;
+    border-radius: 99px;
+    background: #fff;
+    position: relative;
+    transition: transform 90ms ease;
+  }
+
+  .orb-eye::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 2px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #121316;
+  }
+
+  /* Trailing Antenna (Follow-Through child element delayed 80ms) */
+  .orb-antenna {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    width: 3px;
+    height: 16px;
+    margin-left: -1.5px;
+    background: var(--ink);
+    transform-origin: bottom center;
+    border-radius: 3px;
+  }
+  .orb-antenna::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: -3.5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent-3);
+  }
+
+  .principle-pills {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    z-index: 6;
+  }
+
+  .p-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: color-mix(in oklab, var(--paper) 82%, transparent);
+    border: 0.5px solid color-mix(in oklab, var(--ink) 16%, transparent);
+    color: color-mix(in oklab, var(--ink) 65%, transparent);
+    transition: all 160ms var(--ease-signature);
+  }
+
+  .p-tag.lit {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    transform: translateY(-2px) scale(1.06);
+  }
+
+  /* ==========================================================================
+     7. EXHIBIT 02: CHOREOGRAPHY & 1/3 RULE STAGGER MATRIX
+     ========================================================================== */
+  #stagger-well {
+    height: 270px;
+    display: grid;
+    grid-template-columns: 1fr 185px;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  @media (max-width: 640px) {
+    #stagger-well {
+      grid-template-columns: 1fr;
+      height: auto;
+    }
+  }
+
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    min-height: 210px;
+  }
+
+  .matrix-cell {
+    position: relative;
+    border-radius: 10px;
+    background: color-mix(in oklab, var(--ink) 9%, var(--paper));
+    border: 0.5px solid color-mix(in oklab, var(--ink) 16%, transparent);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    color: color-mix(in oklab, var(--ink) 45%, transparent);
+    will-change: transform, opacity, background-color;
+    user-select: none;
+  }
+
+  .matrix-cell:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  .matrix-cell .cell-shadow {
+    position: absolute;
+    inset: 3px;
+    border-radius: 8px;
+    background: color-mix(in oklab, var(--accent) 24%, transparent);
+    z-index: -1;
+    opacity: 0;
+    transform: translateY(6px) scale(0.9);
+  }
+
+  .choreo-meter {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: color-mix(in oklab, var(--paper) 75%, transparent);
+    border: 0.5px solid color-mix(in oklab, var(--ink) 14%, transparent);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+  }
+
+  .meter-bar-track {
+    width: 100%;
+    height: 7px;
+    border-radius: 99px;
+    background: color-mix(in oklab, var(--ink) 12%, transparent);
+    overflow: hidden;
+    margin-top: 5px;
+  }
+
+  .meter-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 99px;
+    transition: width 80ms linear, background-color 150ms ease;
+  }
+
+  /* ==========================================================================
+     8. EXHIBIT 03: MICRO-INTERACTION & STATE FEEDBACK SYNTH
+     ========================================================================== */
+  #feedback-well {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    align-content: center;
+  }
+
+  @media (max-width: 600px) {
+    #feedback-well {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .feedback-box {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: color-mix(in oklab, var(--paper) 84%, var(--lift));
+    border: 0.5px solid color-mix(in oklab, var(--ink) 15%, transparent);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    position: relative;
+  }
+
+  .fb-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: color-mix(in oklab, var(--ink) 55%, transparent);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* 1. Playful 3-Stage Tactile Button */
+  .tactile-cta {
+    position: relative;
+    appearance: none;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 16px;
+    background: var(--accent);
+    color: #fff;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 10px 20px -6px color-mix(in oklab, var(--accent) 65%, transparent);
+    will-change: transform, box-shadow;
+    overflow: hidden;
+  }
+
+  .tactile-cta .cta-icon {
+    display: inline-block;
+    transition: transform 140ms var(--ease-signature);
+  }
+
+  /* 2. Morphing Payment / Deploy State Machine Button */
+  .morph-btn {
+    position: relative;
+    appearance: none;
+    border: 1px solid color-mix(in oklab, var(--ink) 20%, transparent);
+    border-radius: 12px;
+    padding: 12px 16px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    overflow: visible;
+    will-change: transform, background-color;
+  }
+
+  .morph-btn.is-success {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+
+  .svg-check {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+  }
+
+  .morph-btn.is-success .svg-check {
+    animation: drawCheck 180ms cubic-bezier(0.16, 1, 0.3, 1) 80ms forwards;
+  }
+
+  @keyframes drawCheck {
+    to { stroke-dashoffset: 0; }
+  }
+
+  .spinner-ring {
+    width: 16px;
+    height: 16px;
+    border: 2.2px solid rgba(255,255,255,0.28);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: linearSpin 1100ms linear infinite;
+  }
+
+  @keyframes linearSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* 3. Corporate Error Shake Input + Trigger */
+  .error-field-row {
+    display: flex;
+    gap: 6px;
+  }
+
+  .error-input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 11px;
+    border-radius: 9px;
+    border: 1px solid color-mix(in oklab, var(--ink) 22%, transparent);
+    background: color-mix(in oklab, var(--ink) 5%, var(--paper));
+    color: var(--ink);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .error-input.is-invalid {
+    border-color: var(--red);
+    background: color-mix(in oklab, var(--red) 12%, var(--paper));
+  }
+
+  .error-msg {
+    font-size: 11px;
+    color: var(--red);
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 180ms ease-out, transform 180ms ease-out;
+  }
+
+  .error-msg.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* 4. Elastic Liquid Toggle & Shared-Indicator Tabs */
+  .switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .liquid-switch {
+    width: 52px;
+    height: 28px;
+    border-radius: 99px;
+    background: color-mix(in oklab, var(--ink) 20%, transparent);
+    border: none;
+    padding: 3px;
+    cursor: pointer;
+    position: relative;
+    transition: background-color 160ms ease-in-out;
+  }
+
+  .liquid-switch.is-on {
+    background: var(--accent);
+  }
+
+  .switch-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.28);
+    will-change: transform;
+  }
+
+  .morph-tabs {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: color-mix(in oklab, var(--ink) 8%, transparent);
+    padding: 3px;
+    border-radius: 10px;
+    flex: 1;
+  }
+
+  .morph-tab-indicator {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc((100% - 6px) / 3);
+    border-radius: 7px;
+    background: var(--paper);
+    box-shadow: 0 2px 8px -2px color-mix(in oklab, var(--ink) 35%, transparent);
+    transition: transform 240ms var(--ease-onscreen);
+  }
+
+  .morph-tab-btn {
+    position: relative;
+    z-index: 1;
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: color-mix(in oklab, var(--ink) 70%, transparent);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 4px;
+    cursor: pointer;
+  }
+
+  .morph-tab-btn.is-active {
+    color: var(--ink);
+  }
+
+  /* ==========================================================================
+     9. EXHIBIT 04: EMOTION-TO-MOTION SYNTHESIZER (7 EMOTIONAL TRAJECTORIES)
+     ========================================================================== */
+  #emotion-well {
+    height: 265px;
+    position: relative;
+  }
+
+  #emotion-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .emotion-hud {
+    position: absolute;
+    bottom: 12px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: color-mix(in oklab, var(--paper) 82%, transparent);
+    backdrop-filter: blur(8px);
+    border: 0.5px solid color-mix(in oklab, var(--ink) 15%, transparent);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    pointer-events: none;
+  }
+
+  /* ==========================================================================
+     10. EXHIBIT 05: MATERIAL WEIGHT & EASING CURVE WIND-TUNNEL
+     ========================================================================== */
+  #tunnel-well {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    justify-content: center;
+  }
+
+  .race-lane {
+    display: grid;
+    grid-template-columns: 118px 1fr 64px;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .lane-meta {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lane-meta strong {
+    color: var(--ink);
+    font-size: 11.5px;
+  }
+
+  .lane-meta span {
+    font-size: 9.5px;
+    color: color-mix(in oklab, var(--ink) 55%, transparent);
+  }
+
+  .lane-track {
+    position: relative;
+    height: 32px;
+    border-radius: 99px;
+    background: color-mix(in oklab, var(--ink) 7%, var(--paper));
+    border: 0.5px solid color-mix(in oklab, var(--ink) 14%, transparent);
+    padding: 3px;
+    display: flex;
+    align-items: center;
+  }
+
+  .lane-puck {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 4px 12px -2px color-mix(in oklab, var(--accent) 65%, transparent);
+    position: relative;
+    z-index: 2;
+    will-change: transform;
+  }
+
+  .lane-puck.puck-b {
+    background: var(--accent-2);
+    box-shadow: 0 4px 12px -2px color-mix(in oklab, var(--accent-2) 65%, transparent);
+  }
+
+  .lane-puck.puck-linear {
+    background: color-mix(in oklab, var(--ink) 45%, transparent);
+    box-shadow: none;
+    border-radius: 6px;
+  }
+
+  .lane-shadow {
+    position: absolute;
+    left: 3px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--accent) 28%, transparent);
+    filter: blur(2px);
+    z-index: 1;
+    will-change: transform;
+  }
+
+  .curve-chip {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    text-align: right;
+    color: color-mix(in oklab, var(--ink) 62%, transparent);
+  }
+
+  /* ==========================================================================
+     11. EXHIBIT 06: LIVING GENERATIVE PATTERN & BACKGROUND SWATCHES (SPAN 12)
+     ========================================================================== */
+  .pattern-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  @media (max-width: 1024px) {
+    .pattern-gallery {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 580px) {
+    .pattern-gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pattern-tile {
+    position: relative;
+    height: 230px;
+    border-radius: 18px;
+    background: color-mix(in oklab, var(--ink) 6%, var(--paper));
+    border: 0.5px solid color-mix(in oklab, var(--ink) 16%, transparent);
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 14px;
+    transition:
+      transform 140ms var(--ease-signature),
+      box-shadow 180ms ease;
+  }
+
+  .pattern-tile:hover {
+    transform: translateY(-4px) scale(1.015);
+    box-shadow: 0 20px 36px -16px color-mix(in oklab, var(--ink) 50%, transparent);
+  }
+
+  .pattern-tile-caption {
+    position: relative;
+    z-index: 4;
+    padding: 8px 11px;
+    border-radius: 11px;
+    background: color-mix(in oklab, var(--paper) 84%, transparent);
+    backdrop-filter: blur(10px);
+    border: 0.5px solid color-mix(in oklab, var(--ink) 16%, transparent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .pattern-tile-caption strong {
+    font-size: 12.5px;
+    display: block;
+  }
+
+  .pattern-tile-caption span {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    color: color-mix(in oklab, var(--ink) 60%, transparent);
+  }
+
+  /* Pattern Swatch 1: Breathing Isometric Cube Lattice */
+  .iso-stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .iso-cube {
+    animation: isoFloat 3600ms ease-in-out infinite;
+    transform-origin: center;
+  }
+  .iso-cube:nth-child(2) { animation-delay: -600ms; }
+  .iso-cube:nth-child(3) { animation-delay: -1200ms; }
+  .iso-cube:nth-child(4) { animation-delay: -1800ms; }
+  .iso-cube:nth-child(5) { animation-delay: -2400ms; }
+  .iso-cube:nth-child(6) { animation-delay: -3000ms; }
+  .iso-cube:nth-child(7) { animation-delay: -900ms; }
+
+  @keyframes isoFloat {
+    0%, 100% { transform: translateY(-8px) scale(0.96); }
+    50%      { transform: translateY(8px) scale(1.04); }
+  }
+
+  /* Pattern Swatch 2: Kinetic Bauhaus Wave Bars */
+  .wave-bars {
+    position: absolute;
+    inset: 18px 18px 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+  }
+
+  .wave-bar {
+    flex: 1;
+    height: 75%;
+    border-radius: 99px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    animation: barWave 2200ms ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  @keyframes barWave {
+    0%, 100% { transform: scaleY(0.28) translateY(14px); opacity: 0.45; }
+    50%      { transform: scaleY(1) translateY(-10px); opacity: 1; }
+  }
+
+  /* Pattern Swatch 3: Orbital Solar Chronometer (Slow Spin + Gear-like + Orbital) */
+  .orbital-stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .orbit-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px dashed color-mix(in oklab, var(--ink) 28%, transparent);
+    animation: linearSpin 14s linear infinite;
+  }
+  .orbit-ring.or-1 { width: 150px; height: 150px; animation-duration: 18s; }
+  .orbit-ring.or-2 { width: 104px; height: 104px; animation-duration: 9s; animation-direction: reverse; border-style: solid; border-color: color-mix(in oklab, var(--accent) 35%, transparent); }
+  .orbit-ring.or-3 { width: 58px;  height: 58px;  animation-duration: 4.5s; }
+
+  .orbit-planet {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  .orbit-core {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent-3);
+    animation: ctaBreath 2400ms ease-in-out infinite;
+  }
+
+  /* Pattern Swatch 4: Shimmer / Gleam Prism Matrix (1800ms sweep + 2500ms pause) */
+  .gleam-stage {
+    position: absolute;
+    inset: 16px 16px 54px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .gleam-cell {
+    position: relative;
+    border-radius: 10px;
+    background: color-mix(in oklab, var(--ink) 10%, var(--paper));
+    border: 0.5px solid color-mix(in oklab, var(--ink) 18%, transparent);
+    overflow: hidden;
+  }
+
+  .gleam-cell::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 20%,
+      color-mix(in oklab, var(--accent) 32%, rgba(255,255,255,0.4)) 50%,
+      transparent 80%
+    );
+    transform: translateX(-140%);
+    animation: shimmerSweep 4200ms cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  .gleam-cell:nth-child(2)::after { animation-delay: 140ms; }
+  .gleam-cell:nth-child(3)::after { animation-delay: 280ms; }
+  .gleam-cell:nth-child(4)::after { animation-delay: 180ms; }
+  .gleam-cell:nth-child(5)::after { animation-delay: 320ms; }
+  .gleam-cell:nth-child(6)::after { animation-delay: 460ms; }
+
+  @keyframes shimmerSweep {
+    0%        { transform: translateX(-140%); }
+    45%, 100% { transform: translateX(140%); }
+  }
+
+  /* Zen mode floating hint */
+  .zen-banner {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(30px);
+    z-index: 70;
+    padding: 10px 18px;
+    border-radius: 99px;
+    background: color-mix(in oklab, var(--ink) 90%, transparent);
+    color: var(--paper);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 280ms var(--ease-signature);
+    box-shadow: 0 14px 32px -10px rgba(0,0,0,0.45);
+  }
+
+  body.zen-mode .zen-banner {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  /* Reduced motion accessibility respect */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body data-theme="graphite" data-personality="playful">
+
+  <!-- ========================================================================
+       AMBIENT GENERATIVE STAGE (Background + Midground + Foreground Motes)
+       ======================================================================== -->
+  <div id="ambient-stage">
+    <div class="ambient-wash"></div>
+    <div class="ambient-grid" id="parallax-grid"></div>
+    <canvas id="bg-canvas"></canvas>
+    <div class="mote-layer" id="parallax-motes">
+      <div class="mote m1"></div>
+      <div class="mote m2"></div>
+      <div class="mote m3"></div>
+      <div class="mote m4"></div>
+      <div class="mote m5"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FLOATING TACTILE CONTROL DOCK
+       ======================================================================== -->
+  <div class="top-dock-wrap">
+    <nav class="top-dock" aria-label="Motion Laboratory Controls">
+      <!-- Motion Personality Archetype Selector -->
+      <div class="dock-group" role="group" aria-label="Motion Personality">
+        <span class="dock-label">Personality</span>
+        <button class="pill-btn is-active" data-set-personality="playful" title="150-300ms · ease-out-back · 15-20% overshoot">
+          <span class="dot-indicator"></span>Playful
+        </button>
+        <button class="pill-btn" data-set-personality="premium" title="350-600ms · (0.4,0,0.2,1) · 0% overshoot">
+          <span class="dot-indicator"></span>Premium
+        </button>
+        <button class="pill-btn" data-set-personality="corporate" title="200-400ms · MD3 (0.2,0,0,1) · 0-3% overshoot">
+          <span class="dot-indicator"></span>Corporate
+        </button>
+        <button class="pill-btn" data-set-personality="energetic" title="100-250ms · ease-out-expo · 20-30% overshoot">
+          <span class="dot-indicator"></span>Energetic
+        </button>
+      </div>
+
+      <div class="dock-sep"></div>
+
+      <!-- Generative Background Pattern Selector -->
+      <div class="dock-group" role="group" aria-label="Ambient Background">
+        <span class="dock-label">Backdrop</span>
+        <button class="pill-btn is-accent is-active" data-set-bg="bauhaus">Bauhaus Arcs</button>
+        <button class="pill-btn is-accent" data-set-bg="topographic">Topo Waves</button>
+        <button class="pill-btn is-accent" data-set-bg="guilloche">Guilloché Rosette</button>
+        <button class="pill-btn is-accent" data-set-bg="calder">Calder Mobile</button>
+      </div>
+
+      <div class="dock-sep"></div>
+
+      <!-- Oklab Material Theme Selector -->
+      <div class="dock-group" role="group" aria-label="Material Palette">
+        <span class="dock-label">Surface</span>
+        <button class="pill-btn is-active" data-set-theme="graphite">Graphite</button>
+        <button class="pill-btn" data-set-theme="linen">Linen</button>
+        <button class="pill-btn" data-set-theme="blueprint">Blueprint</button>
+        <button class="pill-btn" data-set-theme="paper">Paper</button>
+      </div>
+
+      <div class="dock-sep"></div>
+
+      <!-- Inspector & Modes -->
+      <div class="dock-group">
+        <button class="pill-btn" id="btn-xray" title="Toggle Motion Vectors, Arc Paths & Keyframe Ghosts">
+          X-Ray Vectors
+        </button>
+        <button class="pill-btn" id="btn-zen" title="Hide Cards & Play with Full-Bleed Generative Background">
+          Zen Canvas
+        </button>
+        <button class="pill-btn is-active" id="btn-audio" title="Toggle Procedural WebAudio Tactile Synthesis">
+          Audio: ON
+        </button>
+        <a href="backgrounds.html" class="pill-btn" style="text-decoration:none; color:var(--accent);" title="Open Fullscreen Kinetic Art & Background Plates">
+          Fullscreen Plates →
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ========================================================================
+       MAIN EDITORIAL WORKSPACE
+       ======================================================================== -->
+  <main class="atelier-shell">
+
+    <!-- HERO HEADER & LIVE 8-STEP MOTION TELEMETRY -->
+    <header class="hero-header">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-pulse"></span>
+          DESIGN-LABS // MOTION-DESIGN SKILL SHOWCASE
+        </div>
+        <h1 class="hero-title">
+          The Kinetic <em>Atelier</em> &amp; Pattern Loom
+        </h1>
+        <p class="hero-subtitle">
+          Every specimen below is driven by the <strong>Three Pillars</strong> of the
+          <code>motion-design</code> skill: <em>Emotional Intent</em>, <em>Visual Narrative</em>,
+          and <em>Motion Craft</em>. Switch personalities above to reshape easing curves, stagger budgets,
+          overshoot physics, and three-layer counter-motion across the entire room.
+        </p>
+      </div>
+
+      <!-- Live 8-Step Checklist Telemetry Console -->
+      <aside class="telemetry-card" aria-label="Live Motion Telemetry">
+        <div class="telemetry-top">
+          <span>LIVE 8-STEP MOTION TELEMETRY</span>
+          <span class="telemetry-badge" id="tele-archetype">PLAYFUL · 18% OVERSHOOT</span>
+        </div>
+        <div class="telemetry-grid">
+          <div class="tele-item">
+            <span class="tele-key">1. Last Event / Intent</span>
+            <span class="tele-val" id="tele-event">Scene Initialized (Joy)</span>
+          </div>
+          <div class="tele-item">
+            <span class="tele-key">2. Active Curve</span>
+            <span class="tele-val" id="tele-curve">cubic-bezier(0.175, 0.885, 0.32, 1.275)</span>
+          </div>
+          <div class="tele-item">
+            <span class="tele-key">3. Duration &amp; Stagger</span>
+            <span class="tele-val" id="tele-duration">260ms · 55ms step (&lt;500ms budget)</span>
+          </div>
+          <div class="tele-item">
+            <span class="tele-key">4. Disney Principles</span>
+            <span class="tele-val" id="tele-principles">Arcs + Squash/Stretch + Follow-Through</span>
+          </div>
+        </div>
+        <div class="tele-layers">
+          <span class="layer-tag"><i style="background:var(--accent)"></i>Primary: Hero Action</span>
+          <span class="layer-tag"><i style="background:var(--accent-2)"></i>Secondary: +70ms Shadow/Trail</span>
+          <span class="layer-tag"><i style="background:var(--accent-3)"></i>Ambient: 15% Counter-Drift</span>
+        </div>
+      </aside>
+    </header>
+
+    <!-- ======================================================================
+         BENTO SPECIMEN DECK (6 INTERACTIVE MOTION EXHIBITS)
+         ====================================================================== -->
+    <section class="bento-grid">
+
+      <!-- EXHIBIT 01: DISNEY'S 12 PRINCIPLES PHYSICS RIG -->
+      <article class="specimen-card span-7" style="animation-delay: 40ms;">
+        <div class="card-head">
+          <div>
+            <div class="card-num">EXHIBIT 01 // DIRECTOR / DISNEY-PRINCIPLES.MD</div>
+            <h2 class="card-title">Disney's 12 Principles Kinetic Rig</h2>
+            <p class="card-desc">
+              Click anywhere in the stage or trigger a recipe. Watch <strong>Anticipation</strong> (15% counter-pull),
+              volume-preserving <strong>Squash &amp; Stretch</strong> (<code>1.22 × 0.78</code>), curved <strong>Arcs</strong>,
+              and <strong>Follow-Through</strong> antenna/halo trails (<code>+80ms</code> &amp; <code>+150ms</code>).
+            </p>
+          </div>
+          <div class="card-toolbar">
+            <button class="mini-btn" data-disney="arc-leap">Arc Leap</button>
+            <button class="mini-btn" data-disney="squash-slam">Squash Slam</button>
+            <button class="mini-btn" data-disney="anticipation-dash">Anticipation Dash</button>
+            <button class="mini-btn" data-disney="celebrate">Exaggeration Spin</button>
+          </div>
+        </div>
+
+        <div class="stage-well" id="disney-well">
+          <div class="principle-pills" id="disney-pills">
+            <span class="p-tag" data-p="anticipation">01 Anticipation</span>
+            <span class="p-tag" data-p="arcs">02 Arc Path</span>
+            <span class="p-tag" data-p="squash">03 Squash &amp; Stretch</span>
+            <span class="p-tag" data-p="follow">04 Follow-Through (+90ms)</span>
+            <span class="p-tag" data-p="secondary">05 Shadow Counter-Scale</span>
+          </div>
+
+          <!-- X-Ray SVG Arc & Midpoint Offset Visualizer -->
+          <svg class="xray-overlay" id="disney-xray" viewBox="0 0 600 270" preserveAspectRatio="none">
+            <path id="xray-arc-path" d="M 140 165 Q 300 45 460 165" fill="none" stroke="var(--accent-2)" stroke-width="1.8" stroke-dasharray="5 5" />
+            <line id="xray-perp-line" x1="300" y1="165" x2="300" y2="95" stroke="var(--accent-3)" stroke-width="1.5" />
+            <circle id="xray-mid-dot" cx="300" cy="95" r="4.5" fill="var(--accent-3)" />
+            <text id="xray-arc-label" x="310" y="92" fill="var(--accent-3)" font-family="JetBrains Mono" font-size="10">Arc Midpoint Offset</text>
+          </svg>
+
+          <div class="disney-floor"></div>
+          <!-- Secondary Layer: Ground Shadow + Trailing Rings -->
+          <div class="orb-shadow secondary-layer" id="orb-shadow"></div>
+          <div class="orb-trail-ring r2 secondary-layer" id="orb-ring-2"></div>
+          <div class="orb-trail-ring secondary-layer" id="orb-ring-1"></div>
+
+          <!-- Primary Layer: Expressive Creature -->
+          <div class="kinetic-orb" id="kinetic-orb">
+            <div class="orb-antenna secondary-layer" id="orb-antenna"></div>
+            <div class="orb-eye" id="orb-eye-l"></div>
+            <div class="orb-eye" id="orb-eye-r"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXHIBIT 02: CHOREOGRAPHY & 1/3 RULE STAGGER MATRIX -->
+      <article class="specimen-card span-5" style="animation-delay: 100ms;">
+        <div class="card-head">
+          <div>
+            <div class="card-num">EXHIBIT 02 // DIRECTOR / CHOREOGRAPHY.MD</div>
+            <h2 class="card-title">Shared-Origin Stagger &amp; 1/3 Rule</h2>
+            <p class="card-desc">
+              Click any tile to set the <strong>Shared Motion Origin</strong>. Total stagger never exceeds the
+              <strong>500ms budget</strong>, and secondary shadow plates arrive <code>50ms</code> after each card lands.
+            </p>
+          </div>
+          <div class="card-toolbar">
+            <button class="mini-btn is-on" data-stagger-mode="center">Center-Out</button>
+            <button class="mini-btn" data-stagger-mode="cascade">Cascade</button>
+            <button class="mini-btn" data-stagger-mode="wave">Sine Wave</button>
+            <button class="mini-btn" data-stagger-mode="dashboard">Hero First</button>
+          </div>
+        </div>
+
+        <div class="stage-well" id="stagger-well">
+          <div class="matrix-grid" id="matrix-grid"></div>
+          <div class="choreo-meter">
+            <div>
+              <div style="color:color-mix(in oklab, var(--ink) 55%, transparent); font-size:9.5px;">STAGGER BUDGET (&lt;500MS)</div>
+              <div style="font-size:15px; font-weight:700; margin-top:2px;" id="stagger-budget-val">320ms</div>
+              <div class="meter-bar-track">
+                <div class="meter-bar-fill" id="stagger-budget-bar" style="width: 64%;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="color:color-mix(in oklab, var(--ink) 55%, transparent); font-size:9.5px;">1/3 SIMULTANEOUS RULE</div>
+              <div style="font-size:13px; font-weight:600; margin-top:2px;" id="active-ratio-val">Max 33% in flight</div>
+              <div class="meter-bar-track">
+                <div class="meter-bar-fill" id="active-ratio-bar" style="width: 28%; background: var(--accent-2);"></div>
+              </div>
+            </div>
+            <div style="font-size:10px; color:color-mix(in oklab, var(--ink) 60%, transparent); line-height:1.35;">
+              Tip: Click any cell in the 6×4 matrix to radiate from that trigger point.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXHIBIT 03: MICRO-INTERACTION & STATE FEEDBACK SYNTHESIZER -->
+      <article class="specimen-card span-6" style="animation-delay: 160ms;">
+        <div class="card-head">
+          <div>
+            <div class="card-num">EXHIBIT 03 // PATTERNS / STATE-FEEDBACK.MD</div>
+            <h2 class="card-title">State &amp; Micro-Interaction Synth</h2>
+            <p class="card-desc">
+              Four canonical UI state recipes: 3-stage button squash, payment spinner-to-checkmark draw with
+              radial confetti, firm damped error shake (zero overshoot), and directional liquid toggles.
+            </p>
+          </div>
+        </div>
+
+        <div class="stage-well" id="feedback-well">
+          <!-- 1. Playful 3-stage Button Press -->
+          <div class="feedback-box">
+            <div class="fb-label">
+              <span>01. 3-Stage Press</span>
+              <span>50ms → 90ms → 200ms</span>
+            </div>
+            <button class="tactile-cta" id="btn-3stage">
+              <span class="cta-icon" id="cta-icon">✦</span>
+              <span>Squash &amp; Spring Launch</span>
+            </button>
+          </div>
+
+          <!-- 2. Payment / Deploy Success Morph -->
+          <div class="feedback-box">
+            <div class="fb-label">
+              <span>02. State Morph</span>
+              <span>Spinner → Draw → Burst</span>
+            </div>
+            <button class="morph-btn" id="btn-morph">
+              <span id="morph-icon-wrap" style="display:inline-flex;align-items:center;">
+                <svg class="svg-check" viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>
+              </span>
+              <span id="morph-text">Authorize &amp; Deploy</span>
+            </button>
+          </div>
+
+          <!-- 3. Corporate Error Shake -->
+          <div class="feedback-box">
+            <div class="fb-label">
+              <span>03. Firm Error Shake</span>
+              <span>±14px · 340ms · 0% Overshoot</span>
+            </div>
+            <div class="error-field-row" id="error-shake-wrap">
+              <input type="text" class="error-input" id="error-input" value="prod-key-expired" aria-label="Validation input" />
+              <button class="mini-btn" id="btn-error-trigger">Validate</button>
+            </div>
+            <div class="error-msg" id="error-msg">Invalid token signature — firm stop</div>
+          </div>
+
+          <!-- 4. Liquid Toggle & Shared-Element Tabs -->
+          <div class="feedback-box">
+            <div class="fb-label">
+              <span>04. Directional Squash</span>
+              <span>160ms + Tab Glide</span>
+            </div>
+            <div class="switch-row">
+              <button class="liquid-switch is-on" id="liquid-switch" aria-label="Toggle switch">
+                <div class="switch-thumb" id="switch-thumb" style="transform: translateX(24px);"></div>
+              </button>
+              <div class="morph-tabs" id="morph-tabs">
+                <div class="morph-tab-indicator" id="morph-tab-indicator"></div>
+                <button class="morph-tab-btn is-active" data-tab-idx="0">Arc</button>
+                <button class="morph-tab-btn" data-tab-idx="1">Spring</button>
+                <button class="morph-tab-btn" data-tab-idx="2">Pulse</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXHIBIT 04: EMOTION-TO-MOTION TRAJECTORY SYNTHESIZER -->
+      <article class="specimen-card span-6" style="animation-delay: 220ms;">
+        <div class="card-head">
+          <div>
+            <div class="card-num">EXHIBIT 04 // DIRECTOR / EMOTION-MAPPING.MD</div>
+            <h2 class="card-title">Emotion-to-Motion Trajectory Synth</h2>
+            <p class="card-desc">
+              Path is language: <em>Curved upward</em> = Joy, <em>Gentle sine</em> = Calm,
+              <em>Sharp linear vectors</em> = Urgency, <em>Drooping heavy curves</em> = Sadness,
+              <em>Radial burst</em> = Surprise, <em>Long arcs</em> = Elegance.
+            </p>
+          </div>
+          <div class="card-toolbar" id="emotion-toolbar">
+            <button class="mini-btn is-on" data-emotion="joy">Joy</button>
+            <button class="mini-btn" data-emotion="calm">Calm</button>
+            <button class="mini-btn" data-emotion="urgency">Urgency</button>
+            <button class="mini-btn" data-emotion="surprise">Surprise</button>
+            <button class="mini-btn" data-emotion="elegance">Elegance</button>
+            <button class="mini-btn" data-emotion="sadness">Sadness</button>
+            <button class="mini-btn" data-emotion="playfulness">Playfulness</button>
+          </div>
+        </div>
+
+        <div class="stage-well" id="emotion-well">
+          <canvas id="emotion-canvas"></canvas>
+          <div class="emotion-hud">
+            <span id="emotion-hud-left">EMOTION: JOY // Upward Bouncy Arcs</span>
+            <span id="emotion-hud-right">280ms · ease-out-back</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXHIBIT 05: MATERIAL WEIGHT & DIRECTIONAL EASING WIND-TUNNEL -->
+      <article class="specimen-card span-12" style="animation-delay: 280ms;">
+        <div class="card-head">
+          <div>
+            <div class="card-num">EXHIBIT 05 // REFERENCE / TIMING-EASING-TABLES.MD</div>
+            <h2 class="card-title">Material Physics &amp; Enter/Exit Asymmetry Wind-Tunnel</h2>
+            <p class="card-desc">
+              Compare material mass (<strong>Elastic Rubber</strong> vs. <strong>Fluid Water</strong> vs.
+              <strong>Heavy Stone</strong> vs. the forbidden <strong>Robotic Linear</strong> anti-pattern).
+              Notice how <strong>Entrances</strong> take 40% longer (decelerating <code>ease-out</code>) than
+              <strong>Exits</strong> (accelerating <code>ease-in</code>).
+            </p>
+          </div>
+          <div class="card-toolbar">
+            <button class="mini-btn is-on" id="btn-tunnel-enter">Trigger Entrance (Decelerate)</button>
+            <button class="mini-btn" id="btn-tunnel-exit">Trigger Exit (Accelerate · 35% Faster)</button>
+          </div>
+        </div>
+
+        <div class="stage-well" id="tunnel-well" style="min-height: 215px;">
+          <!-- Lane 1: Elastic Rubber -->
+          <div class="race-lane">
+            <div class="lane-meta">
+              <strong>Elastic (Rubber)</strong>
+              <span>0.8x dur · 22% overshoot</span>
+            </div>
+            <div class="lane-track" id="track-elastic">
+              <div class="lane-shadow secondary-layer" id="shad-elastic"></div>
+              <div class="lane-puck" id="puck-elastic"></div>
+            </div>
+            <div class="curve-chip">(0.18, 0.89, 0.32, 1.28)</div>
+          </div>
+
+          <!-- Lane 2: Paper / Card Stock -->
+          <div class="race-lane">
+            <div class="lane-meta">
+              <strong>Paper (Card Stock)</strong>
+              <span>1.0x dur · 4% overshoot</span>
+            </div>
+            <div class="lane-track" id="track-paper">
+              <div class="lane-shadow secondary-layer" id="shad-paper"></div>
+              <div class="lane-puck puck-b" id="puck-paper"></div>
+            </div>
+            <div class="curve-chip">(0.22, 1.08, 0.36, 1.0)</div>
+          </div>
+
+          <!-- Lane 3: Fluid / Heavy Glass -->
+          <div class="race-lane">
+            <div class="lane-meta">
+              <strong>Fluid (Heavy Silk)</strong>
+              <span>1.45x dur · 0% overshoot</span>
+            </div>
+            <div class="lane-track" id="track-fluid">
+              <div class="lane-shadow secondary-layer" id="shad-fluid"></div>
+              <div class="lane-puck" id="puck-fluid" style="background:var(--accent-3)"></div>
+            </div>
+            <div class="curve-chip">(0.16, 1.0, 0.3, 1.0)</div>
+          </div>
+
+          <!-- Lane 4: Linear Anti-Pattern -->
+          <div class="race-lane">
+            <div class="lane-meta">
+              <strong style="color:var(--red)">Linear (Anti-Pattern)</strong>
+              <span>Robotic — avoid for space!</span>
+            </div>
+            <div class="lane-track" id="track-linear">
+              <div class="lane-puck puck-linear" id="puck-linear"></div>
+            </div>
+            <div class="curve-chip">linear (0, 0, 1, 1)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXHIBIT 06: LIVING AMBIENT & CONTINUOUS PATTERN SWATCHES -->
+      <article class="specimen-card span-12" style="animation-delay: 340ms;">
+        <div class="card-head">
+          <div>
+            <div class="card-num">EXHIBIT 06 // PATTERNS / AMBIENT-CONTINUOUS.MD</div>
+            <h2 class="card-title">Living Ambient Pattern Swatches &amp; Continuous Loops</h2>
+            <p class="card-desc">
+              Four self-contained ambient textures obeying the <strong>20% visual energy ceiling</strong>:
+              desynchronized floating cycles, sine-wave phase bars, multi-gear orbital chronometers,
+              and periodic <code>1800ms</code> specular gleam sweeps. Click any tile to promote its rhythm to the full-bleed backdrop!
+            </p>
+          </div>
+        </div>
+
+        <div class="pattern-gallery">
+          <!-- Swatch 1: Isometric Breathing Lattice -->
+          <div class="pattern-tile" data-promote-bg="bauhaus">
+            <div class="iso-stage">
+              <svg width="200" height="165" viewBox="0 0 200 165">
+                <g class="iso-cube" transform="translate(100, 42)">
+                  <polygon points="0,-22 26,-9 0,4 -26,-9" fill="var(--accent)" />
+                  <polygon points="-26,-9 0,4 0,32 -26,18" fill="color-mix(in oklab, var(--accent) 70%, #000)" />
+                  <polygon points="26,-9 0,4 0,32 26,18" fill="color-mix(in oklab, var(--accent) 45%, #000)" />
+                </g>
+                <g class="iso-cube" transform="translate(62, 66)">
+                  <polygon points="0,-22 26,-9 0,4 -26,-9" fill="var(--accent-2)" />
+                  <polygon points="-26,-9 0,4 0,32 -26,18" fill="color-mix(in oklab, var(--accent-2) 70%, #000)" />
+                  <polygon points="26,-9 0,4 0,32 26,18" fill="color-mix(in oklab, var(--accent-2) 45%, #000)" />
+                </g>
+                <g class="iso-cube" transform="translate(138, 66)">
+                  <polygon points="0,-22 26,-9 0,4 -26,-9" fill="var(--accent-3)" />
+                  <polygon points="-26,-9 0,4 0,32 -26,18" fill="color-mix(in oklab, var(--accent-3) 70%, #000)" />
+                  <polygon points="26,-9 0,4 0,32 26,18" fill="color-mix(in oklab, var(--accent-3) 45%, #000)" />
+                </g>
+                <g class="iso-cube" transform="translate(100, 92)">
+                  <polygon points="0,-22 26,-9 0,4 -26,-9" fill="var(--ink)" />
+                  <polygon points="-26,-9 0,4 0,32 -26,18" fill="color-mix(in oklab, var(--ink) 70%, var(--paper))" />
+                  <polygon points="26,-9 0,4 0,32 26,18" fill="color-mix(in oklab, var(--ink) 45%, var(--paper))" />
+                </g>
+              </svg>
+            </div>
+            <div class="pattern-tile-caption">
+              <div>
+                <strong>Isometric Float Weave</strong>
+                <span>3600ms Sine · Phase Offset</span>
+              </div>
+              <span>↗ Stage</span>
+            </div>
+          </div>
+
+          <!-- Swatch 2: Sine Phase Harmonic Ribbon -->
+          <div class="pattern-tile" data-promote-bg="topographic">
+            <div class="wave-bars" id="swatch-wave-bars"></div>
+            <div class="pattern-tile-caption">
+              <div>
+                <strong>Harmonic Wave Loom</strong>
+                <span>2200ms Sine · 45ms Stagger</span>
+              </div>
+              <span>↗ Stage</span>
+            </div>
+          </div>
+
+          <!-- Swatch 3: Orbital Chronometer -->
+          <div class="pattern-tile" data-promote-bg="guilloche">
+            <div class="orbital-stage">
+              <div class="orbit-ring or-1"><div class="orbit-planet" style="background:var(--accent-2)"></div></div>
+              <div class="orbit-ring or-2"><div class="orbit-planet"></div></div>
+              <div class="orbit-ring or-3"><div class="orbit-planet" style="background:var(--accent-3)"></div></div>
+              <div class="orbit-core"></div>
+            </div>
+            <div class="pattern-tile-caption">
+              <div>
+                <strong>Counter-Orbital Gears</strong>
+                <span>4.5s / 9s / 18s Linear + Pulse</span>
+              </div>
+              <span>↗ Stage</span>
+            </div>
+          </div>
+
+          <!-- Swatch 4: Specular Gleam Prism Matrix -->
+          <div class="pattern-tile" data-promote-bg="calder">
+            <div class="gleam-stage">
+              <div class="gleam-cell"></div>
+              <div class="gleam-cell"></div>
+              <div class="gleam-cell"></div>
+              <div class="gleam-cell"></div>
+              <div class="gleam-cell"></div>
+              <div class="gleam-cell"></div>
+            </div>
+            <div class="pattern-tile-caption">
+              <div>
+                <strong>Specular Shimmer Bento</strong>
+                <span>1800ms Sweep · 2400ms Pause</span>
+              </div>
+              <span>↗ Stage</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <div class="zen-banner" id="zen-banner">
+    ZEN CANVAS MODE — Click anywhere to spawn kinetic waves · Press [ESC] or click here to return
+  </div>
+
+<script>
+(() => {
+  /* ==========================================================================
+     1. PROCEDURAL WEBAUDIO TACTILE SYNTHESIZER
+     ========================================================================== */
+  let audioEnabled = true;
+  let audioCtx = null;
+
+  function ensureAudio() {
+    if (!audioEnabled) return null;
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+    return audioCtx;
+  }
+
+  function playTone({ freq = 420, endFreq = 580, dur = 0.09, type = "sine", gain = 0.06, delay = 0 }) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + dur);
+
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(gain, now + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.01);
+  }
+
+  function playChord(notes = [523.25, 659.25, 783.99, 1046.5]) {
+    notes.forEach((n, idx) => {
+      playTone({ freq: n * 0.96, endFreq: n, dur: 0.18, type: "triangle", gain: 0.04, delay: idx * 0.045 });
+    });
+  }
+
+  /* ==========================================================================
+     2. MOTION PERSONALITY & TELEMETRY CONTROLLER
+     ========================================================================== */
+  const PERSONALITIES = {
+    playful: {
+      label: "PLAYFUL · 18% OVERSHOOT",
+      curve: "cubic-bezier(0.175, 0.885, 0.32, 1.275)",
+      dur: 260,
+      stagger: 55,
+      overshoot: 1.18,
+      squashX: 1.22,
+      squashY: 0.78,
+      stretchX: 0.84,
+      stretchY: 1.16,
+      arcOffset: 54
+    },
+    premium: {
+      label: "PREMIUM · 0% OVERSHOOT",
+      curve: "cubic-bezier(0.4, 0, 0.2, 1)",
+      dur: 480,
+      stagger: 80,
+      overshoot: 1.0,
+      squashX: 1.02,
+      squashY: 0.98,
+      stretchX: 0.98,
+      stretchY: 1.02,
+      arcOffset: 24
+    },
+    corporate: {
+      label: "CORPORATE · 2% OVERSHOOT",
+      curve: "cubic-bezier(0.2, 0, 0, 1)",
+      dur: 240,
+      stagger: 45,
+      overshoot: 1.02,
+      squashX: 1.05,
+      squashY: 0.95,
+      stretchX: 0.96,
+      stretchY: 1.04,
+      arcOffset: 10
+    },
+    energetic: {
+      label: "ENERGETIC · 26% OVERSHOOT",
+      curve: "cubic-bezier(0.16, 1, 0.3, 1)",
+      dur: 185,
+      stagger: 30,
+      overshoot: 1.26,
+      squashX: 1.28,
+      squashY: 0.72,
+      stretchX: 0.8,
+      stretchY: 1.22,
+      arcOffset: 72
+    }
+  };
+
+  let currentPersonality = "playful";
+
+  function updateTelemetry({ event, curve, duration, principles }) {
+    const p = PERSONALITIES[currentPersonality];
+    document.getElementById("tele-archetype").textContent = p.label;
+    if (event) document.getElementById("tele-event").textContent = event;
+    if (curve) document.getElementById("tele-curve").textContent = curve;
+    if (duration) document.getElementById("tele-duration").textContent = duration;
+    if (principles) document.getElementById("tele-principles").textContent = principles;
+  }
+
+  // Personality Buttons
+  document.querySelectorAll("[data-set-personality]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-set-personality");
+      currentPersonality = key;
+      document.body.setAttribute("data-personality", key);
+      document.querySelectorAll("[data-set-personality]").forEach(b => b.classList.toggle("is-active", b === btn));
+      const p = PERSONALITIES[key];
+      playTone({ freq: 340, endFreq: 620, dur: 0.1 });
+      updateTelemetry({
+        event: `Switched Archetype → ${key.toUpperCase()}`,
+        curve: p.curve,
+        duration: `${p.dur}ms · ${p.stagger}ms stagger`,
+        principles: key === "premium" ? "Slow In/Out + Staging + Deep Shadow" : "Anticipation + Squash/Stretch + Overshoot"
+      });
+      triggerStaggerMatrix(1, 2);
+      runWindTunnel("enter");
+    });
+  });
+
+  // Theme Buttons
+  document.querySelectorAll("[data-set-theme]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const theme = btn.getAttribute("data-set-theme");
+      document.body.setAttribute("data-theme", theme);
+      document.querySelectorAll("[data-set-theme]").forEach(b => b.classList.toggle("is-active", b === btn));
+      playTone({ freq: 480, endFreq: 390, dur: 0.08 });
+      updateTelemetry({ event: `Surface Material → ${theme.toUpperCase()}` });
+    });
+  });
+
+  // X-Ray, Zen, Audio buttons
+  const btnXray = document.getElementById("btn-xray");
+  btnXray.addEventListener("click", () => {
+    const on = document.body.classList.toggle("xray-mode");
+    btnXray.classList.toggle("is-active", on);
+    playTone({ freq: on ? 680 : 440, endFreq: on ? 880 : 320, dur: 0.08 });
+    updateTelemetry({ event: on ? "X-Ray Vectors & Arcs Enabled" : "X-Ray Vectors Hidden" });
+  });
+
+  const btnZen = document.getElementById("btn-zen");
+  const zenBanner = document.getElementById("zen-banner");
+  function setZen(on) {
+    document.body.classList.toggle("zen-mode", on);
+    btnZen.classList.toggle("is-active", on);
+    playTone({ freq: on ? 300 : 520, endFreq: on ? 600 : 380, dur: 0.12 });
+  }
+  btnZen.addEventListener("click", () => setZen(!document.body.classList.contains("zen-mode")));
+  zenBanner.addEventListener("click", () => setZen(false));
+  window.addEventListener("keydown", e => {
+    if (e.key === "Escape" && document.body.classList.contains("zen-mode")) setZen(false);
+  });
+
+  const btnAudio = document.getElementById("btn-audio");
+  btnAudio.addEventListener("click", () => {
+    audioEnabled = !audioEnabled;
+    btnAudio.classList.toggle("is-active", audioEnabled);
+    btnAudio.textContent = audioEnabled ? "Audio: ON" : "Audio: OFF";
+    if (audioEnabled) playTone({ freq: 520, endFreq: 780, dur: 0.09 });
+  });
+
+  /* ==========================================================================
+     3. MOUSE COUNTER-MOTION PARALLAX (director/choreography.md)
+        Hero moves right → Background shifts left at 20-30% speed
+     ========================================================================== */
+  const parallaxGrid = document.getElementById("parallax-grid");
+  const parallaxMotes = document.getElementById("parallax-motes");
+  let mouseNormX = 0;
+  let mouseNormY = 0;
+
+  window.addEventListener("pointermove", e => {
+    mouseNormX = (e.clientX / window.innerWidth - 0.5) * 2;
+    mouseNormY = (e.clientY / window.innerHeight - 0.5) * 2;
+    // Counter-motion: background grid shifts opposite (-12px), midground motes shift +18px
+    parallaxGrid.style.transform = `translate3d(${-mouseNormX * 12}px, ${-mouseNormY * 12}px, 0)`;
+    parallaxMotes.style.transform = `translate3d(${mouseNormX * 18}px, ${mouseNormY * 18}px, 0)`;
+  });
+
+  /* ==========================================================================
+     4. FULL-BLEED GENERATIVE BACKGROUNDS (4 INTERACTIVE KINETIC PLATES)
+     ========================================================================== */
+  const bgCanvas = document.getElementById("bg-canvas");
+  const bgCtx = bgCanvas.getContext("2d");
+  let currentBgMode = "bauhaus";
+  const bgRipples = [];
+
+  function resizeBgCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    bgCanvas.width = window.innerWidth * dpr;
+    bgCanvas.height = window.innerHeight * dpr;
+    bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", resizeBgCanvas);
+  resizeBgCanvas();
+
+  function setBgMode(mode) {
+    currentBgMode = mode;
+    document.querySelectorAll("[data-set-bg]").forEach(b => {
+      b.classList.toggle("is-active", b.getAttribute("data-set-bg") === mode);
+    });
+    playTone({ freq: 280, endFreq: 540, dur: 0.14, type: "triangle" });
+    updateTelemetry({
+      event: `Ambient Backdrop → ${mode.toUpperCase()}`,
+      principles: "3-Layer Depth + Sine Looping + Counter-Motion"
+    });
+  }
+
+  document.querySelectorAll("[data-set-bg]").forEach(btn => {
+    btn.addEventListener("click", () => setBgMode(btn.getAttribute("data-set-bg")));
+  });
+  document.querySelectorAll("[data-promote-bg]").forEach(tile => {
+    tile.addEventListener("click", () => setBgMode(tile.getAttribute("data-promote-bg")));
+  });
+
+  window.addEventListener("pointerdown", e => {
+    bgRipples.push({ x: e.clientX, y: e.clientY, born: performance.now() });
+    if (bgRipples.length > 8) bgRipples.shift();
+  });
+
+  function getThemeColors() {
+    const st = getComputedStyle(document.body);
+    return {
+      ink: st.getPropertyValue("--ink").trim() || "#efece6",
+      accent: st.getPropertyValue("--accent").trim() || "#ff6b4a",
+      accent2: st.getPropertyValue("--accent-2").trim() || "#38bdf8",
+      accent3: st.getPropertyValue("--accent-3").trim() || "#facc15"
+    };
+  }
+
+  function renderAmbientCanvas(now) {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    bgCtx.clearRect(0, 0, w, h);
+    const cols = getThemeColors();
+    const t = now * 0.001;
+    const isZen = document.body.classList.contains("zen-mode");
+    const baseAlpha = isZen ? 0.55 : 0.22;
+
+    bgCtx.save();
+    bgCtx.globalAlpha = baseAlpha;
+
+    if (currentBgMode === "bauhaus") {
+      // Chromatic Bauhaus Pendulum & Arc Lattice
+      const cell = 150;
+      const colsCount = Math.ceil(w / cell) + 1;
+      const rowsCount = Math.ceil(h / cell) + 1;
+      for (let r = 0; r < rowsCount; r++) {
+        for (let c = 0; c < colsCount; c++) {
+          const cx = c * cell + (r % 2) * (cell * 0.5) - mouseNormX * 15;
+          const cy = r * cell - mouseNormY * 15;
+          const phase = (c * 0.7 + r * 1.1) + t * 0.9;
+          const angle = Math.sin(phase) * 1.1;
+          const radius = 32 + Math.cos(phase * 0.8) * 8;
+
+          bgCtx.save();
+          bgCtx.translate(cx, cy);
+          bgCtx.rotate(angle);
+
+          // Primary Geometric Arc
+          bgCtx.beginPath();
+          bgCtx.arc(0, 0, radius, 0, Math.PI);
+          bgCtx.strokeStyle = (c + r) % 3 === 0 ? cols.accent : (c + r) % 3 === 1 ? cols.accent2 : cols.ink;
+          bgCtx.lineWidth = 2;
+          bgCtx.stroke();
+
+          // Secondary delayed satellite dot
+          const satAngle = Math.sin(phase - 0.35) * Math.PI;
+          bgCtx.beginPath();
+          bgCtx.arc(Math.cos(satAngle) * (radius + 10), Math.sin(satAngle) * (radius + 10), 3.2, 0, Math.PI * 2);
+          bgCtx.fillStyle = cols.accent3;
+          bgCtx.fill();
+
+          bgCtx.restore();
+        }
+      }
+    } else if (currentBgMode === "topographic") {
+      // Elastic Topographic Iso-Contour Wave Field
+      const lines = 16;
+      for (let i = 0; i < lines; i++) {
+        const yBase = (h / (lines - 1)) * i;
+        bgCtx.beginPath();
+        for (let x = 0; x <= w; x += 24) {
+          let dy = Math.sin(x * 0.0045 + t * 1.1 + i * 0.45) * 26
+                 + Math.cos(x * 0.011 - t * 0.7 + i * 0.3) * 12;
+          // Cursor & click ripple distortion
+          for (const rip of bgRipples) {
+            const age = (now - rip.born) * 0.001;
+            if (age < 2.2) {
+              const dist = Math.hypot(x - rip.x, yBase - rip.y);
+              const wave = Math.sin(dist * 0.04 - age * 10) * Math.exp(-dist * 0.004) * Math.exp(-age * 1.6);
+              dy += wave * 38;
+            }
+          }
+          const y = yBase + dy - mouseNormY * 14;
+          if (x === 0) bgCtx.moveTo(x, y);
+          else bgCtx.lineTo(x, y);
+        }
+        bgCtx.strokeStyle = i % 4 === 0 ? cols.accent : i % 2 === 0 ? cols.accent2 : cols.ink;
+        bgCtx.lineWidth = i % 4 === 0 ? 1.8 : 1;
+        bgCtx.stroke();
+      }
+    } else if (currentBgMode === "guilloche") {
+      // Kinetic Op-Art Guilloché & Moiré Rosette
+      const cx = w * 0.5 - mouseNormX * 22;
+      const cy = h * 0.5 - mouseNormY * 22;
+      const rings = 3;
+      for (let k = 0; k < rings; k++) {
+        const baseR = Math.min(w, h) * (0.16 + k * 0.11);
+        const dir = k % 2 === 0 ? 1 : -0.65; // Counter-rotation
+        const petals = 7 + k * 2;
+        bgCtx.beginPath();
+        for (let a = 0; a <= Math.PI * 2 + 0.02; a += 0.02) {
+          const r = baseR + Math.sin(a * petals + t * 1.4 * dir) * (24 + k * 8)
+                          + Math.cos(a * (petals - 2) - t * 0.9 * dir) * 12;
+          const x = cx + Math.cos(a + t * 0.15 * dir) * r;
+          const y = cy + Math.sin(a + t * 0.15 * dir) * r;
+          if (a === 0) bgCtx.moveTo(x, y);
+          else bgCtx.lineTo(x, y);
+        }
+        bgCtx.strokeStyle = k === 0 ? cols.accent : k === 1 ? cols.accent2 : cols.accent3;
+        bgCtx.lineWidth = 1.6;
+        bgCtx.stroke();
+      }
+    } else if (currentBgMode === "calder") {
+      // Calder Kinetic Balanced Mobile Cantilevers
+      const rootX = w * 0.5 - mouseNormX * 18;
+      const rootY = 75;
+      bgCtx.strokeStyle = cols.ink;
+      bgCtx.lineWidth = 1.6;
+
+      function drawBranch(x, y, span, depth, phaseOffset) {
+        if (depth <= 0) return;
+        const tilt = Math.sin(t * (1.1 + (4 - depth) * 0.35) + phaseOffset) * 0.18;
+        const lx = x - Math.cos(tilt) * span;
+        const ly = y + Math.sin(tilt) * span + 48;
+        const rx = x + Math.cos(tilt) * span;
+        const ry = y - Math.sin(tilt) * span + 48;
+
+        // Fulcrum drop line
+        bgCtx.beginPath();
+        bgCtx.moveTo(x, y);
+        bgCtx.lineTo(x, y + 28);
+        bgCtx.stroke();
+
+        // Curved beam arc
+        bgCtx.beginPath();
+        bgCtx.moveTo(lx, ly);
+        bgCtx.quadraticCurveTo(x, y + 14, rx, ry);
+        bgCtx.stroke();
+
+        // Suspended weights with child delay (follow-through)
+        const palette = [cols.accent, cols.accent2, cols.accent3];
+        bgCtx.fillStyle = palette[depth % 3];
+        bgCtx.beginPath();
+        bgCtx.arc(lx, ly + 14, 7 + depth * 3, 0, Math.PI * 2);
+        bgCtx.fill();
+
+        if (depth === 1) {
+          bgCtx.fillStyle = cols.accent2;
+          bgCtx.beginPath();
+          bgCtx.arc(rx, ry + 14, 11, 0, Math.PI * 2);
+          bgCtx.fill();
+        } else {
+          drawBranch(rx, ry, span * 0.62, depth - 1, phaseOffset - 0.65);
+          drawBranch(lx, ly, span * 0.54, depth - 1, phaseOffset + 0.85);
+        }
+      }
+      drawBranch(rootX, rootY, Math.min(w * 0.24, 260), 3, 0);
+    }
+
+    // Render click ripples
+    for (let i = bgRipples.length - 1; i >= 0; i--) {
+      const rip = bgRipples[i];
+      const age = (now - rip.born) * 0.001;
+      if (age > 1.2) {
+        bgRipples.splice(i, 1);
+        continue;
+      }
+      bgCtx.beginPath();
+      bgCtx.arc(rip.x, rip.y, age * 190, 0, Math.PI * 2);
+      bgCtx.strokeStyle = cols.accent;
+      bgCtx.globalAlpha = (1 - age / 1.2) * 0.55;
+      bgCtx.lineWidth = 2;
+      bgCtx.stroke();
+    }
+
+    bgCtx.restore();
+    requestAnimationFrame(renderAmbientCanvas);
+  }
+  requestAnimationFrame(renderAmbientCanvas);
+
+  /* ==========================================================================
+     5. EXHIBIT 01: DISNEY'S 12 PRINCIPLES PHYSICS RIG
+     ========================================================================== */
+  const disneyWell = document.getElementById("disney-well");
+  const orb = document.getElementById("kinetic-orb");
+  const orbShadow = document.getElementById("orb-shadow");
+  const orbRing1 = document.getElementById("orb-ring-1");
+  const orbRing2 = document.getElementById("orb-ring-2");
+  const orbAntenna = document.getElementById("orb-antenna");
+  const xrayArcPath = document.getElementById("xray-arc-path");
+  const xrayPerpLine = document.getElementById("xray-perp-line");
+  const xrayMidDot = document.getElementById("xray-mid-dot");
+
+  let orbX = 0;
+  let orbY = 0;
+
+  function flashPrinciples(keys) {
+    document.querySelectorAll("#disney-pills .p-tag").forEach(tag => {
+      const match = keys.includes(tag.getAttribute("data-p"));
+      tag.classList.toggle("lit", match);
+    });
+  }
+
+  function animateOrbTo(targetX, targetY, recipe = "arc-leap") {
+    const p = PERSONALITIES[currentPersonality];
+    const startX = orbX;
+    const startY = orbY;
+    const dx = targetX - startX;
+    const dy = targetY - startY;
+
+    // 1. Anticipation vector (15% opposite direction)
+    const antX = startX - Math.sign(dx || 1) * Math.min(26, Math.abs(dx) * 0.18 + 10);
+    const antY = startY + 10;
+
+    // 2. Curved Arc Midpoint (perpendicular offset)
+    const midX = (startX + targetX) * 0.5;
+    const midY = Math.min(startY, targetY) - p.arcOffset;
+
+    // Update X-Ray SVG overlay coordinates (mapped to 600x270 viewBox)
+    const wellRect = disneyWell.getBoundingClientRect();
+    const cx = 300;
+    const cy = 145;
+    const sx = cx + (startX / (wellRect.width || 600)) * 600;
+    const sy = cy + (startY / (wellRect.height || 270)) * 270;
+    const mx = cx + (midX / (wellRect.width || 600)) * 600;
+    const my = cy + (midY / (wellRect.height || 270)) * 270;
+    const tx = cx + (targetX / (wellRect.width || 600)) * 600;
+    const ty = cy + (targetY / (wellRect.height || 270)) * 270;
+
+    xrayArcPath.setAttribute("d", `M ${sx} ${sy} Q ${mx} ${my} ${tx} ${ty}`);
+    xrayPerpLine.setAttribute("x1", mx);
+    xrayPerpLine.setAttribute("y1", (sy + ty) * 0.5);
+    xrayPerpLine.setAttribute("x2", mx);
+    xrayPerpLine.setAttribute("y2", my);
+    xrayMidDot.setAttribute("cx", mx);
+    xrayMidDot.setAttribute("cy", my);
+
+    const totalDur = p.dur * 1.55;
+
+    // Primary Orb Keyframes: Anticipation → Arc Stretch → Squash Impact → Overshoot Settle
+    orb.animate([
+      { transform: `translate3d(${startX}px, ${startY}px, 0) scale(1, 1) rotate(0deg)`, offset: 0 },
+      { transform: `translate3d(${antX}px, ${antY}px, 0) scale(${p.squashX}, ${p.squashY}) rotate(${-Math.sign(dx || 1) * 8}deg)`, offset: 0.18 },
+      { transform: `translate3d(${midX}px, ${midY}px, 0) scale(${p.stretchX}, ${p.stretchY}) rotate(${Math.sign(dx || 1) * 14}deg)`, offset: 0.52 },
+      { transform: `translate3d(${targetX}px, ${targetY + 8}px, 0) scale(${p.squashX}, ${p.squashY}) rotate(${-Math.sign(dx || 1) * 5}deg)`, offset: 0.78 },
+      { transform: `translate3d(${targetX}px, ${targetY - 4 * (p.overshoot - 1)}px, 0) scale(${2 - p.overshoot}, ${p.overshoot}) rotate(0deg)`, offset: 0.91 },
+      { transform: `translate3d(${targetX}px, ${targetY}px, 0) scale(1, 1) rotate(0deg)`, offset: 1 }
+    ], {
+      duration: totalDur,
+      easing: p.curve,
+      fill: "forwards"
+    });
+
+    // Secondary Child: Antenna Overlapping Action (trails behind parent by 75ms)
+    orbAntenna.animate([
+      { transform: "rotate(0deg)" },
+      { transform: `rotate(${-Math.sign(dx || 1) * 34}deg)` },
+      { transform: `rotate(${Math.sign(dx || 1) * 26}deg)` },
+      { transform: `rotate(${-Math.sign(dx || 1) * 12}deg)` },
+      { transform: "rotate(0deg)" }
+    ], {
+      duration: totalDur + 120,
+      easing: "cubic-bezier(0.22, 1.4, 0.36, 1)"
+    });
+
+    // Secondary Layer 1: Halo Ring (+65ms delay)
+    orbRing1.animate([
+      { transform: `translate3d(${startX}px, ${startY}px, 0) scale(0.9)`, opacity: 0.85 },
+      { transform: `translate3d(${midX}px, ${midY}px, 0) scale(1.18)`, opacity: 0.55 },
+      { transform: `translate3d(${targetX}px, ${targetY}px, 0) scale(1)`, opacity: 0.75 }
+    ], {
+      duration: totalDur,
+      delay: 65,
+      easing: p.curve,
+      fill: "forwards"
+    });
+
+    // Secondary Layer 2: Outer Halo Ring (+130ms delay)
+    orbRing2.animate([
+      { transform: `translate3d(${startX}px, ${startY}px, 0) scale(0.85)`, opacity: 0.6 },
+      { transform: `translate3d(${midX}px, ${midY}px, 0) scale(1.28)`, opacity: 0.35 },
+      { transform: `translate3d(${targetX}px, ${targetY}px, 0) scale(1)`, opacity: 0.55 }
+    ], {
+      duration: totalDur,
+      delay: 130,
+      easing: p.curve,
+      fill: "forwards"
+    });
+
+    // Secondary Counter-Motion: Ground Shadow shrinks & softens when orb lifts, spreads on impact
+    orbShadow.animate([
+      { transform: `translate3d(${startX}px, 0, 0) scaleX(1)`, opacity: 0.55, offset: 0 },
+      { transform: `translate3d(${antX}px, 0, 0) scaleX(1.22)`, opacity: 0.75, offset: 0.18 },
+      { transform: `translate3d(${midX}px, 0, 0) scaleX(0.48)`, opacity: 0.22, offset: 0.52 },
+      { transform: `translate3d(${targetX}px, 0, 0) scaleX(1.32)`, opacity: 0.82, offset: 0.78 },
+      { transform: `translate3d(${targetX}px, 0, 0) scaleX(1)`, opacity: 0.55, offset: 1 }
+    ], {
+      duration: totalDur,
+      delay: 35,
+      easing: p.curve,
+      fill: "forwards"
+    });
+
+    orbX = targetX;
+    orbY = targetY;
+
+    flashPrinciples(["anticipation", "arcs", "squash", "follow", "secondary"]);
+    playTone({ freq: 290, endFreq: 640, dur: 0.14, type: "triangle" });
+    playTone({ freq: 540, endFreq: 380, dur: 0.09, delay: (totalDur * 0.75) / 1000 });
+
+    updateTelemetry({
+      event: `Disney Rig → ${recipe.toUpperCase()}`,
+      curve: p.curve,
+      duration: `${Math.round(totalDur)}ms (+65ms / +130ms trails)`,
+      principles: "Anticipation + Arc + Squash/Stretch + Follow-Through"
+    });
+  }
+
+  disneyWell.addEventListener("pointerdown", e => {
+    const rect = disneyWell.getBoundingClientRect();
+    const clickX = e.clientX - rect.left - rect.width * 0.5;
+    const clickY = e.clientY - rect.top - rect.height * 0.5;
+    const clampedX = Math.max(-rect.width * 0.36, Math.min(rect.width * 0.36, clickX));
+    const clampedY = Math.max(-65, Math.min(55, clickY));
+    animateOrbTo(clampedX, clampedY, "interactive-leap");
+  });
+
+  document.querySelectorAll("[data-disney]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const action = btn.getAttribute("data-disney");
+      if (action === "arc-leap") {
+        animateOrbTo(orbX > 0 ? -135 : 135, 10, "arc-leap");
+      } else if (action === "squash-slam") {
+        animateOrbTo(orbX, 42, "squash-slam");
+      } else if (action === "anticipation-dash") {
+        animateOrbTo(orbX > 0 ? -165 : 165, -18, "anticipation-dash");
+      } else if (action === "celebrate") {
+        const p = PERSONALITIES[currentPersonality];
+        orb.animate([
+          { transform: `translate3d(${orbX}px, ${orbY}px, 0) scale(1) rotate(0deg)` },
+          { transform: `translate3d(${orbX}px, ${orbY + 14}px, 0) scale(1.25, 0.75) rotate(-18deg)`, offset: 0.2 },
+          { transform: `translate3d(${orbX}px, ${orbY - 58}px, 0) scale(0.85, 1.18) rotate(185deg)`, offset: 0.55 },
+          { transform: `translate3d(${orbX}px, ${orbY + 8}px, 0) scale(1.22, 0.8) rotate(368deg)`, offset: 0.82 },
+          { transform: `translate3d(${orbX}px, ${orbY}px, 0) scale(1) rotate(360deg)` }
+        ], { duration: p.dur * 1.8, easing: p.curve });
+        flashPrinciples(["anticipation", "squash", "follow"]);
+        playChord();
+      }
+    });
+  });
+
+  /* ==========================================================================
+     6. EXHIBIT 02: CHOREOGRAPHY & 1/3 RULE STAGGER MATRIX
+     ========================================================================== */
+  const matrixGrid = document.getElementById("matrix-grid");
+  const COLS = 6;
+  const ROWS = 4;
+  const cells = [];
+  let staggerMode = "center";
+
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const idx = r * COLS + c;
+      const cell = document.createElement("div");
+      cell.className = "matrix-cell";
+      cell.innerHTML = `<span>${String(idx + 1).padStart(2, "0")}</span><div class="cell-shadow secondary-layer"></div>`;
+      cell.addEventListener("click", () => triggerStaggerMatrix(r, c));
+      matrixGrid.appendChild(cell);
+      cells.push({ el: cell, r, c, idx });
+    }
+  }
+
+  document.querySelectorAll("[data-stagger-mode]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      staggerMode = btn.getAttribute("data-stagger-mode");
+      document.querySelectorAll("[data-stagger-mode]").forEach(b => b.classList.toggle("is-on", b === btn));
+      triggerStaggerMatrix(1, 2);
+    });
+  });
+
+  function triggerStaggerMatrix(originR = 1, originC = 2) {
+    const p = PERSONALITIES[currentPersonality];
+    // Compute raw distances/order based on mode
+    const rawDelays = cells.map(item => {
+      if (staggerMode === "center") {
+        return Math.hypot(item.r - originR, item.c - originC);
+      } else if (staggerMode === "cascade") {
+        return item.r * 1.4 + item.c;
+      } else if (staggerMode === "wave") {
+        return item.c + Math.sin(item.r * 1.3) * 1.2;
+      } else {
+        // Dashboard Hero First: origin cell at 0, neighbors at 1.5, rest reading order
+        const isHero = item.r === originR && item.c === originC;
+        return isHero ? 0 : 1.5 + Math.hypot(item.r - originR, item.c - originC);
+      }
+    });
+
+    const maxRaw = Math.max(...rawDelays, 1);
+    // CRITICAL RULE from choreography.md: Total stagger budget MUST stay under 500ms!
+    const totalBudget = Math.min(440, Math.round(p.stagger * 7.2));
+
+    document.getElementById("stagger-budget-val").textContent = `${totalBudget}ms / 500ms`;
+    document.getElementById("stagger-budget-bar").style.width = `${(totalBudget / 500) * 100}%`;
+
+    cells.forEach((item, i) => {
+      const delay = Math.round((rawDelays[i] / maxRaw) * totalBudget);
+      const isOrigin = item.r === originR && item.c === originC;
+      const isLast = rawDelays[i] === maxRaw;
+      // Optional punctuation overshoot on last element (choreography.md line 49)
+      const peakScale = isOrigin ? 1.14 : isLast ? p.overshoot * 1.03 : p.overshoot;
+
+      item.el.animate([
+        { transform: "translate3d(0, 14px, 0) scale(0.86)", opacity: 0.35, backgroundColor: "color-mix(in oklab, var(--ink) 9%, var(--paper))" },
+        { transform: `translate3d(0, -4px, 0) scale(${peakScale})`, opacity: 1, backgroundColor: isOrigin ? "var(--accent)" : "color-mix(in oklab, var(--accent) 26%, var(--paper))", offset: 0.55 },
+        { transform: "translate3d(0, 0, 0) scale(1)", opacity: 1, backgroundColor: "color-mix(in oklab, var(--ink) 9%, var(--paper))" }
+      ], {
+        duration: p.dur,
+        delay,
+        easing: p.curve
+      });
+
+      // Secondary shadow arrives 50ms after card (SKILL.md line 201)
+      const shadowEl = item.el.querySelector(".cell-shadow");
+      if (shadowEl) {
+        shadowEl.animate([
+          { opacity: 0, transform: "translateY(6px) scale(0.88)" },
+          { opacity: 0.85, transform: "translateY(4px) scale(1.04)", offset: 0.6 },
+          { opacity: 0, transform: "translateY(2px) scale(1)" }
+        ], {
+          duration: p.dur,
+          delay: delay + 50,
+          easing: p.curve
+        });
+      }
+    });
+
+    playTone({ freq: 380, endFreq: 740, dur: 0.11, type: "sine" });
+    updateTelemetry({
+      event: `Choreography (${staggerMode.toUpperCase()}) from [${originR + 1},${originC + 1}]`,
+      curve: p.curve,
+      duration: `${p.dur}ms card · ${totalBudget}ms total stagger (<500ms)`,
+      principles: "Shared Origin + 1/3 Rule + 50ms Shadow Follow-Through"
+    });
+  }
+
+  /* ==========================================================================
+     7. EXHIBIT 03: STATE & MICRO-INTERACTION SYNTHESIZER
+     ========================================================================== */
+  // 1. 3-Stage Playful Button Press (Anticipation 50ms → Squash 100ms → Spring Settle 200ms + Icon 2px shift)
+  const btn3Stage = document.getElementById("btn-3stage");
+  const ctaIcon = document.getElementById("cta-icon");
+
+  btn3Stage.addEventListener("click", () => {
+    const p = PERSONALITIES[currentPersonality];
+    btn3Stage.animate([
+      { transform: "scale(1, 1)", boxShadow: "0 10px 20px -6px color-mix(in oklab, var(--accent) 65%, transparent)", offset: 0 },
+      { transform: "scale(0.96, 0.96)", boxShadow: "0 4px 10px -4px color-mix(in oklab, var(--accent) 45%, transparent)", offset: 0.16 },
+      { transform: `scale(${p.squashX * 0.92}, ${p.squashY * 1.12})`, boxShadow: "0 2px 6px -2px color-mix(in oklab, var(--accent) 40%, transparent)", offset: 0.42 },
+      { transform: `scale(${p.overshoot * 0.92}, ${p.overshoot * 0.92})`, boxShadow: "0 16px 28px -6px color-mix(in oklab, var(--accent) 75%, transparent)", offset: 0.74 },
+      { transform: "scale(1, 1)", boxShadow: "0 10px 20px -6px color-mix(in oklab, var(--accent) 65%, transparent)", offset: 1 }
+    ], {
+      duration: 350,
+      easing: p.curve
+    });
+
+    // Secondary: Icon shifts down 2px during press, pops on release
+    ctaIcon.animate([
+      { transform: "translateY(0) rotate(0deg)" },
+      { transform: "translateY(2.5px) scale(0.9)", offset: 0.3 },
+      { transform: "translateY(-4px) scale(1.25) rotate(22deg)", offset: 0.72 },
+      { transform: "translateY(0) rotate(0deg)" }
+    ], { duration: 380, easing: p.curve });
+
+    playTone({ freq: 320, endFreq: 240, dur: 0.05 });
+    playTone({ freq: 440, endFreq: 760, dur: 0.12, delay: 0.07 });
+    updateTelemetry({
+      event: "Button Press (3-Stage Recipe)",
+      curve: p.curve,
+      duration: "50ms anticipation + 100ms squash + 200ms spring",
+      principles: "Squash & Stretch + Shadow Shrink + 2px Icon Drop"
+    });
+  });
+
+  // 2. Payment / Deploy State Morph (Spinner → Checkmark Draw + Radial Particle Burst)
+  const btnMorph = document.getElementById("btn-morph");
+  const morphIconWrap = document.getElementById("morph-icon-wrap");
+  const morphText = document.getElementById("morph-text");
+  let morphBusy = false;
+
+  function spawnConfettiBurst(anchorEl) {
+    const rect = anchorEl.getBoundingClientRect();
+    const colors = ["var(--accent)", "var(--accent-2)", "var(--accent-3)", "var(--green)"];
+    for (let i = 0; i < 12; i++) {
+      const dot = document.createElement("div");
+      const angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.25;
+      const dist = 34 + Math.random() * 26;
+      dot.style.cssText = `
+        position: fixed;
+        left: ${rect.left + rect.width * 0.5}px;
+        top: ${rect.top + rect.height * 0.5}px;
+        width: 7px; height: 7px;
+        border-radius: ${i % 2 === 0 ? "50%" : "2px"};
+        background: ${colors[i % colors.length]};
+        pointer-events: none;
+        z-index: 999;
+      `;
+      document.body.appendChild(dot);
+      dot.animate([
+        { transform: "translate(-50%, -50%) scale(0.4)", opacity: 1 },
+        { transform: `translate(calc(-50% + ${Math.cos(angle) * dist}px), calc(-50% + ${Math.sin(angle) * dist}px)) scale(1.1) rotate(${i * 45}deg)`, opacity: 0.9, offset: 0.65 },
+        { transform: `translate(calc(-50% + ${Math.cos(angle) * (dist + 12)}px), calc(-50% + ${Math.sin(angle) * (dist + 18)}px)) scale(0)`, opacity: 0 }
+      ], {
+        duration: 420,
+        easing: "cubic-bezier(0.16, 1, 0.3, 1)"
+      }).onfinish = () => dot.remove();
+    }
+  }
+
+  btnMorph.addEventListener("click", () => {
+    if (morphBusy) return;
+    morphBusy = true;
+    btnMorph.classList.remove("is-success");
+    morphIconWrap.innerHTML = `<span class="spinner-ring"></span>`;
+    morphText.textContent = "Verifying Payload…";
+    playTone({ freq: 420, endFreq: 510, dur: 0.08 });
+
+    setTimeout(() => {
+      btnMorph.classList.add("is-success");
+      morphIconWrap.innerHTML = `<svg class="svg-check" viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>`;
+      morphText.textContent = "Deployed Live!";
+      btnMorph.animate([
+        { transform: "scale(0.92)" },
+        { transform: "scale(1.08)", offset: 0.6 },
+        { transform: "scale(1)" }
+      ], { duration: 280, easing: "cubic-bezier(0.175, 0.885, 0.32, 1.275)" });
+      spawnConfettiBurst(btnMorph);
+      playChord();
+      updateTelemetry({
+        event: "Success Celebration Recipe",
+        curve: "ease-out-back (0.175, 0.885, 0.32, 1.275)",
+        duration: "200ms container pop + 150ms stroke draw + 350ms burst",
+        principles: "Exaggeration + Secondary Stroke Draw + Ambient Particles"
+      });
+
+      setTimeout(() => {
+        btnMorph.classList.remove("is-success");
+        morphText.textContent = "Authorize & Deploy";
+        morphBusy = false;
+      }, 2200);
+    }, 650);
+  });
+
+  // 3. Firm Corporate Error Shake (2-3 damped cycles, ±14px, 340ms, ease-in-out, NO overshoot)
+  const btnErrorTrigger = document.getElementById("btn-error-trigger");
+  const errorShakeWrap = document.getElementById("error-shake-wrap");
+  const errorInput = document.getElementById("error-input");
+  const errorMsg = document.getElementById("error-msg");
+
+  btnErrorTrigger.addEventListener("click", () => {
+    errorInput.classList.add("is-invalid");
+    errorMsg.classList.add("is-visible");
+    errorShakeWrap.animate([
+      { transform: "translateX(0)" },
+      { transform: "translateX(-14px)", offset: 0.16 },
+      { transform: "translateX(12px)",  offset: 0.34 },
+      { transform: "translateX(-8px)",  offset: 0.54 },
+      { transform: "translateX(6px)",   offset: 0.72 },
+      { transform: "translateX(-3px)",  offset: 0.88 },
+      { transform: "translateX(0)",     offset: 1 }
+    ], {
+      duration: 340,
+      easing: "cubic-bezier(0.45, 0.05, 0.55, 0.95)"
+    });
+    playTone({ freq: 170, endFreq: 130, dur: 0.12, type: "sawtooth", gain: 0.05 });
+    playTone({ freq: 150, endFreq: 115, dur: 0.14, type: "sawtooth", gain: 0.05, delay: 0.11 });
+
+    updateTelemetry({
+      event: "Corporate Error Shake (Firm Stop)",
+      curve: "ease-in-out (0.45, 0.05, 0.55, 0.95)",
+      duration: "340ms · 3 damped oscillations · 0% overshoot",
+      principles: "Timing + Slow In/Out + Staging (No Exaggeration)"
+    });
+
+    setTimeout(() => {
+      errorInput.classList.remove("is-invalid");
+      errorMsg.classList.remove("is-visible");
+    }, 2400);
+  });
+
+  // 4. Liquid Toggle & Shared-Element Tabs
+  const liquidSwitch = document.getElementById("liquid-switch");
+  const switchThumb = document.getElementById("switch-thumb");
+  let switchOn = true;
+
+  liquidSwitch.addEventListener("click", () => {
+    switchOn = !switchOn;
+    liquidSwitch.classList.toggle("is-on", switchOn);
+    const p = PERSONALITIES[currentPersonality];
+    const fromX = switchOn ? 0 : 24;
+    const toX = switchOn ? 24 : 0;
+    // Directional squash in movement direction (state-feedback.md line 31)
+    switchThumb.animate([
+      { transform: `translateX(${fromX}px) scale(1, 1)` },
+      { transform: `translateX(${(fromX + toX) * 0.5}px) scale(1.28, 0.82)`, offset: 0.45 },
+      { transform: `translateX(${toX}px) scale(1, 1)` }
+    ], {
+      duration: 180,
+      easing: p.curve,
+      fill: "forwards"
+    });
+    playTone({ freq: switchOn ? 440 : 620, endFreq: switchOn ? 660 : 410, dur: 0.08 });
+  });
+
+  const tabIndicator = document.getElementById("morph-tab-indicator");
+  document.querySelectorAll(".morph-tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.getAttribute("data-tab-idx"));
+      document.querySelectorAll(".morph-tab-btn").forEach(b => b.classList.toggle("is-active", b === btn));
+      tabIndicator.style.transform = `translateX(${idx * 100}%)`;
+      playTone({ freq: 480 + idx * 90, endFreq: 560 + idx * 90, dur: 0.07 });
+    });
+  });
+
+  /* ==========================================================================
+     8. EXHIBIT 04: EMOTION-TO-MOTION TRAJECTORY SYNTHESIZER
+     ========================================================================== */
+  const emotionCanvas = document.getElementById("emotion-canvas");
+  const eCtx = emotionCanvas.getContext("2d");
+  let currentEmotion = "joy";
+  let emotionStartTime = performance.now();
+
+  const EMOTIONS = {
+    joy: {
+      title: "EMOTION: JOY // Upward Bouncy Arcs",
+      meta: "280ms · ease-out-back · Curved Upward",
+      curve: "cubic-bezier(0.175, 0.885, 0.32, 1.275)"
+    },
+    calm: {
+      title: "EMOTION: CALM // Smooth Flowing Sine",
+      meta: "750ms · sine ease-in-out · Gentle Curves",
+      curve: "cubic-bezier(0.37, 0, 0.63, 1)"
+    },
+    urgency: {
+      title: "EMOTION: URGENCY // Sharp Fast Vectors",
+      meta: "140ms · ease-out · Straight Angular Lines",
+      curve: "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    surprise: {
+      title: "EMOTION: SURPRISE // Radial Outward Burst",
+      meta: "210ms · ease-out-expo · Radial Expansion",
+      curve: "cubic-bezier(0.19, 1, 0.22, 1)"
+    },
+    elegance: {
+      title: "EMOTION: ELEGANCE // Long Controlled Arcs",
+      meta: "550ms · (0.4, 0, 0.2, 1) · Sweeping Grace",
+      curve: "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    sadness: {
+      title: "EMOTION: SADNESS // Heavy Drooping Curves",
+      meta: "900ms · cubic ease-in-out · Downward Gravity",
+      curve: "cubic-bezier(0.65, 0, 0.35, 1)"
+    },
+    playfulness: {
+      title: "EMOTION: PLAYFULNESS // Whimsical Loops",
+      meta: "300ms · ease-out-back · Spiral / Squiggle",
+      curve: "cubic-bezier(0.34, 1.56, 0.64, 1)"
+    }
+  };
+
+  function resizeEmotionCanvas() {
+    const rect = emotionCanvas.parentElement.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    emotionCanvas.width = rect.width * dpr;
+    emotionCanvas.height = rect.height * dpr;
+    eCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", resizeEmotionCanvas);
+  setTimeout(resizeEmotionCanvas, 30);
+
+  document.querySelectorAll("[data-emotion]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentEmotion = btn.getAttribute("data-emotion");
+      emotionStartTime = performance.now();
+      document.querySelectorAll("[data-emotion]").forEach(b => b.classList.toggle("is-on", b === btn));
+      const em = EMOTIONS[currentEmotion];
+      document.getElementById("emotion-hud-left").textContent = em.title;
+      document.getElementById("emotion-hud-right").textContent = em.meta;
+      playTone({ freq: 360, endFreq: currentEmotion === "sadness" ? 210 : 680, dur: 0.14 });
+      updateTelemetry({
+        event: em.title,
+        curve: em.curve,
+        duration: em.meta,
+        principles: "Path as Language + Emotion-to-Motion Map"
+      });
+    });
+  });
+
+  function sampleEmotionPoint(emotion, u, w, h) {
+    const padX = 56;
+    const usableW = w - padX * 2;
+    const midY = h * 0.48;
+    const x = padX + u * usableW;
+
+    if (emotion === "joy") {
+      // Bouncy upward parabolic leaps
+      const bounce = Math.abs(Math.sin(u * Math.PI * 3));
+      const lift = u * 35;
+      return { x, y: midY + 25 - bounce * 72 - lift * 0.4 };
+    } else if (emotion === "calm") {
+      // Smooth slow flowing sine wave
+      return { x, y: midY + Math.sin(u * Math.PI * 2) * 32 };
+    } else if (emotion === "urgency") {
+      // Sharp angular zig-zag straight segments
+      const seg = (u * 5) % 1;
+      const idx = Math.floor(u * 5);
+      const yA = idx % 2 === 0 ? midY + 42 : midY - 48;
+      const yB = idx % 2 === 0 ? midY - 48 : midY + 42;
+      return { x, y: yA + (yB - yA) * seg };
+    } else if (emotion === "surprise") {
+      // Sudden radial outward spiral burst from center
+      const angle = u * Math.PI * 5;
+      const r = Math.pow(u, 0.55) * Math.min(w, h) * 0.34;
+      return { x: w * 0.5 + Math.cos(angle) * r, y: midY + Math.sin(angle) * r * 0.78 };
+    } else if (emotion === "elegance") {
+      // Long sweeping S-curve arc
+      return { x, y: midY - Math.sin(u * Math.PI) * 58 + Math.cos(u * Math.PI * 2) * 14 };
+    } else if (emotion === "sadness") {
+      // Heavy drooping downward curve
+      const droop = Math.pow(u, 1.5) * 68;
+      const sigh = Math.sin(u * Math.PI * 2) * 10 * (1 - u);
+      return { x, y: midY - 28 + droop + sigh };
+    } else {
+      // Playfulness: loop-de-loop squiggle
+      const loopX = x + Math.sin(u * Math.PI * 6) * 22;
+      const loopY = midY + Math.cos(u * Math.PI * 6) * 38 - Math.sin(u * Math.PI) * 20;
+      return { x: loopX, y: loopY };
+    }
+  }
+
+  function renderEmotionCanvas(now) {
+    const rect = emotionCanvas.parentElement.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+    eCtx.clearRect(0, 0, w, h);
+    const cols = getThemeColors();
+
+    // Speed varies by emotion
+    const cycleMap = { joy: 2200, calm: 4200, urgency: 1200, surprise: 1800, elegance: 3400, sadness: 4800, playfulness: 2400 };
+    const period = cycleMap[currentEmotion] || 2400;
+    const rawProgress = ((now - emotionStartTime) % period) / period;
+
+    // Draw trajectory path guide
+    eCtx.save();
+    eCtx.beginPath();
+    const steps = 110;
+    for (let i = 0; i <= steps; i++) {
+      const pt = sampleEmotionPoint(currentEmotion, i / steps, w, h);
+      if (i === 0) eCtx.moveTo(pt.x, pt.y);
+      else eCtx.lineTo(pt.x, pt.y);
+    }
+    eCtx.strokeStyle = cols.ink;
+    eCtx.globalAlpha = 0.22;
+    eCtx.setLineDash([4, 5]);
+    eCtx.lineWidth = 1.5;
+    eCtx.stroke();
+    eCtx.setLineDash([]);
+
+    // Draw Secondary Trailing Echoes (Follow-through 50-150ms behind)
+    for (let trail = 4; trail >= 1; trail--) {
+      const trailU = (rawProgress - trail * 0.035 + 1) % 1;
+      const tPt = sampleEmotionPoint(currentEmotion, trailU, w, h);
+      eCtx.beginPath();
+      eCtx.arc(tPt.x, tPt.y, 13 - trail * 2.2, 0, Math.PI * 2);
+      eCtx.fillStyle = trail % 2 === 0 ? cols.accent2 : cols.accent;
+      eCtx.globalAlpha = 0.14 * (5 - trail);
+      eCtx.fill();
+    }
+
+    // Draw Primary Emotional Hero Body
+    const heroPt = sampleEmotionPoint(currentEmotion, rawProgress, w, h);
+    const nextPt = sampleEmotionPoint(currentEmotion, (rawProgress + 0.015) % 1, w, h);
+    const angle = Math.atan2(nextPt.y - heroPt.y, nextPt.x - heroPt.x);
+
+    eCtx.save();
+    eCtx.translate(heroPt.x, heroPt.y);
+    eCtx.rotate(angle);
+    eCtx.globalAlpha = 1;
+    eCtx.fillStyle = cols.accent;
+    eCtx.beginPath();
+    eCtx.roundRect(-16, -11, 32, 22, 9);
+    eCtx.fill();
+
+    // Direction eye dot
+    eCtx.fillStyle = "#fff";
+    eCtx.beginPath();
+    eCtx.arc(7, 0, 3.5, 0, Math.PI * 2);
+    eCtx.fill();
+    eCtx.restore();
+
+    eCtx.restore();
+    requestAnimationFrame(renderEmotionCanvas);
+  }
+  requestAnimationFrame(renderEmotionCanvas);
+
+  /* ==========================================================================
+     9. EXHIBIT 05: MATERIAL WEIGHT & DIRECTIONAL EASING WIND-TUNNEL
+     ========================================================================== */
+  let tunnelAtEnd = false;
+
+  function runWindTunnel(direction = "enter") {
+    const trackEl = document.getElementById("track-elastic");
+    const maxTravel = Math.max(120, trackEl.clientWidth - 36);
+    const isExit = direction === "exit";
+    const fromX = isExit ? maxTravel : 0;
+    const toX = isExit ? 0 : maxTravel;
+    tunnelAtEnd = !isExit;
+
+    // Enter > Exit asymmetry: entrances 40% longer than exits (SKILL.md line 141)
+    const baseDur = isExit ? 250 : 380;
+
+    const lanes = [
+      {
+        puck: "puck-elastic",
+        shad: "shad-elastic",
+        dur: baseDur * 0.85,
+        easing: isExit ? "cubic-bezier(0.3, 0, 1, 1)" : "cubic-bezier(0.175, 0.885, 0.32, 1.275)"
+      },
+      {
+        puck: "puck-paper",
+        shad: "shad-paper",
+        dur: baseDur * 1.0,
+        easing: isExit ? "cubic-bezier(0.3, 0, 1, 1)" : "cubic-bezier(0.22, 1.06, 0.36, 1)"
+      },
+      {
+        puck: "puck-fluid",
+        shad: "shad-fluid",
+        dur: baseDur * 1.45,
+        easing: isExit ? "cubic-bezier(0.4, 0, 1, 1)" : "cubic-bezier(0.16, 1, 0.3, 1)"
+      },
+      {
+        puck: "puck-linear",
+        shad: null,
+        dur: baseDur * 1.0,
+        easing: "linear"
+      }
+    ];
+
+    lanes.forEach(lane => {
+      const puckEl = document.getElementById(lane.puck);
+      puckEl.animate([
+        { transform: `translate3d(${fromX}px, 0, 0) scale(0.92)` },
+        { transform: `translate3d(${toX}px, 0, 0) scale(1)` }
+      ], {
+        duration: lane.dur,
+        easing: lane.easing,
+        fill: "forwards"
+      });
+
+      if (lane.shad) {
+        const shadEl = document.getElementById(lane.shad);
+        // Secondary shadow arrives 55ms after primary puck
+        shadEl.animate([
+          { transform: `translate3d(${fromX}px, 0, 0)` },
+          { transform: `translate3d(${toX}px, 0, 0)` }
+        ], {
+          duration: lane.dur,
+          delay: 55,
+          easing: lane.easing,
+          fill: "forwards"
+        });
+      }
+    });
+
+    document.getElementById("btn-tunnel-enter").classList.toggle("is-on", !isExit);
+    document.getElementById("btn-tunnel-exit").classList.toggle("is-on", isExit);
+  }
+
+  document.getElementById("btn-tunnel-enter").addEventListener("click", () => {
+    playTone({ freq: 310, endFreq: 610, dur: 0.12 });
+    runWindTunnel("enter");
+    updateTelemetry({
+      event: "Wind-Tunnel Entrance (Decelerate ease-out)",
+      curve: "Elastic (0.18,0.89,0.32,1.28) vs Paper vs Fluid vs Linear",
+      duration: "380ms base (40% longer than exit)",
+      principles: "Material Easing + Slow In/Out + 55ms Shadow Trail"
+    });
+  });
+
+  document.getElementById("btn-tunnel-exit").addEventListener("click", () => {
+    playTone({ freq: 580, endFreq: 280, dur: 0.09 });
+    runWindTunnel("exit");
+    updateTelemetry({
+      event: "Wind-Tunnel Exit (Accelerate ease-in · 35% Faster)",
+      curve: "MD3 Accelerate cubic-bezier(0.3, 0, 1, 1)",
+      duration: "250ms base (Fast Departure)",
+      principles: "Enter > Exit Asymmetry + Directional Easing"
+    });
+  });
+
+  /* ==========================================================================
+     10. POPULATE HARMONIC WAVE BARS IN SWATCH 02 & INITIAL SCENE ENTRANCE
+     ========================================================================== */
+  const swatchWaveBars = document.getElementById("swatch-wave-bars");
+  for (let i = 0; i < 16; i++) {
+    const bar = document.createElement("div");
+    bar.className = "wave-bar";
+    bar.style.animationDelay = `${-i * 95}ms`;
+    swatchWaveBars.appendChild(bar);
+  }
+
+  // Initial coordinated entrance choreography on load
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      animateOrbTo(95, -8, "initial-greeting");
+      triggerStaggerMatrix(1, 2);
+      runWindTunnel("enter");
+    }, 320);
+  });
+})();
+</script>
+</body>
+</html>

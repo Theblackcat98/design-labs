@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>design-labs — home</title>
+<meta name="description" content="Everything in the design-labs folder, indexed automatically.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%230285ff' d='M0 0h7v7H0z'/%3E%3Cpath fill='%231f2124' d='M9 0h7v7H9zM0 9h7v7H0z'/%3E%3Cpath fill='%239a9da3' d='M9 9h7v7H9z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- web fonts load off the critical path: a slow font CDN never delays the page -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+<style>
+/* ------------------------------------------------------------------
+   Tokens — Beautiful UI, light theme
+   ------------------------------------------------------------------ */
+:root {
+  --page: #fafafb;
+  --canvas: #f1f2f3;
+  --surface: #ffffff;
+  --inset: #f7f8f9;
+  --hover: #f4f5f6;
+  --hover-2: #e7e9eb;
+  --field: #f2f2f3;
+  --ink: #1f2124;
+  --ink-2: #62656b;
+  --ink-3: #9a9da3;
+  --line: #ecedef;
+  --line-strong: #e0e2e5;
+  --line-soft: #f3f4f5;
+  --stripe: oklch(0.405 0 0 / 0.075);
+  --stripe-bg: #f5f5f5;
+  --accent: #0285ff;
+  --accent-ink: #0070dd;
+  --accent-tint: #e9f3ff;
+  --green: #199a4d;
+  --green-tint: #e8f5ed;
+
+  --radius-chip: 6px;
+  --radius-control: 8px;
+  --radius-card: 10px;
+  --radius-window: 14px;
+
+  --shadow-xs: 0 0 4px 0 rgba(0,0,0,0.04);
+  --shadow-sm: 0 18px 47px 0 rgba(0,0,0,0.03), 0 7.5px 19px 0 rgba(0,0,0,0.02), 0 4px 10.5px 0 rgba(0,0,0,0.02), 0 2.3px 5.8px 0 rgba(0,0,0,0.01), 0 1.2px 3.1px 0 rgba(0,0,0,0.01), 0 0.5px 1.3px 0 rgba(0,0,0,0.01);
+  --shadow-md: 0 17.54px 23.39px 0 rgba(0,0,0,0.04), 0 9.4px 12.5px 0 rgba(0,0,0,0.03), 0 5.25px 7px 0 rgba(0,0,0,0.02), 0 2.79px 3.72px -2px rgba(0,0,0,0.01), 0 1.16px 1.5px 0 rgba(0,0,0,0.01);
+  --shadow-hairline: 0 0 0 1px var(--line);
+  --shadow-btn: 0 0 0 1px var(--line-strong), var(--shadow-xs);
+  --shadow-card: 0 0 0 1px var(--line), var(--shadow-sm);
+  --shadow-raised: 0 0 0 1px var(--line), var(--shadow-md);
+
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-link: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  font-feature-settings: "cv11" "ss01";
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; text-underline-position: from-font; text-decoration-skip-ink: auto; }
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2, h3, h4 { font-weight: 500; text-wrap: balance; }
+p { text-wrap: pretty; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+code { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0; background: var(--inset); padding: 1px 6px; border-radius: var(--radius-chip); color: var(--ink); }
+.mono { font-family: var(--mono); letter-spacing: 0.04em; }
+.wrap { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 32px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-chip); }
+[hidden] { display: none !important; }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.rise { animation: fade-up 240ms var(--ease-out-strong) both; animation-delay: calc(var(--i, 0) * 40ms); }
+
+/* ------------------------------------------------------------------
+   Top bar
+   ------------------------------------------------------------------ */
+.top { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 24px; height: 52px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; white-space: nowrap; }
+.mark { width: 16px; height: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.mark i { display: block; }
+.mark i:nth-child(1) { background: var(--accent); }
+.mark i:nth-child(2), .mark i:nth-child(3) { background: var(--ink); }
+.mark i:nth-child(4) { background: var(--ink-3); }
+.jump { display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a {
+  display: inline-flex; align-items: baseline; gap: 7px; padding: 5px 9px; border-radius: var(--radius-chip);
+  font-family: var(--mono); font-size: 11.5px; white-space: nowrap; color: var(--ink-2);
+  transition: background-color 140ms ease, color 120ms ease;
+}
+.jump a b { font-weight: 400; color: var(--ink-3); }
+.jump a.is-active { background: var(--hover-2); color: var(--ink); }
+.jump a.is-active b { color: var(--ink-2); }
+.top .total { font-family: var(--mono); font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+
+/* ------------------------------------------------------------------
+   Intro
+   ------------------------------------------------------------------ */
+.intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 64px; align-items: end; padding: 72px 0 44px; }
+.eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--ink-3); }
+.dot { width: 6px; height: 6px; border-radius: 9999px; background: var(--ink-3); }
+.dot.is-live { background: var(--green); }
+.eyebrow .sep { color: var(--line-strong); }
+.intro h1 { max-width: 24ch; font-size: clamp(26px, 2.9vw, 36px); line-height: 1.18; letter-spacing: -0.01em; }
+.lede { margin-top: 16px; max-width: 54ch; font-size: 14px; color: var(--ink-2); }
+
+.tally { display: flex; flex-direction: column; }
+.tally .row { display: grid; grid-template-columns: 88px 1fr 32px; align-items: center; gap: 12px; height: 34px; border-top: 1px solid var(--line); }
+.tally .row:last-child { border-bottom: 1px solid var(--line); }
+.tally dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--ink-2); }
+.tally .bar { height: 4px; border-radius: 9999px; background: var(--line-soft); overflow: hidden; }
+.tally .bar i { display: block; height: 100%; border-radius: inherit; background: var(--ink-3); transform-origin: 0 50%; animation: grow 280ms var(--ease-link) both; animation-delay: calc(160ms + var(--i, 0) * 40ms); }
+.tally dd { margin: 0; font-family: var(--mono); font-size: 12.5px; font-weight: 500; text-align: right; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ------------------------------------------------------------------
+   Toolbar
+   ------------------------------------------------------------------ */
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; padding: 12px 0 20px; border-top: 1px solid var(--line); }
+.toolbar .label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--ink-3); }
+.chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.chip {
+  display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: 9999px;
+  background: var(--surface); box-shadow: var(--shadow-btn); font-size: 12.5px; font-weight: 500; color: var(--ink-2);
+  transition: background-color 140ms ease, color 120ms ease, box-shadow 140ms ease, transform 150ms var(--ease-out-strong);
+}
+.chip b { font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: 0; color: var(--ink-3); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--page); box-shadow: var(--shadow-hairline); }
+.chip[aria-pressed="true"] b { color: var(--page); opacity: 0.6; }
+.chip:active { transform: scale(0.97); }
+
+/* ------------------------------------------------------------------
+   Lab sections
+   ------------------------------------------------------------------ */
+.lab { padding-bottom: 44px; scroll-margin-top: 68px; }
+.lab-head {
+  display: grid; grid-template-columns: 40px minmax(0, 220px) minmax(0, 1fr) auto; gap: 16px; align-items: baseline;
+  padding: 14px 0 16px; border-top: 1px solid var(--line);
+}
+.lab-num, .lab-meta { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--ink-3); }
+.lab-name { font-family: var(--mono); font-size: 14px; font-weight: 500; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lab-name span { color: var(--ink-3); }
+.lab-desc { font-size: 13px; color: var(--ink-2); }
+.lab-meta { display: inline-flex; align-items: center; gap: 14px; white-space: nowrap; }
+.lab-meta a { display: inline-flex; align-items: center; gap: 5px; color: var(--accent-ink); transition: color 120ms ease; }
+.lab-meta a:hover { color: var(--ink); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: stretch; }
+
+/* ------------------------------------------------------------------
+   Card
+   ------------------------------------------------------------------ */
+.card {
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  background: var(--surface); border-radius: var(--radius-card); box-shadow: var(--shadow-card);
+  transition: box-shadow 140ms ease, transform 150ms var(--ease-out-strong);
+}
+.card .in { display: flex; flex-direction: column; flex: 1; min-width: 0; border-radius: inherit; opacity: 0; }
+.card[data-ready] .in { animation: fade-up 240ms var(--ease-out-strong) both; animation-delay: calc(var(--i, 0) * 30ms); }
+.card .body { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 12px 14px 13px; }
+.card .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.card .title { font-size: 13px; line-height: 1.4; letter-spacing: -0.005em; }
+.card .title a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.card .title a:focus-visible { outline: none; }
+.card .title a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
+.card .go { display: inline-flex; flex: none; margin-top: 3px; color: var(--ink-3); opacity: 0; transform: translate(-3px, 3px); transition: opacity 120ms ease, transform 150ms var(--ease-out-strong), color 120ms ease; }
+.card .desc { font-size: 12.5px; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card .meta {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: auto; padding-top: 6px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.02em; color: var(--ink-3);
+}
+.card .src { position: relative; z-index: 1; margin-left: auto; color: var(--ink-2); border-bottom: 1px solid var(--line-strong); transition: color 120ms ease, border-color 120ms ease; white-space: nowrap; }
+.card .src:hover { color: var(--accent-ink); border-color: var(--accent-ink); }
+.sw { display: inline-flex; gap: 3px; }
+.sw i { width: 10px; height: 10px; border-radius: 9999px; box-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.08); }
+
+@media (hover: hover) {
+  .jump a:hover { background: var(--hover); color: var(--ink); }
+  .chip:hover { background: var(--hover); color: var(--ink); }
+  .card:hover { box-shadow: var(--shadow-raised); transform: translateY(-2px); }
+  .card:hover .go { opacity: 1; transform: none; color: var(--ink); }
+}
+
+/* ------------------------------------------------------------------
+   Preview wells
+   ------------------------------------------------------------------ */
+.shot { position: relative; aspect-ratio: 16 / 10; margin: 6px; border-radius: var(--radius-control); overflow: hidden; background: var(--canvas); }
+.shot.loading { background: repeating-linear-gradient(-45deg, var(--stripe) 0 1px, transparent 1px 8px) var(--stripe-bg); }
+.shot .fill { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity 160ms var(--ease-out-strong); }
+.shot img.fill, .shot video.fill { object-fit: cover; }
+.shot iframe.fill { width: 1280px; height: 800px; max-width: none; transform-origin: 0 0; pointer-events: none; }
+.card.is-ready .shot .fill { opacity: 1; }
+.shot-tag { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.04em; color: var(--ink-3); transition: opacity 120ms ease; }
+.card.is-ready .shot-tag { opacity: 0; }
+
+/* theme (YAML token sheet) */
+.theme { display: flex; flex-direction: column; background: var(--t-bg); font-family: var(--mono); font-size: 10px; line-height: 1.4; letter-spacing: 0; }
+.t-bar { display: flex; align-items: center; gap: 5px; padding: 9px 11px; background: var(--t-panel); border-bottom: 1px solid var(--t-line); color: var(--t-muted); white-space: nowrap; overflow: hidden; }
+.t-bar i { width: 7px; height: 7px; border-radius: 9999px; flex: none; }
+.t-bar span { margin-left: 7px; overflow: hidden; text-overflow: ellipsis; }
+.t-bar .spacer { flex: 1; margin: 0; }
+.t-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 9px; padding: 12px 12px 11px; overflow: hidden; }
+.t-row { display: flex; align-items: center; gap: 9px; min-width: 0; color: var(--c); }
+.t-row b { font-weight: 500; white-space: nowrap; }
+.t-row i { flex: 1; height: 4px; border-radius: 9999px; background: var(--c); opacity: 0.42; }
+.t-row.short i { max-width: 42%; }
+.t-row.prompt::before { content: "❯"; margin-right: -4px; opacity: 0.7; }
+.t-rule { height: 1px; background: var(--t-line); }
+
+/* document (markdown) */
+.shot.paper-wrap { padding: 14px; }
+.paper { height: 100%; display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; background: var(--surface); border-radius: var(--radius-control); box-shadow: var(--shadow-card); overflow: hidden; -webkit-mask-image: linear-gradient(#000 64%, transparent); mask-image: linear-gradient(#000 64%, transparent); }
+.paper h4 { font-size: 13px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.paper ol { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; font-family: var(--mono); font-size: 10.5px; line-height: 1.4; color: var(--ink-2); }
+.paper li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.paper li::before { content: counter(list-item, decimal-leading-zero); margin-right: 10px; color: var(--ink-3); }
+.paper.no-count li::before { content: none; }
+
+/* source snippet */
+.shot.snippet { background: var(--inset); -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+.snippet pre { margin: 0; padding: 14px 16px; font-family: var(--mono); font-size: 10px; line-height: 1.75; letter-spacing: 0; color: var(--ink-2); counter-reset: line; }
+.snippet span { display: block; white-space: pre; }
+.snippet span::before { counter-increment: line; content: counter(line); display: inline-block; width: 24px; margin-right: 12px; text-align: right; color: var(--ink-3); }
+
+/* unknown file */
+.shot.file-plate { display: grid; place-content: center; justify-items: center; gap: 6px; }
+.file-plate b { font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; color: var(--ink-2); }
+.file-plate span { max-width: 80%; font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ------------------------------------------------------------------
+   Footer / empty state
+   ------------------------------------------------------------------ */
+.foot { border-top: 1px solid var(--line); margin-top: 8px; padding: 32px 0 56px; background: var(--canvas); }
+.foot .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px 64px; }
+.foot h2 { margin-bottom: 8px; font-size: 12.5px; font-weight: 500; color: var(--ink); }
+.foot p { max-width: 62ch; font-size: 12.5px; color: var(--ink-2); }
+.foot p + p { margin-top: 6px; }
+.empty { padding: 72px 0 96px; max-width: 52ch; }
+.empty .mono { font-size: 11px; color: var(--ink-3); }
+.empty h2 { margin: 12px 0 8px; font-size: 22px; }
+.empty p { font-size: 14px; color: var(--ink-2); }
+
+/* ------------------------------------------------------------------
+   Responsive / motion
+   ------------------------------------------------------------------ */
+@media (max-width: 960px) {
+  .intro { grid-template-columns: 1fr; gap: 32px; padding-top: 48px; }
+  .lab-head { grid-template-columns: 40px minmax(0, 1fr) auto; }
+  .lab-desc { grid-column: 2 / -1; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 20px; }
+  .top .wrap { gap: 14px; }
+  .top .total { display: none; }
+  .grid { grid-template-columns: 1fr; }
+  .lab-head { grid-template-columns: 32px minmax(0, 1fr); }
+  .lab-meta { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="design-labs, back to top">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span id="name">design-labs</span>
+    </a>
+    <nav class="jump" id="jump" aria-label="Sections"></nav>
+    <span class="total" id="total"></span>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="intro">
+    <div class="rise" style="--i:0">
+      <p class="eyebrow"><span class="dot" id="status-dot"></span><span id="status">Index</span><span class="sep">/</span><span>read from the folder</span></p>
+      <h1 id="headline"></h1>
+      <p class="lede" id="lede"></p>
+    </div>
+    <dl class="tally rise" style="--i:1" id="tally" aria-label="What is in the folder"></dl>
+  </section>
+
+  <div class="toolbar rise" style="--i:2">
+    <span class="label" id="contents-label">Contents</span>
+    <div class="chips" id="chips" role="group" aria-label="Filter by kind"></div>
+  </div>
+
+  <div id="labs"></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <h2>How this page is built</h2>
+      <p>Every top-level folder becomes a section and every file a card. Titles and descriptions are read from the files themselves — <code>&lt;title&gt;</code>, meta description, Python docstrings, YAML fields, markdown headings. Hidden folders are skipped.</p>
+      <p>A line in <code>README.md</code> like <code>- `my-lab/` — what it is</code> describes a lab, or overrides the description of the file it names.</p>
+    </div>
+    <div>
+      <h2>Keep it current</h2>
+      <p><code>node home.mjs</code> serves this page with a live index — drop a file in, reload, it is here.</p>
+      <p><code>node home.mjs build</code> rewrites <code>catalog.js</code> for opening <code>index.html</code> directly or static hosting. <span id="indexed"></span></p>
+    </div>
+  </div>
+</footer>
+
+<noscript><div class="wrap"><p class="empty">This page builds itself from <code>catalog.js</code> and needs JavaScript.</p></div></noscript>
+
+<script src="catalog.js"></script>
+<script>
+(() => {
+  "use strict";
+  const cat = window.DESIGN_LABS;
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const url = (rel) => rel.split("/").map(encodeURIComponent).join("/");
+  const num = (n) => n.toLocaleString("en-US");
+  const bytes = (n) => n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
+  const KINDS = [["page", "Pages"], ["image", "Images"], ["video", "Videos"], ["theme", "Themes"], ["doc", "Documents"], ["code", "Code"], ["file", "Files"]];
+  const NB = String.fromCharCode(0x202f); // narrow no-break space
+  const GO = `<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>`;
+
+  const labsEl = $("#labs");
+  if (!cat) {
+    labsEl.innerHTML = `<div class="empty"><p class="mono">NO INDEX</p><h2>Nothing has been indexed yet.</h2>
+      <p>Run <code>node home.mjs build</code> in this folder, or open the page through <code>node home.mjs</code>, which indexes on every load.</p></div>`;
+    $("#status").textContent = "No index";
+    return;
+  }
+
+  /* ---------- copy ---------- */
+  const c = cat.counts;
+  document.title = `${cat.name} — home`;
+  $("#name").textContent = cat.name;
+  $("#headline").textContent = cat.description || "Everything in this folder.";
+  const scope = [`${c.labs} ${c.labs === 1 ? "lab" : "labs"}`, c.loose ? `${c.loose} loose ${c.loose === 1 ? "file" : "files"}` : ""].filter(Boolean).join(" and ");
+  $("#lede").textContent = `${scope}, read straight from disk on every index. Drop something into the folder and it appears here — nothing is registered by hand.`;
+  $("#total").textContent = `${num(c.pieces)} ${c.pieces === 1 ? "piece" : "pieces"}`;
+  const day = (d) => new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(d);
+  $("#contents-label").textContent = `Contents — ${num(c.pieces)} pieces`;
+
+  const stamp = new Date(cat.generated);
+  const live = cat.mode === "live";
+  $("#status-dot").classList.toggle("is-live", live);
+  $("#status").textContent = live
+    ? "Live index"
+    : `Built ${day(stamp)}`;
+  $("#indexed").textContent = `Last indexed ${new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(stamp)}.`;
+
+  /* ---------- tally ---------- */
+  const rows = [["Labs", c.labs], ...KINDS.filter(([k]) => c[k]).map(([k, label]) => [c[k] === 1 ? label.replace(/s$/, "") : label, c[k]])];
+  const max = Math.max(...rows.map((r) => r[1]));
+  $("#tally").innerHTML = rows.map(([label, n], i) =>
+    `<div class="row"><dt>${esc(label)}</dt><dd class="bar"><i style="width:${(n / max) * 100}%;--i:${i}"></i></dd><dd>${num(n)}</dd></div>`).join("");
+
+  /* ---------- cards ---------- */
+  const metaText = (p) => [
+    p.meta.label,
+    p.meta.width ? `${p.meta.width} × ${p.meta.height}` : "",
+    ["doc", "code"].includes(p.kind) && p.meta.lines ? `${num(p.meta.lines)} lines` : "",
+    p.meta.colors ? `${p.meta.colors} colors` : "",
+    bytes(p.meta.bytes),
+  ].filter(Boolean).join(`${NB}·${NB}`);
+
+  const themePlate = (p) => {
+    const t = p.colors;
+    const vars = ["bg", "panel", "text", "muted", "accent", "line", "prompt", "ok", "warn", "error"].map((k) => `--t-${k}:${t[k].v}`).join(";");
+    const row = (token, cls = "") => `<p class="t-row ${cls}" style="--c:var(--t-${token})"><b>${esc(t[token].k)}</b><i></i></p>`;
+    return `<div class="shot theme" style="${vars}" role="img" aria-label="Color tokens of the ${esc(p.title)} theme">
+      <div class="t-bar"><i style="background:var(--t-ok)"></i><i style="background:var(--t-warn)"></i><i style="background:var(--t-error)"></i><span>${esc(t.panel.k)}</span><span class="spacer"></span><span>${esc(t.line.k)}</span></div>
+      <div class="t-body">${row("prompt", "prompt")}${row("text")}${row("text", "short")}${row("accent")}<div class="t-rule"></div>${row("muted")}</div></div>`;
+  };
+  // headings that carry their own numbering ("1. Core…") don't get ours
+  const paperPlate = (p) => `<div class="shot paper-wrap"><div class="paper${/^\d/.test(p.toc[0]) ? " no-count" : ""}"><h4>${esc(p.title)}</h4><ol>${p.toc.map((h) => `<li>${esc(h)}</li>`).join("")}</ol></div></div>`;
+  const snippetPlate = (p) => `<div class="shot snippet"><pre>${p.snippet.map((l) => `<span>${esc(l)}</span>`).join("")}</pre></div>`;
+  const filePlate = (p) => `<div class="shot file-plate"><b>${esc(p.meta.label)}</b><span>${esc(p.id)}</span></div>`;
+  const loadingPlate = (inner, tag) => `<div class="shot loading"><span class="shot-tag">${esc(tag)}</span>${inner}</div>`;
+  const preview = (p) => ({
+    page: () => loadingPlate(`<iframe class="fill" data-src="${url(p.href)}" title="${esc(p.title)} — live preview" tabindex="-1" aria-hidden="true"></iframe>`, p.meta.label),
+    image: () => loadingPlate(`<img class="fill" alt="" loading="lazy" decoding="async" src="${url(p.href)}">`, p.meta.label),
+    video: () => loadingPlate(`<video class="fill" muted loop playsinline preload="metadata" src="${url(p.href)}"></video>`, p.meta.label),
+    theme: () => themePlate(p),
+  }[p.kind]?.() ?? (p.toc?.length ? paperPlate(p) : p.snippet?.length ? snippetPlate(p) : filePlate(p)));
+
+  const card = (p, i) => {
+    const swatches = p.colors ? `<span class="sw" aria-hidden="true">${p.colors.swatches.map((hex) => `<i style="background:${hex}"></i>`).join("")}</span>` : "";
+    const sources = p.sources.map((s) => `<a class="src" href="${url(s.path)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join("");
+    return `<article class="card" data-kind="${p.kind}" data-id="${esc(p.id)}"><div class="in" style="--i:${Math.min(i, 7)}">${preview(p)}
+      <div class="body">
+        <div class="head"><h3 class="title"><a href="${url(p.href)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3><span class="go">${GO}</span></div>
+        ${p.description ? `<p class="desc">${esc(p.description)}</p>` : ""}
+        <p class="meta">${swatches}<span>${esc(metaText(p))}</span>${sources}</p>
+      </div></div></article>`;
+  };
+
+  const sections = [...cat.labs, ...(cat.loose.length ? [{ name: "loose files", loose: true, description: "Sitting in the repo root, newest first. Move a file into a folder to file it under that lab.", pieces: cat.loose, updated: cat.loose.map((p) => p.updated ?? "").sort().at(-1) || undefined }] : [])];
+  labsEl.innerHTML = sections.map((lab, i) => `
+    <section class="lab" id="lab-${i + 1}" data-section>
+      <header class="lab-head rise" style="--i:${Math.min(i, 4)}">
+        <span class="lab-num">${String(i + 1).padStart(2, "0")}</span>
+        <h2 class="lab-name" title="${esc(lab.name)}">${esc(lab.name)}${lab.loose ? "" : "<span>/</span>"}</h2>
+        <p class="lab-desc">${esc(lab.description || "")}</p>
+        <p class="lab-meta"><span>${lab.pieces.length} ${lab.pieces.length === 1 ? "piece" : "pieces"}</span>${lab.updated ? `<span>Updated ${day(new Date(lab.updated))}</span>` : ""}${
+          lab.entry ? `<a href="${url(lab.entry)}" target="_blank" rel="noopener">Open${GO}</a>` : ""}</p>
+      </header>
+      <div class="grid">${lab.pieces.map(card).join("")}</div>
+    </section>`).join("");
+  $("#jump").innerHTML = sections.map((lab, i) => `<a href="#lab-${i + 1}"><b>${String(i + 1).padStart(2, "0")}</b>${esc(lab.name)}</a>`).join("");
+
+  /* ---------- entrance ---------- */
+  const revealed = new WeakSet();
+  const show = (el) => { revealed.add(el); el.removeAttribute("data-ready"); void el.offsetWidth; el.setAttribute("data-ready", ""); };
+  const revealCards = new IntersectionObserver((entries, io) => {
+    for (const e of entries) if (e.isIntersecting && !revealed.has(e.target)) { show(e.target); io.unobserve(e.target); }
+  }, { rootMargin: "0px 0px -4% 0px" });
+  $$(".card").forEach((el) => revealCards.observe(el));
+
+  /* ---------- live previews ---------- */
+  const frames = $$("iframe[data-src]");
+  const setReady = (el, on) => el.closest(".card")?.classList.toggle("is-ready", on);
+  const mount = (f) => { if (!f.getAttribute("src")) f.src = f.dataset.src; };
+  const unmount = (f) => { if (f.getAttribute("src")) { f.removeAttribute("src"); setReady(f, false); } };
+  const near = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && mount(e.target)), { rootMargin: "300px 0px" });
+  const far = new IntersectionObserver((es) => es.forEach((e) => !e.isIntersecting && unmount(e.target)), { rootMargin: "1200px 0px" });
+  frames.forEach((f) => { f.addEventListener("load", () => { if (f.getAttribute("src")) setReady(f, true); }); near.observe(f); far.observe(f); });
+
+  const fit = () => { for (const f of frames) f.style.transform = `scale(${f.parentElement.clientWidth / 1280})`; };
+  if (frames.length) {
+    const size = new ResizeObserver(fit);
+    frames.forEach((f) => size.observe(f.parentElement));
+    window.addEventListener("resize", fit);
+    fit();
+  }
+
+  for (const img of $$(".shot img")) {
+    const done = () => { if (img.naturalWidth) setReady(img, true); };
+    img.complete ? done() : img.addEventListener("load", done, { once: true });
+  }
+  for (const v of $$(".shot video")) {
+    v.addEventListener("loadeddata", () => setReady(v, true), { once: true });
+    const host = v.closest(".card");
+    host.addEventListener("pointerenter", () => v.play().catch(() => {}));
+    host.addEventListener("pointerleave", () => v.pause());
+  }
+  $$('.card[data-kind="theme"], .card[data-kind="doc"], .card[data-kind="code"], .card[data-kind="file"]')
+    .forEach((el) => el.classList.add("is-ready"));
+
+  /* ---------- filters ---------- */
+  const chipsEl = $("#chips");
+  chipsEl.innerHTML = [["all", "All", c.pieces], ...KINDS.filter(([k]) => c[k]).map(([k, label]) => [k, label, c[k]])]
+    .map(([k, label, n]) => `<button class="chip" data-kind="${k}" aria-pressed="${k === "all"}">${label}<b>${num(n)}</b></button>`).join("");
+  chipsEl.addEventListener("click", (e) => {
+    const kind = e.target.closest(".chip")?.dataset.kind;
+    if (!kind) return;
+    for (const chip of chipsEl.children) chip.setAttribute("aria-pressed", chip.dataset.kind === kind);
+    for (const el of $$("[data-section]")) {
+      let visible = 0;
+      for (const card of $$(".card", el)) {
+        card.hidden = kind !== "all" && card.dataset.kind !== kind;
+        if (!card.hidden) { visible++; show(card); revealCards.unobserve(card); }
+      }
+      el.hidden = !visible;
+    }
+  });
+
+  /* ---------- section spy ---------- */
+  const links = new Map($$("#jump a").map((a) => [a.getAttribute("href").slice(1), a]));
+  const spy = new IntersectionObserver((entries) => {
+    for (const e of entries) links.get(e.target.id)?.classList.toggle("is-active", e.isIntersecting);
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  $$("[data-section]").forEach((el) => spy.observe(el));
+})();
+</script>
+</body>
+</html>
