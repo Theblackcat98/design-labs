@@ -52,4 +52,8 @@ Open `ui-kit/index.html` in a browser for the component gallery. `ui-kit/templat
 - `node home.mjs` — serve the repo with a live index at `http://localhost:4173`, on every network interface (it prints the LAN URL, so phones and other machines on the network can open it). Drop a file in, reload, it is listed.
 - `node home.mjs build` — rewrite `catalog.js`, the index used when `index.html` is opened directly or hosted statically.
 
-Titles and descriptions are read from the files themselves (`<title>`, meta description, Python docstrings, YAML fields, markdown headings). A `Contents` line above describes a lab, or overrides the description of the file it names. Hidden folders, `node_modules/`, and `__pycache__/` are skipped.
+Titles and descriptions are read from the files themselves (`<title>`, meta description, Python docstrings, YAML fields, markdown headings). A `Contents` line above describes a lab, or overrides the description of the file it names. Hidden folders, `assets/`, `node_modules/`, and `__pycache__/` are skipped.
+
+### GitHub Pages
+
+`index.html` is also the GitHub Pages page, styled after [TheBlackCat](https://theblackcat98.github.io/TheBlackCat/). The `Pages` workflow (`.github/workflows/pages.yml`) rebuilds `catalog.js` on every push to `main` and deploys the repository as a static site, so a new folder or file appears without editing the page. In the repository settings, set Pages → Build and deployment → Source to **GitHub Actions**.

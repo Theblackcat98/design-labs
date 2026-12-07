@@ -23,8 +23,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const CATALOG = "catalog.js";
-const SELF = new Set(["index.html", CATALOG, "home.mjs"]);
-const SKIP_DIRS = new Set(["node_modules", "__pycache__"]);
+const SELF = new Set(["index.html", CATALOG, "home.mjs", "favicon.svg"]);
+const SKIP_DIRS = new Set(["node_modules", "__pycache__", "assets"]);
 
 const KIND_BY_EXT = {
   html: "page", htm: "page",
@@ -360,6 +360,7 @@ function serve(port) {
       res.end(req.method === "HEAD" ? undefined : body);
     };
     if (pathname === `/${CATALOG}`) return send(200, toJs(await scan("live")), MIME[".js"]);
+    if (pathname.split("/").some((seg) => seg.startsWith("."))) return send(404, "Not found", "text/plain");
 
     let file = path.resolve(ROOT, `.${pathname}`);
     if (file !== ROOT && !file.startsWith(ROOT + path.sep)) return send(403, "Forbidden", "text/plain");

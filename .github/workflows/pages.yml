@@ -1,9 +1,8 @@
-name: Deploy Studio to GitHub Pages
+name: Pages
 
 on:
   push:
     branches: [main]
-    paths: ['app/**', 'ui-kit/**', 'hermesdesktop/**', 'herdr-app/**']
   workflow_dispatch:
 
 permissions:
@@ -18,21 +17,21 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: app
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: app/package-lock.json
-      - run: npm ci
-      - run: npm run build
+      - name: Build the index
+        run: node home.mjs build
+      - name: Stage the site
+        run: |
+          mkdir -p _site
+          rsync -a --exclude .git --exclude _site ./ _site/
+      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: app/dist
+          path: _site
 
   deploy:
     needs: build
