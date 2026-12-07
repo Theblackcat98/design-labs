@@ -27,7 +27,7 @@ jobs:
       - name: Stage the site
         run: |
           mkdir -p _site
-          rsync -a --exclude .git --exclude _site ./ _site/
+          rsync -a --exclude '.*' --exclude _site --exclude node_modules --exclude __pycache__ ./ _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
