@@ -13,6 +13,7 @@ UI kits, desktop skins, and generative wallpaper studies.
 | [`loaders/`](loaders/) | Loader Atlas: 97 procedural loading animations on Canvas 2D, deduplicated from seven galleries into one self-contained `index.html` (272 KB, zero dependencies) |
 | [`motion-lab/`](motion-lab/) | Interactive motion-design specimens (`index.html`) and fullscreen kinetic plates (`backgrounds.html`) |
 | [`orrery/`](orrery/) | Interactive Three.js orrery — the celestial mechanics behind it are written up in `MECHANICS.md` |
+| [`aurelia/`](aurelia/) | Aurelia: interactive clockwork orrery in Three.js — three worlds orbiting a star, with a catalogue HUD, daylight and nocturne themes |
 
 Loose files in the repo root:
 
