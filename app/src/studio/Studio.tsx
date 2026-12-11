@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useMatch } from 'react-router-dom';
-import { actions, folderCounts, openComments, tagCounts, useProjects, useSaveFailed } from '../store';
+import { actions, categoryCounts, openComments, tagCounts, useProjects, useSaveFailed } from '../store';
 import { hrefFor, useFilters } from './filters';
 import { Icon, Logo } from '../components/Icon';
 import { toast } from '../components/Toaster';
 import { setUi } from '../lib/ui';
 import { download } from '../lib/util';
+import { categoryLabel, CATEGORIES } from '../categories';
 import { STATUSES, statusLabel } from '../types';
 
 function DataMenu() {
@@ -50,7 +51,7 @@ function Topbar({ onMenu, navOpen }: { onMenu: () => void; navOpen: boolean }) {
   const m = useMatch('/studio/p/:id');
   const compare = useMatch('/studio/compare');
   const proj = projects.find((p) => p.id === m?.params.id);
-  const crumbs = proj ? [proj.folder, proj.title] : compare ? ['compare'] : f.folder ? [f.folder] : f.tag ? [`#${f.tag}`]
+  const crumbs = proj ? [categoryLabel(proj.category), proj.title] : compare ? ['compare'] : f.category ? [CATEGORIES.find((c) => c.id === f.category)?.label ?? f.category] : f.folder ? [f.folder] : f.tag ? [`#${f.tag}`]
     : f.status === 'commented' ? ['open comments'] : f.status ? [statusLabel(f.status as 'draft').toLowerCase()] : ['all projects'];
 
   return (
@@ -74,7 +75,9 @@ function Topbar({ onMenu, navOpen }: { onMenu: () => void; navOpen: boolean }) {
 function Sidebar() {
   const projects = useProjects();
   const f = useFilters();
-  const folders = folderCounts(projects);
+  const categoryCountsById = new Map(categoryCounts(projects));
+  const categories = CATEGORIES.map((category) => [category.id, categoryCountsById.get(category.id) ?? 0] as const)
+    .filter(([, count]) => count > 0);
   const tags = tagCounts(projects);
   const smart = [
     { id: '', label: 'All projects', n: projects.length },
@@ -83,7 +86,8 @@ function Sidebar() {
   ];
   const selProject = projects.find((p) => p.id === f.sel);
   const activeFolder = f.folder || selProject?.folder || '';
-  const noFilter = !f.folder && !f.tag;
+  const activeCategory = f.category || selProject?.category || projects.find((p) => p.folder === activeFolder)?.category || '';
+  const noFilter = !f.folder && !f.category && !f.tag;
 
   return (
     <nav className="st-side" aria-label="Library">
@@ -97,18 +101,34 @@ function Sidebar() {
           </li>
         ))}
       </ul>
-      <h3>Folders</h3>
+      <h3>Categories</h3>
       <ul>
-        {folders.map(([folder, n]) => (
-          <li key={folder}>
-            <Link to={hrefFor({ folder })} aria-current={f.folder === folder ? 'true' : undefined}>
-              <span><Icon name={activeFolder === folder ? 'down' : 'right'} size={12} />{folder}</span><em>{n}</em>
+        {categories.map(([category, n]) => (
+          <li key={category}>
+            <Link to={hrefFor({ category })} aria-current={f.category === category ? 'true' : undefined}>
+              <span>{categoryLabel(category)}</span><em>{n}</em>
             </Link>
-            {activeFolder === folder && (
-              <ul className="kids">
-                {projects.filter((p) => p.folder === folder).sort((a, b) => a.order - b.order).map((p) => (
-                  <li key={p.id}><Link to={hrefFor({ ...(f.folder ? { folder } : {}), sel: p.id })} aria-current={f.sel === p.id ? 'true' : undefined}>{p.title}</Link></li>
-                ))}
+            {activeCategory === category && (
+              <ul className="category-folders">
+                {[...new Set(projects.filter((p) => p.category === category).map((p) => p.folder))]
+                  .sort((a, b) => a.localeCompare(b))
+                  .map((folder) => {
+                    const items = projects.filter((p) => p.category === category && p.folder === folder).sort((a, b) => a.order - b.order);
+                    return (
+                      <li key={folder}>
+                        <Link to={hrefFor({ category, folder })} aria-current={f.folder === folder ? 'true' : undefined}>
+                          <span>{folder === 'standalone' ? 'Standalone experiments' : folder}</span><em>{items.length}</em>
+                        </Link>
+                        {activeFolder === folder && (
+                          <ul className="kids">
+                            {items.map((p) => (
+                              <li key={p.id}><Link to={hrefFor({ category, folder, sel: p.id })} aria-current={f.sel === p.id ? 'true' : undefined}>{p.title}</Link></li>
+                            ))}
+                          </ul>
+                        )}
+                      </li>
+                    );
+                  })}
               </ul>
             )}
           </li>

@@ -1,4 +1,5 @@
 export type Status = 'draft' | 'review' | 'shipped';
+export type Category = 'interface' | 'color' | 'motion' | 'generative' | 'worlds' | 'other';
 export type FileKind = 'image' | 'md' | 'html' | 'yaml' | 'py' | 'text';
 export type ViewMode = 'board' | 'gallery' | 'table';
 export type SortMode = 'order' | 'updated' | 'name';
@@ -27,6 +28,7 @@ export interface Comment {
 export interface Project {
   id: string;
   folder: string;
+  category: Category;
   title: string;
   description: string;
   status: Status;

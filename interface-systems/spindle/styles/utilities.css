@@ -1,0 +1,358 @@
+/* Layout helpers and small utilities that must beat component defaults. */
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+.container-wide { max-width: var(--container-wide); }
+.container-narrow { max-width: var(--container-narrow); }
+
+/* Standard section rhythm */
+.section { position: relative; padding-block: var(--section-y); }
+.section-tight { padding-block: var(--section-y-tight); }
+
+/* Full-height blocks use svh so mobile URL bars don't jump the layout */
+.h-screen-block { min-height: 100svh; }
+
+/* 12-col desktop grid that collapses per breakpoint (see §5.1) */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+@media (min-width: 768px) {
+  .grid-12 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  .grid-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: calc(var(--z-preloader) + 1);
+  transform: translateY(-200%);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.skip-link:focus-visible { transform: translateY(0); }
+
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Fixed background stack */
+.bg-stack {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-bg);
+  pointer-events: none;
+}
+
+/* Canvas particle layer */
+.particle-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-particles);
+  pointer-events: none;
+}
+
+/* Ambient orb */
+.ambient-orb {
+  position: fixed;
+  top: 0; left: 0;
+  width: 640px;
+  height: 640px;
+  margin: -320px 0 0 -320px;
+  z-index: var(--z-orb);
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  background: radial-gradient(circle, var(--mood-a), transparent 70%);
+  will-change: transform, opacity;
+}
+
+/* Grain overlay */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Split-text masks */
+.line-mask { display: block; overflow: hidden; }
+.line-mask > .line-inner { display: block; will-change: transform; }
+
+/* Email field with an inline submit button: keep text clear of it */
+.field-with-btn input { padding-right: 132px; }
+
+/* Typing caret */
+.caret {
+  display: inline-block;
+  width: 1px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: var(--filament-500);
+  animation: caret-blink 1s step-end infinite;
+}
+@keyframes caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* How It Works: orchestrator dashed ring + routing shimmer */
+.orch-ring {
+  animation: orch-spin 24s linear infinite;
+  transform-origin: 480px 190px;
+}
+@keyframes orch-spin {
+  to { transform: rotate(360deg); }
+}
+.shimmer-text {
+  animation: shimmer-pulse 1.4s ease-in-out infinite;
+}
+@keyframes shimmer-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orch-ring, .shimmer-text { animation: none; }
+}
+
+/* ==========================================================================
+   Crew card mini-animations (§7.6) — one looping motion per agent role.
+   ========================================================================== */
+.crew-anim {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.crew-line {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+.crew-highlight { animation: crew-hl 3s ease-in-out infinite; }
+@keyframes crew-hl {
+  0%, 100% { background: var(--line-strong); }
+  40%, 60% { background: color-mix(in srgb, var(--mint) 55%, transparent); }
+}
+.crew-code {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 0;
+  font-size: 11px;
+  color: var(--coral);
+  animation: crew-type 2.8s steps(22) infinite;
+}
+@keyframes crew-type {
+  0% { max-width: 0; }
+  55%, 100% { max-width: 100%; }
+}
+.crew-browser { position: absolute; inset: 0; }
+.crew-wire {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120px;
+  height: 72px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+}
+.crew-cursor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--sky);
+  animation: crew-click 2.6s ease-in-out infinite;
+}
+@keyframes crew-click {
+  0% { transform: translate(-40px, -18px) scale(1); }
+  35% { transform: translate(18px, 6px) scale(1); }
+  45% { transform: translate(18px, 6px) scale(1.8); }
+  55% { transform: translate(18px, 6px) scale(1); }
+  100% { transform: translate(-40px, -18px) scale(1); }
+}
+.crew-diff {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 130px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 6px;
+  background: repeating-linear-gradient(0deg, var(--line) 0 2px, transparent 2px 10px);
+  opacity: 0.7;
+}
+.crew-stamp {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  animation: crew-stamp 2.4s ease-in-out infinite;
+}
+@keyframes crew-stamp {
+  0%, 55% { opacity: 0; transform: translate(-50%, -50%) scale(1.7); }
+  65% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.crew-bars { flex-direction: row; align-items: flex-end; gap: 6px; height: 100%; padding-bottom: 28px; }
+.crew-bar {
+  width: 10px;
+  border-radius: 3px 3px 0 0;
+  background: color-mix(in srgb, var(--lemon) 65%, transparent);
+  transform-origin: bottom;
+  animation: crew-bars 1.8s ease-in-out infinite;
+}
+@keyframes crew-bars {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.crew-write {
+  transform-origin: left;
+  animation: crew-write 2.6s ease-in-out infinite;
+}
+@keyframes crew-write {
+  0% { transform: scaleX(0); opacity: 0.4; }
+  45%, 80% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+.crew-plug { flex-direction: row; align-items: center; }
+.crew-plug-a, .crew-plug-b {
+  width: 34px;
+  height: 14px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--filament-500) 45%, transparent);
+}
+.crew-plug-a { animation: plug-l 2.4s ease-in-out infinite; }
+.crew-plug-b { animation: plug-r 2.4s ease-in-out infinite; }
+@keyframes plug-l {
+  0%, 100% { transform: translateX(-10px); }
+  45%, 70% { transform: translateX(0); }
+}
+@keyframes plug-r {
+  0%, 100% { transform: translateX(10px); }
+  45%, 70% { transform: translateX(0); }
+}
+
+/* ==========================================================================
+   Capability tile mini-visuals (§7.7).
+   ========================================================================== */
+.cap-dash {
+  stroke-dasharray: 140;
+  animation: cap-dash 3.2s linear infinite;
+}
+.cap-dash-2 { animation-delay: 0.8s; }
+@keyframes cap-dash {
+  from { stroke-dashoffset: 140; }
+  to { stroke-dashoffset: 0; }
+}
+.cap-breathe { animation: cap-breathe 2.8s ease-in-out infinite; }
+@keyframes cap-breathe {
+  0%, 100% { width: 35%; }
+  50% { width: 85%; }
+}
+.cap-meter { animation: cap-meter 3s ease-in-out infinite; }
+@keyframes cap-meter {
+  0% { width: 0%; }
+  60%, 80% { width: 90%; }
+  100% { width: 0%; }
+}
+.cap-swap { animation: cap-swap-a 2.6s ease-in-out infinite; }
+.cap-swap-2 { animation: cap-swap-b 2.6s ease-in-out infinite; }
+@keyframes cap-swap-a {
+  0%, 45% { transform: translateY(0); opacity: 1; }
+  55%, 95% { transform: translateY(-5px); opacity: 0.5; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes cap-swap-b {
+  0%, 45% { transform: translateY(-5px); opacity: 0.5; }
+  55%, 95% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-5px); opacity: 0.5; }
+}
+.cap-expand {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  animation: cap-expand 3.4s ease-in-out infinite;
+}
+.cap-expand-2 { animation-delay: 0.5s; }
+@keyframes cap-expand {
+  0%, 10% { max-height: 0; opacity: 0; }
+  30%, 75% { max-height: 32px; opacity: 1; }
+  95%, 100% { max-height: 0; opacity: 0; }
+}
+.cap-dot { animation: cap-dot 2.8s ease-in-out infinite; }
+.cap-dot-2 { animation-delay: 1.4s; }
+@keyframes cap-dot {
+  0%, 100% { transform: translateX(0); opacity: 1; }
+  50% { transform: translateX(26px); opacity: 0.4; }
+}
+.cap-membrane { animation: cap-membrane 3s ease-in-out infinite; }
+@keyframes cap-membrane {
+  0%, 100% { border-color: var(--line-strong); }
+  50% { border-color: color-mix(in srgb, var(--filament-500) 35%, transparent); }
+}
+.cap-gate { animation: gate-l 3s ease-in-out infinite; }
+.cap-gate-2 { animation: gate-r 3s ease-in-out infinite; }
+@keyframes gate-l {
+  0%, 100% { transform: translateX(0); }
+  45%, 70% { transform: translateX(-8px); }
+}
+@keyframes gate-r {
+  0%, 100% { transform: translateX(0); }
+  45%, 70% { transform: translateX(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crew-highlight, .crew-code, .crew-cursor, .crew-stamp, .crew-bar,
+  .crew-write, .crew-plug-a, .crew-plug-b, .cap-dash, .cap-breathe,
+  .cap-meter, .cap-swap, .cap-swap-2, .cap-expand, .cap-dot,
+  .cap-membrane, .cap-gate, .cap-gate-2 {
+    animation: none;
+  }
+}
+
+/* Sticky helpers for pinned scenes */
+.pinned-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Hide scrollbars on horizontal carousels */
+.snap-x {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.snap-x > * { scroll-snap-align: center; }

@@ -7,6 +7,6 @@ app/node_modules/
 app/dist/
 app/public/repo/
 
-# rendered plates (regenerate with palettes/setplates.py / palettes/plates.py)
-palettes/setplates/
-palettes/plates/
+# rendered plates (regenerate with color-studies/palettes/setplates.py / plates.py)
+color-studies/palettes/setplates/
+color-studies/palettes/plates/

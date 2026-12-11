@@ -1,0 +1,71 @@
+/* Element defaults. Lower specificity than component classes by design. */
+
+html {
+  scroll-behavior: auto; /* Lenis owns smoothing; keep native anchors instant */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--ink-950);
+  color: var(--text-1);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-body);
+  font-feature-settings: 'cv11' 'ss01';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  min-height: 100svh;
+}
+
+/* The page body sits above the fixed background stack */
+main { position: relative; z-index: var(--z-content); }
+
+h1, h2, h3, h4 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; text-underline-position: from-font; text-decoration-skip-ink: auto; }
+img, svg, canvas { display: block; max-width: 100%; }
+input, textarea, select { font: inherit; }
+/* Native cursor stays visible on form fields when the custom cursor is active */
+input, textarea, select { cursor: auto; }
+
+::placeholder { color: var(--text-3); }
+
+/* Scrollbar: quiet, on-brand */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--ink-1000); }
+::-webkit-scrollbar-thumb {
+  background: var(--ink-700);
+  border-radius: var(--r-pill);
+  border: 2px solid var(--ink-1000);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--bone-700); }
+
+/* Numbers that count / prices / timers */
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Minimum tap target */
+@media (pointer: coarse) {
+  button, a { min-height: 44px; min-width: 44px; }
+  .chip, .rail-index { min-height: 0; min-width: 0; }
+}
+
+/* Touch devices: no sticky hovers */
+@media (hover: none) {
+  .card:hover { transform: none; background: color-mix(in srgb, var(--surface-1) 72%, transparent); border-color: var(--line); }
+  .card:hover::before { opacity: 0; }
+}
+
+/* Reduced motion: kill loops, keep the page readable */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .scroll-cue-thread, .marquee-track { animation: none !important; }
+}

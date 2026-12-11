@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090a0c">
+  <meta name="description" content="Echo Field — an interactive chromatic signal sculpture by Copilot.">
+  <title>Echo Field — Copilot</title>
+  <style>
+    :root {
+      --ink: #f2efe7;
+      --dim: #9e9b94;
+      --acid: #dfff64;
+      --line: rgba(242, 239, 231, .14);
+      --panel: rgba(9, 10, 12, .72);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #090a0c;
+      color: var(--ink);
+    }
+
+    body {
+      font-family: "Helvetica Neue", "Nimbus Sans L", Arial, sans-serif;
+      cursor: crosshair;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 50% 48%, #15171a 0, #0b0c0e 38%, #08090a 72%);
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: .12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+
+    .frame {
+      position: fixed;
+      inset: 18px;
+      z-index: 3;
+      border: 1px solid var(--line);
+      pointer-events: none;
+    }
+
+    .frame::before,
+    .frame::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--acid);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--acid) 70%, transparent);
+      transition: background .7s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .frame::before { left: -4px; top: -4px; }
+    .frame::after { right: -4px; bottom: -4px; }
+
+    header {
+      position: fixed;
+      z-index: 5;
+      left: 42px;
+      right: 42px;
+      top: 38px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: start;
+      font-size: 10px;
+      line-height: 1;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .brand { display: flex; gap: 12px; align-items: center; }
+    .brand-mark {
+      width: 9px;
+      height: 9px;
+      border: 1px solid var(--acid);
+      transform: rotate(45deg);
+      transition: border-color .7s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .phase {
+      justify-self: center;
+      color: var(--dim);
+      text-align: center;
+    }
+
+    .phase strong {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .status {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--acid);
+      box-shadow: 0 0 12px var(--acid);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    .title {
+      position: fixed;
+      z-index: 4;
+      left: 50%;
+      top: 50%;
+      width: max-content;
+      transform: translate(-50%, -51%);
+      text-align: center;
+      pointer-events: none;
+      mix-blend-mode: difference;
+    }
+
+    .title h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(60px, 10vw, 156px);
+      font-weight: 400;
+      line-height: .72;
+      letter-spacing: -.075em;
+      font-style: italic;
+    }
+
+    .title p {
+      margin: 28px 0 0;
+      font-size: 9px;
+      line-height: 1;
+      letter-spacing: .48em;
+      text-transform: uppercase;
+    }
+
+    .controls {
+      position: fixed;
+      z-index: 6;
+      left: 42px;
+      right: 42px;
+      bottom: 38px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      pointer-events: none;
+    }
+
+    .metric {
+      display: flex;
+      gap: 22px;
+      align-items: end;
+      pointer-events: auto;
+    }
+
+    .metric-block {
+      min-width: 72px;
+    }
+
+    .metric-label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--dim);
+      font-size: 8px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .metric-value {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-style: italic;
+    }
+
+    .palette-switcher {
+      justify-self: center;
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      pointer-events: auto;
+    }
+
+    .palette-switcher button {
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--dim);
+      font-size: 8px;
+      letter-spacing: .08em;
+      cursor: pointer;
+      transition: color .25s, background .25s, transform .25s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .palette-switcher button:hover { color: var(--ink); transform: scale(.92); }
+    .palette-switcher button.active {
+      background: var(--ink);
+      color: #090a0c;
+    }
+
+    .actions {
+      justify-self: end;
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .action {
+      height: 42px;
+      min-width: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--panel);
+      color: var(--ink);
+      backdrop-filter: blur(14px);
+      cursor: pointer;
+      transition: border-color .25s, transform .25s cubic-bezier(.16, 1, .3, 1), background .25s;
+    }
+
+    .action:hover {
+      border-color: var(--acid);
+      transform: scale(.94);
+    }
+
+    .action.reset {
+      width: auto;
+      padding: 0 16px;
+      border-radius: 999px;
+      font-size: 8px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .hint {
+      position: fixed;
+      z-index: 4;
+      left: 50%;
+      bottom: 92px;
+      transform: translateX(-50%);
+      color: var(--dim);
+      font-size: 8px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      transition: opacity .5s;
+      pointer-events: none;
+    }
+
+    .hint.hidden { opacity: 0; }
+
+    @keyframes pulse {
+      50% { opacity: .35; transform: scale(.72); }
+    }
+
+    @media (max-width: 700px) {
+      .frame { inset: 10px; }
+      header { left: 24px; right: 24px; top: 28px; grid-template-columns: 1fr auto; }
+      .phase { display: none; }
+      .controls { left: 24px; right: 24px; bottom: 24px; grid-template-columns: 1fr auto; }
+      .metric { display: none; }
+      .palette-switcher { justify-self: start; }
+      .title h1 { font-size: clamp(58px, 19vw, 110px); }
+      .title p { margin-top: 20px; letter-spacing: .28em; }
+      .hint { bottom: 82px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .status-dot { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="field" aria-label="Interactive animated chromatic field"></canvas>
+  <div class="grain"></div>
+  <div class="frame"></div>
+
+  <header>
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span>Copilot / Field 001</span>
+    </div>
+    <div class="phase">
+      <strong id="phaseName">Lunar tide</strong>
+      <span id="clock">00:00:00 / UTC</span>
+    </div>
+    <div class="status">
+      <span class="status-dot"></span>
+      <span>Generative live</span>
+    </div>
+  </header>
+
+  <main class="title" aria-label="Echo Field">
+    <h1>Echo Field</h1>
+    <p>Chromatic signal instrument</p>
+  </main>
+
+  <div class="hint" id="hint">Move to disturb · click to echo</div>
+
+  <div class="controls">
+    <div class="metric">
+      <div class="metric-block">
+        <span class="metric-label">Phase</span>
+        <span class="metric-value" id="phaseValue">42.6</span>
+      </div>
+      <div class="metric-block">
+        <span class="metric-label">Amplitude</span>
+        <span class="metric-value" id="ampValue">08.2</span>
+      </div>
+    </div>
+
+    <nav class="palette-switcher" aria-label="Color field">
+      <button class="active" data-palette="0" aria-label="Lunar palette">01</button>
+      <button data-palette="1" aria-label="Solar palette">02</button>
+      <button data-palette="2" aria-label="Boreal palette">03</button>
+    </nav>
+
+    <div class="actions">
+      <button class="action reset" id="reset" aria-label="Reset field">Reset field</button>
+      <button class="action" id="pause" aria-label="Pause animation">Ⅱ</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('field');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const hint = document.getElementById('hint');
+      const phaseValue = document.getElementById('phaseValue');
+      const ampValue = document.getElementById('ampValue');
+      const phaseName = document.getElementById('phaseName');
+      const clock = document.getElementById('clock');
+      const pauseButton = document.getElementById('pause');
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const palettes = [
+        { name: 'Lunar tide', bg: '#090a0c', colors: ['#dfff64', '#8da6ff', '#f3eee1', '#ff6f91'] },
+        { name: 'Solar flare', bg: '#100907', colors: ['#ffcf4a', '#ff6b35', '#ff9eb5', '#f7ead7'] },
+        { name: 'Boreal field', bg: '#071011', colors: ['#67ffd2', '#79aaff', '#c8a4ff', '#efffff'] }
+      ];
+
+      let paletteIndex = 0;
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let phase = 0;
+      let paused = reduceMotion;
+      let firstMove = false;
+      let seed = 2.73;
+      let pointer = { x: innerWidth * .5, y: innerHeight * .5, tx: innerWidth * .5, ty: innerHeight * .5, speed: 0 };
+      const echoes = [];
+
+      function resize() {
+        dpr = Math.min(devicePixelRatio || 1, 2);
+        width = innerWidth;
+        height = innerHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        pointer.x = pointer.tx = width * .5;
+        pointer.y = pointer.ty = height * .5;
+      }
+
+      function hexToRgb(hex) {
+        const n = parseInt(hex.slice(1), 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+      }
+
+      function rgba(hex, alpha) {
+        const [r, g, b] = hexToRgb(hex);
+        return `rgba(${r},${g},${b},${alpha})`;
+      }
+
+      function updateClock() {
+        const d = new Date();
+        clock.textContent =
+          `${String(d.getUTCHours()).padStart(2, '0')}:` +
+          `${String(d.getUTCMinutes()).padStart(2, '0')}:` +
+          `${String(d.getUTCSeconds()).padStart(2, '0')} / UTC`;
+      }
+
+      function resetPointer() {
+        pointer.tx = width * .5;
+        pointer.ty = height * .5;
+        seed = 1.2 + Math.random() * 5;
+      }
+
+      function draw() {
+        const palette = palettes[paletteIndex];
+        ctx.fillStyle = palette.bg;
+        ctx.fillRect(0, 0, width, height);
+
+        const cx = width * .5;
+        const cy = height * .51;
+        const scale = Math.min(width, height);
+        const base = scale * (width < 700 ? .205 : .245);
+
+        pointer.x += (pointer.tx - pointer.x) * .055;
+        pointer.y += (pointer.ty - pointer.y) * .055;
+        pointer.speed *= .94;
+
+        const radialPointerX = (pointer.x - cx) / scale;
+        const radialPointerY = (pointer.y - cy) / scale;
+        const pointerDistance = Math.hypot(pointer.x - cx, pointer.y - cy);
+        const pointerInfluence = Math.max(0, 1 - pointerDistance / (scale * .58));
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+
+        // Ambient field: slow counter-rotating contour families.
+        for (let family = 0; family < 3; family++) {
+          const familyCount = family === 0 ? 24 : 18;
+          for (let i = 0; i < familyCount; i++) {
+            const offset = i / familyCount;
+            const radius = base * (.72 + offset * .72);
+            ctx.beginPath();
+
+            const steps = 150;
+            for (let s = 0; s <= steps; s++) {
+              const t = s / steps * Math.PI * 2;
+              const waveA = Math.sin(t * (3 + family) + phase * (.46 + family * .09) + i * .21 + seed);
+              const waveB = Math.cos(t * (5 - family * .8) - phase * .31 + i * .13);
+
+              let px = cx + Math.cos(t) * radius * (1 + waveA * (.025 + family * .012));
+              let py = cy + Math.sin(t) * radius * (.72 + waveB * (.018 + family * .01));
+
+              const sx = px - pointer.x;
+              const sy = py - pointer.y;
+              const pd = Math.hypot(sx, sy);
+              if (pd < scale * .22) {
+                const force = (1 - pd / (scale * .22)) * scale * .055 * pointerInfluence;
+                px += sx / Math.max(pd, 1) * force;
+                py += sy / Math.max(pd, 1) * force;
+              }
+
+              px += radialPointerX * Math.sin(t + phase) * scale * .018;
+              py += radialPointerY * Math.cos(t - phase) * scale * .018;
+
+              if (s === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+
+            const color = palette.colors[(i + family) % palette.colors.length];
+            ctx.strokeStyle = rgba(color, .055 + (1 - Math.abs(offset - .5) * 1.7) * .075);
+            ctx.lineWidth = family === 0 ? .62 : .48;
+            ctx.stroke();
+          }
+        }
+
+        // Central woven membrane.
+        const strands = width < 700 ? 38 : 58;
+        for (let i = 0; i < strands; i++) {
+          const u = i / (strands - 1) - .5;
+          ctx.beginPath();
+          for (let s = 0; s <= 130; s++) {
+            const v = s / 130 - .5;
+            const angle = v * Math.PI * 1.36;
+            const fold = Math.sin(u * Math.PI * 3.2 + phase * .7 + seed);
+            const breathe = 1 + Math.sin(v * Math.PI * 4 + phase * .42) * .05;
+            let px = cx + Math.sin(angle) * base * (.95 + u * 1.28) * breathe;
+            let py = cy + Math.cos(angle) * base * .78 + u * base * .88 + fold * base * .09;
+
+            const sx = px - pointer.x;
+            const sy = py - pointer.y;
+            const pd = Math.hypot(sx, sy);
+            if (pd < scale * .18) {
+              const force = (1 - pd / (scale * .18)) * (18 + pointer.speed * .12);
+              px += sx / Math.max(pd, 1) * force;
+              py += sy / Math.max(pd, 1) * force;
+            }
+
+            if (s === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          const color = palette.colors[i % palette.colors.length];
+          ctx.strokeStyle = rgba(color, i % 7 === 0 ? .38 : .16);
+          ctx.lineWidth = i % 7 === 0 ? 1.15 : .52;
+          ctx.stroke();
+        }
+
+        // Echo impulses.
+        for (let e = echoes.length - 1; e >= 0; e--) {
+          const echo = echoes[e];
+          echo.r += echo.speed;
+          echo.life -= .014;
+          if (echo.life <= 0) {
+            echoes.splice(e, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(echo.x, echo.y, echo.r, 0, Math.PI * 2);
+          ctx.strokeStyle = rgba(palette.colors[echo.color], echo.life * .42);
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+
+        // Luminous nodes and a sparse constellation.
+        for (let i = 0; i < 15; i++) {
+          const orbit = base * (.58 + (i % 5) * .145);
+          const angle = i * 2.399 + phase * (.08 + i * .001);
+          const pulse = 1 + Math.sin(phase * 1.8 + i) * .18;
+          const px = cx + Math.cos(angle) * orbit * (1.28 + radialPointerX * .08);
+          const py = cy + Math.sin(angle) * orbit * (.72 + radialPointerY * .08);
+          const color = palette.colors[i % palette.colors.length];
+          ctx.beginPath();
+          ctx.arc(px, py, (i % 4 === 0 ? 2.2 : 1.05) * pulse, 0, Math.PI * 2);
+          ctx.fillStyle = rgba(color, i % 4 === 0 ? .9 : .48);
+          ctx.shadowColor = color;
+          ctx.shadowBlur = i % 4 === 0 ? 14 : 5;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+
+        ctx.restore();
+
+        phase += paused ? 0 : .0065;
+        phaseValue.textContent = (42.6 + Math.sin(phase * 1.7) * 7.4).toFixed(1);
+        ampValue.textContent = (8.2 + pointerInfluence * 5.8 + pointer.speed * .018).toFixed(1).padStart(4, '0');
+      }
+
+      function animate() {
+        draw();
+        requestAnimationFrame(animate);
+      }
+
+      addEventListener('resize', resize);
+
+      addEventListener('pointermove', event => {
+        pointer.tx = event.clientX;
+        pointer.ty = event.clientY;
+        const dx = pointer.tx - pointer.x;
+        const dy = pointer.ty - pointer.y;
+        pointer.speed = Math.min(100, pointer.speed + Math.hypot(dx, dy));
+        if (!firstMove) {
+          firstMove = true;
+          hint.classList.add('hidden');
+        }
+      });
+
+      addEventListener('pointerdown', event => {
+        if (event.target.closest('button')) return;
+        echoes.push({
+          x: event.clientX,
+          y: event.clientY,
+          r: 5,
+          speed: 3.8,
+          life: 1,
+          color: Math.floor(Math.random() * 4)
+        });
+        hint.classList.add('hidden');
+      });
+
+      document.querySelectorAll('[data-palette]').forEach(button => {
+        button.addEventListener('click', () => {
+          paletteIndex = Number(button.dataset.palette);
+          document.querySelectorAll('[data-palette]').forEach(item => item.classList.remove('active'));
+          button.classList.add('active');
+          phaseName.textContent = palettes[paletteIndex].name;
+          const acid = palettes[paletteIndex].colors[0];
+          document.documentElement.style.setProperty('--acid', acid);
+          seed += 1.618;
+        });
+      });
+
+      document.getElementById('reset').addEventListener('click', () => {
+        echoes.length = 0;
+        resetPointer();
+        seed = 2.73 + Math.random();
+      });
+
+      pauseButton.addEventListener('click', () => {
+        paused = !paused;
+        pauseButton.textContent = paused ? '▶' : 'Ⅱ';
+        pauseButton.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+      });
+
+      resize();
+      updateClock();
+      setInterval(updateClock, 1000);
+      animate();
+    })();
+  </script>
+</body>
+</html>

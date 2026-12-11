@@ -2,11 +2,16 @@
 
 A local-first app for browsing, organizing, commenting on and editing the projects in this repo.
 
-- **Studio** (`#/studio`) — dark "Onyx Lab" workspace: Board / Gallery / Table views, drag cards between
-  Draft · In review · Shipped, inspector, pinned comments on images, file editor with live preview,
-  compare, command palette (`⌘K`), new project (`N`).
-- **Showcase** (`#/`) — light "Specimen Press" editorial viewer: plates, folders index, marginalia.
+- **Studio** (`#/studio`) — dark "Onyx Lab" workspace: a category → folder → project library,
+  Board / Gallery / Table views, drag cards between Draft · In review · Shipped, inspector,
+  pinned comments on images, file editor with live preview, compare, command palette (`⌘K`),
+  and new project (`N`).
+- **Showcase** (`#/`) — light "Specimen Press" editorial viewer: featured plates, category collections,
+  folder index, and marginalia.
   Toggle **Curate** to reveal drafts and leave notes in the margin.
+- Projects are filed into **Interface Systems**, **Color Studies**, **Motion & Interaction**,
+  **Generative Visuals**, **Interactive Worlds**, or **Other Experiments**. Categories power the
+  showcase collections and can be changed in the Studio inspector.
 
 ## Run it
 
@@ -20,10 +25,14 @@ npm test           # unit tests
 
 ## How content works
 
-`npm run sync` (`scripts/sync.mjs`) scans the repo folders and updates `src/data/projects.json`:
+`npm run sync` (`scripts/sync.mjs`) scans project folders under the category directories
+(`interface-systems/`, `color-studies/`, `motion-interaction/`, `generative-visuals/`,
+`interactive-worlds/`) and updates `src/data/projects.json`:
 
 - new projects are added as **Draft**; existing ones keep their title, tags, status and order
-- files, folder and cover image are refreshed from disk
+- category is derived from the enclosing category directory; project files and cover images are
+  refreshed
+- available HTML/README titles and descriptions are picked up for new projects from disk
 - the files are mirrored to `public/repo/` (git-ignored) so the browser can display them
 
 Your edits, comments, pins, status changes and new projects are stored in the browser

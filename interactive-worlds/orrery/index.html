@@ -1,0 +1,2301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fafafb" id="metaTheme">
+  <meta name="description" content="A brass mechanical planetarium that computes real planetary positions and engraves its own gear-ratio approximation error on every wheel.">
+  <link rel="icon" href="data:,">
+  <title>Orrery — The Honest Machine</title>
+
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var q = params.get('theme');
+        var saved = localStorage.getItem('orrery-theme');
+        var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        var theme = (q === 'dark' || q === 'light') ? q : ((saved === 'dark' || saved === 'light') ? saved : sys);
+        if (theme === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          var m = document.getElementById('metaTheme');
+          if (m) m.setAttribute('content', '#17181a');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---- Beautiful UI design system tokens (light default, dark alt) ---- */
+    :root {
+      color-scheme: light;
+      --page: #fafafb;
+      --canvas: #f1f2f3;
+      --surface: #ffffff;
+      --inset: #f7f8f9;
+      --hover: #f4f5f6;
+      --hover-2: #e7e9eb;
+      --field: #f2f2f3;
+      --ink: #1f2124;
+      --ink-2: #62656b;
+      --ink-3: #9a9da3;
+      --line: #ecedef;
+      --line-strong: #e0e2e5;
+      --line-soft: #f3f4f5;
+      --grid-line: color-mix(in srgb, var(--line) 78%, transparent);
+      --accent: #0285ff;
+      --accent-ink: #0070dd;
+      --accent-tint: #e9f3ff;
+      --green: #199a4d;
+      --green-tint: #e8f5ed;
+      --orange: #ef720d;
+      --orange-tint: #fdf1e5;
+      --red: #e3474c;
+      --red-tint: #fcecec;
+      --tooltip-bg: #25272b;
+      --tooltip-fg: #f6f7f8;
+      --radius-chip: 6px;
+      --radius-control: 8px;
+      --radius-card: 10px;
+      --radius-window: 14px;
+      --shadow-hairline: 0 0 0 1px var(--line);
+      --shadow-btn: 0 0 0 1px var(--line-strong), var(--shadow-xs);
+      --shadow-card: 0 0 0 1px var(--line), var(--shadow-sm);
+      --shadow-raised: 0 0 0 1px var(--line), var(--shadow-md);
+      --shadow-overlay: 0 0 0 1px var(--line), var(--shadow-lg);
+      --shadow-xs: 0 0 4px 0 rgba(0,0,0,0.04);
+      --shadow-sm: 0 18px 47px 0 rgba(0,0,0,0.03), 0 7.5px 19px 0 rgba(0,0,0,0.02), 0 4px 10.5px 0 rgba(0,0,0,0.02), 0 2.3px 5.8px 0 rgba(0,0,0,0.01), 0 1.2px 3.1px 0 rgba(0,0,0,0.01), 0 0.5px 1.3px 0 rgba(0,0,0,0.01);
+      --shadow-md: 0 17.54px 23.39px 0 rgba(0,0,0,0.04), 0 9.4px 12.5px 0 rgba(0,0,0,0.03), 0 5.25px 7px 0 rgba(0,0,0,0.02), 0 2.79px 3.72px -2px rgba(0,0,0,0.01), 0 1.16px 1.5px 0 rgba(0,0,0,0.01);
+      --shadow-lg: 0 25px 50px 0 rgba(0,0,0,0.05), 0 12px 24px 0 rgba(0,0,0,0.04), 0 6px 12px 0 rgba(0,0,0,0.03), 0 3px 6px 0 rgba(0,0,0,0.02), 0 1.5px 3px 0 rgba(0,0,0,0.02);
+      --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-link: cubic-bezier(0.16, 1, 0.3, 1);
+      --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #17181a;
+      --canvas: #1c1d1f;
+      --surface: #232427;
+      --inset: #1f2022;
+      --hover: #2a2b2e;
+      --hover-2: #313236;
+      --field: #2b2c2f;
+      --ink: #f2f3f4;
+      --ink-2: #a5a8ad;
+      --ink-3: #6c6f75;
+      --line: #2e3033;
+      --line-strong: #3a3c40;
+      --line-soft: #27282b;
+      --accent: #3d9aff;
+      --accent-ink: #7ec0ff;
+      --accent-tint: oklch(0.68 0.173 253.301 / 0.16);
+      --green: #3cbb72;
+      --green-tint: oklch(0.705 0.154 153.814 / 0.14);
+      --orange: #f68f3c;
+      --orange-tint: oklch(0.746 0.156 55.642 / 0.14);
+      --red: #ee5c61;
+      --red-tint: oklch(0.666 0.18 21.433 / 0.14);
+      --tooltip-bg: #f2f3f4;
+      --tooltip-fg: #17181a;
+      --shadow-hairline: 0 0 0 1px rgba(255,255,255,0.08);
+      --shadow-xs: 0 1px 2px rgba(0,0,0,0.3);
+      --shadow-sm: 0 18px 47px rgba(0,0,0,0.28), 0 4px 12px rgba(0,0,0,0.22);
+      --shadow-btn: 0 0 0 1px rgba(255,255,255,0.10), 0 1px 2px rgba(0,0,0,0.3);
+      --shadow-card: 0 0 0 1px rgba(255,255,255,0.11), 0 2px 8px rgba(0,0,0,0.28);
+      --shadow-raised: 0 0 0 1px rgba(255,255,255,0.13), 0 6px 18px rgba(0,0,0,0.34);
+      --shadow-overlay: 0 0 0 1px rgba(255,255,255,0.15), 0 14px 36px rgba(0,0,0,0.44);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background: var(--page);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv11" "ss01";
+    }
+
+    #stage { position: fixed; inset: 0; }
+    #stage canvas { display: block; }
+
+    /* ---- Floating islands (zero-chrome, inset 16px) ---- */
+    .island {
+      position: fixed;
+      z-index: 10;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(18px) saturate(1.5);
+      -webkit-backdrop-filter: blur(18px) saturate(1.5);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 10px 12px;
+      transition: opacity 140ms var(--ease-out-strong), background-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
+    }
+    .island.dim { opacity: 0.38; }
+
+    /* ---- Brand ---- */
+    #brand { top: 16px; left: 16px; display: flex; flex-direction: column; gap: 1px; }
+    #brand .mark {
+      font-size: 13px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--ink);
+    }
+    #brand .sub { font-size: 11px; color: var(--ink-2); letter-spacing: 0.01em; }
+
+    /* ---- Clock readout ---- */
+    #clock { top: 16px; left: 50%; transform: translateX(-50%); text-align: center; min-width: 210px; }
+    #clock .date {
+      font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+      font-size: 15px; font-weight: 500; color: var(--ink); letter-spacing: 0.01em;
+    }
+    #clock .meta {
+      font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+      font-size: 10.5px; color: var(--ink-3); letter-spacing: 0.04em; margin-top: 1px;
+    }
+    #clock .align {
+      margin-top: 5px; font-size: 10.5px; color: var(--orange);
+      display: none; letter-spacing: 0.02em;
+    }
+    #clock .align.on { display: block; }
+
+    /* ---- View toggles ---- */
+    #views { top: 16px; right: 16px; display: flex; align-items: center; gap: 4px; padding: 5px; }
+    .vbtn {
+      appearance: none; border: 0; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: var(--font-sans); font-size: 11.5px; font-weight: 500;
+      letter-spacing: 0.01em; color: var(--ink-2);
+      background: transparent; border-radius: var(--radius-control);
+      padding: 6px 10px;
+      transition: background 140ms var(--ease-out-strong), color 140ms var(--ease-out-strong);
+    }
+    .vbtn:hover { background: var(--hover); color: var(--ink); }
+    .vbtn.is-on {
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+    }
+    .vbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .vsep { width: 1px; height: 16px; background: var(--line-strong); margin: 0 2px; }
+    .vbtn svg { width: 13px; height: 13px; display: block; flex: none; }
+    .vbtn svg[hidden] { display: none; }
+
+    /* ---- Transport (time scrub + speed) ---- */
+    #transport {
+      bottom: 16px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 12px; padding: 9px 12px;
+      max-width: calc(100vw - 32px);
+    }
+    #scrub {
+      -webkit-appearance: none; appearance: none;
+      width: min(46vw, 420px); height: 22px; background: transparent; cursor: pointer;
+    }
+    #scrub::-webkit-slider-runnable-track {
+      height: 4px; border-radius: 9999px;
+      background: linear-gradient(to right, var(--accent) var(--fill, 0%), var(--line-strong) var(--fill, 0%));
+    }
+    #scrub::-moz-range-track {
+      height: 4px; border-radius: 9999px; background: var(--line-strong);
+    }
+    #scrub::-moz-range-progress { height: 4px; border-radius: 9999px; background: var(--accent); }
+    #scrub::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 14px; height: 14px; margin-top: -5px; border-radius: 9999px;
+      background: var(--surface); box-shadow: var(--shadow-btn);
+      transition: transform 140ms var(--ease-out-strong);
+    }
+    #scrub::-moz-range-thumb {
+      width: 14px; height: 14px; border: 0; border-radius: 9999px;
+      background: var(--surface); box-shadow: var(--shadow-btn);
+    }
+    #scrub:active::-webkit-slider-thumb { transform: scale(1.15); }
+    #scrub:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 9999px; }
+
+    .speeds { display: flex; gap: 2px; background: var(--field); border-radius: var(--radius-control); padding: 2px; }
+    .sbtn {
+      appearance: none; border: 0; cursor: pointer; background: transparent;
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 500;
+      letter-spacing: 0.04em; color: var(--ink-2);
+      padding: 5px 8px; border-radius: 6px;
+      transition: background 140ms var(--ease-out-strong), color 140ms var(--ease-out-strong);
+    }
+    .sbtn:hover { color: var(--ink); }
+    .sbtn.is-on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-xs); }
+    .sbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+    .now {
+      appearance: none; border: 0; cursor: pointer;
+      font-family: var(--font-sans); font-size: 11.5px; font-weight: 500;
+      color: var(--ink-2); background: var(--field);
+      padding: 6px 10px; border-radius: var(--radius-control);
+      transition: background 140ms var(--ease-out-strong), color 140ms var(--ease-out-strong);
+    }
+    .now:hover { background: var(--hover-2); color: var(--ink); }
+
+    /* ---- Data card ---- */
+    #card {
+      right: 16px; bottom: 16px; width: 296px; padding: 0;
+      opacity: 0; transform: translateY(8px) scale(0.98); pointer-events: none;
+      transition: opacity 160ms var(--ease-out-strong), transform 160ms var(--ease-out-strong);
+    }
+    #card.on { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    #card .head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      padding: 11px 13px 9px; border-bottom: 1px solid var(--line-soft);
+    }
+    #card .name { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+    #card .swatch { width: 9px; height: 9px; border-radius: 9999px; display: inline-block; margin-right: 7px; vertical-align: 0; }
+    #card .close {
+      appearance: none; border: 0; background: transparent; cursor: pointer;
+      color: var(--ink-3); font-size: 15px; line-height: 1; padding: 2px 4px; border-radius: 4px;
+    }
+    #card .close:hover { background: var(--hover); color: var(--ink); }
+    #card .rows { padding: 9px 13px 12px; display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; }
+    #card .k { font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+    #card .v {
+      font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+      font-size: 11px; color: var(--ink); text-align: right; letter-spacing: 0.01em;
+    }
+    #card .gearbox {
+      margin: 0 13px 12px; padding: 9px 10px; border-radius: var(--radius-control);
+      background: var(--inset); box-shadow: var(--shadow-hairline);
+    }
+    #card .gearbox .t { font-size: 10.5px; color: var(--ink-3); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 5px; }
+    #card .gearbox .train {
+      font-family: var(--font-mono); font-size: 11px; color: var(--ink);
+      font-variant-numeric: tabular-nums; line-height: 1.65;
+    }
+    #card .gearbox .err { margin-top: 5px; font-family: var(--font-mono); font-size: 11px; font-variant-numeric: tabular-nums; }
+    .err.good { color: var(--green); }
+    .err.warn { color: var(--orange); }
+    .err.bad { color: var(--red); }
+
+    /* ---- Projected labels ---- */
+    #labels { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+    .lbl {
+      position: absolute; transform: translate(-50%, -50%);
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink-2);
+      background: color-mix(in srgb, var(--surface) 82%, transparent);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      padding: 2px 6px; border-radius: var(--radius-chip);
+      box-shadow: var(--shadow-hairline);
+      white-space: nowrap; opacity: 0;
+      transition: opacity 160ms var(--ease-out-strong);
+    }
+    .lbl.on { opacity: 1; }
+    .lbl.gear { text-transform: none; letter-spacing: 0.02em; font-size: 9.5px; color: var(--ink-2); }
+    .lbl.gear b { font-weight: 500; color: var(--ink); }
+    .lbl.gear .e { color: var(--green); }
+    .lbl.zodiac { text-transform: uppercase; letter-spacing: 0.18em; font-size: 9.5px; color: var(--ink-3); background: transparent; box-shadow: none; backdrop-filter: none; }
+    .lbl.sky-body { color: var(--accent); text-transform: none; letter-spacing: 0.02em; }
+
+    /* ---- Hint ---- */
+    #hint {
+      bottom: 16px; left: 16px; font-size: 11px; color: var(--ink-3);
+      padding: 7px 10px; max-width: 245px; line-height: 1.45;
+    }
+    #hint kbd {
+      font-family: var(--font-mono); font-size: 10px; background: var(--field);
+      border-radius: 4px; padding: 1px 4px; color: var(--ink-2);
+    }
+
+    @media (max-width: 720px) {
+      #clock { top: auto; bottom: 78px; }
+      #transport { gap: 8px; padding: 8px 10px; }
+      #scrub { width: 40vw; }
+      .sbtn { padding: 5px 6px; font-size: 10px; }
+      #card { width: calc(100vw - 32px); }
+      #hint { display: none; }
+      #brand .sub { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head><body>
+  <div id="stage"></div>
+  <div id="labels"></div>
+
+  <header class="island" id="brand">
+    <div class="mark">Orrery</div>
+    <div class="sub">The Honest Machine</div>
+  </header>
+
+  <div class="island" id="clock">
+    <div class="date" id="dateReadout">—</div>
+    <div class="meta" id="jdReadout">JD —</div>
+    <div class="align" id="alignReadout"></div>
+  </div>
+
+  <nav class="island" id="views">
+    <button class="vbtn" id="btnExplode" aria-pressed="false">Explode</button>
+    <button class="vbtn" id="btnSky" aria-pressed="false">Sky</button>
+    <button class="vbtn is-on" id="btnLabels" aria-pressed="true">Labels</button>
+    <button class="vbtn" id="btnAudio" aria-pressed="false">Audio</button>
+    <span class="vsep" aria-hidden="true"></span>
+    <button class="vbtn" id="btnTheme" aria-pressed="false" aria-label="Toggle dark mode">
+      <svg id="icoMoon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 9.9A5.5 5.5 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z"/></svg>
+      <svg id="icoSun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" hidden><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg>
+      <span id="themeLabel">Dark</span>
+    </button>
+  </nav>
+
+  <div class="island" id="transport">
+    <button class="now" id="btnNow" title="Jump to now">Now</button>
+    <input id="scrub" type="range" aria-label="Date">
+    <div class="speeds" id="speeds"></div>
+  </div>
+
+  <aside class="island" id="card" role="dialog" aria-label="Body details">
+    <div class="head">
+      <div class="name"><span class="swatch" id="cardSwatch"></span><span id="cardName">—</span></div>
+      <button class="close" id="cardClose" aria-label="Close">×</button>
+    </div>
+    <div class="rows" id="cardRows"></div>
+    <div class="gearbox">
+      <div class="t">Realised gear train</div>
+      <div class="train" id="cardTrain">—</div>
+      <div class="err" id="cardErr">—</div>
+    </div>
+  </aside>
+
+  <div class="island" id="hint">
+    Drag to orbit · scroll to zoom · click a body.<br>
+    <kbd>E</kbd> explode · <kbd>S</kbd> sky · <kbd>L</kbd> labels · <kbd>T</kbd> theme · <kbd>Space</kbd> pause
+  </div>
+
+  <script src="./stars.js"></script>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+
+    const DEG = Math.PI / 180;
+    const rad = (d) => d * DEG;
+    const norm360 = (x) => ((x % 360) + 360) % 360;
+    const norm180 = (x) => { const v = norm360(x); return v > 180 ? v - 360 : v; };
+    const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const smoothstep = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ---------------------------------------------------------------------
+    // Theme & Palette. Light and dark 3D palettes derived from design tokens.
+    // ---------------------------------------------------------------------
+    const THEMES = {
+      light: {
+        page: 0xfafafb,
+        skyBg: 0x101216,
+        brass: 0x9b5a1e,
+        brassDark: 0x5c3614,
+        plinthTop: 0x472c14,
+        steel: 0x585c63,
+        steelDark: 0x383b40,
+        plinth: 0x62666d,
+        drumTint: 0xffffff,
+        drumOpacity: 0.14,
+        orbit: 0x6f747d,
+        orbitOpacity: 0.42,
+        sunColor: 0xef720d,
+        sunTint: 0xffd7a3,
+        sunLight: 0xfff1dc,
+        sunLightInt: 26,
+        rimColor: 0xaacfff,
+        rimInt: 1.5,
+        hemiSky: 0xfcfcfd,
+        hemiGround: 0x8e9196,
+        hemiInt: 0.45,
+        envInt: 0.52,
+        exposure: 1.05,
+        glowOpacity: 0.72,
+        glowBlend: THREE.NormalBlending,
+        starTint: 0xe6f0ff,
+      },
+      dark: {
+        page: 0x17181a,
+        skyBg: 0x0a0b0e,
+        brass: 0xd0a15d,
+        brassDark: 0x7e582a,
+        plinthTop: 0x3b2d1f,
+        steel: 0x8e96a3,
+        steelDark: 0x555c66,
+        plinth: 0x26282e,
+        drumTint: 0xd9e3f2,
+        drumOpacity: 0.11,
+        orbit: 0x5b6372,
+        orbitOpacity: 0.48,
+        sunColor: 0xf68f3c,
+        sunTint: 0xffe4b8,
+        sunLight: 0xfff0d6,
+        sunLightInt: 34,
+        rimColor: 0x64a8ff,
+        rimInt: 1.65,
+        hemiSky: 0x2a303c,
+        hemiGround: 0x141518,
+        hemiInt: 0.72,
+        envInt: 0.92,
+        exposure: 1.12,
+        glowOpacity: 0.96,
+        glowBlend: THREE.AdditiveBlending,
+        starTint: 0xf2f6ff,
+      }
+    };
+
+    const PLANET_SWATCH = {
+      Mercury: '#8e8a84',
+      Venus:   '#d8b878',
+      Earth:   '#2c78c8',
+      Mars:    '#c95838',
+      Jupiter: '#c99362',
+      Saturn:  '#d9be82',
+      Uranus:  '#6ac2cf',
+      Neptune: '#3566d6',
+      Moon:    '#9c9fa6',
+      Sol:     '#f68f3c',
+    };
+
+    let currentTheme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+
+    // ---------------------------------------------------------------------
+    // Ephemeris. JPL Table 2a + 2b Keplerian elements (valid 3000 BC - 3000 AD)
+    // in mean ecliptic & equinox of J2000, with Espenak & Meeus Delta-T,
+    // full 3D IAU 1976 Lieske precession, and Meeus Ch. 47 lunar theory.
+    // Verified against NASA JPL Horizons DE441 in verify.mjs.
+    // ---------------------------------------------------------------------
+    const ELEMENTS = {
+      Mercury: { a:[0.38709843, 0.00000000], e:[0.20563661, 0.00002123], I:[7.00559432,-0.00590158], L:[252.25166724,149472.67486623], peri:[77.45771895, 0.15940013], node:[48.33961819,-0.12214182] },
+      Venus:   { a:[0.72332102,-0.00000026], e:[0.00676399,-0.00005107], I:[3.39777545, 0.00043494], L:[181.97970850, 58517.81560260], peri:[131.76755713, 0.05679648], node:[76.67261496,-0.27274174] },
+      Earth:   { a:[1.00000018,-0.00000003], e:[0.01673163,-0.00003661], I:[-0.00054346,-0.01337178], L:[100.46691572, 35999.37306329], peri:[102.93005885, 0.31795260], node:[-5.11260389,-0.24123856] },
+      Mars:    { a:[1.52371243, 0.00000097], e:[0.09336511, 0.00009149], I:[1.85181869,-0.00724757], L:[-4.56813164, 19140.29934243], peri:[-23.91744784, 0.45223625], node:[49.71320984,-0.26852431] },
+      Jupiter: { a:[5.20248019,-0.00002864], e:[0.04853590, 0.00018026], I:[1.29861416,-0.00322699], L:[34.33479152,  3034.90371757], peri:[14.27495244, 0.18199196], node:[100.29282654, 0.13024619], b:-0.00012452, c: 0.06064060, s:-0.35635438, f:38.35125000 },
+      Saturn:  { a:[9.54149883,-0.00003065], e:[0.05550825,-0.00032044], I:[2.49424102, 0.00451969], L:[50.07571329,  1222.11494724], peri:[92.86136063, 0.54179478], node:[113.63998702,-0.25015002], b: 0.00025899, c:-0.13434469, s: 0.87320147, f:38.35125000 },
+      Uranus:  { a:[19.18797948,-0.00020455], e:[0.04685740,-0.00001550], I:[0.77298127,-0.00180155], L:[314.20276625, 428.49512595], peri:[172.43404441, 0.09266985], node:[73.96250215, 0.05739699], b: 0.00058331, c:-0.97731848, s: 0.17689245, f: 7.67025000 },
+      Neptune: { a:[30.06952752, 0.00006447], e:[0.00895439, 0.00000818], I:[1.77005520, 0.00022400], L:[304.22289287, 218.46515314], peri:[46.68158724, 0.01009938], node:[131.78635853,-0.00606302], b:-0.00041348, c: 0.68346318, s:-0.10162547, f: 7.67025000 },
+    };
+    const OBLIQUITY_J2000 = rad(23.43928);
+    const J2000 = 2451545.0;
+    const at = (el, T, k) => el[k][0] + el[k][1] * T;
+
+    function jdFromDate(d) { return d.getTime() / 86400000 + 2440587.5; }
+
+    function deltaTSec(year) {
+      if (year < 1600) {
+        const u = (year - 1000) / 100;
+        return 1574.2 - 556.01 * u + 71.23472 * u * u + 0.319781 * u ** 3
+          - 0.8503463 * u ** 4 - 0.005050998 * u ** 5 + 0.0083572073 * u ** 6;
+      }
+      if (year < 1800) {
+        const t = year - 1600;
+        return 120 - 0.9808 * t - 0.01532 * t * t + (t ** 3) / 7129;
+      }
+      if (year < 1986) {
+        const t = (year - 1820) / 100;
+        return -20 + 32 * t * t;
+      }
+      if (year < 2005) {
+        const t = year - 2000;
+        return 63.86 + 0.3345 * t - 0.060374 * t * t + 0.0017275 * t ** 3 + 0.000651814 * t ** 4;
+      }
+      if (year < 2050) {
+        const t = year - 2000;
+        return 62.92 + 0.32217 * t + 0.005589 * t * t;
+      }
+      const u = (year - 1820) / 100;
+      return -20 + 32 * u * u - 0.5628 * (2150 - year);
+    }
+
+    function jdTT(jdUT) {
+      const year = 2000 + (jdUT - J2000) / 365.25;
+      return jdUT + deltaTSec(year) / 86400;
+    }
+
+    function solveKepler(M, e) {
+      let E = M + e * Math.sin(M);
+      for (let i = 0; i < 12; i++) {
+        const dE = (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+        E -= dE;
+        if (Math.abs(dE) < 1e-12) break;
+      }
+      return E;
+    }
+
+    // Heliocentric ecliptic rectangular coordinates (AU), mean ecliptic & equinox J2000.
+    function heliocentric(name, jd) {
+      const el = ELEMENTS[name];
+      const T = (jdTT(jd) - J2000) / 36525;
+      const a = at(el, T, 'a'), e = at(el, T, 'e');
+      const I = rad(at(el, T, 'I'));
+      const L = at(el, T, 'L'), peri = at(el, T, 'peri');
+      const nodeDeg = at(el, T, 'node'), node = rad(nodeDeg);
+
+      let Mdeg = L - peri;
+      if (el.b !== undefined) {
+        Mdeg += el.b * T * T + el.c * Math.cos(rad(el.f * T)) + el.s * Math.sin(rad(el.f * T));
+      }
+      const M = rad(norm180(Mdeg));
+      const E = solveKepler(M, e);
+      const nu = 2 * Math.atan2(Math.sqrt(1 + e) * Math.sin(E / 2), Math.sqrt(1 - e) * Math.cos(E / 2));
+      const r = a * (1 - e * Math.cos(E));
+      const u = nu + rad(peri - nodeDeg);
+
+      const x = r * (Math.cos(node) * Math.cos(u) - Math.sin(node) * Math.sin(u) * Math.cos(I));
+      const y = r * (Math.sin(node) * Math.cos(u) + Math.cos(node) * Math.sin(u) * Math.cos(I));
+      const z = r * (Math.sin(u) * Math.sin(I));
+      return { x, y, z, r, nu: norm360(nu / DEG) };
+    }
+
+    function geocentric(name, jd) {
+      const p = heliocentric(name, jd), e = heliocentric('Earth', jd);
+      return { x: p.x - e.x, y: p.y - e.y, z: p.z - e.z };
+    }
+
+    // Sun as seen from Earth (J2000 ecliptic): negative of Earth's heliocentric vector.
+    function sunGeo(jd) {
+      const e = heliocentric('Earth', jd);
+      return { x: -e.x, y: -e.y, z: -e.z };
+    }
+
+    // Lunar theory (Meeus Ch. 47) in mean ecliptic & equinox of date.
+    function moon(jd) {
+      const T = (jdTT(jd) - J2000) / 36525;
+      const Lp = norm360(218.3164477 + 481267.88123421 * T - 0.0015786 * T * T + T ** 3 / 538841 - T ** 4 / 65194000);
+      const D  = norm360(297.8501921 + 445267.1114034 * T - 0.0018819 * T * T + T ** 3 / 545868 - T ** 4 / 113065000);
+      const Ms = norm360(357.5291092 + 35999.0502909 * T - 0.0001536 * T * T + T ** 3 / 24490000);
+      const l  = norm360(134.9633964 + 477198.8675055 * T + 0.0087414 * T * T + T ** 3 / 69699 - T ** 4 / 14712000);
+      const F  = norm360(93.2720950  + 483202.0175233 * T - 0.0036539 * T * T - T ** 3 / 3526000 + T ** 4 / 863310000);
+      const E  = 1 - 0.002516 * T - 0.0000074 * T * T;
+      const s = (x) => Math.sin(rad(x));
+      const c = (x) => Math.cos(rad(x));
+
+      const lon = Lp
+        + 6.288774 * s(l) + 1.274027 * s(2 * D - l) + 0.658314 * s(2 * D) + 0.213618 * s(2 * l)
+        - 0.185116 * E * s(Ms) - 0.114332 * s(2 * F) + 0.058793 * s(2 * D - 2 * l)
+        + 0.057066 * E * s(2 * D - Ms - l) + 0.053322 * s(2 * D + l) + 0.045758 * E * s(2 * D - Ms)
+        - 0.040923 * E * s(Ms - l) - 0.034720 * s(D) - 0.030383 * E * s(Ms + l)
+        + 0.015327 * s(2 * D - 2 * F) - 0.012528 * s(l + 2 * F) + 0.010980 * s(l - 2 * F);
+
+      const lat = 5.128122 * s(F) + 0.280602 * s(l + F) + 0.277693 * s(l - F) + 0.173237 * s(2 * D - F)
+        + 0.055413 * s(2 * D - l + F) + 0.046271 * s(2 * D - l - F) + 0.032573 * s(2 * D + F) + 0.017198 * s(2 * l + F);
+
+      const dist = 385000.56 - 20905.355 * c(l) - 3699.111 * c(2 * D - l) - 2955.968 * c(2 * D) - 569.925 * c(2 * l)
+        + 246.158 * c(2 * l - 2 * D) - 152.138 * E * c(2 * D - Ms) - 170.733 * c(2 * D + l) - 204.586 * E * c(2 * D - Ms - l);
+
+      return { lon: norm360(lon), lat, dist };
+    }
+
+    function obliquityOfDate(T) {
+      return rad(23.4392911 - (46.8150 * T + 0.00059 * T * T - 0.001813 * T * T * T) / 3600);
+    }
+
+    function eclToEq(v, eps = OBLIQUITY_J2000) {
+      const ce = Math.cos(eps), se = Math.sin(eps);
+      return { x: v.x, y: v.y * ce - v.z * se, z: v.y * se + v.z * ce };
+    }
+    function eqToEcl(v, eps) {
+      const ce = Math.cos(eps), se = Math.sin(eps);
+      return { x: v.x, y: v.y * ce + v.z * se, z: -v.y * se + v.z * ce };
+    }
+
+    // 3D IAU 1976 Lieske precession matrix (equatorial J2000 <-> equatorial of date).
+    function precessionMatrix(T) {
+      const sec = Math.PI / (180 * 3600);
+      const zeta = (2306.2181 * T + 0.30188 * T * T + 0.017998 * T * T * T) * sec;
+      const z = (2306.2181 * T + 1.09468 * T * T + 0.018203 * T * T * T) * sec;
+      const theta = (2004.3109 * T - 0.42665 * T * T - 0.041833 * T * T * T) * sec;
+      const cz = Math.cos(zeta), sz = Math.sin(zeta);
+      const cZ = Math.cos(z), sZ = Math.sin(z);
+      const ct = Math.cos(theta), st = Math.sin(theta);
+      return [
+        cz * ct * cZ - sz * sZ, -sz * ct * cZ - cz * sZ, -st * cZ,
+        cz * ct * sZ + sz * cZ, -sz * ct * sZ + cz * cZ, -st * sZ,
+        cz * st,                -sz * st,                 ct,
+      ];
+    }
+    function applyMat3(m, v) {
+      return {
+        x: m[0] * v.x + m[1] * v.y + m[2] * v.z,
+        y: m[3] * v.x + m[4] * v.y + m[5] * v.z,
+        z: m[6] * v.x + m[7] * v.y + m[8] * v.z,
+      };
+    }
+    function applyMat3T(m, v) {
+      return {
+        x: m[0] * v.x + m[3] * v.y + m[6] * v.z,
+        y: m[1] * v.x + m[4] * v.y + m[7] * v.z,
+        z: m[2] * v.x + m[5] * v.y + m[8] * v.z,
+      };
+    }
+
+    function eqToRaDec(v) {
+      const r = Math.hypot(v.x, v.y, v.z) || 1;
+      return {
+        ra: norm360(Math.atan2(v.y, v.x) / DEG) / 15,
+        dec: Math.asin(clamp(v.z / r, -1, 1)) / DEG,
+      };
+    }
+
+    function raDecToUnitVec(raHours, decDeg) {
+      const a = rad(raHours * 15), d = rad(decDeg);
+      return {
+        x: Math.cos(d) * Math.cos(a),
+        y: Math.cos(d) * Math.sin(a),
+        z: Math.sin(d),
+      };
+    }
+
+    function eqToDome(v, R, out = new THREE.Vector3()) {
+      return out.set(v.x * R, v.z * R, -v.y * R);
+    }
+
+    function ofDateFromJ2000Ecl(vJ2000, jd) {
+      const T = (jdTT(jd) - J2000) / 36525;
+      const m = precessionMatrix(T);
+      const eqT = applyMat3(m, eclToEq(vJ2000, OBLIQUITY_J2000));
+      const eclT = eqToEcl(eqT, obliquityOfDate(T));
+      return { eqT, eclT };
+    }
+
+    function sunLongitude(jd) {
+      const { eclT } = ofDateFromJ2000Ecl(sunGeo(jd), jd);
+      return norm360(Math.atan2(eclT.y, eclT.x) / DEG);
+    }
+
+    // ---------------------------------------------------------------------
+    // Gear train solver (10..150 tooth envelope, up to 4 stages).
+    // ---------------------------------------------------------------------
+    const MIN_T = 10, MAX_T = 150;
+    const LO = MIN_T / MAX_T, HI = MAX_T / MIN_T;
+
+    function bestStage(target) {
+      const want = clamp(target, LO, HI);
+      let best = null;
+      for (let d = MIN_T; d <= MAX_T; d++) {
+        const n = Math.round(d / want);
+        if (n < MIN_T || n > MAX_T) continue;
+        const err = Math.abs(d / n - want) / want;
+        if (!best || err < best.err) best = { driver: d, driven: n, err, ratio: d / n };
+      }
+      return best;
+    }
+
+    function solveFreeStages(R, k) {
+      if (k <= 0) return { stages: [], achieved: 1 };
+      const stages = [];
+      let rem = R;
+      for (let i = 0; i < k; i++) {
+        const want = i === k - 1 ? rem : Math.pow(rem, 1 / (k - i));
+        const st = bestStage(want);
+        stages.push(st);
+        rem /= st.ratio;
+      }
+      return { stages, achieved: stages.reduce((p, s) => p * s.ratio, 1) };
+    }
+
+    function solveTrain(targetR) {
+      let best = null;
+      for (let k = 1; k <= 4; k++) {
+        const { stages, achieved } = solveFreeStages(targetR, k);
+        const error = (achieved - targetR) / targetR;
+        const score = Math.abs(error) + (k - 1) * 0.0005;
+        if (!best || score < best.score) best = { stages, achieved, error, k, score };
+      }
+      return best;
+    }
+
+    // ---------------------------------------------------------------------
+    // Fixed involute gear geometry.
+    // - Symmetric undercut drop when rf < rb
+    // - Zero miter-bevel bloat (clean involute flanks + toCreasedNormals)
+    // - Smooth circular bore + parallel-arm horological spoke cutouts (>=48T)
+    // ---------------------------------------------------------------------
+    function gearGeometry(teeth, mod, thickness, boreOverride) {
+      const pa = rad(20);
+      const rp = mod * teeth / 2;
+      const rb = rp * Math.cos(pa);
+      const ra = rp + mod;
+      const rf = rp - 1.25 * mod;
+      const halfTooth = Math.PI / (2 * teeth);
+      const invPa = Math.tan(pa) - pa;
+
+      const aTip = Math.acos(clamp(rb / ra, -1, 1));
+      const aRoot = rf >= rb ? Math.acos(clamp(rb / rf, -1, 1)) : 0;
+
+      const steps = teeth > 90 ? 5 : teeth > 45 ? 7 : 9;
+      const tipSteps = 3, rootSteps = 4;
+
+      const pts = [];
+      const invTipRaw = (Math.tan(aTip) - aTip) - invPa;
+      const invTip = Math.min(invTipRaw, halfTooth - 0.001);
+      const invRoot = (Math.tan(aRoot) - aRoot) - invPa;
+
+      for (let i = 0; i < teeth; i++) {
+        const beta = (i * 2 * Math.PI) / teeth;
+
+        // Symmetric undercut radial drop from base circle to root circle.
+        const thRroot = beta - halfTooth + invRoot;
+        if (rf < rb) pts.push(new THREE.Vector2(rf * Math.cos(thRroot), rf * Math.sin(thRroot)));
+
+        // Right flank, root -> tip.
+        for (let s = 0; s <= steps; s++) {
+          const a = aRoot + (aTip - aRoot) * (s / steps);
+          const r = rb / Math.cos(a);
+          const th = beta - halfTooth + (Math.tan(a) - a) - invPa;
+          pts.push(new THREE.Vector2(r * Math.cos(th), r * Math.sin(th)));
+        }
+
+        // Tip arc, right -> left.
+        const thR = beta - halfTooth + invTip;
+        const thL = beta + halfTooth - invTip;
+        if (thL > thR) {
+          for (let s = 1; s < tipSteps; s++) {
+            const th = thR + (thL - thR) * (s / tipSteps);
+            pts.push(new THREE.Vector2(ra * Math.cos(th), ra * Math.sin(th)));
+          }
+        }
+
+        // Left flank, tip -> root.
+        for (let s = steps; s >= 0; s--) {
+          const a = aRoot + (aTip - aRoot) * (s / steps);
+          const r = rb / Math.cos(a);
+          const th = beta + halfTooth - (Math.tan(a) - a) + invPa;
+          pts.push(new THREE.Vector2(r * Math.cos(th), r * Math.sin(th)));
+        }
+
+        // Matching undercut radial drop on the left side before the root arc.
+        const thLroot = beta + halfTooth - invRoot;
+        if (rf < rb) pts.push(new THREE.Vector2(rf * Math.cos(thLroot), rf * Math.sin(thLroot)));
+
+        // Root arc across tooth space to next tooth.
+        const thRnext = beta + (2 * Math.PI) / teeth - halfTooth + invRoot;
+        for (let s = 1; s < rootSteps; s++) {
+          const th = thLroot + (thRnext - thLroot) * (s / rootSteps);
+          pts.push(new THREE.Vector2(rf * Math.cos(th), rf * Math.sin(th)));
+        }
+      }
+
+      const shape = new THREE.Shape(pts);
+      const bore = clamp(boreOverride ?? Math.max(mod * 1.35, rp * 0.22), mod * 1.15, rf * 0.68);
+      const hole = new THREE.Path();
+      hole.absarc(0, 0, bore, 0, Math.PI * 2, true);
+      shape.holes.push(hole);
+
+      // Clockwork spoke cutouts on larger wheels.
+      if (teeth >= 48) {
+        const nSpokes = teeth >= 96 ? 6 : 5;
+        const rIn = Math.max(bore * 1.85, rp * 0.26);
+        const rOut = rf - mod * 2.4;
+        const armW = Math.max(mod * 2.4, rp * 0.065);
+        if (rOut - rIn > mod * 3.8) {
+          for (let k = 0; k < nSpokes; k++) {
+            const a0 = (k * 2 * Math.PI) / nSpokes;
+            const a1 = ((k + 1) * 2 * Math.PI) / nSpokes;
+            const offIn = Math.asin(clamp(armW / (2 * rIn), 0, 0.44));
+            const offOut = Math.asin(clamp(armW / (2 * rOut), 0, 0.44));
+            const aIn0 = a0 + offIn, aIn1 = a1 - offIn;
+            const aOut0 = a0 + offOut, aOut1 = a1 - offOut;
+            if (aIn1 > aIn0 + 0.1 && aOut1 > aOut0 + 0.1) {
+              const win = new THREE.Path();
+              win.moveTo(rOut * Math.cos(aOut1), rOut * Math.sin(aOut1));
+              win.absarc(0, 0, rOut, aOut1, aOut0, true);
+              win.lineTo(rIn * Math.cos(aIn0), rIn * Math.sin(aIn0));
+              win.absarc(0, 0, rIn, aIn0, aIn1, false);
+              win.closePath();
+              shape.holes.push(win);
+            }
+          }
+        }
+      }
+
+      const raw = new THREE.ExtrudeGeometry(shape, {
+        depth: thickness,
+        bevelEnabled: false,
+        curveSegments: 24,
+        steps: 1,
+      });
+      raw.translate(0, 0, -thickness / 2);
+      raw.rotateX(-Math.PI / 2);
+      const geo = toCreasedNormals(raw, rad(32));
+      raw.dispose();
+      return { geo, rp, ra, rf, rb, bore };
+    }
+
+    // ---------------------------------------------------------------------
+    // Procedural seamless spherical textures for Sun, planets, Moon, and rings.
+    // Evaluating 3D noise on unit sphere (nx, ny, nz) eliminates seam & pole pinch.
+    // ---------------------------------------------------------------------
+    function hash3(x, y, z, seed) {
+      let n = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 2147483647) + Math.imul(seed, 1597334677);
+      n = Math.imul(n ^ (n >>> 13), 1274126177);
+      return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+    }
+
+    function noise3(x, y, z, seed) {
+      const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z);
+      const fx = x - ix, fy = y - iy, fz = z - iz;
+      const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy), uz = fz * fz * (3 - 2 * fz);
+      const n000 = hash3(ix, iy, iz, seed),     n100 = hash3(ix+1, iy, iz, seed);
+      const n010 = hash3(ix, iy+1, iz, seed),   n110 = hash3(ix+1, iy+1, iz, seed);
+      const n001 = hash3(ix, iy, iz+1, seed),   n101 = hash3(ix+1, iy, iz+1, seed);
+      const n011 = hash3(ix, iy+1, iz+1, seed), n111 = hash3(ix+1, iy+1, iz+1, seed);
+      const nx00 = lerp(n000, n100, ux), nx10 = lerp(n010, n110, ux);
+      const nx01 = lerp(n001, n101, ux), nx11 = lerp(n011, n111, ux);
+      return lerp(lerp(nx00, nx10, uy), lerp(nx01, nx11, uy), uz);
+    }
+
+    function fbm3(x, y, z, octaves, seed) {
+      let sum = 0, amp = 0.5, freq = 1, norm = 0;
+      for (let i = 0; i < octaves; i++) {
+        sum += amp * noise3(x * freq, y * freq, z * freq, seed + i * 31);
+        norm += amp;
+        amp *= 0.5;
+        freq *= 2.04;
+      }
+      return sum / norm;
+    }
+
+    function makeCraters(count, seed) {
+      const list = [];
+      for (let i = 0; i < count; i++) {
+        const u = hash3(i, 1, 0, seed) * 2 - 1;
+        const phi = hash3(i, 2, 0, seed) * Math.PI * 2;
+        const s = Math.sqrt(1 - u * u);
+        list.push({
+          x: s * Math.cos(phi), y: u, z: s * Math.sin(phi),
+          r: 0.055 + Math.pow(hash3(i, 3, 0, seed), 2.4) * 0.22,
+          depth: 0.4 + hash3(i, 4, 0, seed) * 0.6,
+        });
+      }
+      return list;
+    }
+
+    function craterField(nx, ny, nz, craters) {
+      let h = 0;
+      for (let i = 0; i < craters.length; i++) {
+        const c = craters[i];
+        const dx = nx - c.x, dy = ny - c.y, dz = nz - c.z;
+        const d2 = dx * dx + dy * dy + dz * dz;
+        const r2 = c.r * c.r * 1.85;
+        if (d2 > r2) continue;
+        const t = Math.sqrt(d2) / c.r;
+        if (t < 0.78) h -= c.depth * (1 - (t / 0.78) ** 2) * 0.65;
+        else if (t < 1.18) h += c.depth * Math.sin(((t - 0.78) / 0.40) * Math.PI) * 0.45;
+      }
+      return h;
+    }
+
+    function buildSphereTextures(kind, w = 384, h = 192) {
+      const colCanvas = document.createElement('canvas');
+      colCanvas.width = w; colCanvas.height = h;
+      const colCtx = colCanvas.getContext('2d');
+      const colImg = colCtx.createImageData(w, h);
+      const cd = colImg.data;
+
+      const needsBump = ['Mercury', 'Earth', 'Moon', 'Mars'].includes(kind);
+      const needsRough = kind === 'Earth';
+      const bumpCanvas = needsBump ? document.createElement('canvas') : null;
+      const roughCanvas = needsRough ? document.createElement('canvas') : null;
+      let bd = null, rd = null, bumpCtx = null, roughCtx = null, bumpImg = null, roughImg = null;
+      if (needsBump) {
+        bumpCanvas.width = w; bumpCanvas.height = h;
+        bumpCtx = bumpCanvas.getContext('2d');
+        bumpImg = bumpCtx.createImageData(w, h);
+        bd = bumpImg.data;
+      }
+      if (needsRough) {
+        roughCanvas.width = w; roughCanvas.height = h;
+        roughCtx = roughCanvas.getContext('2d');
+        roughImg = roughCtx.createImageData(w, h);
+        rd = roughImg.data;
+      }
+
+      const craters = (kind === 'Mercury') ? makeCraters(130, 101)
+                    : (kind === 'Moon') ? makeCraters(110, 202)
+                    : (kind === 'Mars') ? makeCraters(45, 303) : null;
+
+      for (let py = 0; py < h; py++) {
+        const v = (py + 0.5) / h;
+        const lat = (0.5 - v) * Math.PI; // +pi/2 north -> -pi/2 south
+        const clat = Math.cos(lat), slat = Math.sin(lat);
+
+        for (let px = 0; px < w; px++) {
+          const u = (px + 0.5) / w;
+          const lon = u * Math.PI * 2;
+          const nx = clat * Math.cos(lon);
+          const ny = slat;
+          const nz = clat * Math.sin(lon);
+          const idx = (py * w + px) * 4;
+
+          let R = 180, G = 180, B = 180, bump = 0.5, rough = 0.7;
+
+          if (kind === 'Sun') {
+            const gran = fbm3(nx * 18, ny * 18, nz * 18, 4, 11);
+            const superGran = fbm3(nx * 6.5, ny * 6.5, nz * 6.5, 3, 29);
+            const spots = fbm3(nx * 9.5 + 1.3, ny * 9.5, nz * 9.5 - 0.8, 3, 47);
+            const dLat = (Math.abs(slat) - 0.26) / 0.15;
+            const activeBelt = Math.exp(-(dLat * dLat));
+            const spot = smoothstep(0.73, 0.83, spots * (0.45 + 0.62 * activeBelt));
+            const facula = smoothstep(0.60, 0.72, spots * activeBelt) * (1 - spot);
+            const heat = clamp(0.42 + gran * 0.40 + superGran * 0.24 + facula * 0.20 - spot * 0.56, 0.12, 1.0);
+            R = lerp(180, 255, smoothstep(0.10, 0.56, heat));
+            G = lerp(88, 234, smoothstep(0.14, 0.90, heat));
+            B = lerp(20, 148, smoothstep(0.55, 1.0, heat));
+          } else if (kind === 'Mercury') {
+            const base = fbm3(nx * 3.8, ny * 3.8, nz * 3.8, 4, 101);
+            const detail = fbm3(nx * 12, ny * 12, nz * 12, 3, 107);
+            const cr = craterField(nx, ny, nz, craters);
+            const shade = clamp(0.36 + base * 0.34 + detail * 0.14 + cr * 0.26, 0.14, 0.94);
+            R = 162 * shade + 14; G = 154 * shade + 12; B = 144 * shade + 10;
+            bump = clamp(0.5 + base * 0.25 + cr * 0.45, 0, 1);
+          } else if (kind === 'Venus') {
+            const swirl = fbm3(nx * 2.5, ny * 6.5, nz * 2.5, 4, 211);
+            const chev = Math.sin(ny * 10 + Math.cos(lon - Math.abs(ny) * 3.2) * 0.9 + swirl * 4.2) * 0.5 + 0.5;
+            const band = fbm3(nx * 1.8, ny * 9.5 + swirl * 0.8, nz * 1.8, 3, 223);
+            const t = clamp(0.35 + band * 0.42 + chev * 0.25, 0, 1);
+            R = lerp(186, 242, t);
+            G = lerp(142, 212, t);
+            B = lerp(84, 146, t);
+          } else if (kind === 'Earth') {
+            const warp = fbm3(nx * 2.2, ny * 2.2, nz * 2.2, 3, 307);
+            const cont = fbm3(nx * 2.4 + warp * 0.7, ny * 2.4 - warp * 0.5, nz * 2.4 + warp * 0.4, 5, 313);
+            const detail = fbm3(nx * 9.0, ny * 9.0, nz * 9.0, 3, 331);
+            const elev = cont + (detail - 0.5) * 0.22;
+            const polarIce = smoothstep(0.76, 0.89, Math.abs(slat) + (detail - 0.5) * 0.12);
+            const clouds = smoothstep(0.54, 0.76, fbm3(nx * 3.6 + 2.1, ny * 5.4, nz * 3.6 - 1.4, 4, 349));
+
+            if (elev > 0.515) {
+              const landH = clamp((elev - 0.515) / 0.28, 0, 1);
+              const arid = smoothstep(0.45, 0.82, Math.cos(lat * 2.3) * 0.5 + 0.5) * smoothstep(0.42, 0.68, detail);
+              R = lerp(46, 168, arid) + landH * 42;
+              G = lerp(112, 148, arid) + landH * 28;
+              B = lerp(58, 92, arid) + landH * 24;
+              bump = clamp(0.55 + landH * 0.42, 0, 1);
+              rough = 0.82;
+            } else {
+              const shelf = smoothstep(0.44, 0.515, elev);
+              R = lerp(18, 42, shelf);
+              G = lerp(62, 128, shelf);
+              B = lerp(136, 188, shelf);
+              bump = 0.46;
+              rough = 0.24;
+            }
+            if (polarIce > 0.01) {
+              R = lerp(R, 240, polarIce); G = lerp(G, 245, polarIce); B = lerp(B, 250, polarIce);
+              rough = lerp(rough, 0.65, polarIce);
+            }
+            if (clouds > 0.01) {
+              const cAmt = clouds * 0.78;
+              R = lerp(R, 248, cAmt); G = lerp(G, 250, cAmt); B = lerp(B, 255, cAmt);
+              rough = lerp(rough, 0.85, cAmt);
+            }
+          } else if (kind === 'Moon') {
+            const maria = fbm3(nx * 2.1, ny * 2.1, nz * 2.1, 4, 401);
+            const micro = fbm3(nx * 13, ny * 13, nz * 13, 3, 409);
+            const cr = craterField(nx, ny, nz, craters);
+            const highland = smoothstep(0.42, 0.62, maria);
+            const lum = clamp(0.28 + highland * 0.36 + micro * 0.14 + cr * 0.25, 0.15, 0.92);
+            R = 205 * lum; G = 203 * lum; B = 198 * lum;
+            bump = clamp(0.5 + micro * 0.2 + cr * 0.45, 0, 1);
+          } else if (kind === 'Mars') {
+            const terrain = fbm3(nx * 2.8, ny * 2.8, nz * 2.8, 4, 503);
+            const detail = fbm3(nx * 10, ny * 10, nz * 10, 3, 509);
+            const cr = craterField(nx, ny, nz, craters);
+            const polarIce = smoothstep(0.84, 0.94, Math.abs(slat) + (detail - 0.5) * 0.08);
+            const darkBasalt = smoothstep(0.56, 0.36, terrain);
+            R = lerp(206, 118, darkBasalt) + (detail - 0.5) * 28 + cr * 22;
+            G = lerp(102, 62, darkBasalt) + (detail - 0.5) * 18 + cr * 14;
+            B = lerp(62, 46, darkBasalt) + (detail - 0.5) * 12 + cr * 10;
+            R = lerp(R, 242, polarIce); G = lerp(G, 238, polarIce); B = lerp(B, 234, polarIce);
+            bump = clamp(0.5 + (terrain - 0.5) * 0.45 + cr * 0.4, 0, 1);
+          } else if (kind === 'Jupiter') {
+            const turb = fbm3(nx * 4.5, ny * 10, nz * 4.5, 4, 601) - 0.5;
+            const eddy = fbm3(nx * 9, ny * 18, nz * 9, 3, 613) - 0.5;
+            const yBand = slat + turb * 0.14 + eddy * 0.05;
+            const zone = Math.sin(yBand * 16.5) * 0.5 + 0.5;
+            const fine = Math.sin(yBand * 35.0 + turb * 3) * 0.5 + 0.5;
+            const belt = clamp(zone * 0.72 + fine * 0.28, 0, 1);
+            // Great Red Spot near lat -22 deg (slat ~ -0.37)
+            let dLon = lon - 2.3;
+            if (dLon > Math.PI) dLon -= Math.PI * 2;
+            if (dLon < -Math.PI) dLon += Math.PI * 2;
+            const grsDist = Math.hypot(dLon / 0.34, (slat + 0.37) / 0.15);
+            const grs = smoothstep(1.1, 0.25, grsDist);
+            const polar = smoothstep(0.65, 0.96, Math.abs(slat));
+            R = lerp(176, 234, belt);
+            G = lerp(118, 212, belt);
+            B = lerp(82, 178, belt);
+            R = lerp(R, 208, grs * 0.82); G = lerp(G, 88, grs * 0.82); B = lerp(B, 62, grs * 0.82);
+            R = lerp(R, 134, polar * 0.55); G = lerp(G, 126, polar * 0.55); B = lerp(B, 118, polar * 0.55);
+          } else if (kind === 'Saturn') {
+            const turb = fbm3(nx * 3.2, ny * 9, nz * 3.2, 3, 701) - 0.5;
+            const yBand = slat + turb * 0.06;
+            const band = Math.sin(yBand * 18) * 0.35 + Math.sin(yBand * 32) * 0.15 + 0.5;
+            const polar = smoothstep(0.72, 0.98, Math.abs(slat));
+            R = lerp(196, 236, clamp(band, 0, 1));
+            G = lerp(168, 212, clamp(band, 0, 1));
+            B = lerp(116, 158, clamp(band, 0, 1));
+            R = lerp(R, 148, polar * 0.45); G = lerp(G, 154, polar * 0.45); B = lerp(B, 144, polar * 0.45);
+          } else if (kind === 'Uranus') {
+            const haze = fbm3(nx * 2.5, ny * 7.5, nz * 2.5, 3, 809) - 0.5;
+            const band = Math.sin((slat + haze * 0.07) * 10) * 0.2 + 0.6;
+            const hood = smoothstep(0.55, 0.92, Math.abs(slat));
+            R = lerp(108, 166, band) + hood * 22;
+            G = lerp(192, 224, band) + hood * 14;
+            B = lerp(204, 232, band) + hood * 12;
+          } else if (kind === 'Neptune') {
+            const turb = fbm3(nx * 3.8, ny * 9, nz * 3.8, 4, 907) - 0.5;
+            const band = Math.sin((slat + turb * 0.09) * 14) * 0.28 + 0.52;
+            const streak = smoothstep(0.68, 0.84, fbm3(nx * 2.5, ny * 18, nz * 2.5, 3, 919));
+            let dLon = lon - 4.1;
+            if (dLon > Math.PI) dLon -= Math.PI * 2;
+            if (dLon < -Math.PI) dLon += Math.PI * 2;
+            const gds = smoothstep(1.0, 0.2, Math.hypot(dLon / 0.26, (slat + 0.34) / 0.14));
+            R = lerp(38, 72, band) + streak * 95 - gds * 18;
+            G = lerp(74, 126, band) + streak * 95 - gds * 28;
+            B = lerp(182, 236, band) + streak * 32 - gds * 32;
+          }
+
+          cd[idx]     = clamp(Math.round(R), 0, 255);
+          cd[idx + 1] = clamp(Math.round(G), 0, 255);
+          cd[idx + 2] = clamp(Math.round(B), 0, 255);
+          cd[idx + 3] = 255;
+
+          if (bd) {
+            const bv = clamp(Math.round(bump * 255), 0, 255);
+            bd[idx] = bd[idx + 1] = bd[idx + 2] = bv; bd[idx + 3] = 255;
+          }
+          if (rd) {
+            const rv = clamp(Math.round(rough * 255), 0, 255);
+            rd[idx] = rd[idx + 1] = rd[idx + 2] = rv; rd[idx + 3] = 255;
+          }
+        }
+      }
+
+      colCtx.putImageData(colImg, 0, 0);
+      const map = new THREE.CanvasTexture(colCanvas);
+      map.colorSpace = THREE.SRGBColorSpace;
+      map.wrapS = THREE.RepeatWrapping;
+      map.wrapT = THREE.ClampToEdgeWrapping;
+      map.anisotropy = 4;
+
+      let bumpMap = null, roughnessMap = null;
+      if (bumpCtx) {
+        bumpCtx.putImageData(bumpImg, 0, 0);
+        bumpMap = new THREE.CanvasTexture(bumpCanvas);
+        bumpMap.wrapS = THREE.RepeatWrapping;
+        bumpMap.wrapT = THREE.ClampToEdgeWrapping;
+      }
+      if (roughCtx) {
+        roughCtx.putImageData(roughImg, 0, 0);
+        roughnessMap = new THREE.CanvasTexture(roughCanvas);
+        roughnessMap.wrapS = THREE.RepeatWrapping;
+        roughnessMap.wrapT = THREE.ClampToEdgeWrapping;
+      }
+      return { map, bumpMap, roughnessMap };
+    }
+
+    function buildSaturnRingTexture() {
+      const w = 512, h = 16;
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      const img = ctx.createImageData(w, h);
+      for (let x = 0; x < w; x++) {
+        const t = x / (w - 1); // 0 = inner edge, 1 = outer edge
+        // C ring (0.00-0.22), B ring (0.22-0.58), Cassini Division (0.58-0.66), A ring (0.66-0.96)
+        const ripple = Math.sin(t * 140) * 0.08 + Math.sin(t * 310) * 0.05;
+        let alpha = 0.0;
+        let tone = 0.78;
+        if (t < 0.22) {
+          alpha = lerp(0.14, 0.34, t / 0.22);
+          tone = 0.62;
+        } else if (t < 0.58) {
+          alpha = 0.88 + ripple;
+          tone = 0.94 + ripple * 0.3;
+        } else if (t < 0.655) {
+          // Cassini division
+          alpha = 0.07;
+          tone = 0.45;
+        } else if (t < 0.96) {
+          const encke = Math.abs(t - 0.87) < 0.014 ? 0.22 : 1.0;
+          alpha = (0.68 + ripple * 0.7) * encke;
+          tone = 0.84;
+        } else {
+          alpha = lerp(0.55, 0.0, (t - 0.96) / 0.04);
+          tone = 0.78;
+        }
+        const R = clamp(Math.round(234 * tone), 0, 255);
+        const G = clamp(Math.round(212 * tone), 0, 255);
+        const B = clamp(Math.round(170 * tone), 0, 255);
+        const A = clamp(Math.round(clamp(alpha, 0, 1) * 255), 0, 255);
+        for (let y = 0; y < h; y++) {
+          const idx = (y * w + x) * 4;
+          img.data[idx] = R; img.data[idx + 1] = G; img.data[idx + 2] = B; img.data[idx + 3] = A;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function radialRingGeometry(innerR, outerR, segs = 96) {
+      const geo = new THREE.RingGeometry(innerR, outerR, segs, 1);
+      const pos = geo.attributes.position;
+      const uv = geo.attributes.uv;
+      for (let i = 0; i < pos.count; i++) {
+        const r = Math.hypot(pos.getX(i), pos.getY(i));
+        const u = clamp((r - innerR) / (outerR - innerR), 0, 1);
+        uv.setXY(i, u, 0.5);
+      }
+      uv.needsUpdate = true;
+      return geo;
+    }
+
+    // ---------------------------------------------------------------------
+    // Bodies. Sidereal periods (days), tilts (deg), sidereal rotation (days).
+    // ---------------------------------------------------------------------
+    const YEAR = 365.256363;
+    const R_SCALE = 1.3, R_EXP = 0.52;
+    const dispRadius = (au) => R_SCALE * Math.pow(au, R_EXP);
+
+    const BODIES = [
+      { name:'Mercury', period:87.9691,   rotDays:58.646,     a:0.38709843,  size:0.075, tilt:0.03 },
+      { name:'Venus',   period:224.701,   rotDays:-243.025,   a:0.72332102,  size:0.115, tilt:177.36 },
+      { name:'Earth',   period:365.256363,rotDays:0.99727,    a:1.00000018,  size:0.125, tilt:23.44, moon:true },
+      { name:'Mars',    period:686.980,   rotDays:1.02596,    a:1.52371243,  size:0.092, tilt:25.19 },
+      { name:'Jupiter', period:4332.589,  rotDays:0.41354,    a:5.20248019,  size:0.30,  tilt:3.13 },
+      { name:'Saturn',  period:10759.22,  rotDays:0.44401,    a:9.54149883,  size:0.255, tilt:26.73, rings:true },
+      { name:'Uranus',  period:30685.4,   rotDays:-0.71833,   a:19.18797948, size:0.175, tilt:97.77, uranusRing:true },
+      { name:'Neptune', period:60189.0,   rotDays:0.67125,    a:30.06952752, size:0.17,  tilt:28.32 },
+    ];
+
+    for (const b of BODIES) {
+      b.R = YEAR / b.period;
+      b.train = solveTrain(b.R);
+      b.swatch = PLANET_SWATCH[b.name];
+    }
+
+    const GREAT_TEETH = 96;
+    const MODULE = 0.0095;                   // sized so all 13 meshing pairs fit inside the 1.28-radius drum
+
+    // ---------------------------------------------------------------------
+    // Scene
+    // ---------------------------------------------------------------------
+    const stage = document.getElementById('stage');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = THEMES[currentTheme].exposure;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    stage.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const pageBg = new THREE.Color(THEMES[currentTheme].page);
+    const skyBg = new THREE.Color(THEMES[currentTheme].skyBg);
+    scene.background = pageBg.clone();
+    scene.fog = new THREE.Fog(pageBg.clone(), 28, 82);
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.05, 400);
+    camera.position.set(6.6, 3.5, 8.6);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.minDistance = 1.6;
+    controls.maxDistance = 42;
+    controls.maxPolarAngle = Math.PI * 0.92;
+    controls.target.set(0, -0.55, 0);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = THEMES[currentTheme].envInt;
+
+    const sunLight = new THREE.PointLight(THEMES[currentTheme].sunLight, THEMES[currentTheme].sunLightInt, 75, 2);
+    sunLight.position.set(0, 0, 0);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(512, 512);
+    sunLight.shadow.bias = -0.004;
+    scene.add(sunLight);
+
+    const rim = new THREE.DirectionalLight(THEMES[currentTheme].rimColor, THEMES[currentTheme].rimInt);
+    rim.position.set(-6, 7, -5);
+    scene.add(rim);
+
+    const fill = new THREE.HemisphereLight(THEMES[currentTheme].hemiSky, THEMES[currentTheme].hemiGround, THEMES[currentTheme].hemiInt);
+    scene.add(fill);
+
+    // ---------------------------------------------------------------------
+    // Shared materials (updated cleanly on theme switches)
+    // ---------------------------------------------------------------------
+    const th0 = THEMES[currentTheme];
+    const brassMat     = new THREE.MeshStandardMaterial({ color: th0.brass, metalness: 0.92, roughness: 0.27 });
+    const brassDarkMat = new THREE.MeshStandardMaterial({ color: th0.brassDark, metalness: 0.92, roughness: 0.38 });
+    const plinthTopMat = new THREE.MeshStandardMaterial({ color: th0.plinthTop, metalness: 0.62, roughness: 0.48 });
+    const steelMat     = new THREE.MeshStandardMaterial({ color: th0.steel, metalness: 0.88, roughness: 0.30 });
+    const plinthMat    = new THREE.MeshStandardMaterial({ color: th0.plinth, metalness: 0.16, roughness: 0.72 });
+    const drumMat      = new THREE.MeshPhysicalMaterial({
+      color: th0.drumTint, metalness: 0, roughness: 0.05,
+      transparent: true, opacity: th0.drumOpacity,
+      side: THREE.DoubleSide, depthWrite: false,
+      envMapIntensity: 1.35, clearcoat: 1, clearcoatRoughness: 0.04,
+    });
+
+    // ---------------------------------------------------------------------
+    // Plinth, column, glass drum, and Sun
+    // ---------------------------------------------------------------------
+    const machine = new THREE.Group();
+    scene.add(machine);
+
+    const plinth = new THREE.Mesh(new THREE.CylinderGeometry(2.35, 2.6, 0.42, 96), plinthMat);
+    plinth.position.y = -2.62;
+    plinth.receiveShadow = true;
+    machine.add(plinth);
+
+    const plinthTop = new THREE.Mesh(new THREE.CylinderGeometry(2.35, 2.35, 0.05, 96), plinthTopMat);
+    plinthTop.position.y = -2.39;
+    machine.add(plinthTop);
+
+    const drum = new THREE.Mesh(new THREE.CylinderGeometry(1.28, 1.28, 1.95, 96, 1, true), drumMat);
+    drum.position.y = -1.4;
+    machine.add(drum);
+
+    for (const y of [-2.36, -0.44]) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(1.28, 0.035, 12, 96), brassMat);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = y;
+      machine.add(ring);
+    }
+
+    // Slender central drive spindle (r=0.019 so even 10T pinions fit cleanly around it).
+    const column = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.022, 2.34, 24), steelMat);
+    column.position.y = -1.22;
+    machine.add(column);
+
+    // Sun with procedural photosphere granulation & sunspots.
+    const sunTex = buildSphereTextures('Sun', 512, 256);
+    const sunMat = new THREE.MeshBasicMaterial({
+      map: sunTex.map,
+      color: new THREE.Color(0xffffff).lerp(new THREE.Color(th0.sunTint), 0.35).multiplyScalar(1.35),
+    });
+    const sunMesh = new THREE.Mesh(new THREE.SphereGeometry(0.42, 48, 48), sunMat);
+    machine.add(sunMesh);
+
+    const sunHaloMat = new THREE.MeshBasicMaterial({
+      color: th0.sunColor, transparent: true, opacity: 0.14, side: THREE.BackSide,
+    });
+    const sunHalo = new THREE.Mesh(new THREE.SphereGeometry(0.58, 32, 32), sunHaloMat);
+    machine.add(sunHalo);
+
+    function glowSprite() {
+      const c = document.createElement('canvas');
+      c.width = c.height = 256;
+      const g = c.getContext('2d');
+      const grd = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+      grd.addColorStop(0.00, 'rgba(255,220,160,0.95)');
+      grd.addColorStop(0.20, 'rgba(252,174,78,0.52)');
+      grd.addColorStop(0.48, 'rgba(239,114,13,0.16)');
+      grd.addColorStop(1.00, 'rgba(239,114,13,0)');
+      g.fillStyle = grd;
+      g.fillRect(0, 0, 256, 256);
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    }
+    const sunGlowMat = new THREE.SpriteMaterial({
+      map: glowSprite(),
+      transparent: true,
+      opacity: th0.glowOpacity,
+      depthWrite: false,
+      blending: th0.glowBlend,
+      fog: false,
+    });
+    const sunGlow = new THREE.Sprite(sunGlowMat);
+    sunGlow.scale.setScalar(2.35);
+    machine.add(sunGlow);
+
+    // ---------------------------------------------------------------------
+    // Gear stack: Great Wheel + all 13 true-meshing (driver, driven) pairs
+    // mounted on the central spindle + offset brass countershaft arbors,
+    // plus an offset escapement balance wheel (zero collisions).
+    // ---------------------------------------------------------------------
+    const gearGroup = new THREE.Group();
+    gearGroup.position.y = -1.4;
+    machine.add(gearGroup);
+
+    const wheelPairs = []; // all animated gears/pairs
+    const stageLabels = []; // anchor meshes per body
+
+    // Great wheel (96T) at local y = -0.80 (world -2.20), well above plinth top (-2.365).
+    const greatWheel = (() => {
+      const { geo, rp, bore } = gearGeometry(GREAT_TEETH, MODULE, 0.062, 0.032);
+      const m = new THREE.Mesh(geo, brassDarkMat);
+      m.position.y = -0.80;
+      m.castShadow = true;
+      m.receiveShadow = true;
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(bore * 1.45, bore * 1.45, 0.082, 24), brassMat);
+      m.add(hub);
+      gearGroup.add(m);
+      return { mesh: m, rp, rate: 1, baseY: -0.80 };
+    })();
+    wheelPairs.push({ kind: 'single', mesh: greatWheel.mesh, rate: 1, baseY: -0.80 });
+
+    // Flatten every (body, stage) and order largest central wheel to smallest.
+    // Put the larger gear of each stage on the central spindle and the smaller
+    // mate on the countershaft arbor so every wheel stays well inside the 1.28 drum.
+    const stageSpecs = [];
+    BODIES.forEach((b) => {
+      b.train.stages.forEach((st, si) => {
+        const upto = b.train.stages.slice(0, si + 1);
+        const outRate = upto.reduce((p, s) => p * s.ratio, 1);
+        const inRate = si === 0 ? 1 : upto.slice(0, -1).reduce((p, s) => p * s.ratio, 1);
+        const swapped = st.driver > st.driven;
+        const nCenter = swapped ? st.driver : st.driven;
+        const nMate   = swapped ? st.driven : st.driver;
+        const centerRate = swapped ? inRate : outRate;
+        stageSpecs.push({ body: b, stageIndex: si, nCenter, nMate, centerRate, driver: st.driver, driven: st.driven });
+      });
+    });
+    stageSpecs.sort((p, q) => q.nCenter - p.nCenter);
+
+    // 6 clean radial azimuths around the central shaft for countershaft arbors.
+    const ARBOR_ANGLES = [0, Math.PI / 3, (2 * Math.PI) / 3, Math.PI, (4 * Math.PI) / 3, (5 * Math.PI) / 3];
+    const spacing = 0.112;
+    let yCursor = 0.74;
+    const arborPositions = new Map();
+
+    stageSpecs.forEach((sp, idx) => {
+      const y = yCursor;
+      yCursor -= spacing;
+      const phi = ARBOR_ANGLES[idx % ARBOR_ANGLES.length];
+
+      const centerGeo = gearGeometry(sp.nCenter, MODULE, 0.042, 0.022);
+      const centerMesh = new THREE.Mesh(centerGeo.geo, brassMat);
+      centerMesh.position.set(0, y, 0);
+      centerMesh.castShadow = true;
+      centerMesh.receiveShadow = true;
+      const cHub = new THREE.Mesh(
+        new THREE.CylinderGeometry(centerGeo.bore * 1.32, centerGeo.bore * 1.32, 0.056, 20),
+        brassDarkMat
+      );
+      centerMesh.add(cHub);
+      gearGroup.add(centerMesh);
+
+      const mateGeo = gearGeometry(sp.nMate, MODULE, 0.042, 0.014);
+      const mateMesh = new THREE.Mesh(mateGeo.geo, brassDarkMat);
+      const centerDist = centerGeo.rp + mateGeo.rp; // exact pitch-circle tangency
+      const mx = centerDist * Math.cos(phi);
+      const mz = -centerDist * Math.sin(phi);
+      mateMesh.position.set(mx, y, mz);
+      mateMesh.castShadow = true;
+      mateMesh.receiveShadow = true;
+      const mHub = new THREE.Mesh(
+        new THREE.CylinderGeometry(mateGeo.bore * 1.35, mateGeo.bore * 1.35, 0.056, 18),
+        steelMat
+      );
+      mateMesh.add(mHub);
+      gearGroup.add(mateMesh);
+
+      // Record vertical countershaft arbor position so every mate gear sits on a real shaft.
+      const key = `${mx.toFixed(3)},${mz.toFixed(3)}`;
+      if (!arborPositions.has(key)) arborPositions.set(key, { x: mx, z: mz });
+
+      wheelPairs.push({
+        kind: 'pair',
+        centerMesh,
+        mateMesh,
+        nCenter: sp.nCenter,
+        nMate: sp.nMate,
+        centerRate: sp.centerRate,
+        phi,
+        baseY: y,
+      });
+
+      if (sp.stageIndex === 0) stageLabels.push({ body: sp.body, mesh: centerMesh });
+    });
+
+    // Vertical countershaft arbors + upper/lower clockwork bridge rings inside the drum.
+    const arborMeshes = [];
+    for (const { x, z } of arborPositions.values()) {
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 1.72, 12), steelMat);
+      shaft.position.set(x, -0.02, z);
+      gearGroup.add(shaft);
+      arborMeshes.push(shaft);
+    }
+    const bridgeRings = [];
+    for (const by of [-0.90, 0.86]) {
+      const bridge = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.014, 8, 64), brassDarkMat);
+      bridge.rotation.x = Math.PI / 2;
+      bridge.position.y = by;
+      gearGroup.add(bridge);
+      bridgeRings.push({ mesh: bridge, baseY: by });
+    }
+
+    // Offset escapement balance wheel cleanly beside the great wheel (zero collision).
+    const balance = new THREE.Group();
+    balance.position.set(0.66, -0.80, 0.42);
+    const balanceRing = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.019, 10, 48), brassMat);
+    balanceRing.rotation.x = Math.PI / 2;
+    balance.add(balanceRing);
+    for (let i = 0; i < 3; i++) {
+      const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.011, 0.011), brassMat);
+      spoke.rotation.y = (i * Math.PI) / 3;
+      balance.add(spoke);
+    }
+    const balancePinion = new THREE.Mesh(gearGeometry(12, MODULE, 0.044, 0.014).geo, steelMat);
+    balance.add(balancePinion);
+    const balanceArbor = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.24, 12), steelMat);
+    balanceArbor.position.set(0.66, -0.82, 0.42);
+    gearGroup.add(balanceArbor);
+    gearGroup.add(balance);
+
+    // ---------------------------------------------------------------------
+    // Arms, textured planets, Saturn/Uranus rings, Moon
+    // ---------------------------------------------------------------------
+    const planetGroup = new THREE.Group();
+    machine.add(planetGroup);
+
+    const sphereGeo = new THREE.SphereGeometry(1, 48, 48);
+    const saturnRingTex = buildSaturnRingTexture();
+    const planetMaterials = [];
+
+    BODIES.forEach((b, i) => {
+      const arm = new THREE.Group();
+      planetGroup.add(arm);
+
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 1, 10), brassMat);
+      rod.geometry.translate(0, 0.5, 0);
+      rod.rotation.x = Math.PI / 2;
+      arm.add(rod);
+
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.045, 16), brassMat);
+      arm.add(hub);
+
+      // Wrapper group carries axial tilt so the planet spins cleanly around its own pole.
+      const tiltGroup = new THREE.Group();
+      tiltGroup.rotation.z = rad(b.tilt);
+      arm.add(tiltGroup);
+
+      const tex = buildSphereTextures(b.name, b.name === 'Earth' || b.name === 'Jupiter' ? 512 : 384, b.name === 'Earth' || b.name === 'Jupiter' ? 256 : 192);
+      const pMat = new THREE.MeshStandardMaterial({
+        map: tex.map,
+        bumpMap: tex.bumpMap || null,
+        bumpScale: tex.bumpMap ? 0.018 : 0,
+        roughnessMap: tex.roughnessMap || null,
+        metalness: 0.04,
+        roughness: tex.roughnessMap ? 1.0 : (b.name === 'Mercury' || b.name === 'Mars' ? 0.84 : 0.62),
+      });
+      planetMaterials.push(pMat);
+
+      const planet = new THREE.Mesh(sphereGeo, pMat);
+      planet.scale.setScalar(b.size);
+      planet.castShadow = true;
+      planet.receiveShadow = true;
+      tiltGroup.add(planet);
+
+      if (b.rings) {
+        const ring = new THREE.Mesh(
+          radialRingGeometry(b.size * 1.38, b.size * 2.42, 96),
+          new THREE.MeshStandardMaterial({
+            map: saturnRingTex,
+            metalness: 0.05, roughness: 0.85,
+            side: THREE.DoubleSide, transparent: true, opacity: 0.94, depthWrite: false,
+          })
+        );
+        ring.rotation.x = Math.PI / 2; // equatorial plane of tiltGroup (no double tilt!)
+        tiltGroup.add(ring);
+      }
+
+      if (b.uranusRing) {
+        const uRing = new THREE.Mesh(
+          radialRingGeometry(b.size * 1.48, b.size * 1.72, 64),
+          new THREE.MeshStandardMaterial({
+            color: 0xaadbe6, metalness: 0.05, roughness: 0.85,
+            side: THREE.DoubleSide, transparent: true, opacity: 0.24, depthWrite: false,
+          })
+        );
+        uRing.rotation.x = Math.PI / 2;
+        tiltGroup.add(uRing);
+      }
+
+      b.arm = arm; b.rod = rod; b.tiltGroup = tiltGroup; b.planet = planet; b.index = i;
+    });
+
+    // Earth's Moon with procedural lunar maria/crater texture & bump map.
+    const earth = BODIES.find((b) => b.name === 'Earth');
+    const moonPivot = new THREE.Group();
+    earth.arm.add(moonPivot);
+    const moonRod = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 1, 8), brassMat);
+    moonRod.geometry.translate(0, 0.5, 0);
+    moonPivot.add(moonRod);
+    const moonTex = buildSphereTextures('Moon', 256, 128);
+    const moonMesh = new THREE.Mesh(sphereGeo, new THREE.MeshStandardMaterial({
+      map: moonTex.map, bumpMap: moonTex.bumpMap, bumpScale: 0.02,
+      metalness: 0.02, roughness: 0.9,
+    }));
+    moonMesh.scale.setScalar(0.044);
+    moonPivot.add(moonMesh);
+    earth.moonPivot = moonPivot; earth.moonRod = moonRod; earth.moonMesh = moonMesh;
+
+    // ---------------------------------------------------------------------
+    // True Keplerian orbit paths (eccentric + inclined, matching dispRadius)
+    // ---------------------------------------------------------------------
+    const orbitGroup = new THREE.Group();
+    machine.add(orbitGroup);
+    const orbitMat = new THREE.LineBasicMaterial({
+      color: th0.orbit, transparent: true, opacity: th0.orbitOpacity,
+    });
+
+    function buildOrbitPoints(name, jd) {
+      const el = ELEMENTS[name];
+      const T = (jdTT(jd) - J2000) / 36525;
+      const a = at(el, T, 'a'), e = at(el, T, 'e');
+      const I = rad(at(el, T, 'I'));
+      const peri = at(el, T, 'peri');
+      const nodeDeg = at(el, T, 'node'), node = rad(nodeDeg);
+      const pts = [];
+      const N = 160;
+      for (let i = 0; i <= N; i++) {
+        const E = (i / N) * Math.PI * 2;
+        const nu = 2 * Math.atan2(Math.sqrt(1 + e) * Math.sin(E / 2), Math.sqrt(1 - e) * Math.cos(E / 2));
+        const r = a * (1 - e * Math.cos(E));
+        const u = nu + rad(peri - nodeDeg);
+        const x = r * (Math.cos(node) * Math.cos(u) - Math.sin(node) * Math.sin(u) * Math.cos(I));
+        const y = r * (Math.sin(node) * Math.cos(u) + Math.cos(node) * Math.sin(u) * Math.cos(I));
+        const z = r * (Math.sin(u) * Math.sin(I));
+        const rD = dispRadius(r);
+        pts.push(new THREE.Vector3((x / r) * rD, (z / r) * rD, -(y / r) * rD));
+      }
+      return pts;
+    }
+
+    let lastOrbitJd = jdFromDate(new Date());
+    BODIES.forEach((b) => {
+      const ring = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(buildOrbitPoints(b.name, lastOrbitJd)),
+        orbitMat
+      );
+      orbitGroup.add(ring);
+      b.orbitRing = ring;
+    });
+
+    function refreshOrbits(jd) {
+      if (Math.abs(jd - lastOrbitJd) < 3652.5) return; // update ~once per decade of scrub
+      lastOrbitJd = jd;
+      for (const b of BODIES) {
+        b.orbitRing.geometry.setFromPoints(buildOrbitPoints(b.name, jd));
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // Shared state and projected-label system
+    // ---------------------------------------------------------------------
+    const state = {
+      jd: jdFromDate(new Date()),
+      speed: 0,
+      labelsOn: true,
+      skyOn: false,
+      explode: false,
+      explodeT: 0,
+      audioOn: false,
+      selected: null,
+      dragging: false,
+    };
+
+    const labelLayer = document.getElementById('labels');
+    const labels = [];
+    const _proj = new THREE.Vector3();
+    const _wp = new THREE.Vector3();
+
+    function addLabel(pos, text, cls, opts = {}) {
+      const el = document.createElement('div');
+      el.className = 'lbl' + (cls ? ' ' + cls : '');
+      el.innerHTML = text;
+      labelLayer.appendChild(el);
+      const rec = { el, pos, opts };
+      labels.push(rec);
+      return rec;
+    }
+
+    function updateLabels() {
+      const w = window.innerWidth, h = window.innerHeight;
+      const placed = [];
+      for (const L of labels) {
+        if (L.pos && L.pos.isObject3D) L.pos.getWorldPosition(_wp);
+        else if (L.pos && L.pos.isVector3) _wp.copy(L.pos);
+        else _wp.set(0, 0, 0);
+
+        _proj.copy(_wp).project(camera);
+        const behind = _proj.z > 1;
+        const x = (_proj.x * 0.5 + 0.5) * w;
+        const y = (-_proj.y * 0.5 + 0.5) * h;
+        const onScreen = !behind && x > -60 && x < w + 60 && y > -40 && y < h + 40;
+
+        let show = onScreen && state.labelsOn;
+        if (L.opts.skyOnly) show = show && state.skyOn;
+        if (L.opts.gearOnly) show = show && state.explodeT > 0.55;
+        if (L.opts.hideInSky) show = show && !state.skyOn;
+
+        L._x = x; L._y = y; L._show = show;
+        if (show) placed.push(L);
+      }
+
+      placed.sort((a, b) => a._y - b._y);
+      const GAP = 19;
+      for (let i = 0; i < placed.length; i++) {
+        for (let j = 0; j < i; j++) {
+          const o = placed[j];
+          if (Math.abs(placed[i]._x - o._x) < 78 && Math.abs(placed[i]._y - o._y) < GAP) {
+            placed[i]._y = o._y + GAP;
+          }
+        }
+      }
+
+      for (const L of labels) {
+        L.el.classList.toggle('on', !!L._show);
+        if (L._show) {
+          L.el.style.transform =
+            `translate(-50%,-50%) translate(${L._x.toFixed(1)}px,${L._y.toFixed(1)}px)`;
+        }
+      }
+    }
+
+    BODIES.forEach((b) => addLabel(b.planet, b.name, '', { hideInSky: true }));
+    addLabel(sunMesh, 'Sol', '', { hideInSky: true });
+
+    stageLabels.forEach(({ body: b, mesh }) => {
+      const errPct = b.train.error * 100;
+      const errCls = Math.abs(errPct) < 0.05 ? 'e' : '';
+      const teethStr = b.train.stages.map((s) => `${s.driver}:${s.driven}`).join(' → ');
+      const html = `<b>${b.name}</b> ${teethStr} <span class="${errCls}">Δ ${errPct >= 0 ? '+' : ''}${errPct.toFixed(3)}%</span>`;
+      addLabel(mesh, html, 'gear', { gearOnly: true });
+    });
+    addLabel(greatWheel.mesh, `<b>Great wheel</b> ${GREAT_TEETH}T · 1 rev / year`, 'gear', { gearOnly: true });
+
+    // ---------------------------------------------------------------------
+    // Sky dome (HYG v3.8 stars, precessed with exact 3D IAU Lieske matrix)
+    // ---------------------------------------------------------------------
+    const SKY_R = 60;
+    const skyGroup = new THREE.Group();
+    skyGroup.visible = false;
+    scene.add(skyGroup);
+
+    function starSprite() {
+      const c = document.createElement('canvas');
+      c.width = c.height = 64;
+      const g = c.getContext('2d');
+      const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grd.addColorStop(0, 'rgba(255,255,255,1)');
+      grd.addColorStop(0.35, 'rgba(255,255,255,0.55)');
+      grd.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = grd;
+      g.fillRect(0, 0, 64, 64);
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    }
+
+    const stars = window.STARS || [];
+    const starPos = new Float32Array(stars.length * 3);
+    const starCol = new Float32Array(stars.length * 3);
+    const starUnitJ2000 = [];
+    const starTint = new THREE.Color(th0.starTint);
+    stars.forEach((s, i) => {
+      starUnitJ2000.push(raDecToUnitVec(s[1], s[2]));
+      const b = clamp(1 - (s[3] + 1.5) / 6.5, 0.14, 1);
+      starCol[i * 3] = starTint.r * b;
+      starCol[i * 3 + 1] = starTint.g * b;
+      starCol[i * 3 + 2] = starTint.b * b;
+    });
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
+    const starMat = new THREE.PointsMaterial({
+      size: 0.95, map: starSprite(), vertexColors: true,
+      transparent: true, depthWrite: false, sizeAttenuation: true,
+      blending: THREE.AdditiveBlending, fog: false,
+    });
+    const starPoints = new THREE.Points(starGeo, starMat);
+    starPoints.frustumCulled = false;
+    skyGroup.add(starPoints);
+
+    const dome = new THREE.Mesh(
+      new THREE.SphereGeometry(SKY_R + 6, 32, 32),
+      new THREE.MeshBasicMaterial({ color: skyBg.clone(), side: THREE.BackSide, fog: false, transparent: true, depthWrite: false, opacity: 1 })
+    );
+    dome.renderOrder = -1;
+    skyGroup.add(dome);
+
+    // Ecliptic great circle (updated with obliquityOfDate so it stays exact).
+    const eclipticGeo = new THREE.BufferGeometry();
+    const ecliptic = new THREE.Line(
+      eclipticGeo,
+      new THREE.LineBasicMaterial({ color: 0xf68f3c, transparent: true, opacity: 0.62, fog: false })
+    );
+    skyGroup.add(ecliptic);
+
+    const ZODIAC = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpius','Sagittarius','Capricornus','Aquarius','Pisces'];
+    const zodiacMarks = new THREE.Group();
+    skyGroup.add(zodiacMarks);
+    const zodiacTicks = ZODIAC.map((name, i) => {
+      const tick = new THREE.Mesh(
+        new THREE.SphereGeometry(0.16, 8, 8),
+        new THREE.MeshBasicMaterial({ color: 0xf68f3c, transparent: true, opacity: 0.55, fog: false })
+      );
+      zodiacMarks.add(tick);
+      addLabel(tick.position, name, 'zodiac', { skyOnly: true });
+      return { tick, lam: rad(i * 30 + 15) };
+    });
+
+    const skyBodyGroup = new THREE.Group();
+    skyGroup.add(skyBodyGroup);
+    const skyMarkers = {};
+    BODIES.forEach((b) => {
+      if (b.name === 'Earth') return; // observer stands on Earth; Earth is not in the geocentric sky
+      const m = new THREE.Mesh(
+        new THREE.SphereGeometry(0.22, 12, 12),
+        new THREE.MeshBasicMaterial({ color: b.swatch, fog: false })
+      );
+      skyBodyGroup.add(m);
+      const lbl = addLabel(m.position, b.name, 'sky-body', { skyOnly: true });
+      skyMarkers[b.name] = { mesh: m, label: lbl };
+    });
+    const sunMarker = new THREE.Mesh(
+      new THREE.SphereGeometry(0.3, 12, 12),
+      new THREE.MeshBasicMaterial({ color: PLANET_SWATCH.Sol, fog: false })
+    );
+    skyBodyGroup.add(sunMarker);
+    addLabel(sunMarker.position, 'Sol', 'sky-body', { skyOnly: true });
+
+    const moonMarker = new THREE.Mesh(
+      new THREE.SphereGeometry(0.17, 12, 12),
+      new THREE.MeshBasicMaterial({ color: PLANET_SWATCH.Moon, fog: false })
+    );
+    skyBodyGroup.add(moonMarker);
+    addLabel(moonMarker.position, 'Luna', 'sky-body', { skyOnly: true });
+
+    const starMatBase = starMat.opacity;
+    let skyT = 0;
+    function applySkyFade(t) {
+      machine.visible = t < 0.5;
+      skyGroup.visible = t > 0.02;
+      starMat.opacity = starMatBase * t;
+      dome.material.opacity = t;
+      scene.background.copy(pageBg).lerp(skyBg, t);
+      scene.fog.color.copy(scene.background);
+    }
+
+    // ---------------------------------------------------------------------
+    // Theme switching (Light <-> Dark)
+    // ---------------------------------------------------------------------
+    function applyTheme(theme, persist = true) {
+      currentTheme = theme;
+      const th = THEMES[theme];
+      if (theme === 'dark') document.documentElement.dataset.theme = 'dark';
+      else delete document.documentElement.dataset.theme;
+
+      if (persist) {
+        try { localStorage.setItem('orrery-theme', theme); } catch (e) {}
+      }
+      const meta = document.getElementById('metaTheme');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#17181a' : '#fafafb');
+
+      const btn = document.getElementById('btnTheme');
+      btn.classList.toggle('is-on', theme === 'dark');
+      btn.setAttribute('aria-pressed', String(theme === 'dark'));
+      document.getElementById('icoMoon').toggleAttribute('hidden', theme === 'dark');
+      document.getElementById('icoSun').toggleAttribute('hidden', theme !== 'dark');
+      document.getElementById('themeLabel').textContent = theme === 'dark' ? 'Light' : 'Dark';
+
+      pageBg.setHex(th.page);
+      skyBg.setHex(th.skyBg);
+      dome.material.color.copy(skyBg);
+
+      brassMat.color.setHex(th.brass);
+      brassDarkMat.color.setHex(th.brassDark);
+      plinthTopMat.color.setHex(th.plinthTop);
+      steelMat.color.setHex(th.steel);
+      plinthMat.color.setHex(th.plinth);
+      drumMat.color.setHex(th.drumTint);
+      orbitMat.color.setHex(th.orbit);
+
+      sunLight.color.setHex(th.sunLight);
+      sunLight.intensity = th.sunLightInt;
+      rim.color.setHex(th.rimColor);
+      rim.intensity = th.rimInt;
+      fill.color.setHex(th.hemiSky);
+      fill.groundColor.setHex(th.hemiGround);
+      fill.intensity = th.hemiInt;
+      scene.environmentIntensity = th.envInt;
+      renderer.toneMappingExposure = th.exposure;
+
+      sunMat.color.setHex(0xffffff).lerp(new THREE.Color(th.sunTint), 0.35).multiplyScalar(theme === 'dark' ? 1.55 : 1.32);
+      sunHaloMat.color.setHex(th.sunColor);
+      sunGlowMat.opacity = th.glowOpacity;
+      sunGlowMat.blending = th.glowBlend;
+      sunGlowMat.needsUpdate = true;
+
+      applySkyFade(skyT);
+      applyExplode(state.explodeT);
+    }
+
+    // ---------------------------------------------------------------------
+    // Audio: escapement tick & syzygy chime
+    // ---------------------------------------------------------------------
+    let actx = null;
+    function ensureAudio() {
+      if (!actx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        actx = new AC();
+      }
+      if (actx.state === 'suspended') actx.resume();
+    }
+    function blip(freq, dur, vol, type) {
+      if (!actx || !state.audioOn) return;
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || 'triangle';
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(vol, actx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + dur);
+      o.connect(g); g.connect(actx.destination);
+      o.start(); o.stop(actx.currentTime + dur + 0.02);
+    }
+    const chime = () => { blip(880, 0.5, 0.05, 'sine'); setTimeout(() => blip(1320, 0.6, 0.04, 'sine'), 130); };
+
+    // ---------------------------------------------------------------------
+    // UI wiring
+    // ---------------------------------------------------------------------
+    const $ = (id) => document.getElementById(id);
+    const scrub = $('scrub');
+    const JD_MIN = jdFromDate(new Date(Date.UTC(1000, 0, 1)));
+    const JD_MAX = jdFromDate(new Date(Date.UTC(3000, 0, 1)));
+    scrub.min = JD_MIN; scrub.max = JD_MAX; scrub.step = 0.5;
+    scrub.value = state.jd;
+
+    const dateEl = $('dateReadout');
+    const jdEl = $('jdReadout');
+    const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    let lastDayKey = '';
+
+    function jdToDate(jd) { return new Date((jd - 2440587.5) * 86400000); }
+
+    function syncReadout() {
+      const d = jdToDate(state.jd);
+      const key = d.getUTCFullYear() * 10000 + d.getUTCMonth() * 100 + d.getUTCDate();
+      if (key !== lastDayKey) {
+        lastDayKey = key;
+        dateEl.textContent =
+          `${String(d.getUTCDate()).padStart(2, '0')} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+        jdEl.textContent = `JD ${state.jd.toFixed(2)}`;
+      }
+    }
+
+    function syncScrub() {
+      scrub.value = state.jd;
+      const pct = ((state.jd - JD_MIN) / (JD_MAX - JD_MIN)) * 100;
+      scrub.style.setProperty('--fill', clamp(pct, 0, 100) + '%');
+      syncReadout();
+    }
+    scrub.addEventListener('input', () => {
+      state.jd = parseFloat(scrub.value);
+      syncScrub();
+    });
+
+    const SPEEDS = [
+      ['Pause', 0], ['1d', 1], ['1w', 7], ['1mo', 30.44], ['1y', 365.25], ['50y', 18262.5],
+    ];
+    const speedsEl = $('speeds');
+    SPEEDS.forEach(([label, v]) => {
+      const b = document.createElement('button');
+      b.className = 'sbtn' + (v === 0 ? ' is-on' : '');
+      b.textContent = label;
+      b.addEventListener('click', () => {
+        state.speed = v;
+        [...speedsEl.children].forEach((c) => c.classList.remove('is-on'));
+        b.classList.add('is-on');
+      });
+      speedsEl.appendChild(b);
+    });
+
+    $('btnNow').addEventListener('click', () => { state.jd = jdFromDate(new Date()); syncScrub(); });
+
+    function toggle(btn, key, after) {
+      btn.addEventListener('click', () => {
+        state[key] = !state[key];
+        btn.classList.toggle('is-on', state[key]);
+        btn.setAttribute('aria-pressed', String(state[key]));
+        if (after) after();
+      });
+    }
+    toggle($('btnExplode'), 'explode');
+    toggle($('btnSky'), 'skyOn');
+    toggle($('btnLabels'), 'labelsOn');
+    toggle($('btnAudio'), 'audioOn', () => { if (state.audioOn) ensureAudio(); });
+    $('btnTheme').addEventListener('click', () => applyTheme(currentTheme === 'dark' ? 'light' : 'dark'));
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      const k = e.key.toLowerCase();
+      if (k === 'e') $('btnExplode').click();
+      else if (k === 's') $('btnSky').click();
+      else if (k === 'l') $('btnLabels').click();
+      else if (k === 't') $('btnTheme').click();
+      else if (k === ' ') {
+        e.preventDefault();
+        state.speed = state.speed === 0 ? 1 : 0;
+        [...speedsEl.children].forEach((c, i) => c.classList.toggle('is-on', i === (state.speed === 0 ? 0 : 1)));
+      }
+    });
+
+    // ---- Selection by click (supports all 8 planets + Sol) ----
+    const SOL_BODY = { name: 'Sol', isSun: true, planet: sunMesh, swatch: PLANET_SWATCH.Sol };
+    const ray = new THREE.Raycaster();
+    const ptr = new THREE.Vector2();
+    let downPos = null;
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      downPos = { x: e.clientX, y: e.clientY };
+      state.dragging = true;
+      $('brand').classList.add('dim');
+    });
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      state.dragging = false;
+      $('brand').classList.remove('dim');
+      if (!downPos) return;
+      const moved = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+      downPos = null;
+      if (moved > 6 || state.skyOn) return;
+      ptr.x = (e.clientX / window.innerWidth) * 2 - 1;
+      ptr.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      ray.setFromCamera(ptr, camera);
+      const targets = BODIES.map((b) => b.planet).concat([sunMesh]);
+      const hit = ray.intersectObjects(targets, false)[0];
+      if (hit) {
+        if (hit.object === sunMesh) selectBody(SOL_BODY);
+        else selectBody(BODIES.find((x) => x.planet === hit.object) || null);
+      } else selectBody(null);
+    });
+
+    const card = $('card');
+    $('cardClose').addEventListener('click', () => selectBody(null));
+
+    function fmtRA(hours) {
+      const h = Math.floor(hours);
+      const m = Math.floor((hours - h) * 60);
+      return `${h}h ${String(m).padStart(2, '0')}m`;
+    }
+
+    function selectBody(b) {
+      state.selected = b;
+      if (!b) { card.classList.remove('on'); return; }
+      $('cardName').textContent = b.name;
+      $('cardSwatch').style.background = b.swatch;
+      card.classList.add('on');
+      updateCard();
+    }
+
+    function updateCard() {
+      const b = state.selected;
+      if (!b) return;
+      const dash = '—';
+
+      if (b.isSun) {
+        const sg = sunGeo(state.jd);
+        const geoDist = Math.hypot(sg.x, sg.y, sg.z);
+        const { eqT, eclT } = ofDateFromJ2000Ecl(sg, state.jd);
+        const rd = eqToRaDec(eqT);
+        const eclLon = norm360(Math.atan2(eclT.y, eclT.x) / DEG);
+        const rows = [
+          ['Spectral class', 'G2V · 5,778 K'],
+          ['Distance from Earth', geoDist.toFixed(4) + ' AU'],
+          ['Sidereal rotation', '25.38 d (eq)'],
+          ['Ecliptic longitude', eclLon.toFixed(2) + '°'],
+          ['Right ascension', fmtRA(rd.ra)],
+          ['Declination', (rd.dec >= 0 ? '+' : '') + rd.dec.toFixed(2) + '°'],
+        ];
+        $('cardRows').innerHTML = rows.map(([k, v]) =>
+          `<div class="k">${k}</div><div class="v">${v}</div>`).join('');
+        $('cardTrain').textContent = `${GREAT_TEETH} T Great Wheel · 1 rev / sidereal yr`;
+        $('cardErr').className = 'err good';
+        $('cardErr').textContent = 'Central drive shaft · 365.25636 d reference';
+        return;
+      }
+
+      const h = heliocentric(b.name, state.jd);
+      const isEarth = b.name === 'Earth';
+      const g = isEarth ? { x: 0, y: 0, z: 0 } : geocentric(b.name, state.jd);
+      const geoDist = Math.hypot(g.x, g.y, g.z);
+      const { eqT, eclT } = ofDateFromJ2000Ecl(g, state.jd);
+      const rd = eqToRaDec(eqT);
+      const eclLon = norm360(Math.atan2(eclT.y, eclT.x) / DEG);
+
+      const rows = [
+        ['Distance from Sun', h.r.toFixed(4) + ' AU'],
+        ['Distance from Earth', isEarth ? dash : geoDist.toFixed(4) + ' AU'],
+        ['Orbital period', b.period.toFixed(2) + ' d'],
+        ['True anomaly', h.nu.toFixed(2) + '°'],
+        ['Ecliptic longitude', isEarth ? dash : eclLon.toFixed(2) + '°'],
+        ['Right ascension', isEarth ? dash : fmtRA(rd.ra)],
+        ['Declination', isEarth ? dash : (rd.dec >= 0 ? '+' : '') + rd.dec.toFixed(2) + '°'],
+      ];
+      $('cardRows').innerHTML = rows.map(([k, v]) =>
+        `<div class="k">${k}</div><div class="v">${v}</div>`).join('');
+
+      const teethStr = b.train.stages.map((s) => `${s.driver} : ${s.driven}`).join('  →  ');
+      $('cardTrain').textContent = teethStr;
+      const errPct = b.train.error * 100;
+      const cls = Math.abs(errPct) < 0.05 ? 'good' : Math.abs(errPct) < 0.2 ? 'warn' : 'bad';
+      $('cardErr').className = 'err ' + cls;
+      $('cardErr').textContent =
+        `built ${b.train.achieved.toFixed(5)} · true ${b.R.toFixed(5)} · Δ ${errPct >= 0 ? '+' : ''}${errPct.toFixed(3)}%`;
+    }
+
+    // ---------------------------------------------------------------------
+    // Per-frame updates
+    // ---------------------------------------------------------------------
+    const UP = new THREE.Vector3(0, 1, 0);
+    const _tmp = new THREE.Vector3();
+    const stackYs = wheelPairs.map((w) => w.baseY);
+    const stackCenter = (Math.min(...stackYs) + Math.max(...stackYs)) / 2;
+
+    function applyExplode(t) {
+      const th = THEMES[currentTheme];
+      const spread = 1 + t * 0.45;
+      gearGroup.position.y = -1.4 + t * 0.22;
+      for (const w of wheelPairs) {
+        const y = stackCenter + (w.baseY - stackCenter) * spread;
+        if (w.kind === 'single') w.mesh.position.y = y;
+        else { w.centerMesh.position.y = y; w.mateMesh.position.y = y; }
+      }
+      for (const br of bridgeRings) {
+        br.mesh.position.y = stackCenter + (br.baseY - stackCenter) * spread;
+      }
+      for (const sh of arborMeshes) {
+        sh.scale.y = spread;
+        sh.position.y = stackCenter + (-0.02 - stackCenter) * spread;
+      }
+      const bY = stackCenter + (-0.80 - stackCenter) * spread;
+      balance.position.y = bY;
+      balanceArbor.position.y = bY - 0.02;
+      planetGroup.position.y = t * 1.45;
+      drumMat.opacity = th.drumOpacity * (1 - t * 0.88);
+      orbitMat.opacity = th.orbitOpacity * (1 - t);
+    }
+
+    let spinAccum = 0;
+    function updateBodies(jd, dt) {
+      refreshOrbits(jd);
+      // Smooth axial spin: tracks real relative rates at slow speeds, caps angular rate at high warps.
+      const simDays = state.speed === 0 ? 0 : clamp(state.speed * dt, -3, 3);
+      spinAccum += simDays;
+
+      sunMesh.rotation.y = (jd - J2000) * ((2 * Math.PI) / 25.38) * 0.08;
+
+      for (const b of BODIES) {
+        const h = heliocentric(b.name, jd);
+        const rD = dispRadius(h.r);
+        // Scale the true 3D heliocentric unit direction by rD so inclinations stay accurate.
+        const pos = new THREE.Vector3((h.x / h.r) * rD, (h.z / h.r) * rD, -(h.y / h.r) * rD);
+        b.arm.position.set(0, 0, 0);
+        b.tiltGroup.position.copy(pos);
+        const len = pos.length();
+        if (len > 1e-6) {
+          b.rod.quaternion.setFromUnitVectors(UP, _tmp.copy(pos).divideScalar(len));
+          b.rod.scale.set(1, len, 1);
+        }
+        const dayRate = (2 * Math.PI) / b.rotDays;
+        b.planet.rotation.y = ((jd - J2000) * 0.025 * Math.sign(b.rotDays)) + spinAccum * clamp(dayRate * 0.12, -2.5, 2.5);
+      }
+
+      // Moon: convert of-date ecliptic position into J2000 frame to match the 3D orrery.
+      const mv = moon(jd);
+      const T = (jdTT(jd) - J2000) / 36525;
+      const cl = Math.cos(rad(mv.lat));
+      const moonEclDate = {
+        x: cl * Math.cos(rad(mv.lon)),
+        y: cl * Math.sin(rad(mv.lon)),
+        z: Math.sin(rad(mv.lat)),
+      };
+      const moonEqJ2000 = applyMat3T(precessionMatrix(T), eclToEq(moonEclDate, obliquityOfDate(T)));
+      const moonEclJ2000 = eqToEcl(moonEqJ2000, OBLIQUITY_J2000);
+      const mVis = 0.25 * (mv.dist / 385000.56);
+      const dir = _tmp.set(moonEclJ2000.x, moonEclJ2000.z, -moonEclJ2000.y).normalize();
+      earth.moonPivot.position.copy(earth.tiltGroup.position);
+      earth.moonMesh.position.copy(dir).multiplyScalar(mVis);
+      earth.moonRod.quaternion.setFromUnitVectors(UP, dir);
+      earth.moonRod.scale.set(1, mVis, 1);
+    }
+
+    function updateGears(jd) {
+      const base = (jd - J2000) / YEAR;
+      for (const w of wheelPairs) {
+        if (w.kind === 'single') {
+          w.mesh.rotation.y = w.rate * Math.PI * 2 * base;
+        } else {
+          const rotC = w.centerRate * Math.PI * 2 * base;
+          w.centerMesh.rotation.y = rotC;
+          // Exact conjugate meshing phase: tooth of center wheel sits in space of mate wheel.
+          w.mateMesh.rotation.y = w.phi + Math.PI - (w.nCenter / w.nMate) * (w.phi - rotC) + Math.PI / w.nMate;
+        }
+      }
+      balance.rotation.y = Math.sin(performance.now() * 0.001 * 5.2) * 0.55;
+    }
+
+    let lastAlign = '';
+    let tickAccum = 0;
+    function checkAlignment(jd) {
+      const mv = moon(jd); // of-date ecliptic
+      const sunLon = sunLongitude(jd); // of-date ecliptic
+      const dLon = norm180(mv.lon - sunLon);
+      const sep = Math.acos(clamp(Math.cos(rad(mv.lat)) * Math.cos(rad(dLon)), -1, 1)) / DEG;
+      const el = $('alignReadout');
+      let msg = '', key = '';
+      if (sep < 1.5) { msg = `Syzygy · Moon–Sun ${sep.toFixed(2)}°`; key = 'close'; }
+      else if (Math.abs(Math.abs(dLon) - 180) < 2.5 && Math.abs(mv.lat) < 1.5) { msg = `Full-moon alignment · ${sep.toFixed(0)}°`; key = 'full'; }
+      if (msg) { el.textContent = msg; el.classList.add('on'); } else el.classList.remove('on');
+      if (key === 'close' && key !== lastAlign && state.audioOn) chime();
+      lastAlign = key;
+    }
+
+    // ---------------------------------------------------------------------
+    // Sky-mode updates (all bodies & stars in equatorial-of-date frame)
+    // ---------------------------------------------------------------------
+    let lastStarJd = -1e9;
+    function updateSky(jd) {
+      if (Math.abs(jd - lastStarJd) < 0.25) return;
+      lastStarJd = jd;
+      const T = (jdTT(jd) - J2000) / 36525;
+      const pMat = precessionMatrix(T);
+      const epsT = obliquityOfDate(T);
+
+      // Stars: J2000 ICRS -> equatorial of date.
+      const pos = starGeo.attributes.position.array;
+      for (let i = 0; i < starUnitJ2000.length; i++) {
+        const eqT = applyMat3(pMat, starUnitJ2000[i]);
+        pos[i * 3]     = eqT.x * SKY_R;
+        pos[i * 3 + 1] = eqT.z * SKY_R;
+        pos[i * 3 + 2] = -eqT.y * SKY_R;
+      }
+      starGeo.attributes.position.needsUpdate = true;
+      starGeo.computeBoundingSphere();
+
+      // Ecliptic great circle & Zodiac ticks of date.
+      const eclPts = [];
+      for (let i = 0; i <= 180; i++) {
+        const lam = rad(i * 2);
+        const eq = eclToEq({ x: Math.cos(lam), y: Math.sin(lam), z: 0 }, epsT);
+        eclPts.push(eqToDome(eq, SKY_R));
+      }
+      eclipticGeo.setFromPoints(eclPts);
+      for (const zt of zodiacTicks) {
+        const eq = eclToEq({ x: Math.cos(zt.lam), y: Math.sin(zt.lam), z: 0 }, epsT);
+        eqToDome(eq, SKY_R * 0.985, zt.tick.position);
+      }
+
+      // Planets (excluding Earth, the observer): J2000 geocentric ecliptic -> J2000 eq -> precess to date.
+      for (const b of BODIES) {
+        if (b.name === 'Earth') continue;
+        const eqT = applyMat3(pMat, eclToEq(geocentric(b.name, jd), OBLIQUITY_J2000));
+        const len = Math.hypot(eqT.x, eqT.y, eqT.z) || 1;
+        eqToDome({ x: eqT.x / len, y: eqT.y / len, z: eqT.z / len }, SKY_R * 0.97, skyMarkers[b.name].mesh.position);
+      }
+
+      // Sun: J2000 geocentric ecliptic -> J2000 eq -> precess to date.
+      const sunEqT = applyMat3(pMat, eclToEq(sunGeo(jd), OBLIQUITY_J2000));
+      const sLen = Math.hypot(sunEqT.x, sunEqT.y, sunEqT.z) || 1;
+      eqToDome({ x: sunEqT.x / sLen, y: sunEqT.y / sLen, z: sunEqT.z / sLen }, SKY_R * 0.97, sunMarker.position);
+
+      // Moon: already in ecliptic of date -> equatorial of date.
+      const mv = moon(jd);
+      const cl = Math.cos(rad(mv.lat));
+      const moonEq = eclToEq({
+        x: cl * Math.cos(rad(mv.lon)),
+        y: cl * Math.sin(rad(mv.lon)),
+        z: Math.sin(rad(mv.lat)),
+      }, epsT);
+      eqToDome(moonEq, SKY_R * 0.96, moonMarker.position);
+    }
+
+    let cardAccum = 0;
+
+    // ---------------------------------------------------------------------
+    // Main loop
+    // ---------------------------------------------------------------------
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.1);
+
+      if (state.speed !== 0) { state.jd += state.speed * dt; syncScrub(); }
+
+      const kEase = reducedMotion ? 1 : Math.min(1, dt * 6);
+      state.explodeT += ((state.explode ? 1 : 0) - state.explodeT) * kEase;
+      skyT += ((state.skyOn ? 1 : 0) - skyT) * (reducedMotion ? 1 : Math.min(1, dt * 5));
+      if (Math.abs(state.explodeT - (state.explode ? 1 : 0)) < 0.002) state.explodeT = state.explode ? 1 : 0;
+
+      applySkyFade(skyT);
+      if (skyT > 0.01) updateSky(state.jd);
+      updateBodies(state.jd, dt);
+      updateGears(state.jd);
+      applyExplode(state.explodeT);
+      checkAlignment(state.jd);
+      cardAccum += dt;
+      if (state.selected && cardAccum > 0.1) { cardAccum = 0; updateCard(); }
+
+      if (state.audioOn && state.speed !== 0) {
+        tickAccum += dt;
+        if (tickAccum > 1 / 1.7) { tickAccum = 0; blip(1750, 0.028, 0.035); }
+      } else tickAccum = 0;
+
+      if (state.selected && !state.dragging) {
+        state.selected.planet.getWorldPosition(_tmp);
+        controls.target.lerp(_tmp, reducedMotion ? 1 : 0.05);
+      }
+
+      controls.update();
+      updateLabels();
+      renderer.render(scene, camera);
+    }
+
+    function onResize() {
+      const w = window.innerWidth, h = window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+    window.addEventListener('resize', onResize);
+
+    applyTheme(currentTheme, false);
+    syncScrub();
+    animate();
+  </script>
+</body>
+</html>

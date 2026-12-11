@@ -1,10 +1,10 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import seed from './data/projects.json';
-import type { Comment, FileKind, Pin, Prefs, Project, ProjectFile, Status } from './types';
+import type { Category, Comment, FileKind, Pin, Prefs, Project, ProjectFile, Status } from './types';
 import { slug, uid } from './lib/util';
 
 type Seed = Omit<Project, 'comments' | 'updatedAt'>;
-type Editable = Partial<Pick<Project, 'title' | 'description' | 'status' | 'tags' | 'featured' | 'order' | 'folder' | 'cover'>>;
+type Editable = Partial<Pick<Project, 'title' | 'description' | 'status' | 'tags' | 'featured' | 'order' | 'folder' | 'category' | 'cover'>>;
 interface Meta extends Editable { comments?: Comment[]; addedFiles?: ProjectFile[]; updatedAt?: number }
 
 export interface Saved {
@@ -40,7 +40,8 @@ let persistTimer: ReturnType<typeof setTimeout> | undefined;
 let saveFailed = false;
 
 function derive(s: Saved): Project[] {
-  const base: Project[] = [...SEED.map((p) => ({ ...p, comments: [], updatedAt: 0 })), ...s.created];
+  const base: Project[] = [...SEED.map((p) => ({ ...p, comments: [], updatedAt: 0 })), ...s.created]
+    .map((p) => ({ ...p, category: p.category ?? 'other' }));
   return base
     .filter((p) => !s.deleted.includes(p.id))
     .map((p) => {
@@ -187,13 +188,13 @@ export const actions = {
     if (cur) patch(id, { comments: cur.filter((c) => c.id !== cid) });
   },
 
-  create(input: { title: string; folder: string; description?: string; tags?: string[] }): string {
+  create(input: { title: string; folder: string; category?: Category; description?: string; tags?: string[] }): string {
     const taken = new Set(getProjects().map((p) => p.id).concat(SEED.map((s) => s.id)));
     let id = slug(input.title) || 'project';
     for (let n = 2; taken.has(id); n++) id = `${slug(input.title) || 'project'}-${n}`;
     const order = getProjects().reduce((m, p) => Math.max(m, p.order), 0) + 1;
     const project: Project = {
-      id, folder: input.folder.trim() || 'unsorted', title: input.title.trim(), description: input.description?.trim() ?? '',
+      id, folder: input.folder.trim() || 'unsorted', category: input.category ?? 'other', title: input.title.trim(), description: input.description?.trim() ?? '',
       status: 'draft', tags: input.tags ?? [], featured: false, order, cover: null, files: [], comments: [], updatedAt: Date.now(),
     };
     commit({ ...saved, created: [...saved.created, project] });
@@ -253,6 +254,11 @@ export function folderCounts(projects: Project[]) {
   const m = new Map<string, number>();
   projects.forEach((p) => m.set(p.folder, (m.get(p.folder) ?? 0) + 1));
   return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+}
+export function categoryCounts(projects: Project[]) {
+  const m = new Map<Category, number>();
+  projects.forEach((p) => m.set(p.category, (m.get(p.category) ?? 0) + 1));
+  return [...m.entries()];
 }
 export function tagCounts(projects: Project[]) {
   const m = new Map<string, number>();

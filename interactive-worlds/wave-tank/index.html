@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wave Tank — 2D Acoustic &amp; Ripple Interference Lab</title>
+<meta name="description" content="Studio-grade interactive 2D wave tank: finite-difference wave equation with absorbing boundaries, double-slit diffraction, parabolic & whispering-gallery reflectors, phased arrays, Doppler sources, and three precision render modes.">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #07090d;
+    --housing: #0d1117;
+    --panel: #11161f;
+    --panel-2: #161c27;
+    --hairline: rgba(255, 255, 255, 0.075);
+    --hairline-strong: rgba(255, 255, 255, 0.14);
+    --text: #d7dde6;
+    --muted: #77808f;
+    --faint: #4a5261;
+    --cyan: #56d6e8;
+    --cyan-dim: rgba(86, 214, 232, 0.14);
+    --amber: #e8b45a;
+    --vermilion: #e06a48;
+    --ok: #58c98a;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, "Segoe UI", "Inter", Roboto, "Helvetica Neue", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 13px;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #app {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    height: 100vh;
+    transition: grid-template-columns 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  body.rail-collapsed #app { grid-template-columns: 1fr 0px; }
+
+  /* ---------- viewport ---------- */
+  #viewport {
+    position: relative;
+    min-width: 0;
+    background:
+      radial-gradient(1200px 700px at 50% 40%, rgba(30, 44, 58, 0.35), transparent 70%),
+      var(--bg);
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+    padding: 18px;
+  }
+  #tank-frame {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #05070a;
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.6),
+      0 18px 60px rgba(0, 0, 0, 0.55),
+      0 0 90px rgba(86, 214, 232, 0.05);
+  }
+  #tank {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    cursor: crosshair;
+  }
+  #tank.tool-pan { cursor: default; }
+
+  /* HUD chips floating over the tank */
+  .hud {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    gap: 6px;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .chip {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    background: rgba(8, 11, 16, 0.72);
+    border: 1px solid var(--hairline);
+    border-radius: 5px;
+    padding: 4px 8px;
+    backdrop-filter: blur(6px);
+    white-space: nowrap;
+  }
+  .chip b { color: var(--cyan); font-weight: 600; text-shadow: 0 0 8px rgba(86, 214, 232, 0.45); }
+  .chip.warn b { color: var(--amber); text-shadow: 0 0 8px rgba(232, 180, 90, 0.4); }
+
+  #rail-toggle {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 4;
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    border: 1px solid var(--hairline-strong);
+    background: rgba(10, 13, 19, 0.85);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 13px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: color 0.15s, border-color 0.15s;
+  }
+  #rail-toggle:hover { color: var(--cyan); border-color: rgba(86, 214, 232, 0.4); }
+
+  /* ---------- control rail ---------- */
+  #rail {
+    background: linear-gradient(180deg, var(--housing), #0a0d12);
+    border-left: 1px solid var(--hairline);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #232a36 transparent;
+  }
+  body.rail-collapsed #rail { display: none; }
+  #rail::-webkit-scrollbar { width: 8px; }
+  #rail::-webkit-scrollbar-thumb { background: #232a36; border-radius: 4px; }
+
+  .rail-head {
+    padding: 12px 16px 10px;
+    border-bottom: 1px solid var(--hairline);
+    position: sticky;
+    top: 0;
+    background: rgba(13, 17, 23, 0.92);
+    backdrop-filter: blur(8px);
+    z-index: 2;
+  }
+  .rail-head h1 {
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  .rail-head h1 span { color: var(--cyan); text-shadow: 0 0 10px rgba(86, 214, 232, 0.5); }
+  .rail-head p { margin-top: 4px; font-size: 11px; color: var(--muted); line-height: 1.45; }
+
+  .sect {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .sect-label {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .sect-label output { color: var(--cyan); font-size: 10px; letter-spacing: 0.05em; }
+
+  /* preset grid */
+  .preset-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .preset-grid button {
+    font-family: var(--sans);
+    font-size: 11px;
+    padding: 6px 6px;
+    border-radius: 6px;
+    border: 1px solid var(--hairline);
+    background: var(--panel);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    line-height: 1.2;
+  }
+  .preset-grid button:hover { border-color: var(--hairline-strong); color: var(--text); }
+  .preset-grid button.active {
+    background: var(--cyan-dim);
+    border-color: rgba(86, 214, 232, 0.45);
+    color: var(--cyan);
+    box-shadow: 0 0 14px rgba(86, 214, 232, 0.12) inset;
+  }
+
+  /* segmented control */
+  .seg {
+    display: flex;
+    border: 1px solid var(--hairline);
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--panel);
+  }
+  .seg button {
+    flex: 1;
+    padding: 7px 4px;
+    font-size: 10.5px;
+    font-family: var(--mono);
+    letter-spacing: 0.03em;
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--hairline);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .seg button:last-child { border-right: none; }
+  .seg button:hover { color: var(--text); }
+  .seg button.active {
+    background: var(--cyan-dim);
+    color: var(--cyan);
+    text-shadow: 0 0 8px rgba(86, 214, 232, 0.4);
+  }
+
+  /* tool pills */
+  .tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .tools button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 9px;
+    font-size: 11px;
+    border-radius: 6px;
+    border: 1px solid var(--hairline);
+    background: var(--panel);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tools button .glyph {
+    width: 16px;
+    height: 16px;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .tools button:hover { border-color: var(--hairline-strong); color: var(--text); }
+  .tools button.active {
+    background: var(--cyan-dim);
+    border-color: rgba(86, 214, 232, 0.45);
+    color: var(--cyan);
+  }
+  .tools button.active .glyph { background: rgba(86, 214, 232, 0.18); }
+
+  /* sliders */
+  .slider-row { margin-bottom: 8px; }
+  .slider-row:last-child { margin-bottom: 0; }
+  .slider-row label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .slider-row label output { font-family: var(--mono); font-size: 10.5px; color: var(--text); }
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 18px;
+    background: transparent;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(86, 214, 232, 0.5), rgba(86, 214, 232, 0.15));
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 13px;
+    height: 13px;
+    margin-top: -5px;
+    border-radius: 50%;
+    background: #e8edf3;
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 8px rgba(86, 214, 232, 0.35);
+  }
+  input[type="range"]::-moz-range-track {
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(86, 214, 232, 0.25);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #e8edf3;
+    border: 1px solid rgba(0, 0, 0, 0.5);
+  }
+
+  /* transport buttons */
+  .transport {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .transport button {
+    padding: 7px 4px;
+    font-size: 11px;
+    font-family: var(--mono);
+    border-radius: 6px;
+    border: 1px solid var(--hairline);
+    background: var(--panel);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .transport button:hover { border-color: var(--hairline-strong); color: var(--text); }
+  .transport button.primary {
+    background: var(--cyan-dim);
+    border-color: rgba(86, 214, 232, 0.4);
+    color: var(--cyan);
+  }
+  .transport button.danger:hover { border-color: rgba(224, 106, 72, 0.5); color: var(--vermilion); }
+
+  /* readouts */
+  .readouts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .readout {
+    background: var(--panel);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    padding: 6px 10px;
+  }
+  .readout .k {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .readout .v {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--text);
+    margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .readout .v.accent { color: var(--cyan); text-shadow: 0 0 10px rgba(86, 214, 232, 0.35); }
+  .readout .v.amber { color: var(--amber); }
+
+  .kbd-hints {
+    font-size: 10.5px;
+    color: var(--faint);
+    line-height: 1.9;
+  }
+  .kbd-hints kbd {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    background: var(--panel-2);
+    border: 1px solid var(--hairline-strong);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 1px 5px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 760px) {
+    #app { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+    body.rail-collapsed #app { grid-template-rows: 1fr 0px; }
+    #rail { border-left: none; border-top: 1px solid var(--hairline); max-height: 46vh; }
+    #viewport { padding: 10px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="viewport">
+    <div id="tank-frame">
+      <canvas id="tank"></canvas>
+      <div class="hud">
+        <div class="chip">PRESET <b id="hud-preset">—</b></div>
+        <div class="chip">MODE <b id="hud-mode">—</b></div>
+        <div class="chip" id="hud-fps-chip">FPS <b id="hud-fps">—</b></div>
+        <div class="chip">STEP <b id="hud-step">0</b></div>
+        <div class="chip warn">E <b id="hud-energy">0</b></div>
+        <div class="chip">T <b id="hud-time">0.0 s</b></div>
+      </div>
+      <button id="rail-toggle" title="Toggle control rail (H)">‹</button>
+    </div>
+  </div>
+
+  <aside id="rail">
+    <div class="rail-head">
+      <h1>Wave <span>Tank</span></h1>
+      <p>2D acoustic &amp; ripple interference lab — finite-difference solver with absorbing boundaries.</p>
+    </div>
+
+    <div class="sect">
+      <div class="sect-label">Presets</div>
+      <div class="preset-grid" id="presets">
+        <button data-preset="double-slit">Double Slit</button>
+        <button data-preset="parabolic-mirror">Parabolic Mirror</button>
+        <button data-preset="phased-array">Phased Array</button>
+        <button data-preset="whispering-gallery">Whispering Gallery</button>
+        <button data-preset="doppler">Doppler</button>
+        <button data-preset="sandbox">Sandbox</button>
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="sect-label">Render Mode</div>
+      <div class="seg" id="render-modes">
+        <button data-mode="caustic" class="active">Caustic</button>
+        <button data-mode="schlieren">Schlieren</button>
+        <button data-mode="ink">Ink</button>
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="sect-label">Pointer Tool</div>
+      <div class="tools" id="tools">
+        <button data-tool="ripple" class="active"><span class="glyph">◉</span>Drop Ripple</button>
+        <button data-tool="wall"><span class="glyph">▮</span>Draw Wall</button>
+        <button data-tool="erase"><span class="glyph">⌫</span>Erase Wall</button>
+        <button data-tool="emitter"><span class="glyph">✦</span>Add Emitter</button>
+      </div>
+      <div class="slider-row" style="margin-top:12px">
+        <label>Brush size <output id="brush-out">2</output></label>
+        <input type="range" id="brush" min="1" max="8" step="1" value="2">
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="sect-label">Solver</div>
+      <div class="slider-row">
+        <label>Wave speed <output id="speed-out">0.45</output></label>
+        <input type="range" id="speed" min="0.05" max="0.48" step="0.01" value="0.45">
+      </div>
+      <div class="slider-row">
+        <label>Damping <output id="damp-out">0.0015</output></label>
+        <input type="range" id="damp" min="0" max="0.02" step="0.0005" value="0.0015">
+      </div>
+      <div class="slider-row">
+        <label>Frequency <output id="freq-out">0.32</output></label>
+        <input type="range" id="freq" min="0.08" max="0.55" step="0.01" value="0.32">
+      </div>
+      <div class="slider-row">
+        <label>Phase shift <output id="phase-out">0.00 rad</output></label>
+        <input type="range" id="phase" min="-3.1416" max="3.1416" step="0.01" value="0">
+      </div>
+      <div class="slider-row">
+        <label>Detector row <output id="detector-out">120</output></label>
+        <input type="range" id="detector" min="4" max="155" step="1" value="120">
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="sect-label">Transport</div>
+      <div class="transport">
+        <button id="btn-pause" class="primary">❚❚ Pause</button>
+        <button id="btn-step">Step ›</button>
+        <button id="btn-clear">Clear</button>
+        <button id="btn-reset" class="danger">Reset</button>
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="sect-label">Telemetry</div>
+      <div class="readouts">
+        <div class="readout"><div class="k">FPS</div><div class="v accent" id="ro-fps">—</div></div>
+        <div class="readout"><div class="k">Steps</div><div class="v" id="ro-step">0</div></div>
+        <div class="readout"><div class="k">Sim time</div><div class="v" id="ro-time">0.0 s</div></div>
+        <div class="readout"><div class="k">Field energy</div><div class="v amber" id="ro-energy">0</div></div>
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="sect-label">Shortcuts</div>
+      <div class="kbd-hints">
+        <kbd>Space</kbd> pause / play &nbsp; <kbd>C</kbd> clear waves<br>
+        <kbd>R</kbd> reset preset &nbsp; <kbd>H</kbd> hide rail<br>
+        <kbd>1</kbd>–<kbd>6</kbd> presets &nbsp; <kbd>M</kbd> cycle render mode
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script type="module">
+import { WaveTank, PRESETS } from "./physics.mjs";
+
+/* ============================== state ============================== */
+
+const SIM_W = 240, SIM_H = 160;
+const tank = new WaveTank({ width: SIM_W, height: SIM_H, waveSpeed: 0.45, damping: 0.0015, sponge: 14 });
+
+const state = {
+  preset: "double-slit",
+  mode: "caustic",
+  tool: "ripple",
+  paused: false,
+  brush: 2,
+  freq: 0.32,
+  phase: 0,
+  detectorY: 120,
+  steps: 0,
+};
+
+const intensity = new Float32Array(SIM_W); // time-averaged |u|² at detector row
+let lastPointer = null;
+let pointerDown = false;
+
+/* ============================== canvas ============================== */
+
+const canvas = document.getElementById("tank");
+const ctx = canvas.getContext("2d");
+const off = document.createElement("canvas");
+off.width = SIM_W; off.height = SIM_H;
+const octx = off.getContext("2d");
+const img = octx.createImageData(SIM_W, SIM_H);
+const px = img.data;
+
+let dpr = 1;
+function resize() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.max(2, Math.round(rect.width * dpr));
+  const h = Math.max(2, Math.round(rect.height * dpr));
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+}
+new ResizeObserver(resize).observe(canvas.parentElement);
+resize();
+
+/* ============================== renderers ============================== */
+
+const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+const tanh = Math.tanh;
+
+function renderCaustic() {
+  const { curr, walls, width: w, height: h } = tank;
+  const gain = 3.2; // strong visual gain; tanh keeps highlights from clipping
+  for (let y = 0; y < h; y++) {
+    const row = y * w;
+    for (let x = 0; x < w; x++) {
+      const i = row + x;
+      const o = i * 4;
+      if (walls[i]) {
+        // crisp architectural wall with a hairline top bevel
+        const topLit = y > 0 && !walls[i - w];
+        px[o] = topLit ? 96 : 38; px[o + 1] = topLit ? 106 : 43; px[o + 2] = topLit ? 122 : 52; px[o + 3] = 255;
+        continue;
+      }
+      const u = curr[i];
+      const l = x > 0 ? curr[i - 1] : u, r = x < w - 1 ? curr[i + 1] : u;
+      const t = y > 0 ? curr[i - w] : u, b = y < h - 1 ? curr[i + w] : u;
+      const gx = (r - l) * 0.5, gy = (b - t) * 0.5;
+      const lap = l + r + t + b - 4 * u;
+
+      // base depth: deep teal → cyan with signed height (tanh-compressed)
+      const s = tanh(u * gain) * 0.5 + 0.5;
+      let R = 6 + s * 40, G = 26 + s * 130, B = 38 + s * 150;
+
+      // directional specular from surface normal
+      const nx = -gx * gain * 1.6, ny = -gy * gain * 1.6, nz = 1;
+      const inv = 1 / Math.sqrt(nx * nx + ny * ny + 1);
+      // light from upper-left: L = (-0.42, -0.55, 0.72)
+      const dot = (nx * -0.42 + ny * -0.55 + 0.72) * inv;
+      const spec = dot > 0 ? Math.pow(dot, 36) * 235 : 0;
+      R += spec; G += spec; B += spec;
+
+      // amber caustics where curvature focuses light (tanh-compressed)
+      const c = tanh(Math.abs(lap) * 4.5) * (lap > 0 ? 1 : 0.35);
+      if (c > 0.02) { R += c * 150; G += c * 96; B += c * 26; }
+
+      px[o] = R > 255 ? 255 : R; px[o + 1] = G > 255 ? 255 : G; px[o + 2] = B > 255 ? 255 : B; px[o + 3] = 255;
+    }
+  }
+}
+
+function renderSchlieren() {
+  const { curr, walls, width: w, height: h } = tank;
+  const gain = 4.0; // strong signed-pressure gain, tanh-compressed
+  for (let y = 0; y < h; y++) {
+    const row = y * w;
+    for (let x = 0; x < w; x++) {
+      const i = row + x;
+      const o = i * 4;
+      if (walls[i]) { px[o] = 16; px[o + 1] = 16; px[o + 2] = 22; px[o + 3] = 255; continue; }
+      // signed pressure: indigo ← ivory → vermilion
+      const t = tanh(curr[i] * gain);
+      let R, G, B;
+      if (t < 0) {
+        const k = -t; // toward indigo
+        R = 238 - k * (238 - 44); G = 233 - k * (233 - 46); B = 218 - k * (218 - 128);
+      } else {
+        const k = t; // toward vermilion
+        R = 238 + k * (224 - 238); G = 233 - k * (233 - 74); B = 218 - k * (218 - 44);
+      }
+      px[o] = R; px[o + 1] = G; px[o + 2] = B; px[o + 3] = 255;
+    }
+  }
+}
+
+function renderInk() {
+  const { curr, walls, width: w, height: h } = tank;
+  for (let y = 0; y < h; y++) {
+    const row = y * w;
+    for (let x = 0; x < w; x++) {
+      const i = row + x;
+      const o = i * 4;
+      if (walls[i]) { px[o] = 26; px[o + 1] = 24; px[o + 2] = 21; px[o + 3] = 255; continue; }
+      const l = x > 0 ? curr[i - 1] : 0, r = x < w - 1 ? curr[i + 1] : 0;
+      const t = y > 0 ? curr[i - w] : 0, b = y < h - 1 ? curr[i + w] : 0;
+      const lap = Math.abs(l + r + t + b - 4 * curr[i]);
+      // editorial ink density: amplitude + edge emphasis, warm paper base
+      let d = tanh(Math.abs(curr[i]) * 3.4 + lap * 2.2);
+      d = d * d * (3 - 2 * d); // smoothstep for a printed feel
+      const paperR = 243, paperG = 238, paperB = 227;
+      const inkR = 30, inkG = 27, inkB = 24;
+      px[o] = paperR + (inkR - paperR) * d;
+      px[o + 1] = paperG + (inkG - paperG) * d;
+      px[o + 2] = paperB + (inkB - paperB) * d;
+      px[o + 3] = 255;
+    }
+  }
+}
+
+const RENDERERS = { caustic: renderCaustic, schlieren: renderSchlieren, ink: renderInk };
+
+/* ============================== overlay ============================== */
+
+function drawOverlay() {
+  const W = canvas.width, H = canvas.height;
+  const sx = W / SIM_W, sy = H / SIM_H;
+  const mono = `${Math.round(10 * dpr)}px ui-monospace, Menlo, monospace`;
+
+  // emitter markers
+  for (const e of tank.emitters) {
+    const pos = e.orbit
+      ? { x: e.orbit.cx + e.orbit.r * Math.cos(e.orbit.omega * tank.time + (e.orbit.phase || 0)),
+          y: e.orbit.cy + e.orbit.r * Math.sin(e.orbit.omega * tank.time + (e.orbit.phase || 0)) }
+      : { x: (e.x || 0) + (e.vx || 0) * tank.time, y: (e.y || 0) + (e.vy || 0) * tank.time };
+    const cx = pos.x * sx, cy = pos.y * sy;
+    const pulse = 1 + 0.35 * Math.sin(2 * Math.PI * (e.freq || 0) * tank.time * 60 + (e.phase || 0));
+    ctx.beginPath();
+    ctx.arc(cx, cy, 7 * dpr * pulse, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(86, 214, 232, 0.55)";
+    ctx.lineWidth = 1.2 * dpr;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx, cy, 2.4 * dpr, 0, Math.PI * 2);
+    ctx.fillStyle = "#8ee9f6";
+    ctx.shadowColor = "rgba(86, 214, 232, 0.9)";
+    ctx.shadowBlur = 8 * dpr;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
+  // focal / annotation markers
+  ctx.font = mono;
+  for (const a of tank.annotations) {
+    const cx = a.x * sx, cy = a.y * sy;
+    ctx.strokeStyle = "rgba(232, 180, 90, 0.85)";
+    ctx.lineWidth = 1 * dpr;
+    ctx.beginPath();
+    ctx.moveTo(cx - 6 * dpr, cy); ctx.lineTo(cx + 6 * dpr, cy);
+    ctx.moveTo(cx, cy - 6 * dpr); ctx.lineTo(cx, cy + 6 * dpr);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx, cy, 3.4 * dpr, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = "rgba(232, 180, 90, 0.95)";
+    ctx.shadowColor = "rgba(0,0,0,0.8)";
+    ctx.shadowBlur = 4 * dpr;
+    ctx.fillText(a.label, cx + 9 * dpr, cy - 7 * dpr);
+    ctx.shadowBlur = 0;
+  }
+
+  drawDetectorStrip();
+}
+
+function drawDetectorStrip() {
+  const W = canvas.width, H = canvas.height;
+  const stripH = Math.min(96 * dpr, H * 0.3);
+  const top = H - stripH;
+
+  // panel
+  ctx.fillStyle = "rgba(7, 9, 13, 0.74)";
+  ctx.fillRect(0, top, W, stripH);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.09)";
+  ctx.fillRect(0, top, W, 1 * dpr);
+
+  const det = tank.sampleCrossSection(state.detectorY);
+  const mid = top + stripH * 0.52;
+  const amp = stripH * 0.34;
+
+  // normalize
+  let maxA = 1e-6, maxI = 1e-6;
+  for (let i = 0; i < det.length; i++) {
+    maxA = Math.max(maxA, Math.abs(det[i]));
+    maxI = Math.max(maxI, intensity[i]);
+  }
+
+  // time-averaged intensity (amber area)
+  ctx.beginPath();
+  ctx.moveTo(0, top + stripH);
+  for (let x = 0; x < SIM_W; x++) {
+    const pxX = (x / (SIM_W - 1)) * W;
+    const y = top + stripH - (intensity[x] / maxI) * stripH * 0.82;
+    ctx.lineTo(pxX, y);
+  }
+  ctx.lineTo(W, top + stripH);
+  ctx.closePath();
+  const grad = ctx.createLinearGradient(0, top, 0, top + stripH);
+  grad.addColorStop(0, "rgba(232, 180, 90, 0.30)");
+  grad.addColorStop(1, "rgba(232, 180, 90, 0.04)");
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // instantaneous amplitude (cyan trace)
+  ctx.beginPath();
+  for (let x = 0; x < SIM_W; x++) {
+    const pxX = (x / (SIM_W - 1)) * W;
+    const y = mid - (det[x] / maxA) * amp;
+    if (x === 0) ctx.moveTo(pxX, y); else ctx.lineTo(pxX, y);
+  }
+  ctx.strokeStyle = "rgba(86, 214, 232, 0.95)";
+  ctx.lineWidth = 1.3 * dpr;
+  ctx.shadowColor = "rgba(86, 214, 232, 0.5)";
+  ctx.shadowBlur = 5 * dpr;
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  // zero line + labels
+  ctx.fillStyle = "rgba(255, 255, 255, 0.10)";
+  ctx.fillRect(0, mid, W, 1 * dpr);
+  ctx.font = `${Math.round(9 * dpr)}px ui-monospace, Menlo, monospace`;
+  ctx.fillStyle = "rgba(120, 130, 145, 0.95)";
+  ctx.fillText(`DETECTOR · ROW ${state.detectorY}`, 10 * dpr, top + 14 * dpr);
+  ctx.fillStyle = "rgba(86, 214, 232, 0.85)";
+  ctx.fillText("— u(t)", 10 * dpr, top + 26 * dpr);
+  ctx.fillStyle = "rgba(232, 180, 90, 0.85)";
+  ctx.fillText("▮ ⟨u²⟩", 62 * dpr, top + 26 * dpr);
+}
+
+/* ============================== main loop ============================== */
+
+let frames = 0, fpsLast = performance.now(), fps = 0;
+
+function frame(now) {
+  if (!state.paused) {
+    tank.step(3); // brisk propagation: waves cross the tank in real time
+    state.steps += 3;
+  }
+
+  // update time-averaged intensity at detector row
+  const det = tank.sampleCrossSection(state.detectorY);
+  for (let i = 0; i < det.length; i++) {
+    intensity[i] = intensity[i] * 0.965 + det[i] * det[i] * 0.035;
+  }
+
+  RENDERERS[state.mode]();
+  octx.putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
+  drawOverlay();
+
+  frames++;
+  if (now - fpsLast >= 500) {
+    fps = Math.round((frames * 1000) / (now - fpsLast));
+    frames = 0; fpsLast = now;
+    updateReadouts();
+  }
+  requestAnimationFrame(frame);
+}
+
+function updateReadouts() {
+  const e = tank.energy();
+  const eStr = e >= 1000 ? (e / 1000).toFixed(1) + "k" : e.toFixed(1);
+  document.getElementById("hud-fps").textContent = fps || "—";
+  document.getElementById("hud-step").textContent = state.steps;
+  document.getElementById("hud-energy").textContent = eStr;
+  document.getElementById("ro-fps").textContent = fps || "—";
+  document.getElementById("ro-step").textContent = state.steps;
+  document.getElementById("ro-time").textContent = tank.time.toFixed(1) + " s";
+  document.getElementById("hud-time").textContent = tank.time.toFixed(1) + " s";
+  document.getElementById("ro-energy").textContent = eStr;
+  document.getElementById("hud-fps-chip").classList.toggle("warn", fps > 0 && fps < 40);
+}
+
+/* ============================== emitter params ============================== */
+
+function applyFreq() {
+  for (const e of tank.emitters) e.freq = state.freq;
+}
+function applyPhase() {
+  for (const e of tank.emitters) e.phase = state.phase * (e.index ?? 0) + (e.index === undefined ? state.phase : 0);
+}
+function applyPresetParams() {
+  applyFreq();
+  applyPhase();
+}
+
+/* ============================== UI wiring ============================== */
+
+const $ = (id) => document.getElementById(id);
+
+function setPreset(name) {
+  state.preset = name;
+  tank.loadPreset(name);
+  applyPresetParams();
+  intensity.fill(0);
+  state.steps = 0;
+  document.querySelectorAll("#presets button").forEach((b) => b.classList.toggle("active", b.dataset.preset === name));
+  $("hud-preset").textContent = name.toUpperCase();
+}
+
+document.querySelectorAll("#presets button").forEach((b) => {
+  b.addEventListener("click", () => setPreset(b.dataset.preset));
+});
+
+const MODE_LABEL = { caustic: "CAUSTIC WATER", schlieren: "SCHLIEREN", ink: "MONO INK" };
+function setMode(mode) {
+  state.mode = mode;
+  document.querySelectorAll("#render-modes button").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
+  $("hud-mode").textContent = MODE_LABEL[mode];
+}
+document.querySelectorAll("#render-modes button").forEach((b) => {
+  b.addEventListener("click", () => setMode(b.dataset.mode));
+});
+
+function setTool(tool) {
+  state.tool = tool;
+  document.querySelectorAll("#tools button").forEach((b) => b.classList.toggle("active", b.dataset.tool === tool));
+}
+document.querySelectorAll("#tools button").forEach((b) => {
+  b.addEventListener("click", () => setTool(b.dataset.tool));
+});
+
+function bindSlider(id, fn, fmt) {
+  const el = $(id), out = $(id + "-out");
+  const apply = () => { const v = parseFloat(el.value); out.textContent = fmt(v); fn(v); };
+  el.addEventListener("input", apply);
+  apply();
+}
+bindSlider("brush", (v) => { state.brush = v; }, (v) => v.toFixed(0));
+bindSlider("speed", (v) => { tank.waveSpeed = v; }, (v) => v.toFixed(2));
+bindSlider("damp", (v) => { tank.damping = v; }, (v) => v.toFixed(4));
+bindSlider("freq", (v) => { state.freq = v; applyFreq(); }, (v) => v.toFixed(3));
+bindSlider("phase", (v) => { state.phase = v; applyPhase(); }, (v) => v.toFixed(2) + " rad");
+bindSlider("detector", (v) => { state.detectorY = v; }, (v) => v.toFixed(0));
+
+function setPaused(p) {
+  state.paused = p;
+  const btn = $("btn-pause");
+  btn.textContent = p ? "▶ Play" : "❚❚ Pause";
+  btn.classList.toggle("primary", true);
+}
+$("btn-pause").addEventListener("click", () => setPaused(!state.paused));
+$("btn-step").addEventListener("click", () => { tank.step(3); state.steps += 3; });
+$("btn-clear").addEventListener("click", () => { tank.clearWaves(); intensity.fill(0); });
+$("btn-reset").addEventListener("click", () => setPreset(state.preset));
+
+$("rail-toggle").addEventListener("click", () => {
+  document.body.classList.toggle("rail-collapsed");
+  $("rail-toggle").textContent = document.body.classList.contains("rail-collapsed") ? "›" : "‹";
+});
+
+window.addEventListener("keydown", (e) => {
+  const tag = (e.target.tagName || "").toLowerCase();
+  if (tag === "input" || tag === "textarea" || tag === "select") return;
+  if (e.code === "Space") { e.preventDefault(); setPaused(!state.paused); }
+  else if (e.key === "c" || e.key === "C") { tank.clearWaves(); intensity.fill(0); }
+  else if (e.key === "r" || e.key === "R") setPreset(state.preset);
+  else if (e.key === "h" || e.key === "H") $("rail-toggle").click();
+  else if (e.key === "m" || e.key === "M") {
+    const modes = Object.keys(MODE_LABEL);
+    setMode(modes[(modes.indexOf(state.mode) + 1) % modes.length]);
+  } else if (e.key >= "1" && e.key <= "6") setPreset(PRESETS[Number(e.key) - 1]);
+});
+
+/* ============================== pointer interaction ============================== */
+
+function toSim(e) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: ((e.clientX - rect.left) / rect.width) * SIM_W,
+    y: ((e.clientY - rect.top) / rect.height) * SIM_H,
+  };
+}
+
+canvas.addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  canvas.setPointerCapture(e.pointerId);
+  pointerDown = true;
+  const p = toSim(e);
+  lastPointer = p;
+  if (state.tool === "ripple") {
+    tank.dropImpulse(p.x, p.y, 4, 0.9);
+  } else if (state.tool === "wall") {
+    tank.setWall(p.x, p.y, state.brush, true);
+  } else if (state.tool === "erase") {
+    tank.setWall(p.x, p.y, state.brush + 1, false);
+  } else if (state.tool === "emitter") {
+    tank.emitters.push({ x: p.x, y: p.y, freq: state.freq, phase: state.phase, amp: 1, radius: 2 });
+  }
+});
+
+canvas.addEventListener("pointermove", (e) => {
+  if (!pointerDown) return;
+  const p = toSim(e);
+  if (state.tool === "ripple") {
+    tank.dropImpulse(p.x, p.y, 3.5, 0.55);
+  } else if (state.tool === "wall" || state.tool === "erase") {
+    const isWall = state.tool === "wall";
+    tank.drawWallLine(lastPointer.x, lastPointer.y, p.x, p.y, isWall ? state.brush : state.brush + 1, isWall);
+  }
+  lastPointer = p;
+});
+
+const endPointer = () => { pointerDown = false; lastPointer = null; };
+canvas.addEventListener("pointerup", endPointer);
+canvas.addEventListener("pointercancel", endPointer);
+
+/* ============================== boot ============================== */
+
+setPreset("double-slit");
+setMode("caustic");
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

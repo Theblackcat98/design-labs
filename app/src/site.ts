@@ -1,4 +1,4 @@
 export const SITE = {
   name: 'design-labs',
-  tagline: 'UI kits, desktop skins, and generative wallpaper studies.',
+  tagline: 'An archive of interface systems, kinetic studies, generative visuals, and interactive worlds.',
 };

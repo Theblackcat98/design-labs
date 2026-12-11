@@ -39,6 +39,9 @@
 .st-side li > a:hover { background: var(--chip); color: var(--text); }
 .st-side a[aria-current='true'] { background: var(--sel); color: #E8EAED; font-weight: 500; }
 .st-side a[aria-current='true'] em { color: var(--label); }
+.category-folders { padding: 2px 0 6px 12px; }
+.category-folders > li > a { font-size: 12px; color: var(--dim); }
+.category-folders > li > a span { padding-left: 8px; border-left: 1px solid var(--line); }
 .kids { padding: 2px 0 4px 18px; }
 .kids a { display: block; padding: 3px 8px; border-radius: 6px; font-size: 12.5px; color: var(--text2); }
 .kids a:hover { color: var(--text); background: var(--chip); }
@@ -48,7 +51,7 @@
 /* ---------- library ---------- */
 .lib { display: grid; grid-template-columns: minmax(0, 1fr) 330px; min-height: calc(100dvh - 48px); }
 .lib-main { min-width: 0; padding: 14px 18px 40px; }
-.topo { background: var(--bg) url(/repo/herdr-app/topo_contours.png) center top / cover no-repeat; }
+.topo { background: var(--bg) url(/repo/generative-visuals/wallpapers/herdr-app/topo_contours.png) center top / cover no-repeat; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
 .seg { display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); }
 .seg button, .seg .seg-link { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 500; color: var(--dim); }
@@ -92,7 +95,7 @@
 
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
 .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in oklab, var(--panel) 92%, transparent); }
-.tbl { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 13px; }
+.tbl { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 13px; }
 .tbl th { padding: 9px 12px; text-align: left; font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); border-bottom: 1px solid var(--line); white-space: nowrap; }
 .tbl th button { text-transform: inherit; letter-spacing: inherit; }
 .tbl th button:hover { color: var(--text); }
@@ -123,6 +126,7 @@
 .props dt { color: var(--dim); }
 .props dd { margin: 0; min-width: 0; }
 .props input { width: 100%; padding: 3px 7px; font-size: 11.5px; font-family: var(--font-mono); }
+.props select { width: 100%; padding: 3px 7px; font-size: 11.5px; font-family: var(--font-mono); }
 .tag-editor { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
 .tag-editor input { width: 78px; padding: 1px 6px; border-style: dashed; border-radius: 5px; font-size: 11px; background: transparent; }
 .switch { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-ui); font-size: 12px; cursor: pointer; }

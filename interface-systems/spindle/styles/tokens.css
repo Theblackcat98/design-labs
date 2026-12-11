@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Spindle design tokens — single source of truth.
+   Registered properties let GSAP/ScrollTrigger tween the mood gradient.
+   ========================================================================== */
+
+/* Registered properties so gradients can be tweened by GSAP/ScrollTrigger */
+@property --mood-a { syntax: '<color>';  inherits: true; initial-value: rgba(255,138,61,0.16); }
+@property --mood-b { syntax: '<color>';  inherits: true; initial-value: rgba(255,180,84,0.05); }
+@property --mood-x { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+@property --mood-y { syntax: '<percentage>'; inherits: true; initial-value: 110%; }
+@property --paper-mix { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+:root {
+  color-scheme: dark;
+
+  /* ================= PRIMITIVES ================= */
+  /* Ink (surfaces) */
+  --ink-1000: #07060A;
+  --ink-950:  #0B0A0F;   /* page base */
+  --ink-900:  #12111A;   /* raised */
+  --ink-850:  #1A1824;   /* cards */
+  --ink-800:  #232031;   /* card hover */
+  --ink-700:  #2E2A3F;   /* pressed / inputs */
+
+  /* Bone (text + hairlines) */
+  --bone-50:  #F4F1EA;
+  --bone-300: #A8A4B5;
+  --bone-500: #8D8999;   /* AA-safe on ink-950 for >=12px text */
+  --bone-700: #5A566A;   /* decorative only, never for text */
+
+  /* Filament (the main thread) */
+  --filament-100: #FFE3B8;
+  --filament-300: #FFC677;
+  --filament-500: #FFB454;  /* core gold */
+  --filament-600: #FF8A3D;  /* glow / gradient end */
+  --filament-700: #D9662A;  /* pressed */
+
+  /* Agent hues (one per role) */
+  --coral:  #FF7A6B;  /* Coder */
+  --mint:   #5EEAC0;  /* Researcher */
+  --sky:    #7CC4FF;  /* Browser */
+  --violet: #B79CFF;  /* Reviewer */
+  --lemon:  #F4E285;  /* Analyst */
+  --rose:   #FF9BD2;  /* Scribe */
+
+  /* Paper (light interlude) */
+  --paper-100: #F3EFE6;
+  --paper-200: #E9E4D8;
+  --paper-ink: #17151E;
+  --paper-ink-2: #4A4757;
+  --paper-ink-3: #6B6879;
+
+  /* Status (sparingly: status dots, form states, the problem section) */
+  --ok:     #7EE2A8;
+  --warn:   #FFD166;
+  --danger: #FF5D5D;
+
+  /* ================= SEMANTIC (theme-aware via --paper-mix) ================= */
+  /* --paper-mix goes 0 -> 1 during Pricing. All semantic colors mix through it. */
+  --bg:         color-mix(in oklab, var(--ink-950) calc((1 - var(--paper-mix)) * 100%), var(--paper-100));
+  --bg-raised:  color-mix(in oklab, var(--ink-900) calc((1 - var(--paper-mix)) * 100%), var(--paper-200));
+  --surface-1:  color-mix(in oklab, var(--ink-850) calc((1 - var(--paper-mix)) * 100%), #FFFFFF);
+  --surface-2:  color-mix(in oklab, var(--ink-800) calc((1 - var(--paper-mix)) * 100%), #FBF8F1);
+  --surface-3:  color-mix(in oklab, var(--ink-700) calc((1 - var(--paper-mix)) * 100%), var(--paper-200));
+  --text-1:     color-mix(in oklab, var(--bone-50) calc((1 - var(--paper-mix)) * 100%), var(--paper-ink));
+  --text-2:     color-mix(in oklab, var(--bone-300) calc((1 - var(--paper-mix)) * 100%), var(--paper-ink-2));
+  --text-3:     color-mix(in oklab, var(--bone-500) calc((1 - var(--paper-mix)) * 100%), var(--paper-ink-3));
+  --line:        color-mix(in oklab, rgba(244,241,234,0.08) calc((1 - var(--paper-mix)) * 100%), rgba(23,21,30,0.10));
+  --line-strong: color-mix(in oklab, rgba(244,241,234,0.16) calc((1 - var(--paper-mix)) * 100%), rgba(23,21,30,0.20));
+  --accent:       var(--filament-500);
+  --accent-glow:  var(--filament-600);
+  --accent-soft:  rgba(255,180,84,0.14);
+  --on-accent:    var(--ink-950);
+  --selection-bg: var(--filament-500);
+  --selection-fg: var(--ink-950);
+
+  /* Master thread stroke follows the paper interlude (never hard-coded per section) */
+  --thread-stroke: color-mix(in oklab, var(--filament-500) calc((1 - var(--paper-mix)) * 100%), var(--paper-ink));
+  --thread-glow:   color-mix(in oklab, var(--filament-600) calc((1 - var(--paper-mix)) * 100%), var(--paper-ink-2));
+
+  /* Project lane tint (neutral; identity is shape, not color) */
+  --lane-bg:     rgba(244,241,234,0.025);
+  --lane-border: rgba(244,241,234,0.07);
+  --lane-border-active: rgba(244,241,234,0.18);
+
+  /* ================= TYPOGRAPHY ================= */
+  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --font-sans:    'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:    'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Fluid scale (min @ 390px -> max @ 1920px) */
+  --fs-display-xl: clamp(3.5rem,  2.2rem + 6.4vw, 9.5rem);   /* hero H1, final CTA H2 */
+  --fs-display-lg: clamp(2.75rem, 1.8rem + 4.6vw, 6.5rem);   /* section H2 */
+  --fs-display-md: clamp(2.25rem, 1.7rem + 2.6vw, 4rem);     /* sub-headline, big quotes */
+  --fs-h3:         clamp(1.5rem,  1.2rem + 1.2vw, 2.25rem);
+  --fs-h4:         clamp(1.125rem,1.05rem + 0.4vw, 1.375rem);
+  --fs-body-lg:    clamp(1.125rem,1.05rem + 0.35vw,1.3125rem);
+  --fs-body:       1rem;
+  --fs-body-sm:    0.875rem;
+  --fs-mono-md:    0.8125rem;
+  --fs-mono-sm:    0.75rem;
+  --fs-mono-xs:    0.6875rem;
+
+  --lh-display: 0.95;  --lh-heading: 1.05;  --lh-snug: 1.3;  --lh-body: 1.65;  --lh-mono: 1.5;
+  --ls-display: -0.03em; --ls-heading: -0.025em; --ls-body: -0.005em; --ls-mono: 0.08em;
+  --fw-light: 300; --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600;
+  --measure: 62ch;
+
+  /* ================= SPACING (4px base) ================= */
+  --space-0: 0;     --space-1: 4px;   --space-2: 8px;   --space-3: 12px;  --space-4: 16px;
+  --space-5: 20px;  --space-6: 24px;  --space-8: 32px;  --space-10: 40px; --space-12: 48px;
+  --space-16: 64px; --space-20: 80px; --space-24: 96px; --space-32: 128px; --space-40: 160px;
+  --section-y:       clamp(112px, 14vw, 224px);
+  --section-y-tight: clamp(72px, 8vw, 128px);
+  --stack-heading: clamp(20px, 2.4vw, 32px);   /* eyebrow -> H2 -> body spacing */
+  --stack-block:   clamp(48px, 6vw, 96px);     /* header block -> content */
+
+  /* ================= LAYOUT ================= */
+  --container:        1440px;
+  --container-wide:   1680px;
+  --container-narrow: 960px;
+  --page-margin: clamp(20px, 4vw, 72px);
+  --gutter:      clamp(16px, 1.7vw, 32px);
+  --cols: 12;
+  --nav-h: 56px;  --nav-top: 16px;
+  --rail-left: 24px;  --rail-w: 2px;
+  --bento-gap: 16px;  --bento-row: 240px;
+
+  /* ================= RADII ================= */
+  --r-xs: 6px; --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px; --r-pill: 999px;
+
+  /* ================= ELEVATION, GLOWS, EFFECTS ================= */
+  --inner-hi:  inset 0 1px 0 rgba(255,255,255,0.05);
+  --shadow-1:  0 1px 2px rgba(0,0,0,0.30), var(--inner-hi);
+  --shadow-2:  0 8px 24px -8px rgba(0,0,0,0.50), var(--inner-hi);
+  --shadow-3:  0 24px 64px -16px rgba(0,0,0,0.65), var(--inner-hi);
+  --shadow-window: 0 60px 120px -30px rgba(0,0,0,0.80), 0 0 0 1px var(--line), var(--inner-hi);
+  --glow-accent:   0 0 0 1px rgba(255,180,84,0.40), 0 8px 40px -8px rgba(255,138,61,0.55);
+  --glass-bg:      rgba(18,17,26,0.60);
+  --glass-blur:    blur(18px) saturate(140%);
+  --grain-opacity: 0.04;   /* JS raises to 0.07 with scroll velocity */
+
+  /* ================= MOTION ================= */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-expo:   cubic-bezier(0.16, 1, 0.30, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-instant: 90ms;  --dur-fast: 180ms;  --dur-base: 280ms;
+  --dur-slow: 520ms;    --dur-reveal: 900ms; --dur-cine: 1400ms;
+  --stagger-word: 40ms; --stagger-line: 90ms; --stagger-card: 70ms;
+
+  /* ================= Z-INDEX LADDER ================= */
+  --z-bg: 0;  --z-particles: 1;  --z-orb: 2;  --z-thread: 3;
+  --z-content: 10;  --z-sticky: 20;  --z-rail: 50;  --z-nav: 60;
+  --z-modal: 80;  --z-cursor: 90;  --z-grain: 95;  --z-preloader: 100;
+
+  /* ================= RUNTIME VARS (written by JS every frame; do not hardcode) ================= */
+  --scroll-progress: 0;   /* 0-1, whole page */
+  --scroll-velocity: 0;   /* -1...1, normalized & smoothed */
+  --scroll-dir: 0;        /* -1 up, 0 idle, 1 down */
+  --head-x: 50vw;  --head-y: 40vh;   /* needle head position in viewport px */
+}
+
+/* Agent token map: any element with data-agent gets its own hue set */
+[data-agent="coder"]      { --agent: var(--coral);  }
+[data-agent="researcher"] { --agent: var(--mint);   }
+[data-agent="browser"]    { --agent: var(--sky);    }
+[data-agent="reviewer"]   { --agent: var(--violet); }
+[data-agent="analyst"]    { --agent: var(--lemon);  }
+[data-agent="scribe"]     { --agent: var(--rose);   }
+[data-agent] {
+  --agent-soft:   color-mix(in srgb, var(--agent) 12%, transparent);
+  --agent-line:   color-mix(in srgb, var(--agent) 30%, transparent);
+  --agent-glow:   0 0 0 1px var(--agent-line), 0 12px 48px -12px color-mix(in srgb, var(--agent) 45%, transparent);
+}
+
+/* Global background composition (fixed layer, z-bg) */
+.mood-gradient {
+  position: fixed; inset: 0; z-index: var(--z-bg);
+  background:
+    radial-gradient(90% 60% at var(--mood-x) var(--mood-y), var(--mood-a), transparent 70%),
+    radial-gradient(70% 50% at calc(100% - var(--mood-x)) 0%, var(--mood-b), transparent 70%),
+    var(--bg);
+}
+::selection { background: var(--selection-bg); color: var(--selection-fg); }
+:focus-visible { outline: 2px solid var(--filament-500); outline-offset: 3px; border-radius: var(--r-xs); }

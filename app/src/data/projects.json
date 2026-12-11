@@ -15,21 +15,22 @@
     "cover": null,
     "files": [
       {
-        "path": "ui-kit/index.html",
+        "path": "interface-systems/ui-kit/index.html",
         "kind": "html",
         "bytes": 135339
       },
       {
-        "path": "ui-kit/template.html",
+        "path": "interface-systems/ui-kit/template.html",
         "kind": "html",
         "bytes": 44325
       },
       {
-        "path": "ui-kit/ui-brief.md",
+        "path": "interface-systems/ui-kit/ui-brief.md",
         "kind": "md",
         "bytes": 33429
       }
-    ]
+    ],
+    "category": "interface"
   },
   {
     "id": "hermesdesktop",
@@ -47,26 +48,27 @@
     "cover": null,
     "files": [
       {
-        "path": "hermesdesktop/ag1.yaml",
+        "path": "interface-systems/hermesdesktop/ag1.yaml",
         "kind": "yaml",
         "bytes": 5865
       },
       {
-        "path": "hermesdesktop/ag2.yaml",
+        "path": "interface-systems/hermesdesktop/ag2.yaml",
         "kind": "yaml",
         "bytes": 14279
       },
       {
-        "path": "hermesdesktop/ag3.yaml",
+        "path": "interface-systems/hermesdesktop/ag3.yaml",
         "kind": "yaml",
         "bytes": 12672
       },
       {
-        "path": "hermesdesktop/antigravity-onyx.yaml",
+        "path": "interface-systems/hermesdesktop/antigravity-onyx.yaml",
         "kind": "yaml",
         "bytes": 13950
       }
-    ]
+    ],
+    "category": "interface"
   },
   {
     "id": "aurora-ribbons",
@@ -81,21 +83,22 @@
     ],
     "featured": true,
     "order": 3,
-    "cover": "herdr-app/aurora_ribbons.png",
+    "cover": "generative-visuals/wallpapers/herdr-app/aurora_ribbons.png",
     "files": [
       {
-        "path": "herdr-app/aurora_ribbons.png",
+        "path": "generative-visuals/wallpapers/herdr-app/aurora_ribbons.png",
         "kind": "image",
         "bytes": 428308,
         "w": 2400,
         "h": 1400
       },
       {
-        "path": "herdr-app/aurora_ribbons.py",
+        "path": "generative-visuals/wallpapers/herdr-app/aurora_ribbons.py",
         "kind": "py",
         "bytes": 2219
       }
-    ]
+    ],
+    "category": "generative"
   },
   {
     "id": "topo-contours",
@@ -110,21 +113,22 @@
     ],
     "featured": false,
     "order": 4,
-    "cover": "herdr-app/topo_contours.png",
+    "cover": "generative-visuals/wallpapers/herdr-app/topo_contours.png",
     "files": [
       {
-        "path": "herdr-app/topo_contours.png",
+        "path": "generative-visuals/wallpapers/herdr-app/topo_contours.png",
         "kind": "image",
         "bytes": 104918,
         "w": 2400,
         "h": 1400
       },
       {
-        "path": "herdr-app/topo_contours.py",
+        "path": "generative-visuals/wallpapers/herdr-app/topo_contours.py",
         "kind": "py",
         "bytes": 3322
       }
-    ]
+    ],
+    "category": "generative"
   },
   {
     "id": "isometric-weave",
@@ -139,21 +143,22 @@
     ],
     "featured": false,
     "order": 5,
-    "cover": "herdr-app/isometric_weave.png",
+    "cover": "generative-visuals/wallpapers/herdr-app/isometric_weave.png",
     "files": [
       {
-        "path": "herdr-app/isometric_weave.png",
+        "path": "generative-visuals/wallpapers/herdr-app/isometric_weave.png",
         "kind": "image",
         "bytes": 300583,
         "w": 2400,
         "h": 1400
       },
       {
-        "path": "herdr-app/isometric_weave.py",
+        "path": "generative-visuals/wallpapers/herdr-app/isometric_weave.py",
         "kind": "py",
         "bytes": 2403
       }
-    ]
+    ],
+    "category": "generative"
   },
   {
     "id": "halftone-graphite",
@@ -168,21 +173,22 @@
     ],
     "featured": false,
     "order": 6,
-    "cover": "herdr-app/halftone_graphite.png",
+    "cover": "generative-visuals/wallpapers/herdr-app/halftone_graphite.png",
     "files": [
       {
-        "path": "herdr-app/halftone_graphite.png",
+        "path": "generative-visuals/wallpapers/herdr-app/halftone_graphite.png",
         "kind": "image",
         "bytes": 391593,
         "w": 2400,
         "h": 1400
       },
       {
-        "path": "herdr-app/halftone_graphite.py",
+        "path": "generative-visuals/wallpapers/herdr-app/halftone_graphite.py",
         "kind": "py",
         "bytes": 2213
       }
-    ]
+    ],
+    "category": "generative"
   },
   {
     "id": "palettes",
@@ -198,94 +204,95 @@
     ],
     "featured": false,
     "order": 7,
-    "cover": "palettes/setplates/duotone-gradients.webp",
+    "cover": null,
     "files": [
       {
-        "path": "palettes/README.md",
+        "path": "color-studies/palettes/README.md",
         "kind": "md",
         "bytes": 6538
       },
       {
-        "path": "palettes/build.py",
+        "path": "color-studies/palettes/build.py",
         "kind": "py",
         "bytes": 16079
       },
       {
-        "path": "palettes/duotone-gradients.json",
+        "path": "color-studies/palettes/duotone-gradients.json",
         "kind": "text",
         "bytes": 11727
       },
       {
-        "path": "palettes/flexoki.json",
+        "path": "color-studies/palettes/flexoki.json",
         "kind": "text",
         "bytes": 9119
       },
       {
-        "path": "palettes/gradients.json",
+        "path": "color-studies/palettes/gradients.json",
         "kind": "text",
         "bytes": 10014
       },
       {
-        "path": "palettes/halftone-inks.json",
+        "path": "color-studies/palettes/halftone-inks.json",
         "kind": "text",
         "bytes": 5525
       },
       {
-        "path": "palettes/halftone-motion.json",
+        "path": "color-studies/palettes/halftone-motion.json",
         "kind": "text",
         "bytes": 5090
       },
       {
-        "path": "palettes/hue-families.json",
+        "path": "color-studies/palettes/hue-families.json",
         "kind": "text",
         "bytes": 16261
       },
       {
-        "path": "palettes/index.html",
+        "path": "color-studies/palettes/index.html",
         "kind": "html",
         "bytes": 51684
       },
       {
-        "path": "palettes/metal-ramps.json",
+        "path": "color-studies/palettes/metal-ramps.json",
         "kind": "text",
         "bytes": 4183
       },
       {
-        "path": "palettes/oklch-scales.json",
+        "path": "color-studies/palettes/oklch-scales.json",
         "kind": "text",
         "bytes": 8217
       },
       {
-        "path": "palettes/palettes.css",
+        "path": "color-studies/palettes/palettes.css",
         "kind": "text",
         "bytes": 37420
       },
       {
-        "path": "palettes/palettes.json",
+        "path": "color-studies/palettes/palettes.json",
         "kind": "text",
         "bytes": 99630
       },
       {
-        "path": "palettes/plate_sets.py",
+        "path": "color-studies/palettes/plate_sets.py",
         "kind": "py",
         "bytes": 20363
       },
       {
-        "path": "palettes/plates.py",
+        "path": "color-studies/palettes/plates.py",
         "kind": "py",
         "bytes": 16337
       },
       {
-        "path": "palettes/setplates.py",
+        "path": "color-studies/palettes/setplates.py",
         "kind": "py",
         "bytes": 10228
       },
       {
-        "path": "palettes/tokens.json",
+        "path": "color-studies/palettes/tokens.json",
         "kind": "text",
         "bytes": 8983
       }
-    ]
+    ],
+    "category": "color"
   },
   {
     "id": "loaders",
@@ -305,59 +312,845 @@
     "cover": null,
     "files": [
       {
-        "path": "loaders/README.md",
+        "path": "motion-interaction/loaders/README.md",
         "kind": "md",
-        "bytes": 4245
+        "bytes": 4283
       },
       {
-        "path": "loaders/build.py",
+        "path": "motion-interaction/loaders/build.py",
         "kind": "py",
         "bytes": 9218
       },
       {
-        "path": "loaders/index.html",
+        "path": "motion-interaction/loaders/index.html",
         "kind": "html",
         "bytes": 278372
       },
       {
-        "path": "loaders/shell.html",
+        "path": "motion-interaction/loaders/shell.html",
         "kind": "html",
         "bytes": 28810
       },
       {
-        "path": "loaders/sources/bespoke-lab.html",
+        "path": "motion-interaction/loaders/sources/bespoke-lab.html",
         "kind": "html",
         "bytes": 49482
       },
       {
-        "path": "loaders/sources/five-star-collection.html",
+        "path": "motion-interaction/loaders/sources/five-star-collection.html",
         "kind": "html",
         "bytes": 63507
       },
       {
-        "path": "loaders/sources/fusion-lab.html",
+        "path": "motion-interaction/loaders/sources/fusion-lab.html",
         "kind": "html",
         "bytes": 43285
       },
       {
-        "path": "loaders/sources/kinetic-atlas.html",
+        "path": "motion-interaction/loaders/sources/kinetic-atlas.html",
         "kind": "html",
         "bytes": 93515
       },
       {
-        "path": "loaders/sources/loader-studio-vol2.html",
+        "path": "motion-interaction/loaders/sources/loader-studio-vol2.html",
         "kind": "html",
         "bytes": 95942
       },
       {
-        "path": "loaders/sources/remastered-v2.html",
+        "path": "motion-interaction/loaders/sources/remastered-v2.html",
         "kind": "html",
         "bytes": 79933
       },
       {
-        "path": "loaders/sources/ui-moments.html",
+        "path": "motion-interaction/loaders/sources/ui-moments.html",
         "kind": "html",
         "bytes": 26218
+      }
+    ],
+    "category": "motion"
+  },
+  {
+    "id": "aurelia",
+    "folder": "aurelia",
+    "title": "Aurelia · A Clockwork Orrery",
+    "description": "Aurelia is an interactive 3D orrery in brass and glass: one star, three worlds, and an engraved dial you can explore.",
+    "status": "draft",
+    "tags": [],
+    "featured": false,
+    "order": 9,
+    "cover": null,
+    "files": [
+      {
+        "path": "interactive-worlds/aurelia/README.md",
+        "kind": "md",
+        "bytes": 3721
+      },
+      {
+        "path": "interactive-worlds/aurelia/app.js",
+        "kind": "text",
+        "bytes": 44199
+      },
+      {
+        "path": "interactive-worlds/aurelia/index.html",
+        "kind": "html",
+        "bytes": 5074
+      },
+      {
+        "path": "interactive-worlds/aurelia/styles.css",
+        "kind": "text",
+        "bytes": 18058
+      },
+      {
+        "path": "interactive-worlds/aurelia/vendor/three.min.js",
+        "kind": "text",
+        "bytes": 608081
+      }
+    ],
+    "category": "worlds"
+  },
+  {
+    "id": "copilot",
+    "folder": "copilot",
+    "title": "Echo Field & Axiom Bloom",
+    "description": "Two interactive sculptures: a chromatic signal field and a real-time ray-marched spatial bloom.",
+    "status": "draft",
+    "tags": [],
+    "featured": false,
+    "order": 10,
+    "cover": null,
+    "files": [
+      {
+        "path": "generative-visuals/copilot/index.html",
+        "kind": "html",
+        "bytes": 18519
+      },
+      {
+        "path": "generative-visuals/copilot/nebula.html",
+        "kind": "html",
+        "bytes": 19504
+      }
+    ],
+    "category": "generative"
+  },
+  {
+    "id": "motion-lab",
+    "folder": "motion-lab",
+    "title": "KINETIC ATELIER — Motion Design Skill Laboratory",
+    "description": "Interactive motion-design specimens and fullscreen kinetic plates.",
+    "status": "draft",
+    "tags": [],
+    "featured": false,
+    "order": 11,
+    "cover": null,
+    "files": [
+      {
+        "path": "motion-interaction/motion-lab/backgrounds.html",
+        "kind": "html",
+        "bytes": 36625
+      },
+      {
+        "path": "motion-interaction/motion-lab/index.html",
+        "kind": "html",
+        "bytes": 111914
+      }
+    ],
+    "category": "motion"
+  },
+  {
+    "id": "orrery",
+    "folder": "orrery",
+    "title": "Orrery — The Honest Machine",
+    "description": "A brass mechanical planetarium that computes real planetary positions and engraves its own gear-ratio approximation error on every wheel.",
+    "status": "draft",
+    "tags": [],
+    "featured": false,
+    "order": 12,
+    "cover": null,
+    "files": [
+      {
+        "path": "interactive-worlds/orrery/MECHANICS.md",
+        "kind": "md",
+        "bytes": 7758
+      },
+      {
+        "path": "interactive-worlds/orrery/index.html",
+        "kind": "html",
+        "bytes": 99207
+      },
+      {
+        "path": "interactive-worlds/orrery/stars.js",
+        "kind": "text",
+        "bytes": 44162
+      },
+      {
+        "path": "interactive-worlds/orrery/verify.mjs",
+        "kind": "text",
+        "bytes": 13680
+      }
+    ],
+    "category": "worlds"
+  },
+  {
+    "id": "showcase",
+    "folder": "showcase",
+    "title": "Showcase — an interactive Three.js showpiece",
+    "description": "A single-file interactive showpiece: real-time WebGL scene, live design tokens, motion curves, and keyboard-first controls.",
+    "status": "draft",
+    "tags": [],
+    "featured": false,
+    "order": 13,
+    "cover": null,
+    "files": [
+      {
+        "path": "interactive-worlds/showcase/README.md",
+        "kind": "md",
+        "bytes": 2590
+      },
+      {
+        "path": "interactive-worlds/showcase/index.html",
+        "kind": "html",
+        "bytes": 34465
+      },
+      {
+        "path": "interactive-worlds/showcase/styles.css",
+        "kind": "text",
+        "bytes": 20649
+      }
+    ],
+    "category": "worlds"
+  },
+  {
+    "id": "spindle",
+    "folder": "spindle",
+    "title": "Spindle — marketing site",
+    "description": "One-page, scroll-driven marketing site for Spindle, an AI agent orchestration app. Tagline: Talk to one. Work with all.",
+    "status": "draft",
+    "tags": [],
+    "featured": false,
+    "order": 14,
+    "cover": "interface-systems/spindle/app/apple-icon.png",
+    "files": [
+      {
+        "path": "interface-systems/spindle/README.md",
+        "kind": "md",
+        "bytes": 6480
+      },
+      {
+        "path": "interface-systems/spindle/app/apple-icon.png",
+        "kind": "image",
+        "bytes": 1072,
+        "w": 180,
+        "h": 180
+      },
+      {
+        "path": "interface-systems/spindle/app/globals.css",
+        "kind": "text",
+        "bytes": 17192
+      },
+      {
+        "path": "interface-systems/spindle/app/icon.svg",
+        "kind": "image",
+        "bytes": 391
+      },
+      {
+        "path": "interface-systems/spindle/app/layout.tsx",
+        "kind": "text",
+        "bytes": 4191
+      },
+      {
+        "path": "interface-systems/spindle/app/not-found.tsx",
+        "kind": "text",
+        "bytes": 2202
+      },
+      {
+        "path": "interface-systems/spindle/app/opengraph-image.tsx",
+        "kind": "text",
+        "bytes": 5934
+      },
+      {
+        "path": "interface-systems/spindle/app/page.tsx",
+        "kind": "text",
+        "bytes": 3038
+      },
+      {
+        "path": "interface-systems/spindle/components/background/AmbientOrb.tsx",
+        "kind": "text",
+        "bytes": 1879
+      },
+      {
+        "path": "interface-systems/spindle/components/background/Grain.tsx",
+        "kind": "text",
+        "bytes": 763
+      },
+      {
+        "path": "interface-systems/spindle/components/background/MoodGradient.tsx",
+        "kind": "text",
+        "bytes": 6418
+      },
+      {
+        "path": "interface-systems/spindle/components/background/ParticleField.tsx",
+        "kind": "text",
+        "bytes": 6871
+      },
+      {
+        "path": "interface-systems/spindle/components/layout/BackToTop.tsx",
+        "kind": "text",
+        "bytes": 1012
+      },
+      {
+        "path": "interface-systems/spindle/components/layout/ClientProviders.tsx",
+        "kind": "text",
+        "bytes": 441
+      },
+      {
+        "path": "interface-systems/spindle/components/layout/CookieNotice.tsx",
+        "kind": "text",
+        "bytes": 1749
+      },
+      {
+        "path": "interface-systems/spindle/components/layout/Cursor.tsx",
+        "kind": "text",
+        "bytes": 3268
+      },
+      {
+        "path": "interface-systems/spindle/components/layout/DebugOverlay.tsx",
+        "kind": "text",
+        "bytes": 2312
+      },
+      {
+        "path": "interface-systems/spindle/components/layout/Footer.tsx",
+        "kind": "text",
+        "bytes": 5292
+      },
+      {
+        "path": "interface-systems/spindle/components/layout/MobileCta.tsx",
+        "kind": "text",
+        "bytes": 1265
+      },
+      {
+        "path": "interface-systems/spindle/components/layout/Nav.tsx",
+        "kind": "text",
+        "bytes": 6236
+      },
+      {
+        "path": "interface-systems/spindle/components/layout/Preloader.tsx",
+        "kind": "text",
+        "bytes": 3548
+      },
+      {
+        "path": "interface-systems/spindle/components/layout/ProgressRail.tsx",
+        "kind": "text",
+        "bytes": 1901
+      },
+      {
+        "path": "interface-systems/spindle/components/layout/ProjectHighlight.tsx",
+        "kind": "text",
+        "bytes": 2393
+      },
+      {
+        "path": "interface-systems/spindle/components/thread/BranchThread.tsx",
+        "kind": "text",
+        "bytes": 1434
+      },
+      {
+        "path": "interface-systems/spindle/components/thread/MasterThread.tsx",
+        "kind": "text",
+        "bytes": 1770
+      },
+      {
+        "path": "interface-systems/spindle/components/thread/NeedleHead.tsx",
+        "kind": "text",
+        "bytes": 629
+      },
+      {
+        "path": "interface-systems/spindle/components/ui/Accordion.tsx",
+        "kind": "text",
+        "bytes": 2217
+      },
+      {
+        "path": "interface-systems/spindle/components/ui/AgentIcon.tsx",
+        "kind": "text",
+        "bytes": 1630
+      },
+      {
+        "path": "interface-systems/spindle/components/ui/Button.tsx",
+        "kind": "text",
+        "bytes": 2313
+      },
+      {
+        "path": "interface-systems/spindle/components/ui/Card.tsx",
+        "kind": "text",
+        "bytes": 1197
+      },
+      {
+        "path": "interface-systems/spindle/components/ui/Chip.tsx",
+        "kind": "text",
+        "bytes": 2552
+      },
+      {
+        "path": "interface-systems/spindle/components/ui/Glyph.tsx",
+        "kind": "text",
+        "bytes": 629
+      },
+      {
+        "path": "interface-systems/spindle/components/ui/Input.tsx",
+        "kind": "text",
+        "bytes": 2097
+      },
+      {
+        "path": "interface-systems/spindle/components/ui/Modal.tsx",
+        "kind": "text",
+        "bytes": 3263
+      },
+      {
+        "path": "interface-systems/spindle/components/ui/SectionHeader.tsx",
+        "kind": "text",
+        "bytes": 3431
+      },
+      {
+        "path": "interface-systems/spindle/components/ui/SpindleMark.tsx",
+        "kind": "text",
+        "bytes": 878
+      },
+      {
+        "path": "interface-systems/spindle/components/ui/Tabs.tsx",
+        "kind": "text",
+        "bytes": 1403
+      },
+      {
+        "path": "interface-systems/spindle/components/ui/Toast.tsx",
+        "kind": "text",
+        "bytes": 1582
+      },
+      {
+        "path": "interface-systems/spindle/components/ui/Toggle.tsx",
+        "kind": "text",
+        "bytes": 1460
+      },
+      {
+        "path": "interface-systems/spindle/components/ui/VideoModal.tsx",
+        "kind": "text",
+        "bytes": 2747
+      },
+      {
+        "path": "interface-systems/spindle/components/ui/Window.tsx",
+        "kind": "text",
+        "bytes": 641
+      },
+      {
+        "path": "interface-systems/spindle/hooks/useInView.ts",
+        "kind": "text",
+        "bytes": 1137
+      },
+      {
+        "path": "interface-systems/spindle/hooks/useLenis.ts",
+        "kind": "text",
+        "bytes": 5363
+      },
+      {
+        "path": "interface-systems/spindle/hooks/useMagnetic.ts",
+        "kind": "text",
+        "bytes": 1631
+      },
+      {
+        "path": "interface-systems/spindle/hooks/useMasterThread.ts",
+        "kind": "text",
+        "bytes": 7425
+      },
+      {
+        "path": "interface-systems/spindle/hooks/useMedia.ts",
+        "kind": "text",
+        "bytes": 529
+      },
+      {
+        "path": "interface-systems/spindle/hooks/useReducedMotion.ts",
+        "kind": "text",
+        "bytes": 549
+      },
+      {
+        "path": "interface-systems/spindle/hooks/useScrollState.ts",
+        "kind": "text",
+        "bytes": 5579
+      },
+      {
+        "path": "interface-systems/spindle/lib/agents.ts",
+        "kind": "text",
+        "bytes": 3227
+      },
+      {
+        "path": "interface-systems/spindle/lib/analytics.ts",
+        "kind": "text",
+        "bytes": 1473
+      },
+      {
+        "path": "interface-systems/spindle/lib/copy.ts",
+        "kind": "text",
+        "bytes": 17071
+      },
+      {
+        "path": "interface-systems/spindle/lib/motion/easings.ts",
+        "kind": "text",
+        "bytes": 589
+      },
+      {
+        "path": "interface-systems/spindle/lib/motion/flip-lanes.ts",
+        "kind": "text",
+        "bytes": 2438
+      },
+      {
+        "path": "interface-systems/spindle/lib/motion/gsap-setup.ts",
+        "kind": "text",
+        "bytes": 629
+      },
+      {
+        "path": "interface-systems/spindle/lib/motion/split-text.ts",
+        "kind": "text",
+        "bytes": 4346
+      },
+      {
+        "path": "interface-systems/spindle/lib/motion/springs.ts",
+        "kind": "text",
+        "bytes": 1309
+      },
+      {
+        "path": "interface-systems/spindle/lib/motion/thread-math.ts",
+        "kind": "text",
+        "bytes": 4043
+      },
+      {
+        "path": "interface-systems/spindle/lib/projects.ts",
+        "kind": "text",
+        "bytes": 2766
+      },
+      {
+        "path": "interface-systems/spindle/lib/thread-anchors.ts",
+        "kind": "text",
+        "bytes": 2110
+      },
+      {
+        "path": "interface-systems/spindle/next-env.d.ts",
+        "kind": "text",
+        "bytes": 262
+      },
+      {
+        "path": "interface-systems/spindle/next.config.mjs",
+        "kind": "text",
+        "bytes": 264
+      },
+      {
+        "path": "interface-systems/spindle/package-lock.json",
+        "kind": "text",
+        "bytes": 225077
+      },
+      {
+        "path": "interface-systems/spindle/package.json",
+        "kind": "text",
+        "bytes": 896
+      },
+      {
+        "path": "interface-systems/spindle/postcss.config.mjs",
+        "kind": "text",
+        "bytes": 156
+      },
+      {
+        "path": "interface-systems/spindle/scripts/make-icons.mjs",
+        "kind": "text",
+        "bytes": 3172
+      },
+      {
+        "path": "interface-systems/spindle/sections/Architecture.tsx",
+        "kind": "text",
+        "bytes": 30312
+      },
+      {
+        "path": "interface-systems/spindle/sections/Capabilities.tsx",
+        "kind": "text",
+        "bytes": 10575
+      },
+      {
+        "path": "interface-systems/spindle/sections/Compare.tsx",
+        "kind": "text",
+        "bytes": 9759
+      },
+      {
+        "path": "interface-systems/spindle/sections/Crew.tsx",
+        "kind": "text",
+        "bytes": 13081
+      },
+      {
+        "path": "interface-systems/spindle/sections/Faq.tsx",
+        "kind": "text",
+        "bytes": 1384
+      },
+      {
+        "path": "interface-systems/spindle/sections/FinalCta.tsx",
+        "kind": "text",
+        "bytes": 8171
+      },
+      {
+        "path": "interface-systems/spindle/sections/Hero.tsx",
+        "kind": "text",
+        "bytes": 23551
+      },
+      {
+        "path": "interface-systems/spindle/sections/InAction.tsx",
+        "kind": "text",
+        "bytes": 19794
+      },
+      {
+        "path": "interface-systems/spindle/sections/Pricing.tsx",
+        "kind": "text",
+        "bytes": 6107
+      },
+      {
+        "path": "interface-systems/spindle/sections/Problem.tsx",
+        "kind": "text",
+        "bytes": 12913
+      },
+      {
+        "path": "interface-systems/spindle/sections/UnderTheHood.tsx",
+        "kind": "text",
+        "bytes": 11832
+      },
+      {
+        "path": "interface-systems/spindle/sections/UseCases.tsx",
+        "kind": "text",
+        "bytes": 5603
+      },
+      {
+        "path": "interface-systems/spindle/sections/Voices.tsx",
+        "kind": "text",
+        "bytes": 3275
+      },
+      {
+        "path": "interface-systems/spindle/styles/base.css",
+        "kind": "text",
+        "bytes": 2388
+      },
+      {
+        "path": "interface-systems/spindle/styles/fonts.css",
+        "kind": "text",
+        "bytes": 380
+      },
+      {
+        "path": "interface-systems/spindle/styles/light-theme.css",
+        "kind": "text",
+        "bytes": 1743
+      },
+      {
+        "path": "interface-systems/spindle/styles/tokens.css",
+        "kind": "text",
+        "bytes": 9326
+      },
+      {
+        "path": "interface-systems/spindle/styles/utilities.css",
+        "kind": "text",
+        "bytes": 10118
+      },
+      {
+        "path": "interface-systems/spindle/tailwind.config.ts",
+        "kind": "text",
+        "bytes": 4283
+      },
+      {
+        "path": "interface-systems/spindle/tsconfig.json",
+        "kind": "text",
+        "bytes": 633
+      }
+    ],
+    "category": "interface"
+  },
+  {
+    "id": "sundial-bridge",
+    "folder": "sundial-bridge",
+    "title": "Sundial Bridge — One True Day",
+    "description": "A walkable study of Calatrava's Sundial Bridge in Redding: real solar geometry moves the light, the 217-foot pylon is a true gnomon, and the dial reads only on the summer solstice.",
+    "status": "draft",
+    "tags": [],
+    "featured": false,
+    "order": 15,
+    "cover": null,
+    "files": [
+      {
+        "path": "interactive-worlds/sundial-bridge/RESEARCH.md",
+        "kind": "md",
+        "bytes": 33435
+      },
+      {
+        "path": "interactive-worlds/sundial-bridge/farridge.js",
+        "kind": "text",
+        "bytes": 40418
+      },
+      {
+        "path": "interactive-worlds/sundial-bridge/index.html",
+        "kind": "html",
+        "bytes": 34214
+      },
+      {
+        "path": "interactive-worlds/sundial-bridge/skyline.js",
+        "kind": "text",
+        "bytes": 6188
+      },
+      {
+        "path": "interactive-worlds/sundial-bridge/solar.js",
+        "kind": "text",
+        "bytes": 13678
+      },
+      {
+        "path": "interactive-worlds/sundial-bridge/verify.mjs",
+        "kind": "text",
+        "bytes": 11721
+      }
+    ],
+    "category": "worlds"
+  },
+  {
+    "id": "wave-tank",
+    "folder": "wave-tank",
+    "title": "Wave Tank — 2D Acoustic & Ripple Interference Lab",
+    "description": "Studio-grade interactive 2D wave tank: finite-difference wave equation with absorbing boundaries, double-slit diffraction, parabolic & whispering-gallery reflectors, phased arrays, Doppler sources, and three precision render modes.",
+    "status": "draft",
+    "tags": [],
+    "featured": false,
+    "order": 16,
+    "cover": "interactive-worlds/wave-tank/screenshots/01-double-slit-caustic.png",
+    "files": [
+      {
+        "path": "interactive-worlds/wave-tank/capture.mjs",
+        "kind": "text",
+        "bytes": 4040
+      },
+      {
+        "path": "interactive-worlds/wave-tank/index.html",
+        "kind": "html",
+        "bytes": 31590
+      },
+      {
+        "path": "interactive-worlds/wave-tank/physics.mjs",
+        "kind": "text",
+        "bytes": 13828
+      },
+      {
+        "path": "interactive-worlds/wave-tank/physics.test.mjs",
+        "kind": "text",
+        "bytes": 7074
+      },
+      {
+        "path": "interactive-worlds/wave-tank/screenshots/01-double-slit-caustic.png",
+        "kind": "image",
+        "bytes": 682109,
+        "w": 2880,
+        "h": 1800
+      },
+      {
+        "path": "interactive-worlds/wave-tank/screenshots/02-whispering-gallery-schlieren.png",
+        "kind": "image",
+        "bytes": 1064084,
+        "w": 2880,
+        "h": 1800
+      },
+      {
+        "path": "interactive-worlds/wave-tank/screenshots/03-parabolic-mirror-ink.png",
+        "kind": "image",
+        "bytes": 963486,
+        "w": 2880,
+        "h": 1800
+      }
+    ],
+    "category": "worlds"
+  },
+  {
+    "id": "cool-ascii-bars",
+    "folder": "cool-ascii-bars",
+    "title": "Cool Ascii Bars",
+    "description": "",
+    "category": "generative",
+    "status": "draft",
+    "tags": [],
+    "featured": false,
+    "order": 17,
+    "cover": "generative-visuals/illustrations/cool-ascii-bars/cool-ascii-bars.jpeg",
+    "files": [
+      {
+        "path": "generative-visuals/illustrations/cool-ascii-bars/cool-ascii-bars.jpeg",
+        "kind": "image",
+        "bytes": 219994
+      }
+    ]
+  },
+  {
+    "id": "living-room",
+    "folder": "living-room",
+    "title": "Golden Hour Living Room — Three.js Recreation",
+    "description": "Single-file Three.js recreation of a golden-hour living room.",
+    "category": "worlds",
+    "status": "draft",
+    "tags": [],
+    "featured": false,
+    "order": 18,
+    "cover": null,
+    "files": [
+      {
+        "path": "interactive-worlds/living-room/living-room.html",
+        "kind": "html",
+        "bytes": 138072
+      }
+    ]
+  },
+  {
+    "id": "swiss-tree-sunset",
+    "folder": "swiss-tree-sunset",
+    "title": "Swiss Tree Sunset",
+    "description": "",
+    "category": "generative",
+    "status": "draft",
+    "tags": [],
+    "featured": false,
+    "order": 19,
+    "cover": "generative-visuals/illustrations/swiss-tree-sunset/swiss-tree-sunset.svg",
+    "files": [
+      {
+        "path": "generative-visuals/illustrations/swiss-tree-sunset/swiss-tree-sunset.svg",
+        "kind": "image",
+        "bytes": 1741
+      }
+    ]
+  },
+  {
+    "id": "toyota-1zz-engine",
+    "folder": "toyota-1zz-engine",
+    "title": "1ZZ-FE — Mechanical Study 01",
+    "description": "Interactive procedural Three.js model of the Toyota 1ZZ-FE engine from the 2007 Corolla S.",
+    "category": "worlds",
+    "status": "draft",
+    "tags": [],
+    "featured": false,
+    "order": 20,
+    "cover": null,
+    "files": [
+      {
+        "path": "interactive-worlds/toyota-1zz-engine/toyota-1zz-engine.html",
+        "kind": "html",
+        "bytes": 85056
+      }
+    ]
+  },
+  {
+    "id": "tree-sunset-realistic",
+    "folder": "tree-sunset-realistic",
+    "title": "Tree Sunset Realistic",
+    "description": "",
+    "category": "generative",
+    "status": "draft",
+    "tags": [],
+    "featured": false,
+    "order": 21,
+    "cover": "generative-visuals/illustrations/tree-sunset-realistic/tree-sunset-realistic.svg",
+    "files": [
+      {
+        "path": "generative-visuals/illustrations/tree-sunset-realistic/tree-sunset-realistic.svg",
+        "kind": "image",
+        "bytes": 58882
       }
     ]
   }

@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="Axiom Bloom — a real-time WebGL generative spatial sculpture.">
+  <title>Axiom Bloom — Copilot</title>
+  <style>
+    :root {
+      --paper: #09090b;
+      --ink: #f1eee7;
+      --muted: #98958f;
+      --signal: #ff5e3a;
+      --rule: rgba(241, 238, 231, .14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: "Helvetica Neue", "Nimbus Sans L", Arial, sans-serif;
+      cursor: crosshair;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .grain {
+      position: fixed;
+      inset: -20%;
+      z-index: 2;
+      pointer-events: none;
+      opacity: .065;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      mix-blend-mode: screen;
+      animation: grain .18s steps(2) infinite;
+    }
+
+    @keyframes grain {
+      0% { transform: translate3d(-2%, 1%, 0); }
+      25% { transform: translate3d(1%, -3%, 0); }
+      50% { transform: translate3d(3%, 2%, 0); }
+      75% { transform: translate3d(-3%, -1%, 0); }
+      100% { transform: translate3d(2%, 3%, 0); }
+    }
+
+    .interface {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .top {
+      position: absolute;
+      top: 28px;
+      left: 32px;
+      right: 32px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: start;
+      font-size: 9px;
+      line-height: 1;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .identity-mark {
+      width: 13px;
+      height: 13px;
+      border: 1px solid var(--signal);
+      border-radius: 50%;
+      box-shadow:
+        inset 0 0 0 3px var(--paper),
+        inset 0 0 0 4px var(--signal),
+        0 0 18px color-mix(in srgb, var(--signal) 55%, transparent);
+      transition: border-color .8s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .sequence {
+      justify-self: center;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .sequence strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .system {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .system i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--signal);
+      box-shadow: 0 0 12px var(--signal);
+      animation: beacon 1.8s ease-in-out infinite;
+    }
+
+    @keyframes beacon { 50% { opacity: .25; transform: scale(.65); } }
+
+    .title {
+      position: absolute;
+      left: 32px;
+      bottom: 32px;
+      pointer-events: none;
+    }
+
+    .title h1 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(60px, 9vw, 132px);
+      font-weight: 400;
+      line-height: .82;
+      letter-spacing: -.075em;
+    }
+
+    .title h1 em {
+      display: inline-block;
+      color: var(--signal);
+      font-weight: 400;
+      transition: color .8s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .title p {
+      margin: 0 0 0 4px;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .readout {
+      position: absolute;
+      right: 32px;
+      bottom: 32px;
+      width: 184px;
+      pointer-events: auto;
+    }
+
+    .spectra {
+      height: 2px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(24, 1fr);
+      gap: 3px;
+    }
+
+    .spectra i {
+      display: block;
+      background: var(--ink);
+      opacity: .28;
+      transform-origin: bottom;
+      animation: spectrum 1.4s ease-in-out infinite alternate;
+    }
+
+    .spectra i:nth-child(3n) { animation-delay: -.5s; }
+    .spectra i:nth-child(4n) { animation-delay: -.9s; }
+
+    @keyframes spectrum {
+      0% { transform: scaleY(.2); opacity: .12; }
+      100% { transform: scaleY(1); opacity: .72; }
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 16px;
+    }
+
+    .meter {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .meter span {
+      display: block;
+      color: var(--muted);
+      font-size: 7px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .meter b {
+      display: block;
+      margin-top: 5px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .material {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--rule);
+      border-radius: 50%;
+      background: rgba(9, 9, 11, .65);
+      backdrop-filter: blur(12px);
+      color: var(--ink);
+      font-size: 8px;
+      letter-spacing: .12em;
+      cursor: pointer;
+      transition: transform .35s cubic-bezier(.16, 1, .3, 1), border-color .35s;
+    }
+
+    .material:hover {
+      transform: rotate(22deg) scale(.92);
+      border-color: var(--signal);
+    }
+
+    .corner {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      border-color: var(--rule);
+      border-style: solid;
+    }
+
+    .corner.tl { top: 14px; left: 14px; border-width: 1px 0 0 1px; }
+    .corner.tr { top: 14px; right: 14px; border-width: 1px 1px 0 0; }
+    .corner.bl { bottom: 14px; left: 14px; border-width: 0 0 1px 1px; }
+    .corner.br { bottom: 14px; right: 14px; border-width: 0 1px 1px 0; }
+
+    .gesture {
+      position: absolute;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      color: var(--muted);
+      font-size: 8px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      transition: opacity .6s;
+    }
+
+    .gesture.hidden { opacity: 0; }
+
+    @media (max-width: 700px) {
+      .top { left: 22px; right: 22px; top: 22px; grid-template-columns: 1fr auto; }
+      .sequence { display: none; }
+      .title { left: 22px; bottom: 24px; }
+      .title h1 { font-size: clamp(54px, 19vw, 94px); }
+      .readout { right: 22px; bottom: 92px; width: 145px; }
+      .gesture { bottom: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .grain, .system i, .spectra i { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gl" aria-label="Real-time generative spatial sculpture"></canvas>
+  <div class="grain"></div>
+
+  <div class="interface">
+    <span class="corner tl"></span><span class="corner tr"></span>
+    <span class="corner bl"></span><span class="corner br"></span>
+
+    <header class="top">
+      <div class="identity">
+        <i class="identity-mark"></i>
+        <span>Copilot / Axiom 01</span>
+      </div>
+      <div class="sequence">
+        <strong id="phaseName">Iron resonance</strong>
+        <span id="clock">00:00:00 / UTC</span>
+      </div>
+      <div class="system"><i></i><span>Live / 64 fps target</span></div>
+    </header>
+
+    <div class="title">
+      <h1>Axiom <em>Bloom</em></h1>
+      <p>Spatial field / study 001</p>
+    </div>
+
+    <aside class="readout">
+      <div class="spectra" id="spectra"></div>
+      <div class="controls">
+        <div class="meter">
+          <div><span>Phase</span><b id="phaseValue">00.42</b></div>
+          <div><span>Mass</span><b id="massValue">1.00</b></div>
+        </div>
+        <button class="material" id="material" aria-label="Change material">M01</button>
+      </div>
+    </aside>
+
+    <div class="gesture" id="gesture">Drag to orbit · scroll to approach</div>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('gl');
+      const gl = canvas.getContext('webgl', {
+        alpha: false,
+        antialias: false,
+        powerPreference: 'high-performance'
+      });
+      if (!gl) {
+        document.body.innerHTML = '<p style="padding:32px;font:12px monospace">WebGL is required for Axiom Bloom.</p>';
+        return;
+      }
+
+      const vertexSource = `
+        attribute vec2 position;
+        void main() {
+          gl_Position = vec4(position, 0.0, 1.0);
+        }
+      `;
+
+      const fragmentSource = `
+        precision highp float;
+
+        uniform vec2 resolution;
+        uniform vec2 pointer;
+        uniform float time;
+        uniform float material;
+        uniform float aspect;
+
+        #define PI 3.14159265359
+
+        mat2 rot(float a) {
+          float c = cos(a), s = sin(a);
+          return mat2(c, -s, s, c);
+        }
+
+        float hash21(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+
+        float smin(float a, float b, float k) {
+          float h = clamp(.5 + .5 * (b - a) / k, 0.0, 1.0);
+          return mix(b, a, h) - k * h * (1.0 - h);
+        }
+
+        float sdTorus(vec3 p, vec2 t) {
+          vec2 q = vec2(length(p.xz) - t.x, p.y);
+          return length(q) - t.y;
+        }
+
+        float sdSphere(vec3 p, float r) {
+          return length(p) - r;
+        }
+
+        float mapScene(vec3 p) {
+          p.xz *= rot(time * .075 + pointer.x * .24);
+          p.xy *= rot(sin(time * .09) * .12 - pointer.y * .18);
+
+          float breathing = 1.0 + sin(time * .62) * .055;
+          p /= breathing;
+
+          vec3 q = p;
+          q.y += sin(q.x * 2.2 + time * .34) * .11;
+          q.x += sin(q.z * 2.7 - time * .28) * .09;
+
+          float petals = 1000.0;
+          for (int i = 0; i < 5; i++) {
+            float fi = float(i);
+            vec3 r = q;
+            r.xz *= rot(fi * PI * .4 + time * (.09 + fi * .004));
+            r.xy *= rot(fi * PI * .24);
+            r -= vec3(0.0, fi * .025 - .05, 0.0);
+            float ring = sdTorus(r, vec2(.72 + fi * .07, .075));
+            petals = smin(petals, ring, .14);
+          }
+
+          float core = sdSphere(q, .48 + sin(time * .48) * .035);
+          core = smin(core, sdTorus(q, vec2(.94, .045)), .13);
+
+          float crown = 1000.0;
+          for (int i = 0; i < 3; i++) {
+            float fi = float(i);
+            vec3 r = q;
+            r.yz *= rot(fi * 2.094 + time * .11);
+            r.x += sin(r.z * 3.0 + time) * .08;
+            float blade = sdTorus(r, vec2(.58, .018));
+            blade = max(blade, abs(r.y) - (.44 - fi * .035));
+            crown = smin(crown, blade, .08);
+          }
+
+          return smin(smin(petals, core, .12), crown, .09) * breathing;
+        }
+
+        vec3 normalAt(vec3 p) {
+          vec2 e = vec2(.0018, 0.0);
+          return normalize(vec3(
+            mapScene(p + e.xyy) - mapScene(p - e.xyy),
+            mapScene(p + e.yxy) - mapScene(p - e.yxy),
+            mapScene(p + e.yyx) - mapScene(p - e.yyx)
+          ));
+        }
+
+        vec3 palette(float x) {
+          vec3 a;
+          vec3 b;
+          vec3 c;
+          vec3 d;
+
+          if (material < .5) {
+            a = vec3(.42, .38, .34); b = vec3(.42, .40, .34);
+            c = vec3(.92, .82, .68); d = vec3(.12, .03, .02);
+          } else if (material < 1.5) {
+            a = vec3(.18, .22, .30); b = vec3(.32, .35, .30);
+            c = vec3(.72, .64, .58); d = vec3(.58, .22, .08);
+          } else {
+            a = vec3(.18, .27, .25); b = vec3(.28, .30, .22);
+            c = vec3(.68, .72, .62); d = vec3(.22, .48, .42);
+          }
+          return a + b * cos(6.28318 * (c * x + d));
+        }
+
+        void main() {
+          vec2 uv = (gl_FragCoord.xy * 2.0 - resolution.xy) / resolution.y;
+          vec2 orbit = vec2(pointer.x, pointer.y);
+
+          vec3 ro = vec3(0.0, .05, 3.25);
+          ro.xz *= rot(orbit.x * .34);
+          ro.yz *= rot(-orbit.y * .22);
+          vec3 target = vec3(0.0, 0.0, 0.0);
+          vec3 forward = normalize(target - ro);
+          vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), forward));
+          vec3 up = cross(forward, right);
+          vec3 rd = normalize(forward * 1.75 + right * uv.x + up * uv.y);
+
+          float t = 0.0;
+          float glow = 0.0;
+          float hit = 0.0;
+          vec3 p = ro;
+
+          for (int i = 0; i < 88; i++) {
+            p = ro + rd * t;
+            float d = mapScene(p);
+            glow += exp(-12.0 * abs(d)) * .012;
+            if (abs(d) < .0018) { hit = 1.0; break; }
+            t += d * .72;
+            if (t > 7.0) break;
+          }
+
+          vec3 col = vec3(.026, .025, .027);
+          if (hit > .5) {
+            vec3 n = normalAt(p);
+            vec3 lightA = normalize(vec3(-.7, .8, .5));
+            vec3 lightB = normalize(vec3(.8, -.2, .4));
+            float diffA = max(dot(n, lightA), 0.0);
+            float diffB = max(dot(n, lightB), 0.0);
+            float rim = pow(1.0 - max(dot(n, -rd), 0.0), 3.2);
+            float fresnel = pow(1.0 - max(dot(n, -rd), 0.0), 5.0);
+            float bands = sin(p.y * 18.0 + p.x * 5.0 + time * .3) * .5 + .5;
+
+            vec3 surface = palette(bands + diffA * .12 + t * .018);
+            surface *= .42 + diffA * .86 + diffB * .24;
+            surface += rim * palette(.72) * .65;
+            surface += fresnel * vec3(.8, .76, .68) * .28;
+
+            float ao = clamp(mapScene(p + n * .035) * 18.0 + .72, 0.0, 1.0);
+            col = surface * ao;
+
+            // Fine spectral lines drawn across the silhouette.
+            col += pow(max(0.0, sin((p.y + p.x * .28) * 95.0)), 22.0) * .08;
+          }
+
+          col += glow * palette(.28 + sin(time * .1) * .08);
+
+          // Orbital dust: a deterministic star field that remains behind the sculpture.
+          vec2 su = uv * 1.7;
+          vec2 gv = floor(su * 70.0);
+          vec2 fv = fract(su * 70.0) - .5;
+          float star = smoothstep(.018, 0.0, length(fv));
+          float h = hash21(gv);
+          star *= step(.985, h);
+          col += star * (.28 + h * .8);
+
+          float vignette = smoothstep(1.55, .2, length(uv));
+          col *= .58 + vignette * .62;
+          col = pow(max(col, 0.0), vec3(.78));
+
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      function compile(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          throw new Error(gl.getShaderInfoLog(shader));
+        }
+        return shader;
+      }
+
+      let program;
+      try {
+        program = gl.createProgram();
+        gl.attachShader(program, compile(gl.VERTEX_SHADER, vertexSource));
+        gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragmentSource));
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+          throw new Error(gl.getProgramInfoLog(program));
+        }
+      } catch (error) {
+        document.body.innerHTML = '<p style="padding:32px;font:12px monospace">' + error.message + '</p>';
+        return;
+      }
+
+      gl.useProgram(program);
+
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+
+      const position = gl.getAttribLocation(program, 'position');
+      gl.enableVertexAttribArray(position);
+      gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+
+      const uniforms = {
+        resolution: gl.getUniformLocation(program, 'resolution'),
+        pointer: gl.getUniformLocation(program, 'pointer'),
+        time: gl.getUniformLocation(program, 'time'),
+        material: gl.getUniformLocation(program, 'material'),
+        aspect: gl.getUniformLocation(program, 'aspect')
+      };
+
+      let width = 0;
+      let height = 0;
+      let px = 0;
+      let py = 0;
+      let tx = 0;
+      let ty = 0;
+      let zoom = 0;
+      let materialIndex = 0;
+      let firstGesture = false;
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const start = performance.now();
+
+      function resize() {
+        const dpr = Math.min(devicePixelRatio || 1, 1.6);
+        width = innerWidth;
+        height = innerHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+
+      function updateClock() {
+        const d = new Date();
+        document.getElementById('clock').textContent =
+          `${String(d.getUTCHours()).padStart(2,'0')}:` +
+          `${String(d.getUTCMinutes()).padStart(2,'0')}:` +
+          `${String(d.getUTCSeconds()).padStart(2,'0')} / UTC`;
+      }
+
+      function render(now) {
+        px += (tx - px) * .035;
+        py += (ty - py) * .035;
+        const elapsed = reduceMotion ? 0 : (now - start) * .001;
+
+        gl.useProgram(program);
+        gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
+        gl.uniform2f(uniforms.pointer, px + zoom * .06, py);
+        gl.uniform1f(uniforms.time, elapsed);
+        gl.uniform1f(uniforms.material, materialIndex);
+        gl.uniform1f(uniforms.aspect, width / Math.max(height, 1));
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+        document.getElementById('phaseValue').textContent =
+          (Math.abs(Math.sin(elapsed * .11)) * 99).toFixed(2).padStart(5, '0');
+        document.getElementById('massValue').textContent =
+          (1 + Math.sin(elapsed * .62) * .035).toFixed(2);
+
+        requestAnimationFrame(render);
+      }
+
+      const spectra = document.getElementById('spectra');
+      for (let i = 0; i < 24; i++) spectra.appendChild(document.createElement('i'));
+
+      addEventListener('resize', resize);
+
+      let dragging = false;
+      addEventListener('pointerdown', event => {
+        if (event.target.closest('button')) return;
+        dragging = true;
+        tx = (event.clientX / width - .5) * 2;
+        ty = (event.clientY / height - .5) * -2;
+      });
+      addEventListener('pointermove', event => {
+        tx = (event.clientX / width - .5) * 2;
+        ty = (event.clientY / height - .5) * -2;
+        if (!firstGesture) {
+          firstGesture = true;
+          document.getElementById('gesture').classList.add('hidden');
+        }
+      });
+      addEventListener('pointerup', () => { dragging = false; });
+      addEventListener('wheel', event => {
+        zoom = Math.max(-1, Math.min(1, zoom - event.deltaY * .0008));
+      }, { passive: true });
+
+      document.getElementById('material').addEventListener('click', event => {
+        materialIndex = (materialIndex + 1) % 3;
+        event.currentTarget.textContent = 'M0' + (materialIndex + 1);
+        const names = ['Iron resonance', 'Solar mineral', 'Verdant glass'];
+        const colors = ['#ff5e3a', '#f6b54a', '#82e5bd'];
+        document.getElementById('phaseName').textContent = names[materialIndex];
+        document.documentElement.style.setProperty('--signal', colors[materialIndex]);
+      });
+
+      resize();
+      updateClock();
+      setInterval(updateClock, 1000);
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

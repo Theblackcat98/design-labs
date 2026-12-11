@@ -11,7 +11,8 @@ import { Empty } from '../components/bits';
 import { toast } from '../components/Toaster';
 import { usePinning } from '../lib/pins';
 import { baseName, fmtBytes } from '../lib/util';
-import { STATUSES, type Project, type Status } from '../types';
+import { CATEGORIES } from '../categories';
+import { STATUSES, type Category, type Project, type Status } from '../types';
 
 export function Inspector({ project, open, onClose }: { project?: Project; open: boolean; onClose: () => void }) {
   const projects = useProjects();
@@ -50,6 +51,12 @@ export function Inspector({ project, open, onClose }: { project?: Project; open:
           <input list="insp-folders" aria-label="Folder" defaultValue={project.folder} key={project.folder}
             onBlur={(e) => { const v = e.target.value.trim(); if (v && v !== project.folder) actions.update(project.id, { folder: v }); else e.target.value = project.folder; }} />
           <datalist id="insp-folders">{folders.map((x) => <option key={x} value={x} />)}</datalist>
+        </dd>
+        <dt>category</dt>
+        <dd>
+          <select aria-label="Category" value={project.category} onChange={(e) => actions.update(project.id, { category: e.target.value as Category })}>
+            {CATEGORIES.map((category) => <option key={category.id} value={category.id}>{category.label}</option>)}
+          </select>
         </dd>
         <dt>tags</dt>
         <dd><TagEditor tags={project.tags} onAdd={(t) => actions.addTag(project.id, t)} onRemove={(t) => actions.removeTag(project.id, t)} onPick={(t) => f.set({ tag: t })} /></dd>

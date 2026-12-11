@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Showcase — an interactive Three.js showpiece</title>
+<meta name="description" content="A single-file interactive showpiece: real-time WebGL scene, live design tokens, motion curves, and keyboard-first controls.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1 15 8 8 15 1 8Z' fill='%230285ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+  /* Set theme before first paint; arm a boot watchdog for the CDN scene. */
+  try { if (localStorage.getItem('showcase-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+  window.__bootTimer = setTimeout(function () {
+    var n = document.getElementById('boot-error');
+    if (n && n.hidden) { n.hidden = false; document.body.classList.add('ready'); }
+  }, 12000);
+</script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#scene" aria-label="Showcase — back to top">
+    <svg class="mark" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 15 8 8 15 1 8Z" fill="var(--accent)"/></svg>
+    <span>showcase</span>
+  </a>
+  <nav class="chips" aria-label="Sections">
+    <a class="chip-btn" href="#scene">Scene</a>
+    <a class="chip-btn" href="#anatomy">Anatomy</a>
+    <button class="chip-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle light / dark theme">
+      <svg id="theme-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+      <svg id="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <span id="theme-label">Dark</span>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <!-- ================= HERO / SCENE ================= -->
+  <section class="hero" id="scene" aria-label="Interactive 3D scene">
+    <canvas id="scene-canvas" role="img" aria-label="Interactive 3D scene: a faceted glass gem floating above a metal pedestal, orbited by four metallic satellites on tilted rings, with drifting dust. Drag to orbit, scroll to zoom."></canvas>
+    <div class="hero-shade" aria-hidden="true"></div>
+
+    <div class="hero-copy">
+      <p class="overline"><span class="dot" aria-hidden="true"></span> Showcase · real-time WebGL</p>
+      <h1>A small showpiece, engineered like a product.</h1>
+      <p class="hero-sub">One interactive Three.js scene, a design system you can inspect, and motion tokens you can feel. Drag the world, flip the theme, copy a swatch — everything on this page is live.</p>
+      <div class="hint-chips" aria-hidden="true">
+        <span class="hint">drag · orbit</span>
+        <span class="hint">scroll · zoom</span>
+        <span class="hint">click a satellite</span>
+        <span class="hint">T · theme</span>
+      </div>
+    </div>
+
+    <aside class="panel" id="controls" aria-label="Scene controls">
+      <div class="group">
+        <span class="label">Palette</span>
+        <div class="swatches" role="group" aria-label="Scene palette">
+          <button class="swatch" type="button" data-palette="accent" aria-pressed="true"  title="Accent"></button>
+          <button class="swatch" type="button" data-palette="green"  aria-pressed="false" title="Green"></button>
+          <button class="swatch" type="button" data-palette="orange" aria-pressed="false" title="Orange"></button>
+          <button class="swatch" type="button" data-palette="red"    aria-pressed="false" title="Red"></button>
+        </div>
+      </div>
+      <hr>
+      <div class="group">
+        <div class="speed-head"><span class="label">Speed</span><span id="speed-val" class="mono">1.00×</span></div>
+        <input id="speed" type="range" min="0" max="2" step="0.01" value="1" aria-label="Animation speed">
+      </div>
+      <hr>
+      <div class="group">
+        <div class="switch-row"><span>Auto-orbit</span><button class="switch" id="sw-rotate" type="button" role="switch" aria-checked="true" aria-label="Auto-orbit"></button></div>
+        <div class="switch-row"><span>Wireframe</span><button class="switch" id="sw-wire" type="button" role="switch" aria-checked="false" aria-label="Wireframe"></button></div>
+      </div>
+      <hr>
+      <div class="group">
+        <div class="btn-row">
+          <button class="btn" id="reset-cam" type="button">Reset view</button>
+          <button class="btn primary" id="snapshot" type="button">Save PNG</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="boot-error" id="boot-error" hidden role="status">
+      <strong>The 3D scene didn't start.</strong>
+      <p>Three.js loads from a CDN — check your connection, or whether this browser supports WebGL.</p>
+    </div>
+
+    <div class="hero-loader" aria-hidden="true">
+      <span class="eq"><i></i><i></i><i></i></span>
+      <span class="mono">loading scene</span>
+    </div>
+  </section>
+
+  <!-- ================= ANATOMY ================= -->
+  <section class="anatomy" id="anatomy" aria-label="Anatomy of the page">
+    <div class="section-head">
+      <p class="overline"><span class="dot" aria-hidden="true"></span> Anatomy of the page</p>
+      <h2>Six cards, zero frameworks.</h2>
+      <p>Everything below is live: the readout is fed by the renderer, the swatches are the actual CSS variables, and the curves are the easing tokens this page runs on.</p>
+    </div>
+
+    <div class="cards">
+
+      <article class="card">
+        <h3>Live readout</h3>
+        <p class="desc">Fed by <code>renderer.info</code> every 400&nbsp;ms. No fake numbers.</p>
+        <dl class="stats">
+          <div class="stat"><dt>Frames / s</dt><dd id="stat-fps">—</dd></div>
+          <div class="stat"><dt>Frame time</dt><dd><span id="stat-ms">—</span> <small>ms</small></dd></div>
+          <div class="stat"><dt>Draw calls</dt><dd id="stat-calls">—</dd></div>
+          <div class="stat"><dt>Triangles</dt><dd id="stat-tris">—</dd></div>
+        </dl>
+        <p class="card-note mono" id="gl-note">starting renderer…</p>
+      </article>
+
+      <article class="card">
+        <h3>Design tokens</h3>
+        <p class="desc">The real values from the stylesheet, read live. Click any swatch to copy its hex.</p>
+        <div class="token-grid" id="token-grid"></div>
+      </article>
+
+      <article class="card">
+        <h3>Motion</h3>
+        <p class="desc">The three easing curves from the system. Hover a row to run it.</p>
+        <div class="ease-list">
+          <div class="ease-row" data-ease="out">
+            <div class="ease-meta"><span class="ease-name">Ease out · strong</span><span class="ease-bezier mono">cubic-bezier(.23, 1, .32, 1)</span></div>
+            <div class="ease-demo">
+              <svg viewBox="0 0 148 36" width="148" height="36" aria-hidden="true"><path d="M2,32 C35.1,4 48.1,4 146,4" fill="none" stroke="var(--ink-3)" stroke-width="1.5"/></svg>
+              <div class="lane"><span class="runner"></span></div>
+            </div>
+          </div>
+          <div class="ease-row" data-ease="inout">
+            <div class="ease-meta"><span class="ease-name">Ease in-out · strong</span><span class="ease-bezier mono">cubic-bezier(.77, 0, .175, 1)</span></div>
+            <div class="ease-demo">
+              <svg viewBox="0 0 148 36" width="148" height="36" aria-hidden="true"><path d="M2,32 C112.9,32 27.2,4 146,4" fill="none" stroke="var(--ink-3)" stroke-width="1.5"/></svg>
+              <div class="lane"><span class="runner"></span></div>
+            </div>
+          </div>
+          <div class="ease-row" data-ease="link">
+            <div class="ease-meta"><span class="ease-name">Ease · link</span><span class="ease-bezier mono">cubic-bezier(.16, 1, .3, 1)</span></div>
+            <div class="ease-demo">
+              <svg viewBox="0 0 148 36" width="148" height="36" aria-hidden="true"><path d="M2,32 C25,4 45.2,4 146,4" fill="none" stroke="var(--ink-3)" stroke-width="1.5"/></svg>
+              <div class="lane"><span class="runner"></span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Type</h3>
+        <p class="desc">Inter for the interface, JetBrains Mono for data. Base 14&nbsp;px, tight tracking, tabular numerals.</p>
+        <div class="type-list">
+          <div class="type-row"><span class="sz mono">10</span><span class="sample t10">Label · uppercase meta</span></div>
+          <div class="type-row"><span class="sz mono">11</span><span class="sample t11">Caption · chip text</span></div>
+          <div class="type-row"><span class="sz mono">12</span><span class="sample t12">Control · button label</span></div>
+          <div class="type-row"><span class="sz mono">13</span><span class="sample t13">Body small · card copy</span></div>
+          <div class="type-row"><span class="sz mono">14</span><span class="sample t14">Base · interface text</span></div>
+          <div class="type-row mono-row"><span class="sz mono">12</span><span class="sample t12 mono">0123456789 · tabular</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Shortcuts</h3>
+        <p class="desc">Keyboard-first, because the mouse is for orbiting.</p>
+        <div class="key-list">
+          <div class="key-row"><span>Toggle auto-orbit</span><kbd>Space</kbd></div>
+          <div class="key-row"><span>Cycle palette</span><kbd>P</kbd></div>
+          <div class="key-row"><span>Reset camera</span><kbd>R</kbd></div>
+          <div class="key-row"><span>Save PNG snapshot</span><kbd>S</kbd></div>
+          <div class="key-row"><span>Light / dark theme</span><kbd>T</kbd></div>
+          <div class="key-row"><span>Orbit · zoom</span><span><kbd>Drag</kbd> <kbd>Scroll</kbd></span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>The aura</h3>
+        <p class="desc">The glow around the gem is a custom <code>ShaderMaterial</code> — a fresnel rim, live in the scene above.</p>
+<pre class="code"><code><span class="c">// aura fragment — fresnel rim glow</span>
+<span class="k">float</span> fres = <span class="f">pow</span>(<span class="n">1.0</span> - <span class="f">abs</span>(<span class="f">dot</span>(N, V)), <span class="n">2.6</span>);
+<span class="k">float</span> pulse = <span class="n">0.85</span> + <span class="n">0.15</span> * <span class="f">sin</span>(uTime * <span class="n">1.6</span>);
+gl_FragColor = <span class="f">vec4</span>(uColor * fres * uIntensity * pulse, fres);</code></pre>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Built in one pass · Three.js r187 · Beautiful UI tokens · no build step · <span id="year">2026</span></p>
+</footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------------- palettes & themes (design-system tokens) ---------------- */
+const PALETTES = {
+  accent: { light: '#0285ff', dark: '#3d9aff' },
+  green:  { light: '#199a4d', dark: '#3cbb72' },
+  orange: { light: '#ef720d', dark: '#f68f3c' },
+  red:    { light: '#e3474c', dark: '#ee5c61' },
+};
+const SECONDARY = {
+  light: { a: '#199a4d', b: '#ef720d' },
+  dark:  { a: '#3cbb72', b: '#f68f3c' },
+};
+const THEME = {
+  light: { page: '#fafafb', pedestal: '#d4d7dc', ring: '#e0e2e5', shadow: 0.14, hemiGround: '#d9dce1', dustMix: 0.55 },
+  dark:  { page: '#17181a', pedestal: '#34363a', ring: '#3a3c40', shadow: 0.34, hemiGround: '#232427', dustMix: 0.40 },
+};
+
+const state = { theme: 'light', palette: 'accent', speed: 1, autoRotate: !reducedMotion, wireframe: false };
+try { if (localStorage.getItem('showcase-theme') === 'dark') state.theme = 'dark'; } catch (e) {}
+
+function showBootError(msg) {
+  const n = $('#boot-error');
+  if (!n) return;
+  if (msg) n.querySelector('p').textContent = msg;
+  n.hidden = false;
+  document.body.classList.add('ready');
+  clearTimeout(window.__bootTimer);
+}
+
+/* ---------------- 3D scene ---------------- */
+function buildScene(canvas) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+  const CAM_HOME = new THREE.Vector3(4.6, 3.4, 5.6);
+  camera.position.copy(CAM_HOME);
+
+  /* image-based lighting */
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const room = new RoomEnvironment();
+  scene.environment = pmrem.fromScene(room, 0.04).texture;
+  room.dispose();
+  pmrem.dispose();
+
+  const controls = new OrbitControls(camera, canvas);
+  controls.target.set(0, 1.15, 0);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.06;
+  controls.enablePan = false;
+  controls.minDistance = 3.6;
+  controls.maxDistance = 11;
+  controls.maxPolarAngle = Math.PI * 0.495;
+  controls.autoRotate = state.autoRotate;
+  controls.autoRotateSpeed = 0.9;
+
+  /* lights */
+  const hemi = new THREE.HemisphereLight(0xffffff, 0xd9dce1, 0.5);
+  scene.add(hemi);
+  const key = new THREE.DirectionalLight(0xffffff, 2.2);
+  key.position.set(5, 8, 4);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.camera.near = 1;
+  key.shadow.camera.far = 24;
+  const d = 7;
+  key.shadow.camera.left = -d; key.shadow.camera.right = d;
+  key.shadow.camera.top = d;   key.shadow.camera.bottom = -d;
+  key.shadow.bias = -0.0004;
+  scene.add(key);
+  const rim = new THREE.PointLight(0x0285ff, 30, 18, 2);
+  rim.position.set(-4.2, 2.6, -3.4);
+  scene.add(rim);
+
+  /* helpers */
+  function ringLine(radius, mat, segments = 160) {
+    const pts = [];
+    for (let i = 0; i <= segments; i++) {
+      const a = (i / segments) * Math.PI * 2;
+      pts.push(new THREE.Vector3(Math.cos(a) * radius, 0, Math.sin(a) * radius));
+    }
+    return new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), mat);
+  }
+
+  /* floor: shadow catcher + faint decorative rings */
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(9, 64), new THREE.ShadowMaterial({ opacity: 0.14 }));
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  const floorRingMat = new THREE.LineBasicMaterial({ color: '#e0e2e5', transparent: true, opacity: 0.45 });
+  const orbitRingMat = new THREE.LineBasicMaterial({ color: '#e0e2e5', transparent: true, opacity: 0.6 });
+  [2.4, 3.2, 4.0].forEach((r) => {
+    const ring = ringLine(r, floorRingMat);
+    ring.position.y = 0.004;
+    scene.add(ring);
+  });
+
+  /* pedestal */
+  const baseMat = new THREE.MeshStandardMaterial({ color: '#d4d7dc', metalness: 0.55, roughness: 0.4, envMapIntensity: 0.9 });
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.75, 0.16, 72), baseMat);
+  base.position.y = 0.08; base.castShadow = true; base.receiveShadow = true;
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.45, 0.10, 72), baseMat);
+  top.position.y = 0.21; top.castShadow = true; top.receiveShadow = true;
+  scene.add(base, top);
+
+  /* the gem: transmissive icosahedron + emissive core + fresnel aura */
+  const gemGroup = new THREE.Group();
+  gemGroup.position.y = 1.62;
+
+  const gemMat = new THREE.MeshPhysicalMaterial({
+    color: '#0285ff',
+    metalness: 0.0,
+    roughness: 0.08,
+    transmission: 0.92,
+    thickness: 1.1,
+    ior: 1.6,
+    iridescence: 0.55,
+    iridescenceIOR: 1.3,
+    iridescenceThicknessMinimum: 140,
+    iridescenceThicknessMaximum: 420,
+    clearcoat: 0.6,
+    clearcoatRoughness: 0.25,
+    flatShading: true,
+    envMapIntensity: 1.4,
+  });
+  const gem = new THREE.Mesh(new THREE.IcosahedronGeometry(1.02, 0), gemMat);
+  gem.castShadow = true;
+
+  const coreMat = new THREE.MeshStandardMaterial({ color: '#0285ff', emissive: '#0285ff', emissiveIntensity: 2.2, roughness: 0.4 });
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.34, 1), coreMat);
+
+  /* fallback materials: no-transmission gem for weak GPUs, wireframe set for lab mode */
+  const gemLiteMat = new THREE.MeshPhysicalMaterial({
+    color: '#0285ff', metalness: 0.1, roughness: 0.12,
+    clearcoat: 0.6, clearcoatRoughness: 0.25,
+    iridescence: 0.55, iridescenceIOR: 1.3,
+    iridescenceThicknessMinimum: 140, iridescenceThicknessMaximum: 420,
+    flatShading: true, envMapIntensity: 1.4,
+  });
+  const gemWireMat = new THREE.MeshBasicMaterial({ color: '#0285ff', wireframe: true, transparent: true, opacity: 0.85 });
+  const coreWireMat = new THREE.MeshBasicMaterial({ color: '#0285ff', wireframe: true });
+
+  const auraMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uColor:     { value: new THREE.Color('#0285ff') },
+      uIntensity: { value: 0.9 },
+      uTime:      { value: 0 },
+    },
+    vertexShader: /* glsl */`
+      varying vec3 vNormal;
+      varying vec3 vView;
+      void main() {
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vView = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: /* glsl */`
+      uniform vec3 uColor;
+      uniform float uIntensity;
+      uniform float uTime;
+      varying vec3 vNormal;
+      varying vec3 vView;
+      void main() {
+        float fres = pow(1.0 - abs(dot(normalize(vNormal), normalize(vView))), 2.6);
+        float pulse = 0.85 + 0.15 * sin(uTime * 1.6);
+        gl_FragColor = vec4(uColor * fres * uIntensity * pulse, fres);
+      }`,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  });
+  const aura = new THREE.Mesh(new THREE.IcosahedronGeometry(1.28, 2), auraMat);
+  aura.renderOrder = 3;
+  gemGroup.add(gem, core, aura);
+  scene.add(gemGroup);
+
+  /* satellites on tilted orbits */
+  const SAT_DEFS = [
+    { geo: new THREE.TorusKnotGeometry(0.20, 0.062, 128, 20), r: 2.35, speed: 0.55, tilt:  0.32, phase: 0.4, spin: 1.4, flat: false },
+    { geo: new THREE.OctahedronGeometry(0.24, 0),              r: 3.10, speed: 0.38, tilt: -0.22, phase: 2.3, spin: 0.9, flat: true  },
+    { geo: new THREE.TorusGeometry(0.20, 0.070, 20, 48),       r: 3.85, speed: 0.27, tilt:  0.14, phase: 4.4, spin: 1.1, flat: false },
+    { geo: new THREE.DodecahedronGeometry(0.22, 0),            r: 2.70, speed: 0.47, tilt: -0.40, phase: 5.6, spin: 0.7, flat: true  },
+  ];
+  const satellites = [];
+  SAT_DEFS.forEach((def) => {
+    const orbit = new THREE.Group();
+    orbit.rotation.z = def.tilt;
+    orbit.rotation.x = def.tilt * 0.6;
+    const mat = new THREE.MeshStandardMaterial({ color: '#199a4d', metalness: 0.9, roughness: 0.26, envMapIntensity: 1.2, flatShading: def.flat });
+    const mesh = new THREE.Mesh(def.geo, mat);
+    mesh.castShadow = true;
+    mesh.userData = { def, kick: 0, scale: 1 };
+    orbit.add(mesh, ringLine(def.r, orbitRingMat));
+    scene.add(orbit);
+    satellites.push(mesh);
+  });
+
+  /* dust */
+  const DUST = 320;
+  const dustPos = new Float32Array(DUST * 3);
+  for (let i = 0; i < DUST; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const rr = 1.6 + Math.random() * 5.2;
+    dustPos[i * 3]     = Math.cos(a) * rr;
+    dustPos[i * 3 + 1] = Math.random() * 4.2;
+    dustPos[i * 3 + 2] = Math.sin(a) * rr;
+  }
+  const dustGeo = new THREE.BufferGeometry();
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+  const dustMat = new THREE.PointsMaterial({ color: '#7fb8ff', size: 0.035, transparent: true, opacity: 0.55, depthWrite: false });
+  const dust = new THREE.Points(dustGeo, dustMat);
+  scene.add(dust);
+
+  /* pointer interaction */
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2(-10, -10);
+  let hovered = null, prevHovered = null, downAt = null, gemKick = 0;
+
+  canvas.addEventListener('pointermove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    pointer.x =  ((e.clientX - rect.left) / rect.width)  * 2 - 1;
+    pointer.y = -((e.clientY - rect.top)  / rect.height) * 2 + 1;
+  });
+  canvas.addEventListener('pointerdown', (e) => { downAt = { x: e.clientX, y: e.clientY }; });
+  canvas.addEventListener('pointerup', (e) => {
+    if (!downAt) return;
+    const moved = Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y);
+    downAt = null;
+    if (moved > 6) return;
+    const rect = canvas.getBoundingClientRect();
+    pointer.x =  ((e.clientX - rect.left) / rect.width)  * 2 - 1;
+    pointer.y = -((e.clientY - rect.top)  / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    const hit = raycaster.intersectObjects(satellites, false)[0];
+    if (hit) hit.object.userData.kick = 1;
+    else if (raycaster.intersectObject(gem, false).length) gemKick = 1;
+  });
+
+  /* colors & theme */
+  function applyColors() {
+    const p = PALETTES[state.palette][state.theme];
+    const sec = SECONDARY[state.theme];
+    gemMat.color.set(p);
+    coreMat.color.set(p);
+    coreMat.emissive.set(p);
+    gemLiteMat.color.set(p);
+    gemWireMat.color.set(p);
+    coreWireMat.color.set(p);
+    auraMat.uniforms.uColor.value.set(p);
+    rim.color.set(p);
+    const cycle = [p, sec.a, sec.b, p];
+    satellites.forEach((m, i) => m.material.color.set(cycle[i % cycle.length]));
+    dustMat.color.set(p).lerp(new THREE.Color('#ffffff'), THEME[state.theme].dustMix);
+  }
+  function applyTheme() {
+    const t = THEME[state.theme];
+    baseMat.color.set(t.pedestal);
+    floorRingMat.color.set(t.ring);
+    orbitRingMat.color.set(t.ring);
+    floor.material.opacity = t.shadow;
+    hemi.groundColor.set(t.hemiGround);
+    applyColors();
+  }
+  applyTheme();
+
+  /* resize */
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.fov = camera.aspect < 0.9 ? 50 : 38; /* widen on narrow screens */
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(canvas);
+  resize();
+
+  /* loop */
+  const timer = new THREE.Timer();
+  const stats = { fps: 0, ms: 0, calls: 0, tris: 0 };
+  let simTime = 0, auraTime = 0, frames = 0, acc = 0, readyFired = false;
+  let quality = 2, lowStreak = 0, highStreak = 0;
+
+  /* adaptive quality: step down pixel ratio, then shadows + transmission pass */
+  function applyQuality() {
+    const caps = [1, 1.25, 2];
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, caps[quality]));
+    key.castShadow = quality > 0;
+    gem.material = state.wireframe ? gemWireMat : (quality > 0 ? gemMat : gemLiteMat);
+    resize();
+  }
+
+  function tick() {
+    timer.update();
+    const dt = Math.min(timer.getDelta(), 0.05);
+    simTime += dt * state.speed;
+    auraTime += dt;
+    gemKick = Math.max(0, gemKick - dt * 1.6);
+
+    /* gem */
+    gemGroup.rotation.y = simTime * 0.22;
+    gem.rotation.x = Math.sin(simTime * 0.35) * 0.12;
+    gemGroup.position.y = 1.62 + Math.sin(simTime * 1.15) * 0.055;
+    const gs = 1 + Math.sin(gemKick * Math.PI * 3) * 0.18 * gemKick;
+    gem.scale.setScalar(gs);
+    core.scale.setScalar(gs);
+    auraMat.uniforms.uTime.value = auraTime;
+    auraMat.uniforms.uIntensity.value = 0.9 + gemKick * 1.6;
+
+    /* satellites */
+    satellites.forEach((m) => {
+      const { def } = m.userData;
+      const ang = def.phase + simTime * def.speed;
+      m.position.set(Math.cos(ang) * def.r, 0, Math.sin(ang) * def.r);
+      m.rotation.x += dt * def.spin * (0.6 + state.speed * 0.4);
+      m.rotation.y += dt * def.spin * 0.7;
+      m.userData.kick = Math.max(0, m.userData.kick - dt * 1.8);
+      const target = (m === hovered ? 1.28 : 1) + Math.sin(m.userData.kick * Math.PI * 4) * 0.3 * m.userData.kick;
+      m.userData.scale += (target - m.userData.scale) * Math.min(1, dt * 10);
+      m.scale.setScalar(m.userData.scale);
+    });
+
+    /* hover */
+    raycaster.setFromCamera(pointer, camera);
+    const hit = raycaster.intersectObjects(satellites, false)[0];
+    hovered = hit ? hit.object : null;
+    if (hovered !== prevHovered) {
+      canvas.style.cursor = hovered ? 'pointer' : '';
+      prevHovered = hovered;
+    }
+
+    dust.rotation.y = simTime * 0.02;
+
+    controls.update();
+    renderer.render(scene, camera);
+
+    frames++; acc += dt;
+    if (acc >= 0.5) {
+      stats.fps = Math.round(frames / acc);
+      stats.ms = (1000 * acc) / frames;
+      frames = 0; acc = 0;
+      if (stats.fps > 0 && stats.fps < 30) {
+        highStreak = 0;
+        if (++lowStreak >= 6 && quality > 0) { quality--; applyQuality(); lowStreak = 0; }
+      } else if (stats.fps > 55) {
+        /* recover from transient stutters, but only after a long clean window */
+        lowStreak = 0;
+        if (++highStreak >= 20 && quality < 2) { quality++; applyQuality(); highStreak = 0; }
+      } else {
+        lowStreak = 0;
+        highStreak = 0;
+      }
+    }
+    stats.calls = renderer.info.render.calls;
+    stats.tris = renderer.info.render.triangles;
+
+    if (!readyFired) {
+      readyFired = true;
+      window.__showcaseReady = true;
+      clearTimeout(window.__bootTimer);
+      const be = $('#boot-error'); if (be) be.hidden = true;
+      document.body.classList.add('ready');
+    }
+  }
+  renderer.setAnimationLoop(tick);
+
+  /* public api */
+  return {
+    renderer, stats, controls,
+    applyColors, applyTheme,
+    setWireframe(on) {
+      gem.material = on ? gemWireMat : (quality > 0 ? gemMat : gemLiteMat);
+      core.material = on ? coreWireMat : coreMat;
+      satellites.forEach((m) => { m.material.wireframe = on; });
+      aura.visible = !on;
+    },
+    qualityName() { return ['low', 'medium', 'high'][quality]; },
+    resetCamera() {
+      camera.position.copy(CAM_HOME);
+      controls.target.set(0, 1.15, 0);
+      controls.update();
+    },
+    snapshot() {
+      renderer.render(scene, camera);
+      const out = document.createElement('canvas');
+      out.width = renderer.domElement.width;
+      out.height = renderer.domElement.height;
+      const ctx = out.getContext('2d');
+      ctx.fillStyle = THEME[state.theme].page;
+      ctx.fillRect(0, 0, out.width, out.height);
+      ctx.drawImage(renderer.domElement, 0, 0);
+      const a = document.createElement('a');
+      a.download = `showcase-${state.theme}-${state.palette}-${Date.now()}.png`;
+      a.href = out.toDataURL('image/png');
+      a.click();
+    },
+  };
+}
+
+/* ---------------- UI ---------------- */
+const canvas = $('#scene-canvas');
+let api = null;
+try {
+  api = buildScene(canvas);
+} catch (err) {
+  console.error(err);
+  showBootError('WebGL could not start on this device or browser.');
+}
+
+/* theme */
+function setTheme(theme, persist = true) {
+  state.theme = theme;
+  document.documentElement.classList.add('theme-switching');
+  document.documentElement.dataset.theme = theme;
+  requestAnimationFrame(() => requestAnimationFrame(() =>
+    document.documentElement.classList.remove('theme-switching')));
+  $('#theme-icon-moon').hidden = theme === 'dark';
+  $('#theme-icon-sun').hidden = theme !== 'dark';
+  $('#theme-label').textContent = theme === 'dark' ? 'Light' : 'Dark';
+  $('#theme-toggle').setAttribute('aria-pressed', String(theme === 'dark'));
+  if (persist) { try { localStorage.setItem('showcase-theme', theme); } catch (e) {} }
+  paintSwatches();
+  refreshTokenHexes();
+  if (api) api.applyTheme();
+}
+$('#theme-toggle').addEventListener('click', () => setTheme(state.theme === 'light' ? 'dark' : 'light'));
+
+/* palette */
+function paintSwatches() {
+  $$('.swatch[data-palette]').forEach((b) => {
+    b.style.background = PALETTES[b.dataset.palette][state.theme];
+  });
+}
+function setPalette(name) {
+  state.palette = name;
+  $$('.swatch[data-palette]').forEach((b) => {
+    const on = b.dataset.palette === name;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  if (api) api.applyColors();
+}
+$$('.swatch[data-palette]').forEach((b) =>
+  b.addEventListener('click', () => setPalette(b.dataset.palette)));
+
+/* speed */
+const speedInput = $('#speed');
+function paintSpeed() {
+  const v = +speedInput.value;
+  speedInput.style.setProperty('--fill', `${(v / 2) * 100}%`);
+  $('#speed-val').textContent = v.toFixed(2) + '×';
+}
+speedInput.addEventListener('input', () => { state.speed = +speedInput.value; paintSpeed(); });
+
+/* switches */
+function bindSwitch(el, get, set) {
+  const sync = () => {
+    el.setAttribute('aria-checked', String(get()));
+    el.classList.toggle('on', get());
+  };
+  el.addEventListener('click', () => { set(!get()); sync(); });
+  sync();
+  return sync;
+}
+bindSwitch($('#sw-rotate'),
+  () => state.autoRotate,
+  (v) => { state.autoRotate = v; if (api) api.controls.autoRotate = v; });
+bindSwitch($('#sw-wire'),
+  () => state.wireframe,
+  (v) => { state.wireframe = v; if (api) api.setWireframe(v); });
+
+/* buttons */
+$('#reset-cam').addEventListener('click', () => api && api.resetCamera());
+$('#snapshot').addEventListener('click', () => {
+  if (!api) return;
+  api.snapshot();
+  const b = $('#snapshot');
+  b.textContent = 'Saved';
+  b.disabled = true;
+  setTimeout(() => { b.textContent = 'Save PNG'; b.disabled = false; }, 900);
+});
+
+/* keyboard */
+window.addEventListener('keydown', (e) => {
+  if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+  switch (e.key.toLowerCase()) {
+    case ' ': e.preventDefault(); $('#sw-rotate').click(); break;
+    case 'p': {
+      const names = Object.keys(PALETTES);
+      setPalette(names[(names.indexOf(state.palette) + 1) % names.length]);
+      break;
+    }
+    case 'r': if (api) api.resetCamera(); break;
+    case 's': if (api) api.snapshot(); break;
+    case 't': setTheme(state.theme === 'light' ? 'dark' : 'light'); break;
+  }
+});
+
+/* ---------------- anatomy cards ---------------- */
+
+/* live readout */
+setInterval(() => {
+  if (!api) return;
+  const s = api.stats;
+  $('#stat-fps').textContent = s.fps || '—';
+  $('#stat-ms').textContent = s.ms ? s.ms.toFixed(1) : '—';
+  $('#stat-calls').textContent = s.calls;
+  $('#stat-tris').textContent = s.tris.toLocaleString('en-US');
+  const q = api.qualityName();
+  $('#gl-note').textContent =
+    (api.renderer.capabilities.isWebGL2 ? 'WebGL 2' : 'WebGL 1') +
+    ' · ACES filmic · shadows ' + (q === 'low' ? 'off' : 'on') +
+    ' · quality ' + q;
+}, 400);
+
+/* design tokens */
+const TOKENS = [
+  ['--page', 'Page'], ['--canvas', 'Canvas'], ['--surface', 'Surface'], ['--inset', 'Inset'],
+  ['--ink', 'Ink'], ['--ink-2', 'Ink 2'], ['--ink-3', 'Ink 3'],
+  ['--line', 'Line'], ['--line-strong', 'Line strong'],
+  ['--accent', 'Accent'], ['--accent-ink', 'Accent ink'], ['--accent-tint', 'Accent tint'],
+  ['--green', 'Green'], ['--orange', 'Orange'], ['--red', 'Red'],
+];
+const tokenGrid = $('#token-grid');
+TOKENS.forEach(([tok, label]) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'token';
+  b.dataset.token = tok;
+  b.innerHTML =
+    `<span class="token-chip" style="background: var(${tok})"></span>` +
+    `<span class="token-name">${label}</span>` +
+    `<span class="token-hex mono"></span>`;
+  b.addEventListener('click', async () => {
+    const hex = getComputedStyle(document.documentElement).getPropertyValue(tok).trim();
+    await copyText(hex);
+    const hexEl = b.querySelector('.token-hex');
+    b.classList.add('copied');
+    hexEl.textContent = 'copied';
+    setTimeout(() => { b.classList.remove('copied'); refreshTokenHexes(); }, 900);
+  });
+  tokenGrid.appendChild(b);
+});
+function refreshTokenHexes() {
+  $$('.token').forEach((b) => {
+    const hex = getComputedStyle(document.documentElement).getPropertyValue(b.dataset.token).trim();
+    b.querySelector('.token-hex').textContent = hex.toUpperCase();
+    b.title = `${b.dataset.token}: ${hex}`;
+  });
+}
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return; } catch (e) {}
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+}
+
+/* scroll choreography: the hero scene drifts and dims as it leaves view */
+let scrollQueued = false;
+function onScroll() {
+  if (scrollQueued || reducedMotion) return;
+  scrollQueued = true;
+  requestAnimationFrame(() => {
+    scrollQueued = false;
+    const p = Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
+    canvas.style.transform = `translateY(${(p * 8).toFixed(2)}%)`;
+    canvas.style.opacity = (1 - p * 0.4).toFixed(3);
+  });
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', onScroll, { passive: true });
+onScroll();
+
+/* scroll-linked reveal */
+const revealIO = 'IntersectionObserver' in window
+  ? new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('in'); revealIO.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 })
+  : null;
+$$('.section-head, .cards').forEach((el) => {
+  if (revealIO) revealIO.observe(el);
+  else el.classList.add('in');
+});
+
+/* init */
+setTheme(state.theme, false);
+setPalette('accent');
+paintSpeed();
+$('#year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

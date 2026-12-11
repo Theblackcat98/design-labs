@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fafafb">
+  <meta name="description" content="A walkable study of Calatrava's Sundial Bridge in Redding: real solar geometry moves the light, the 217-foot pylon is a true gnomon, and the dial reads only on the summer solstice.">
+  <title>Sundial Bridge — One True Day</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fafafb'/%3E%3Ccircle cx='16' cy='24' r='9' fill='none' stroke='%230285ff' stroke-width='2'/%3E%3Cpath d='M16 24 22 5' stroke='%231f2124' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ---- Beautiful UI design system tokens (light theme) ---- */
+    :root {
+      --page: #fafafb; --canvas: #f1f2f3; --surface: #ffffff; --inset: #f7f8f9;
+      --hover: #f4f5f6; --hover-2: #e7e9eb; --field: #f2f2f3;
+      --ink: #1f2124; --ink-2: #62656b; --ink-3: #9a9da3;
+      --line: #ecedef; --line-strong: #e0e2e5; --line-soft: #f3f4f5;
+      --accent: #0285ff; --accent-ink: #0070dd; --accent-tint: #e9f3ff;
+      --green: #199a4d; --green-tint: #e8f5ed; --orange: #ef720d; --orange-tint: #fdf1e5;
+      --radius-chip: 6px; --radius-control: 8px; --radius-card: 10px; --radius-window: 14px;
+      --shadow-btn: 0 0 0 1px var(--line-strong), 0 0 4px 0 rgba(0,0,0,0.04);
+      --shadow-card: 0 0 0 1px var(--line), 0 18px 47px 0 rgba(0,0,0,0.03), 0 7.5px 19px 0 rgba(0,0,0,0.02), 0 4px 10.5px 0 rgba(0,0,0,0.02);
+      --shadow-overlay: 0 0 0 1px var(--line), 0 25px 50px 0 rgba(0,0,0,0.05), 0 12px 24px 0 rgba(0,0,0,0.04);
+      --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-link: cubic-bezier(0.16, 1, 0.3, 1);
+      --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: var(--page); color: var(--ink); }
+    body {
+      font-family: var(--font-sans); font-size: 14px; line-height: 1.5; letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased; font-feature-settings: "cv11" "ss01";
+    }
+    #stage { position: fixed; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    [hidden] { display: none !important; }
+
+    /* ---- Islands ---- */
+    .island {
+      position: fixed; z-index: 10; padding: 10px 12px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+      border-radius: var(--radius-card); box-shadow: var(--shadow-card);
+    }
+    .label, .kicker {
+      font-family: var(--font-mono); font-size: 10.5px; line-height: 1.4; font-weight: 500;
+      letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3);
+    }
+    .kicker { color: var(--accent-ink); }
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+
+    #brand { top: 16px; left: 16px; display: flex; flex-direction: column; gap: 1px; }
+    #brand .mark { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+    #brand .sub { font-size: 11px; color: var(--ink-2); }
+
+    #clock { top: 16px; left: 50%; transform: translateX(-50%); min-width: 300px; text-align: center; }
+    #clock .row1 { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    #clock .time { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 500; letter-spacing: 0.01em; }
+    #clock .date { font-size: 11.5px; color: var(--ink-2); margin-top: -1px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px; padding: 2px 7px; border-radius: 9999px;
+      font: 500 10px/1.3 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase;
+      background: var(--hover); color: var(--ink-2);
+    }
+    .badge .dot { width: 6px; height: 6px; border-radius: 9999px; background: var(--ink-3); }
+    .badge.is-live { background: var(--green-tint); color: var(--green); }
+    .badge.is-live .dot { background: var(--green); animation: pulse 1.1s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    #clock .stats { display: grid; grid-template-columns: repeat(3, auto); gap: 0 16px; justify-content: center; margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--line-soft); }
+    #clock .stats > div { display: flex; flex-direction: column; align-items: flex-start; gap: 0; text-align: left; }
+    #clock .stats .v { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #clock .stats .v em { font-style: normal; color: var(--ink-3); }
+
+    #views { top: 16px; right: 16px; display: flex; gap: 2px; padding: 4px; }
+    .seg {
+      height: 30px; padding: 0 11px; border: 0; border-radius: var(--radius-control);
+      background: transparent; color: var(--ink-2); font-size: 12.5px; font-weight: 500;
+      transition: background 140ms var(--ease-out-strong), color 120ms ease-out;
+    }
+    .seg:hover { background: var(--hover); color: var(--ink); }
+    .seg.is-on { background: var(--ink); color: var(--surface); }
+    .seg:focus-visible, .btn:focus-visible, .chip:focus-visible, .scrub:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    #card { top: 72px; right: 16px; width: 308px; max-height: calc(100vh - 300px); overflow: auto; padding: 12px 14px 13px; }
+    #card h2 { margin: 3px 0 6px; font-size: 16px; font-weight: 600; line-height: 1.2; letter-spacing: -0.012em; text-wrap: balance; }
+    #card p { margin: 0 0 8px; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+    #card ul { margin: 0 0 8px; padding: 0; list-style: none; }
+    #card li { position: relative; padding-left: 12px; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+    #card li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 4px; height: 4px; border-radius: 9999px; background: var(--accent); }
+    #card dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--line-soft); }
+    #card dt { font-size: 11px; color: var(--ink-3); }
+    #card dd { margin: 0; font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; }
+    #card .close { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--ink-3); font-size: 16px; line-height: 1; }
+    #card .close:hover { background: var(--hover); color: var(--ink); }
+
+    #console { left: 50%; bottom: 16px; transform: translateX(-50%); width: min(900px, calc(100vw - 32px)); padding: 10px 14px 12px; }
+    .scrubs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+    .scrub-wrap { display: block; }
+    .scrub-wrap .label { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .scrub-wrap .label b { font-weight: 500; color: var(--ink-2); text-transform: none; letter-spacing: 0.02em; }
+    .scrub { display: block; width: 100%; height: 44px; border-radius: var(--radius-chip); cursor: pointer; touch-action: none; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line-soft); }
+    .group { display: flex; align-items: center; gap: 6px; }
+    .btn {
+      height: 30px; padding: 0 11px; border: 0; border-radius: var(--radius-control);
+      background: var(--surface); box-shadow: var(--shadow-btn); font-size: 12.5px; font-weight: 500; color: var(--ink);
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: background 140ms var(--ease-out-strong), transform 150ms var(--ease-out-strong);
+    }
+    .btn:hover { background: var(--hover); }
+    .btn:active { transform: scale(0.97); }
+    .btn.icon { width: 30px; padding: 0; justify-content: center; }
+    .btn.icon svg { width: 12px; height: 12px; fill: currentColor; }
+    .btn.toggle { background: transparent; box-shadow: none; color: var(--ink-3); }
+    .btn.toggle:hover { color: var(--ink); background: var(--hover); }
+    .btn.toggle.is-on { background: var(--accent-tint); color: var(--accent-ink); }
+    .chips { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--radius-control); background: var(--inset); }
+    .chip {
+      height: 24px; padding: 0 8px; border: 0; border-radius: var(--radius-chip); background: transparent;
+      font-size: 11.5px; font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums;
+      transition: background 120ms ease-out, color 120ms ease-out;
+    }
+    .chip:hover { background: var(--hover-2); color: var(--ink); }
+    .chip.is-on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-btn); }
+
+    #hint { left: 16px; bottom: 16px; font-size: 11.5px; color: var(--ink-2); padding: 7px 11px; }
+    #hint kbd { font: 500 10.5px var(--font-mono); padding: 1px 5px; border-radius: 4px; background: var(--inset); color: var(--ink-2); }
+
+    /* ---- In-world markers ---- */
+    #markers { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+    .marker {
+      position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 9999px;
+      pointer-events: auto; cursor: pointer; border: 0; padding: 0;
+      background: color-mix(in srgb, var(--surface) 78%, transparent);
+      box-shadow: 0 0 0 1.5px var(--ink), 0 0 0 4px color-mix(in srgb, var(--surface) 55%, transparent);
+      transition: opacity 140ms var(--ease-out-strong), transform 150ms var(--ease-out-strong);
+    }
+    .marker::after { content: ""; position: absolute; inset: 7px; border-radius: 9999px; background: var(--accent); }
+    .marker:hover { transform: scale(1.25); }
+    .marker .tag {
+      position: absolute; left: 50%; top: -8px; transform: translate(-50%, -100%); white-space: nowrap;
+      padding: 2px 7px; border-radius: var(--radius-chip); background: var(--tooltip-bg); color: var(--tooltip-fg);
+      font: 500 10.5px/1.4 var(--font-mono); letter-spacing: 0.03em; opacity: 0; transition: opacity 120ms ease-out;
+    }
+    .marker:hover .tag, .marker:focus-visible .tag { opacity: 1; }
+
+    .tip-label {
+      position: fixed; left: 0; top: 0; z-index: 6; pointer-events: none; transform: translate(-50%, calc(-100% - 14px));
+      padding: 5px 9px; border-radius: var(--radius-control); background: var(--tooltip-bg); color: var(--tooltip-fg);
+      font: 500 10.5px/1.45 var(--font-mono); letter-spacing: 0.02em; white-space: nowrap; font-variant-numeric: tabular-nums;
+      box-shadow: var(--shadow-overlay);
+    }
+    .tip-label b { color: var(--tooltip-muted); font-weight: 400; }
+    .tip-label::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 14px; background: var(--tooltip-bg); }
+
+    #walkbar { left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--ink-2); }
+    #stick { position: fixed; z-index: 11; left: 18px; bottom: 18px; width: 112px; height: 112px; border-radius: 9999px; border: 1px solid var(--line-strong); background: color-mix(in srgb, var(--surface) 55%, transparent); touch-action: none; }
+    #stick i { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 9999px; background: color-mix(in srgb, var(--ink) 78%, transparent); }
+
+    #loader { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: var(--page); transition: opacity 280ms var(--ease-link); }
+    #loader .mark { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+    #loader .sub { font-size: 11.5px; color: var(--ink-3); }
+    #loader .bar { width: 132px; height: 2px; border-radius: 9999px; background: var(--line); overflow: hidden; }
+    #loader .bar i { display: block; width: 40%; height: 100%; background: var(--accent); animation: slide 1.1s var(--ease-link) infinite; }
+    @keyframes slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(360%); } }
+    #loader.is-done { opacity: 0; pointer-events: none; }
+    #loader .err { max-width: 420px; padding: 12px 14px; text-align: left; font: 12px/1.5 var(--font-mono); color: var(--ink-2); background: var(--inset); border-radius: var(--radius-control); }
+
+    body.is-walking #console, body.is-walking #hint, body.is-walking #card, body.is-walking #markers { display: none; }
+    body.no-labels #markers { display: none; }
+    body.is-idle .island:not(#loader) { opacity: 0.42; }
+    body.is-idle #markers { opacity: 0.5; }
+
+    @media (max-width: 860px) {
+      #brand .sub, #hint, #clock .stats > div:nth-child(3) { display: none; }
+      #brand { padding: 8px 10px; }
+      #clock { top: 62px; left: 16px; transform: none; min-width: 0; text-align: left; padding: 8px 10px; }
+      #clock .row1, #clock .stats { justify-content: flex-start; }
+      #views { padding: 3px; gap: 1px; }
+      .seg { height: 28px; padding: 0 8px; font-size: 11.5px; }
+      #console { bottom: 10px; padding: 8px 10px 10px; }
+      .scrubs { grid-template-columns: 1fr; }
+      .controls { gap: 6px 8px; }
+      #card { top: auto; bottom: 196px; right: 10px; left: 10px; width: auto; max-height: 34vh; }
+      #walkbar { bottom: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" aria-label="The Sundial Bridge over the Sacramento River, lit by the real sun"></canvas>
+
+  <div id="brand" class="island" aria-hidden="true">
+    <div class="mark">Sundial Bridge</div>
+    <div class="sub">Redding, California · 40.5922° N 122.3775° W</div>
+  </div>
+
+  <div id="clock" class="island">
+    <div class="row1">
+      <span id="clock-time" class="time">–:–:––</span>
+      <span id="clock-live" class="badge is-live"><i class="dot"></i><span>Live</span></span>
+    </div>
+    <div id="clock-date" class="date">—</div>
+    <div class="stats">
+      <div><span class="label">Sun</span><span id="stat-sun" class="v num">—</span></div>
+      <div><span class="label">Shadow tip</span><span id="stat-tip" class="v num">—</span></div>
+      <div><span class="label">Dial reads</span><span id="stat-dial" class="v num">—</span></div>
+    </div>
+  </div>
+
+  <div id="views" class="island" role="group" aria-label="View">
+    <button class="seg is-on" data-view="aerial">Aerial</button>
+    <button class="seg" data-view="plaza">Plaza</button>
+    <button class="seg" data-view="deck">Deck</button>
+    <button class="seg" data-view="river">River</button>
+    <button class="seg" data-view="walk">Walk</button>
+  </div>
+
+  <aside id="card" class="island" hidden aria-live="polite">
+    <button class="close" id="card-close" aria-label="Close">×</button>
+    <div id="card-kicker" class="kicker">—</div>
+    <h2 id="card-title">—</h2>
+    <p id="card-lead"></p>
+    <ul id="card-facts"></ul>
+    <dl id="card-live"></dl>
+  </aside>
+
+  <section id="console" class="island" aria-label="Time and date">
+    <div class="scrubs">
+      <label class="scrub-wrap">
+        <span class="label">Hour <b id="hour-read">—</b></span>
+        <canvas id="scrub-hour" class="scrub" role="slider" tabindex="0" aria-label="Hour of day" aria-valuemin="0" aria-valuemax="24"></canvas>
+      </label>
+      <label class="scrub-wrap">
+        <span class="label">Date <b id="date-read">—</b></span>
+        <canvas id="scrub-date" class="scrub" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="365"></canvas>
+      </label>
+    </div>
+    <div class="controls">
+      <div class="group">
+        <button id="btn-play" class="btn icon" aria-label="Play">
+          <svg id="icon-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.5 6z"/></svg>
+          <svg id="icon-pause" viewBox="0 0 12 12" aria-hidden="true" hidden><path d="M2.2 1.2h2.8v9.6H2.2zM7 1.2h2.8v9.6H7z"/></svg>
+        </button>
+        <div class="chips" id="speed" role="group" aria-label="Speed">
+          <button class="chip is-on" data-speed="0">Paused</button>
+          <button class="chip" data-speed="60">1 min/s</button>
+          <button class="chip" data-speed="600">10 min/s</button>
+          <button class="chip" data-speed="3600">1 h/s</button>
+          <button class="chip" data-speed="season">Season</button>
+        </div>
+      </div>
+      <div class="group">
+        <button id="btn-now" class="btn">Now</button>
+        <div class="chips" id="presets" role="group" aria-label="Time of day">
+          <button class="chip" data-preset="dawn">Dawn</button>
+          <button class="chip" data-preset="golden">Golden</button>
+          <button class="chip" data-preset="noon">Noon</button>
+          <button class="chip" data-preset="dusk">Dusk</button>
+          <button class="chip" data-preset="night">Night</button>
+        </div>
+      </div>
+      <div class="group">
+        <button id="btn-dial" class="btn toggle is-on" aria-pressed="true">Dial lines</button>
+        <button id="btn-labels" class="btn toggle is-on" aria-pressed="true">Labels</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="hint" class="island">Drag to orbit · Scroll to zoom · Click the bridge · <kbd>Space</kbd> play · <kbd>N</kbd> now</div>
+  <div id="markers"></div>
+  <div id="tip-label" class="tip-label" hidden></div>
+  <div id="walkbar" class="island" hidden><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk · drag to look</span><button id="btn-exit-walk" class="btn">Exit walk</button></div>
+  <div id="stick" hidden aria-label="Movement stick"><i></i></div>
+
+  <div id="loader">
+    <div class="mark">Sundial Bridge</div>
+    <div class="bar"><i></i></div>
+    <div class="sub" id="loader-sub">Placing the sun</div>
+  </div>
+
+  <script src="./solar.js"></script>
+  <script src="./skyline.js"></script>
+  <script src="./farridge.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module">
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { Reflector } from 'three/addons/objects/Reflector.js';
+  import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js';
+
+  /* =========================================================================
+     0 · Foundations
+     ========================================================================= */
+  const S = globalThis.Solar;
+  const loaderEl = document.getElementById('loader');
+  const loaderSub = document.getElementById('loader-sub');
+  const fail = (err) => {
+    console.error(err);
+    loaderSub.textContent = 'Could not start — ' + (err && err.message ? err.message : err) + '. The 3D modules load from a CDN; check the connection, or serve the folder with `node home.mjs`.';
+    loaderSub.classList.add('err');
+  };
+  window.addEventListener('error', (e) => { if (!loaderEl.classList.contains('is-done')) fail(e.error || e.message); });
+  if (!S) throw new Error('solar.js did not load');
+
+  const { clamp, lerp, smoothstep } = THREE.MathUtils;
+  const D2R = Math.PI / 180, R2D = 180 / Math.PI, TAU = Math.PI * 2;
+  const FT = S.FT, FOOT = S.FOOT;
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+  const mod = (a, n) => ((a % n) + n) % n;
+
+  function rng(seed) {
+    let a = seed >>> 0;
+    return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function hash2(x, y) { const h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123; return h - Math.floor(h); }
+  function noise2(x, y) {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    return lerp(lerp(hash2(xi, yi), hash2(xi + 1, yi), u), lerp(hash2(xi, yi + 1), hash2(xi + 1, yi + 1), u), v);
+  }
+  function fbm(x, y, oct = 3) {
+    let a = 0.5, s = 0, n = 0;
+    for (let i = 0; i < oct; i++) { s += a * noise2(x, y); n += a; x = x * 2.03 + 17.1; y = y * 2.01 + 9.7; a *= 0.5; }
+    return s / n;
+  }
+
+  /* A box or tube strut from point a to point b (metres). */
+  const _va = new THREE.Vector3(), _vb = new THREE.Vector3(), _vy = new THREE.Vector3(0, 1, 0);
+  function strut(a, b, w, h = w, radial = 0) {
+    _va.set(a[0], a[1], a[2]); _vb.set(b[0], b[1], b[2]).sub(_va);
+    const len = _vb.length();
+    const g = radial ? new THREE.CylinderGeometry(w, w, len, radial, 1, true) : new THREE.BoxGeometry(w, len, h);
+    g.translate(0, len / 2, 0);
+    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(_vy, _vb.normalize()));
+    g.translate(_va.x, _va.y, _va.z);
+    return g;
+  }
+
+  /* =========================================================================
+     1 · The ground
+     Water is y = 0. The pylon's foot is at (3, y, 0); the deck's centreline
+     is x = 0 running north (−z) to south (+z).
+     ========================================================================= */
+  const PLAZA_Y = 6.8;                                  // north terrace = level of the deck's north end
+  const SOUTH_Y = 6.0;                                  // south landing
+  const DECK_N = -29.0;
+  const DECK_S = DECK_N + S.PYLON.deckLengthM;          // +184.4
+  const DECK_W = S.PYLON.deckWidthM;                    // 7.01
+  const deckT = (z) => clamp((z - DECK_N) / (DECK_S - DECK_N), 0, 1);
+  const deckY = (z) => 6.55 - 0.25 * (2 * deckT(z) - 1) + 1.6 * Math.sin(Math.PI * deckT(z));
+  const PIER_Z = 116;                                   // the V-pier stands at the south water's edge
+
+  /* Water's edge, read from the aerial and the USGS elevation model (x east, z south). */
+  const NORTH_EDGE = [[-900, 150], [-600, 95], [-300, 52], [-119, 30], [-28, 20], [0, 14], [90, 8], [150, 0], [288, -3], [450, 5], [900, -10]];
+  const SOUTH_EDGE = [[-900, 210], [-600, 165], [-300, 135], [-165, 128], [-74, 122], [0, 111], [45, 108], [85, 98], [130, 103], [250, 122], [450, 128], [900, 140]];
+  /* A shallow swale crosses the dial and runs east to the gravel beach. */
+  const SWALE = [[-40, -44], [-12, -52], [12, -60], [38, -50], [62, -40], [86, -32]];
+  /* Gravel bars: centre, half-length, half-width, crest height above the river. */
+  const BARS = [{ x: -98, z: 96, a: 40, b: 10, h: 0.9 }, { x: 218, z: 112, a: 57, b: 8, h: 0.8 }];
+
+  /* z of a bank line at x, as a smooth (cubic Hermite) curve through its points. */
+  function edgeZ(line, x) {
+    const n = line.length;
+    if (x <= line[0][0] || x >= line[n - 1][0]) {
+      const a = x <= line[0][0] ? line[0] : line[n - 1], b = x <= line[0][0] ? line[1] : line[n - 2];
+      return a[1] + (x - a[0]) * (a[1] - b[1]) / (a[0] - b[0]);
+    }
+    let i = 0;
+    while (i < n - 2 && x > line[i + 1][0]) i++;
+    const p0 = line[Math.max(0, i - 1)], p1 = line[i], p2 = line[i + 1], p3 = line[Math.min(n - 1, i + 2)];
+    const h = p2[0] - p1[0], t = (x - p1[0]) / h, t2 = t * t, t3 = t2 * t;
+    const m1 = (p2[1] - p0[1]) / (p2[0] - p0[0]), m2 = (p3[1] - p1[1]) / (p3[0] - p1[0]);
+    return (2 * t3 - 3 * t2 + 1) * p1[1] + (t3 - 2 * t2 + t) * h * m1 + (-2 * t3 + 3 * t2) * p2[1] + (t3 - t2) * h * m2;
+  }
+  function distToPath(path, x, z) {
+    let best = Infinity;
+    for (let i = 1; i < path.length; i++) {
+      const ax = path[i - 1][0], az = path[i - 1][1], dx = path[i][0] - ax, dz = path[i][1] - az;
+      const t = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz), 0, 1);
+      best = Math.min(best, Math.hypot(x - (ax + dx * t), z - (az + dz * t)));
+    }
+    return best;
+  }
+
+  /* Hand-shaped ground within ~300 m of the bridge. */
+  function innerY(x, z) {
+    const zn = edgeZ(NORTH_EDGE, x), zs = edgeZ(SOUTH_EDGE, x);
+    let y;
+    if (z > zn && z < zs) {                                       // in the channel
+      const d = Math.min(z - zn, zs - z);
+      y = -0.45 - 2.5 * smoothstep(d, 0, 36);
+      for (const b of BARS) {
+        const q = Math.hypot((x - b.x) / b.a, (z - b.z) / b.b);
+        if (q < 1) y = Math.max(y, -0.5 + (b.h + 0.5) * (1 - q * q));
+      }
+    } else if (z <= zn) {                                         // north bank
+      const d = zn - z;
+      y = 2.0 * smoothstep(d, -1, 9) + (PLAZA_Y - 2.0) * smoothstep(d, 12, 30);
+      if (d > 10) y = Math.max(1.0, y - 2.6 * (1 - smoothstep(distToPath(SWALE, x, z), 0, 10)));
+    } else {                                                      // south bank
+      const d = z - zs;
+      y = 1.6 * smoothstep(d, -1, 7) + (SOUTH_Y - 1.6) * smoothstep(d, 6, 22);
+    }
+    return y;
+  }
+
+  /* Real terrain beyond: USGS 3DEP heights baked into farridge.js (public domain). */
+  const FAR = globalThis.FAR_RIDGE || null;
+  const TILE_ORIGIN = { x: -0.2, z: -80.2 };        // the tile is centred on the published bridge coordinate: 80 m south of the pylon's foot
+  let farWet = null, farCell = 100, farRip = null;
+  if (FAR) {
+    farCell = (FAR.km * 2000) / (FAR.n - 1);
+    farWet = new Uint8Array(FAR.n * FAR.n);
+    const bin = atob(FAR.wet);
+    for (let k = 0; k < farWet.length; k++) farWet[k] = (bin.charCodeAt(k >> 3) >> (7 - (k & 7))) & 1;
+    // distance (in cells) from every cell to the river, up to 5 cells: the riparian corridor
+    const n = FAR.n, R = 5;
+    farRip = new Uint8Array(n * n);
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      let m = 255;
+      for (let dj = -R; dj <= R; dj++) for (let di = -R; di <= R; di++) {
+        const ii = i + di, jj = j + dj;
+        if (ii < 0 || jj < 0 || ii >= n || jj >= n) continue;
+        if (farWet[jj * n + ii]) { const dd = Math.max(Math.abs(di), Math.abs(dj)); if (dd < m) m = dd; }
+      }
+      farRip[j * n + i] = m;
+    }
+  }
+  const farH = (i, j) => { i = clamp(i, 0, FAR.n - 1); j = clamp(j, 0, FAR.n - 1); const k = j * FAR.n + i; return farWet[k] ? -1.6 : FAR.h[k]; };
+  function demY(x, z) {
+    if (!FAR) return innerY(x, z);
+    const fx = (x + TILE_ORIGIN.x) / farCell + (FAR.n - 1) / 2, fz = (z + TILE_ORIGIN.z) / farCell + (FAR.n - 1) / 2;
+    const i = Math.floor(fx), j = Math.floor(fz), u = fx - i, v = fz - j;
+    if (i < 0 || j < 0 || i >= FAR.n - 1 || j >= FAR.n - 1) return 0;
+    return lerp(lerp(farH(i, j), farH(i + 1, j), u), lerp(farH(i, j + 1), farH(i + 1, j + 1), u), v);
+  }
+  function groundY(x, z) {
+    const r = Math.hypot(x, z - 60);
+    if (!FAR || r < 300) return innerY(x, z);
+    const w = smoothstep(r, 300, 480), d = demY(x, z);
+    return w >= 1 ? d : lerp(innerY(x, z), d, w);
+  }
+
+  /* The dial: a fan around the foot. Bearing is clockwise from north. */
+  function polar(x, z) { const dx = x - FOOT.x, dz = z - FOOT.z; return { r: Math.hypot(dx, dz), b: Math.atan2(dx, -dz) * R2D }; }
+  const inFan = (x, z) => { const p = polar(x, z); return p.r > 28.5 && p.r < 104 && p.b > -62 && p.b < 42 && z < edgeZ(NORTH_EDGE, x) - 4; };
+  const inLawn = (x, z) => { const p = polar(x, z); return p.r > 32 && p.r < 64 && p.b > -25.4 && p.b < 5.9; };
+
+  /* Where the trees are. Near the bridge from the aerial, farther out from the
+     elevation model's river corridor. Returns a planting density 0..1.       */
+  function woodland(x, z) {
+    const zn = edgeZ(NORTH_EDGE, x), zs = edgeZ(SOUTH_EDGE, x);
+    const inN = z <= zn, d = inN ? zn - z : z - zs;
+    let den = 0;
+    if (d > 11 && d < (inN ? 62 : 74)) {                           // riparian bands along both banks
+      den = 0.92;
+      if (inN) {
+        const p = polar(x, z);
+        if (p.r < 120 && p.b > -68 && p.b < 48) den = 0;           // keep the dial and its margin open
+        if (Math.abs(x) < 9 && z > -46) den = 0;                   // the deck's north landing
+        if (distToPath(SWALE, x, z) < 7) den *= 0.3;               // the swale stays open
+      } else if (z > 172 && x > -26 && x < 96) den = 0;            // the south landing and the museum's forecourt
+      if (x < -140) den *= 0.6;
+    } else {
+      const p = polar(x, z);
+      if (!(p.r < 128 && p.b > -72 && p.b < 52)) {                 // scattered valley oaks on dry ground
+        const n = fbm(x * 0.0045 + 3.1, z * 0.0045 + 8.7, 3);
+        den = (x > 120 ? 0.36 : 0.14) * smoothstep(n, 0.42, 0.66);
+        if (x < -700 && z > -60) den *= 0.12;                      // town
+      }
+    }
+    return den;
+  }
+  function farWoodland(x, z) {
+    if (!FAR) return 0;
+    const i = clamp(Math.round((x + TILE_ORIGIN.x) / farCell + (FAR.n - 1) / 2), 0, FAR.n - 1);
+    const j = clamp(Math.round((z + TILE_ORIGIN.z) / farCell + (FAR.n - 1) / 2), 0, FAR.n - 1);
+    const rip = farRip[j * FAR.n + i];
+    if (rip <= 3) return 0.88;
+    const n = fbm(x * 0.0031 + 3.1, z * 0.0031 + 8.7, 3);
+    let den = 0.42 * smoothstep(n, 0.44, 0.68);
+    if (x < -1300) den *= 0.1;                                     // town
+    return den;
+  }
+  const treeDensity = (x, z) => {
+    const r = Math.hypot(x, z - 60);
+    if (r < 380) return woodland(x, z);
+    if (r > 460) return farWoodland(x, z);
+    return lerp(woodland(x, z), farWoodland(x, z), smoothstep(r, 380, 460));
+  };
+
+  /* Surface colour for a point of ground, for high summer and for the green winter. */
+  const PAL = {
+    bedDeep: new THREE.Color(0x3d4738), bedShallow: new THREE.Color(0x8b8266), gravel: new THREE.Color(0xcdbb95), bankSoil: new THREE.Color(0x7c7256),
+    path: new THREE.Color(0xd9d0ba), plaza: new THREE.Color(0xd8c8a2), plaza2: new THREE.Color(0xc6b48c),
+    lawn: new THREE.Color(0x6f9c54), lawnDry: new THREE.Color(0xa3a565), lawnWinter: new THREE.Color(0x86ad5e), concrete: new THREE.Color(0xcfcdc5),
+    grassSummerA: new THREE.Color(0xbca968), grassSummerB: new THREE.Color(0x949058), grassWinterA: new THREE.Color(0x84a457), grassWinterB: new THREE.Color(0xa9b56c),
+    litter: new THREE.Color(0x5c5a3a), litterWinter: new THREE.Color(0x55583a), town: new THREE.Color(0xa9a69c),
+  };
+  function terrainColor(x, z, y, summer, winter) {
+    const zn = edgeZ(NORTH_EDGE, x), zs = edgeZ(SOUTH_EDGE, x);
+    const m1 = fbm(x * 0.021 + 1.7, z * 0.021 + 4.3, 3), m2 = noise2(x * 0.09, z * 0.09);
+    const r = Math.hypot(x, z - 60);
+    if (y < -0.2) {                                               // river bed
+      summer.copy(PAL.bedDeep).lerp(PAL.bedShallow, smoothstep(y, -2.8, -0.2)); winter.copy(summer);
+    } else if (Math.abs(z - zn) < 15 || Math.abs(z - zs) < 15) {  // gravel shore
+      summer.copy(PAL.gravel).lerp(PAL.bankSoil, m2 * 0.45 * smoothstep(y, 1.0, 3.5)); winter.copy(summer);
+    } else if (z > 176 && y > 4 && x > -22 && x < 92) {           // south landing
+      summer.copy(PAL.concrete).lerp(PAL.gravel, m2 * 0.25); winter.copy(summer);
+    } else if (inLawn(x, z)) {                                    // the dial's lawn wedge
+      summer.copy(PAL.lawn).lerp(PAL.lawnDry, m2 * 0.35); winter.copy(PAL.lawnWinter).lerp(PAL.lawn, m2 * 0.35);
+    } else if (inFan(x, z)) {                                     // the dial's tan fan
+      summer.copy(PAL.plaza).lerp(PAL.plaza2, m1 * 0.6); winter.copy(summer);
+    } else if ((Math.abs(z - zn) < 10.5 && Math.abs(z - zn) > 6.5 && x < -6) || (Math.abs(z - zs) < 11 && Math.abs(z - zs) > 7.5)) {
+      summer.copy(PAL.path).lerp(PAL.gravel, m2 * 0.3); winter.copy(summer);   // riverside trails
+    } else {
+      const wood = r < 440 ? woodland(x, z) : farWoodland(x, z);
+      summer.copy(PAL.grassSummerA).lerp(PAL.grassSummerB, m1);
+      winter.copy(PAL.grassWinterA).lerp(PAL.grassWinterB, m1);
+      const w = clamp(wood * (0.8 + 0.7 * m2), 0, 1);
+      summer.lerp(PAL.litter, w * 0.8); winter.lerp(PAL.litterWinter, w * 0.75);
+      if (x < -900) { const t = smoothstep(-x, 900, 1500) * 0.8; summer.lerp(PAL.town, t); winter.lerp(PAL.town, t); }
+    }
+  }
+
+  /* The year, as two numbers the shaders understand. */
+  function season(dayOfYear) {
+    const n = dayOfYear;
+    const green = smoothstep(345, 365, n) + smoothstep(n, 300, 335) * 0 + (1 - smoothstep(n, 95, 135)) * smoothstep(n, 330, 365, 0); // placeholder, replaced below
+    return green;
+  }
+  /* uWinter: 1 when the hills are green (Dec–Mar), 0 in the dry season. */
+  function winterGreen(n) { return n >= 330 ? smoothstep(n, 330, 352) : (1 - smoothstep(n, 96, 122)) * smoothstep(n, 2, 16); }
+  /* Leaf state for deciduous trees: fullness 0..1 and a colour. */
+  function leafState(n) {
+    const full = smoothstep(n, 78, 108) * (1 - smoothstep(n, 300, 334));
+    const c = new THREE.Color();
+    if (n < 120) c.copy(leafState.spring).lerp(leafState.summer, smoothstep(n, 92, 122));
+    else if (n < 288) c.copy(leafState.summer);
+    else if (n < 338) c.copy(leafState.summer).lerp(leafState.fall, smoothstep(n, 290, 314)).lerp(leafState.bare, smoothstep(n, 318, 338));
+    else c.copy(leafState.bare).lerp(leafState.spring, smoothstep(n, 340, 372));
+    return { full, color: c };
+  }
+  leafState.spring = new THREE.Color(0x8fbf52); leafState.summer = new THREE.Color(0x4a7a34); leafState.fall = new THREE.Color(0xc99a34); leafState.bare = new THREE.Color(0x5f5947);
+/*@@NEXT@@*/
+  </script>
+</body>
+</html>

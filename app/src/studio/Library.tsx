@@ -6,6 +6,7 @@ import { Inspector } from './Inspector';
 import { Icon } from '../components/Icon';
 import { Thumb } from '../components/Thumb';
 import { Empty, StatusChip, TagChip } from '../components/bits';
+import { CATEGORIES, categoryLabel } from '../categories';
 import { STATUSES, type Project, type SortMode, type Status, type ViewMode } from '../types';
 import { timeAgo } from '../lib/util';
 
@@ -78,13 +79,13 @@ function GalleryView({ visible, selId, select, open }: ViewProps) {
   );
 }
 
-type Key = 'title' | 'folder' | 'status' | 'comments' | 'updated';
+type Key = 'title' | 'category' | 'folder' | 'status' | 'comments' | 'updated';
 function TableView({ visible, selId, select, open }: ViewProps) {
   const [key, setKey] = useState<Key | null>(null);
   const [dir, setDir] = useState<1 | -1>(1);
   const rows = useMemo(() => {
     if (!key) return visible;
-    const val = (p: Project) => ({ title: p.title.toLowerCase(), folder: p.folder, status: STATUSES.findIndex((s) => s.id === p.status), comments: openComments(p), updated: p.updatedAt }[key]);
+    const val = (p: Project) => ({ title: p.title.toLowerCase(), category: categoryLabel(p.category), folder: p.folder, status: STATUSES.findIndex((s) => s.id === p.status), comments: openComments(p), updated: p.updatedAt }[key]);
     return [...visible].sort((a, b) => (val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : 0) * dir);
   }, [visible, key, dir]);
   const th = (k: Key, label: string) => (
@@ -95,11 +96,12 @@ function TableView({ visible, selId, select, open }: ViewProps) {
   return (
     <div className="tbl-wrap">
       <table className="tbl">
-        <thead><tr>{th('title', 'Project')}{th('folder', 'Folder')}{th('status', 'Status')}<th>Tags</th>{th('comments', 'Open comments')}{th('updated', 'Updated')}</tr></thead>
+        <thead><tr>{th('title', 'Project')}{th('category', 'Category')}{th('folder', 'Folder')}{th('status', 'Status')}<th>Tags</th>{th('comments', 'Open comments')}{th('updated', 'Updated')}</tr></thead>
         <tbody>
           {rows.map((p) => (
             <tr key={p.id} data-selected={selId === p.id ? '1' : '0'} onClick={() => select(p.id)} onDoubleClick={() => open(p.id)}>
               <td><button type="button" className="row-hit" aria-pressed={selId === p.id} onClick={() => select(p.id)}>{p.title}</button></td>
+              <td>{categoryLabel(p.category)}</td>
               <td className="mono">{p.folder}</td>
               <td><StatusChip status={p.status} /></td>
               <td><span className="tags">{p.tags.map((t) => <TagChip key={t} tag={t} />)}</span></td>
@@ -124,12 +126,12 @@ export function Library() {
   const prefs = usePrefs();
   const f = useFilters();
   const nav = useNavigate();
-  const visible = useMemo(() => applyFilters(projects, f, prefs.sort), [projects, f.folder, f.tag, f.status, f.q, prefs.sort]); // eslint-disable-line react-hooks/exhaustive-deps
+  const visible = useMemo(() => applyFilters(projects, f, prefs.sort), [projects, f.folder, f.category, f.tag, f.status, f.q, prefs.sort]); // eslint-disable-line react-hooks/exhaustive-deps
   const chosen = projects.find((p) => p.id === f.sel);
   const selected = chosen ?? visible.find((p) => p.featured) ?? visible[0];
   const select = (id: string) => f.set({ sel: id });
   const open = (id: string) => nav(`/studio/p/${id}`);
-  const filtered = !!(f.folder || f.tag || f.status || f.q);
+  const filtered = !!(f.folder || f.category || f.tag || f.status || f.q);
   const View = { board: BoardView, gallery: GalleryView, table: TableView }[prefs.view];
 
   return (
@@ -151,6 +153,7 @@ export function Library() {
         {filtered && (
           <div className="active-filters">
             {f.folder && <button type="button" className="chip" onClick={() => f.set({ folder: null })}>folder: {f.folder} ×</button>}
+            {f.category && <button type="button" className="chip" onClick={() => f.set({ category: null })}>{CATEGORIES.find((c) => c.id === f.category)?.label ?? f.category} ×</button>}
             {f.tag && <button type="button" className="chip" onClick={() => f.set({ tag: null })}>tag: {f.tag} ×</button>}
             {f.status && <button type="button" className="chip" onClick={() => f.set({ status: null })}>{f.status} ×</button>}
             {f.q && <button type="button" className="chip" onClick={() => f.set({ q: null })}>“{f.q}” ×</button>}

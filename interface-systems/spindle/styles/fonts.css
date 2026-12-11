@@ -1,0 +1,8 @@
+/* Font family overrides: next/font variables win over the static stacks in
+   tokens.css. Imported after tokens.css. */
+
+:root {
+  --font-display: var(--font-instrument), 'Times New Roman', serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, 'SF Mono', Menlo, monospace;
+}

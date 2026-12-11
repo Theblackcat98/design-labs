@@ -1,50 +1,45 @@
 # design-labs
 
-UI kits, desktop skins, and generative wallpaper studies.
+Design experiments organized by discipline, with a local Studio and Showcase app.
 
 ## Contents
 
-| Folder | What is in it |
+| Category | What is in it |
 | --- | --- |
-| [`ui-kit/`](ui-kit/) | Tactile UI specification (`ui-brief.md`), a live component gallery (`index.html`) and an app-agnostic starter shell (`template.html`) |
-| [`hermesdesktop/`](hermesdesktop/) | Hermes Desktop and CLI skin themes: `ag1.yaml`, `ag2.yaml`, `ag3.yaml`, `antigravity-onyx.yaml` |
-| [`herdr-app/`](herdr-app/) | Procedural wallpaper generators written with Python and Pillow, and their rendered 2400x1400 PNGs |
-| [`palettes/`](palettes/) | 100 palettes (860 colours) copied from eight design posts — ramps, gradients, semantic tokens, Flexoki, OKLCH scales, hue families, duotone ramps, halftone inks — as JSON, CSS variables, a browsable shelf, and two plate renderers that redraw every set as a horizontal 1440x900 print |
-| [`loaders/`](loaders/) | Loader Atlas: 97 procedural loading animations on Canvas 2D, deduplicated from seven galleries into one self-contained `index.html` (272 KB, zero dependencies) |
-| [`motion-lab/`](motion-lab/) | Interactive motion-design specimens (`index.html`) and fullscreen kinetic plates (`backgrounds.html`) |
-| [`orrery/`](orrery/) | Interactive Three.js orrery — the celestial mechanics behind it are written up in `MECHANICS.md` |
-| [`aurelia/`](aurelia/) | Aurelia: interactive clockwork orrery in Three.js — three worlds orbiting a star, with a catalogue HUD, daylight and nocturne themes |
-
-Loose files in the repo root:
-
-- `toyota-1zz-engine.html` — Interactive procedural Three.js model of the Toyota 1ZZ-FE engine.
-- `living-room.html` — Single-file Three.js recreation of a golden-hour living room.
-- `HWKfVo_bYAAdBV6.jpeg` — cubench chart comparing five computer-use tools on the same 40 Linux desktop tasks.
+| [`interface-systems/`](interface-systems/) | UI kit, Hermes Desktop skins, and the Spindle marketing site |
+| [`color-studies/`](color-studies/) | Palette Shelf: palettes, color tokens, CSS variables, and renderers |
+| [`motion-interaction/`](motion-interaction/) | Loader Atlas and interactive motion-design specimens |
+| [`generative-visuals/`](generative-visuals/) | Wallpaper generators, Copilot visual experiments, and standalone illustrations |
+| [`interactive-worlds/`](interactive-worlds/) | Aurelia, Orrery, Showcase, Sundial Bridge, Wave Tank, and standalone 3D studies |
 
 ## Wallpapers
 
 | Aurora ribbons | Halftone graphite |
 | --- | --- |
-| ![Aurora ribbons](herdr-app/aurora_ribbons.png) | ![Halftone graphite](herdr-app/halftone_graphite.png) |
+| ![Aurora ribbons](generative-visuals/wallpapers/herdr-app/aurora_ribbons.png) | ![Halftone graphite](generative-visuals/wallpapers/herdr-app/halftone_graphite.png) |
 | `aurora_ribbons.py` | `halftone_graphite.py` |
 
 | Isometric weave | Topographic contours |
 | --- | --- |
-| ![Isometric weave](herdr-app/isometric_weave.png) | ![Topographic contours](herdr-app/topo_contours.png) |
+| ![Isometric weave](generative-visuals/wallpapers/herdr-app/isometric_weave.png) | ![Topographic contours](generative-visuals/wallpapers/herdr-app/topo_contours.png) |
 | `isometric_weave.py` | `topo_contours.py` |
 
 Each generator draws a 2400x1400 image with [Pillow](https://pypi.org/project/pillow/) and writes a PNG next to the script (overwriting the one in the repo). `topo_contours.py` keeps the centre quiet for a home-screen prompt.
 
 ```bash
 pip install pillow
-python3 herdr-app/aurora_ribbons.py
+python3 generative-visuals/wallpapers/herdr-app/aurora_ribbons.py
 ```
 
 Size, palette and the other parameters are constants at the top of each script.
 
 ## UI kit
 
-Open `ui-kit/index.html` in a browser for the component gallery. `ui-kit/template.html` is the starter shell for a new app; `ui-kit/ui-brief.md` is the written specification both follow.
+Open `interface-systems/ui-kit/index.html` in a browser for the component gallery. `interface-systems/ui-kit/template.html` is the starter shell for a new app; `interface-systems/ui-kit/ui-brief.md` is the written specification both follow.
+
+## Studio app
+
+See [`app/README.md`](app/README.md) for running the local-first project browser and showcase.
 
 ## Home page
 

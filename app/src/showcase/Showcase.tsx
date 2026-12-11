@@ -10,6 +10,7 @@ import { usePinning } from '../lib/pins';
 import { useTitle } from '../lib/useTitle';
 import { baseName, fmtBytes } from '../lib/util';
 import { SITE } from '../site';
+import { CATEGORIES, categoryLabel } from '../categories';
 import { statusLabel, type Project, type ProjectFile } from '../types';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -30,6 +31,7 @@ export function ShowcaseLayout() {
         <Link to="/" className="sc-word">design<em>·</em>labs</Link>
         <nav aria-label="Sections">
           <NavLink to="/" end>Index</NavLink>
+          <a href="#categories" onClick={(e) => { e.preventDefault(); document.getElementById('categories')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>Categories</a>
           <a href="#folders" onClick={(e) => { e.preventDefault(); document.getElementById('folders')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>Folders</a>
           <Link to="/studio">Studio</Link>
         </nav>
@@ -71,6 +73,7 @@ function Caption({ project, all, big }: { project: Project; all: Project[]; big?
       <div className="sc-meta">
         <span>{cover?.w ? `${project.folder} · ${cover.w}×${cover.h}` : `${project.folder} · ${project.files.length} file${project.files.length === 1 ? '' : 's'}`}</span>
         <span className="sc-status" data-status={project.status}><i />{statusLabel(project.status)}</span>
+        <span>{categoryLabel(project.category)}</span>
         {project.tags.length > 0 && <span>{project.tags.join(' · ')}</span>}
       </div>
     </>
@@ -95,7 +98,11 @@ export function Index() {
 
   const featured = shown.find((p) => p.featured) ?? shown[0];
   const fFile = coverFile(featured);
-  const strip = folder ? shown.filter((p) => p.folder === folder) : shown;
+  const inFolder = folder ? shown.filter((p) => p.folder === folder) : shown;
+  const collections = CATEGORIES.map((category) => ({
+    ...category,
+    projects: inFolder.filter((p) => p.category === category.id),
+  })).filter((category) => category.projects.length > 0);
 
   return (
     <>
@@ -126,13 +133,24 @@ export function Index() {
         </section>
       </div>
 
-      <section className="sc-strip" aria-label="All plates">
-        {strip.map((p) => (
-          <Link key={p.id} to={`/p/${p.id}`} className="sc-tile" data-current={p.id === featured.id ? '1' : '0'}>
-            <div className="sc-tile-media"><Thumb project={p} /></div>
-            <span className="mono-label">Plate {pad(plateNumber(all, p.id))}{p.status === 'draft' ? ' · draft' : p.id === featured.id ? ' · featured' : ''}</span>
-            <span className="sc-tile-title">{p.title}</span>
-          </Link>
+      <section className="sc-collections" id="categories" aria-label="Collections by category">
+        {collections.map((category) => (
+          <section className="sc-collection" id={`category-${category.id}`} key={category.id}>
+            <header className="sc-collection-head">
+              <span className="mono-label">{category.projects.length} specimen{category.projects.length === 1 ? '' : 's'}</span>
+              <div><h2>{category.label}</h2><p>{category.description}</p></div>
+              <button type="button" className="mono-label" onClick={() => document.getElementById('categories')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Back to index ↑</button>
+            </header>
+            <div className="sc-grid">
+              {category.projects.map((p) => (
+                <Link key={p.id} to={`/p/${p.id}`} className="sc-tile" data-current={p.id === featured.id ? '1' : '0'}>
+                  <div className="sc-tile-media"><Thumb project={p} /></div>
+                  <span className="mono-label">Plate {pad(plateNumber(all, p.id))}{p.status === 'draft' ? ' · draft' : p.id === featured.id ? ' · featured' : ''}</span>
+                  <span className="sc-tile-title">{p.title}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
         ))}
       </section>
     </>

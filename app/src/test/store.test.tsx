@@ -2,6 +2,7 @@ import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { actions, openComments, useProjects } from '../store';
 import { fuzzy, slug } from '../lib/util';
+import { applyFilters } from '../studio/filters';
 
 const projects = () => renderHook(() => useProjects());
 
@@ -22,6 +23,18 @@ describe('store', () => {
     expect(a).toBe('dusk-gradients');
     expect(b).toBe('dusk-gradients-2');
     expect(result.current.find((p) => p.id === a)?.status).toBe('draft');
+  });
+
+  it('assigns and filters projects by category', () => {
+    const { result } = projects();
+    let id = '';
+    act(() => { id = actions.create({ title: 'Motion Study', folder: 'motion-lab', category: 'motion' }); });
+    expect(result.current.find((p) => p.id === id)?.category).toBe('motion');
+    const visible = applyFilters(result.current, { folder: '', category: 'motion', tag: '', status: '', q: '' }, 'order');
+    expect(visible.length).toBeGreaterThan(0);
+    expect(visible.every((p) => p.category === 'motion')).toBe(true);
+    const folder = applyFilters(result.current, { folder: 'motion-lab', category: 'motion', tag: '', status: '', q: '' }, 'order');
+    expect(folder.every((p) => p.category === 'motion' && p.folder === 'motion-lab')).toBe(true);
   });
 
   it('moves a project between columns and orders it before a sibling', () => {
