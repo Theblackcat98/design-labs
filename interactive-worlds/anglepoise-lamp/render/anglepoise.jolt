@@ -1,0 +1,14 @@
+stage = studio_cyclorama(size=22, color=(0.12, 0.13, 0.16), rough=0.85)
+
+lamp = import("../models/anglepoise.glb", as="lamp")
+  | place(z=0)
+  | hero(true)
+
+rig = env("studio_3point", ev=-0.8, rot=25)
+  + area_light("key", size=(2.2, 1.4), ev=2.5, temp=5000) | aim(lamp, az=35, el=40, dist=3.0)
+  + area_light("rim", size=(1.0, 2.4), ev=2.6, temp=7200) | aim(lamp, az=-130, el=30, dist=3.0)
+  + point_light("bulb_light", pos=(0.703, 0.0, 0.504), power=16, temp=3000, radius=0.015)
+
+cam = camera(fov=38, pos=(1.15, -1.28, 1.11), target=(0.12, 0.02, 0.37))
+
+render(engine="pt", res=(1280, 960), spp=1024, tone="agx", denoise="atrous", bloom=0.08, strict=true)

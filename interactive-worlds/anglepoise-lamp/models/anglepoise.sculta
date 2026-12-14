@@ -1,0 +1,118 @@
+# Anglepoise 1227-style constant-tension desk lamp — a real manufactured object,
+# modelled in Sculta-Pipe (Z-up, metres). Pose: lower arm leaning forward from
+# the base hinge P0=(0,0,0.075) to the elbow P1=(0.17,0,0.52), upper arm to the
+# head joint P2=(0.47,0,0.70), conical shade aimed down-forward at -50deg about Y.
+# Exposed balancing springs run behind each arm; twin steel rods carry both arms.
+# Named parts are exported together with --scene (materials stay per-part).
+
+# --- Weighted dome base, rubber foot ring, pivot bracket cheeks -----------------
+base = revolve([(0.0, 0.0), (0.115, 0.0), (0.115, 0.02), (0.09, 0.05),
+                (0.05, 0.07), (0.0, 0.075)], segs=64)
+  | mat("cream_paint", color=(0.92, 0.88, 0.80), metallic=0.0, roughness=0.35)
+
+foot_ring = torus(0.112, 0.007, segs=64, at=(0, 0, 0.010))
+  | mat("rubber", color=(0.05, 0.05, 0.05), metallic=0.0, roughness=0.9)
+
+bracket = box(0.075, 0.014, 0.085, at=(-0.002, 0.042, 0.038))
+  | add(box(0.075, 0.014, 0.085, at=(-0.002, -0.042, 0.038)))
+  | add(cyl(0.038, 0.014, segs=32, axis=y, at=(0, 0.042, 0.075)))
+  | add(cyl(0.038, 0.014, segs=32, axis=y, at=(0, -0.042, 0.075)))
+  | mat("cream_paint", color=(0.92, 0.88, 0.80), metallic=0.0, roughness=0.35)
+
+# Inline rocker switch on the floor cable (added below, near the cable trail).
+switch = box(0.055, 0.024, 0.018)
+  | rot(0, 0, 149) | move(-0.30, 0.235, 0.009)
+  | mat("rubber", color=(0.05, 0.05, 0.05), metallic=0.0, roughness=0.85)
+
+# --- Twin-rod arms with cross pins ----------------------------------------------
+# Lower arm: P0 -> P1, u=(0.3569,0,0.9342), rods at y=+-0.03, inset 0.025 each end.
+lower_arm = tube([(0.0089, 0.03, 0.0984), (0.1611, 0.03, 0.4966)], r=0.009)
+  | add(tube([(0.0089, -0.03, 0.0984), (0.1611, -0.03, 0.4966)], r=0.009))
+  | add(cyl(0.011, 0.078, segs=16, axis=y, at=(0.0196, 0, 0.1264)))
+  | add(cyl(0.011, 0.078, segs=16, axis=y, at=(0.1502, 0, 0.4683)))
+  | mat("cream_paint", color=(0.92, 0.88, 0.80), metallic=0.0, roughness=0.35)
+
+# Upper arm: P1 -> P2, u=(0.8575,0,0.5145).
+upper_arm = tube([(0.1914, 0.03, 0.5329), (0.4486, 0.03, 0.6871)], r=0.009)
+  | add(tube([(0.1914, -0.03, 0.5329), (0.4486, -0.03, 0.6871)], r=0.009))
+  | add(cyl(0.011, 0.078, segs=16, axis=y, at=(0.2172, 0, 0.5483)))
+  | add(cyl(0.011, 0.078, segs=16, axis=y, at=(0.4230, 0, 0.6718)))
+  | mat("cream_paint", color=(0.92, 0.88, 0.80), metallic=0.0, roughness=0.35)
+
+# --- Exposed balancing springs (helix sweeps behind each arm) -------------------
+# Lower spring: 24 turns, centreline 0.040 behind the arm axis, coil R=0.013,
+# with anchor links from each coil end back to the arm axis.
+lower_spring = tube([(0.3569 * (0.07 + 0.33 * i / 160) - 0.9342 * (0.040 + 0.013 * sin(150.80 * i / 160)),
+                      0.013 * cos(150.80 * i / 160),
+                      0.075 + 0.9342 * (0.07 + 0.33 * i / 160) + 0.3569 * (0.040 + 0.013 * sin(150.80 * i / 160)))
+                     for i in range(161)], r=0.0022)
+  | add(sphere(0.007, segs=12, at=(-0.0124, 0.013, 0.1547)))
+  | add(sphere(0.007, segs=12, at=(0.1054, 0.013, 0.4620)))
+  | add(tube([(-0.0124, 0.013, 0.1547), (0.025, 0, 0.1404)], r=0.0035))
+  | add(tube([(0.1054, 0.013, 0.4620), (0.1428, 0, 0.4487)], r=0.0035))
+  | mat("chrome", color=(0.75, 0.77, 0.80), metallic=1.0, roughness=0.18)
+
+# Upper spring: 20 turns, centreline 0.036 above/back of the arm axis, coil R=0.011.
+upper_spring = tube([(0.17 + 0.8575 * (0.06 + 0.24 * i / 120) - 0.5145 * (0.036 + 0.011 * sin(125.66 * i / 120)),
+                      0.011 * cos(125.66 * i / 120),
+                      0.52 + 0.5145 * (0.06 + 0.24 * i / 120) + 0.8575 * (0.036 + 0.011 * sin(125.66 * i / 120)))
+                     for i in range(121)], r=0.002)
+  | add(sphere(0.006, segs=12, at=(0.2030, 0.011, 0.5818)))
+  | add(sphere(0.006, segs=12, at=(0.4088, 0.011, 0.7052)))
+  | add(tube([(0.2030, 0.011, 0.5818), (0.2215, 0, 0.5509)], r=0.003))
+  | add(tube([(0.4088, 0.011, 0.7052), (0.4273, 0, 0.6744)], r=0.003))
+  | mat("chrome", color=(0.75, 0.77, 0.80), metallic=1.0, roughness=0.18)
+
+# --- Joint discs + through bolts -------------------------------------------------
+joint_base = cyl(0.030, 0.085, segs=36, axis=y, at=(0, 0, 0.075))
+  | mat("cream_paint", color=(0.92, 0.88, 0.80), metallic=0.0, roughness=0.35)
+joint_elbow = cyl(0.030, 0.085, segs=36, axis=y, at=(0.17, 0, 0.52))
+  | mat("cream_paint", color=(0.92, 0.88, 0.80), metallic=0.0, roughness=0.35)
+joint_head = cyl(0.028, 0.085, segs=36, axis=y, at=(0.47, 0, 0.70))
+  | mat("cream_paint", color=(0.92, 0.88, 0.80), metallic=0.0, roughness=0.35)
+
+bolt_base = cyl(0.012, 0.095, segs=20, axis=y, at=(0, 0, 0.075))
+  | mat("chrome", color=(0.75, 0.77, 0.80), metallic=1.0, roughness=0.18)
+bolt_elbow = cyl(0.012, 0.095, segs=20, axis=y, at=(0.17, 0, 0.52))
+  | mat("chrome", color=(0.75, 0.77, 0.80), metallic=1.0, roughness=0.18)
+bolt_head = cyl(0.012, 0.095, segs=20, axis=y, at=(0.47, 0, 0.70))
+  | mat("chrome", color=(0.75, 0.77, 0.80), metallic=1.0, roughness=0.18)
+
+# --- Conical shade: hollow lathe profile, rolled rim, carry handle --------------
+# Built along +Z (rim at z=0, apex z=0.17), then rot(0,-50,0) aims the opening
+# down-forward; move() puts the rim centre at (0.6347, 0, 0.5618).
+shade = revolve([(0.0, 0.175), (0.030, 0.175), (0.038, 0.155), (0.055, 0.115),
+                 (0.085, 0.045), (0.105, 0.0), (0.099, 0.0), (0.080, 0.048),
+                 (0.050, 0.112), (0.033, 0.150), (0.026, 0.168), (0.0, 0.168)], segs=64)
+  | add(torus(0.102, 0.007, segs=64))
+  | add(arc_tube(center=(0, 0, 0.17), rx=0.032, rz=0.045, start=0, end=180, r=0.006))
+  | rot(0, -50, 0) | move(0.6347, 0, 0.5618)
+  | mat("cream_paint", color=(0.92, 0.88, 0.80), metallic=0.0, roughness=0.35)
+
+shade_collar = torus(0.040, 0.007, segs=48, at=(0, 0, 0.145))
+  | rot(0, -50, 0) | move(0.6347, 0, 0.5618)
+  | mat("chrome", color=(0.75, 0.77, 0.80), metallic=1.0, roughness=0.18)
+
+shade_neck = tube([(0.47, 0, 0.70), (0.4892, 0, 0.6839)], r=0.017)
+  | mat("cream_paint", color=(0.92, 0.88, 0.80), metallic=0.0, roughness=0.35)
+
+bulb = sphere(0.030, segs=32)
+  | scale(1, 1, 1.4) | rot(0, -50, 0) | move(0.5964, 0, 0.5939)
+  | mat("warm_bulb", color=(1.0, 0.85, 0.60), metallic=0.0, roughness=0.4,
+        emissive=(1.0, 0.62, 0.28), emissive_strength=2.5)
+
+# --- Power cable: from the shade neck, along the arms, trailing on the floor ----
+cable = tube([(0.489, 0.016, 0.684), (0.436, 0.035, 0.708), (0.38, 0.040, 0.680),
+              (0.30, 0.042, 0.660), (0.22, 0.045, 0.615), (0.17, 0.045, 0.575),
+              (0.100, 0.045, 0.422), (0.058, 0.048, 0.310), (0.015, 0.050, 0.197),
+              (-0.009, 0.050, 0.123), (-0.10, 0.070, 0.050), (-0.16, 0.130, 0.020),
+              (-0.24, 0.200, 0.010), (-0.34, 0.260, 0.008), (-0.46, 0.290, 0.008),
+              (-0.58, 0.295, 0.008), (-0.68, 0.270, 0.008), (-0.74, 0.220, 0.008)], r=0.0065)
+  | mat("rubber", color=(0.05, 0.05, 0.05), metallic=0.0, roughness=0.9)
+
+# UK plug lying on the floor at the cable end: beveled body, two flat prongs.
+plug = box(0.052, 0.036, 0.026)
+  | bevel(all, 0.005) | rot(0, 0, 40) | move(-0.767, 0.198, 0.013)
+  | add(box(0.026, 0.007, 0.0015) | rot(0, 0, 40) | move(-0.803, 0.179, 0.013))
+  | add(box(0.026, 0.007, 0.0015) | rot(0, 0, 40) | move(-0.792, 0.166, 0.013))
+  | mat("rubber", color=(0.05, 0.05, 0.05), metallic=0.0, roughness=0.85)

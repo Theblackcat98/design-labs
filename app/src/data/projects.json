@@ -194,7 +194,7 @@
     "id": "palettes",
     "folder": "palettes",
     "title": "Palette Shelf",
-    "description": "60 palettes and 430 colours copied from five design posts — metal ramps, five-stop gradients, semantic token scales, Flexoki, and OKLCH hue ramps. JSON per post, CSS custom properties, and a browsable self-contained page.",
+    "description": "60 palettes and 430 colours copied from five design posts \u2014 metal ramps, five-stop gradients, semantic token scales, Flexoki, and OKLCH hue ramps. JSON per post, CSS custom properties, and a browsable self-contained page.",
     "status": "shipped",
     "tags": [
       "palette",
@@ -298,7 +298,7 @@
     "id": "loaders",
     "folder": "loaders",
     "title": "Loader Atlas",
-    "description": "97 procedural loading animations drawn with Canvas 2D — seven galleries merged into one self-contained page with the duplicates collapsed, behind category filters, name search, an inspector and an Ember Wave palette swap.",
+    "description": "97 procedural loading animations drawn with Canvas 2D \u2014 seven galleries merged into one self-contained page with the duplicates collapsed, behind category filters, name search, an inspector and an Ember Wave palette swap.",
     "status": "shipped",
     "tags": [
       "canvas",
@@ -319,7 +319,7 @@
       {
         "path": "motion-interaction/loaders/build.py",
         "kind": "py",
-        "bytes": 9218
+        "bytes": 9275
       },
       {
         "path": "motion-interaction/loaders/index.html",
@@ -372,7 +372,7 @@
   {
     "id": "aurelia",
     "folder": "aurelia",
-    "title": "Aurelia · A Clockwork Orrery",
+    "title": "Aurelia \u00b7 A Clockwork Orrery",
     "description": "Aurelia is an interactive 3D orrery in brass and glass: one star, three worlds, and an engraved dial you can explore.",
     "status": "draft",
     "tags": [],
@@ -435,7 +435,7 @@
   {
     "id": "motion-lab",
     "folder": "motion-lab",
-    "title": "KINETIC ATELIER — Motion Design Skill Laboratory",
+    "title": "KINETIC ATELIER \u2014 Motion Design Skill Laboratory",
     "description": "Interactive motion-design specimens and fullscreen kinetic plates.",
     "status": "draft",
     "tags": [],
@@ -459,7 +459,7 @@
   {
     "id": "orrery",
     "folder": "orrery",
-    "title": "Orrery — The Honest Machine",
+    "title": "Orrery \u2014 The Honest Machine",
     "description": "A brass mechanical planetarium that computes real planetary positions and engraves its own gear-ratio approximation error on every wheel.",
     "status": "draft",
     "tags": [],
@@ -493,7 +493,7 @@
   {
     "id": "showcase",
     "folder": "showcase",
-    "title": "Showcase — an interactive Three.js showpiece",
+    "title": "Showcase \u2014 an interactive Three.js showpiece",
     "description": "A single-file interactive showpiece: real-time WebGL scene, live design tokens, motion curves, and keyboard-first controls.",
     "status": "draft",
     "tags": [],
@@ -522,7 +522,7 @@
   {
     "id": "spindle",
     "folder": "spindle",
-    "title": "Spindle — marketing site",
+    "title": "Spindle \u2014 marketing site",
     "description": "One-page, scroll-driven marketing site for Spindle, an AI agent orchestration app. Tagline: Talk to one. Work with all.",
     "status": "draft",
     "tags": [],
@@ -963,7 +963,7 @@
   {
     "id": "sundial-bridge",
     "folder": "sundial-bridge",
-    "title": "Sundial Bridge — One True Day",
+    "title": "Sundial Bridge \u2014 One True Day",
     "description": "A walkable study of Calatrava's Sundial Bridge in Redding: real solar geometry moves the light, the 217-foot pylon is a true gnomon, and the dial reads only on the summer solstice.",
     "status": "draft",
     "tags": [],
@@ -974,7 +974,7 @@
       {
         "path": "interactive-worlds/sundial-bridge/RESEARCH.md",
         "kind": "md",
-        "bytes": 33435
+        "bytes": 33586
       },
       {
         "path": "interactive-worlds/sundial-bridge/farridge.js",
@@ -1007,7 +1007,7 @@
   {
     "id": "wave-tank",
     "folder": "wave-tank",
-    "title": "Wave Tank — 2D Acoustic & Ripple Interference Lab",
+    "title": "Wave Tank \u2014 2D Acoustic & Ripple Interference Lab",
     "description": "Studio-grade interactive 2D wave tank: finite-difference wave equation with absorbing boundaries, double-slit diffraction, parabolic & whispering-gallery reflectors, phased arrays, Doppler sources, and three precision render modes.",
     "status": "draft",
     "tags": [],
@@ -1081,7 +1081,7 @@
   {
     "id": "living-room",
     "folder": "living-room",
-    "title": "Golden Hour Living Room — Three.js Recreation",
+    "title": "Golden Hour Living Room \u2014 Three.js Recreation",
     "description": "Single-file Three.js recreation of a golden-hour living room.",
     "category": "worlds",
     "status": "draft",
@@ -1119,7 +1119,7 @@
   {
     "id": "toyota-1zz-engine",
     "folder": "toyota-1zz-engine",
-    "title": "1ZZ-FE — Mechanical Study 01",
+    "title": "1ZZ-FE \u2014 Mechanical Study 01",
     "description": "Interactive procedural Three.js model of the Toyota 1ZZ-FE engine from the 2007 Corolla S.",
     "category": "worlds",
     "status": "draft",
@@ -1151,6 +1151,82 @@
         "path": "generative-visuals/illustrations/tree-sunset-realistic/tree-sunset-realistic.svg",
         "kind": "image",
         "bytes": 58882
+      }
+    ]
+  },
+  {
+    "id": "anglepoise-lamp",
+    "folder": "anglepoise-lamp",
+    "title": "Anglepoise Lamp \u2014 Sculta \u00d7 Jolteon",
+    "description": "A real manufactured object modelled in 3D: an Anglepoise 1227-style constant-tension desk lamp, built with [Sculta](https://wrong.systems/sculta/) (3D CAD) and rendered with [Jolteon](https://wrong.systems/jolteon/) (OpenPBR path tracer), verified by Jolteon's 9-invariant --strict oracle.",
+    "category": "worlds",
+    "status": "draft",
+    "tags": [],
+    "featured": false,
+    "order": 22,
+    "cover": "interactive-worlds/anglepoise-lamp/render/anglepoise.png",
+    "files": [
+      {
+        "path": "interactive-worlds/anglepoise-lamp/README.md",
+        "kind": "md",
+        "bytes": 3606
+      },
+      {
+        "path": "interactive-worlds/anglepoise-lamp/models/anglepoise_4view.png",
+        "kind": "image",
+        "bytes": 77270,
+        "w": 640,
+        "h": 640
+      },
+      {
+        "path": "interactive-worlds/anglepoise-lamp/render/anglepoise.png",
+        "kind": "image",
+        "bytes": 1796472,
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "path": "interactive-worlds/anglepoise-lamp/render/anglepoise_strict.txt",
+        "kind": "text",
+        "bytes": 926
+      }
+    ]
+  },
+  {
+    "id": "sculta-jolteon",
+    "folder": "sculta-jolteon",
+    "title": "Design Labs \u2014 Sculta \u00d7 Jolteon render test",
+    "description": "A new design-lab folder. Models a small terracotta ceramic mug with [Sculta](https://wrong.systems/sculta/) (3D CAD) and renders it with [Jolteon](https://wrong.systems/jolteon/) (OpenPBR path tracer), checked by Jolteon's 9-invariant --strict render oracle.",
+    "category": "worlds",
+    "status": "draft",
+    "tags": [],
+    "featured": false,
+    "order": 23,
+    "cover": "interactive-worlds/sculta-jolteon/render/mug.png",
+    "files": [
+      {
+        "path": "interactive-worlds/sculta-jolteon/README.md",
+        "kind": "md",
+        "bytes": 5838
+      },
+      {
+        "path": "interactive-worlds/sculta-jolteon/models/mug_4view.png",
+        "kind": "image",
+        "bytes": 49624,
+        "w": 512,
+        "h": 512
+      },
+      {
+        "path": "interactive-worlds/sculta-jolteon/render/mug.png",
+        "kind": "image",
+        "bytes": 1328971,
+        "w": 1024,
+        "h": 1024
+      },
+      {
+        "path": "interactive-worlds/sculta-jolteon/render/mug_strict.txt",
+        "kind": "text",
+        "bytes": 452
       }
     ]
   }

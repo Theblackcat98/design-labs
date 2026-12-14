@@ -10,7 +10,7 @@ Design experiments organized by discipline, with a local Studio and Showcase app
 | [`color-studies/`](color-studies/) | Palette Shelf: palettes, color tokens, CSS variables, and renderers |
 | [`motion-interaction/`](motion-interaction/) | Loader Atlas and interactive motion-design specimens |
 | [`generative-visuals/`](generative-visuals/) | Wallpaper generators, Copilot visual experiments, and standalone illustrations |
-| [`interactive-worlds/`](interactive-worlds/) | Aurelia, Orrery, Showcase, Sundial Bridge, Wave Tank, and standalone 3D studies |
+| [`interactive-worlds/`](interactive-worlds/) | Aurelia, Orrery, Showcase, Sundial Bridge, Wave Tank, Anglepoise Lamp, the Sculta × Jolteon mug study, and standalone 3D studies |
 
 ## Wallpapers
 

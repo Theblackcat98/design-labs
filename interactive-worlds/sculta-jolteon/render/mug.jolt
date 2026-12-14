@@ -1,0 +1,13 @@
+stage = studio_cyclorama(size=22, color=(0.14, 0.15, 0.18), rough=0.82)
+
+mug = import("../models/mug.glb", as="mug")
+  | place(z=0)
+  | hero(true)
+
+rig = env("studio_3point", ev=0.0, rot=25)
+  + area_light("key", size=(2.6, 1.6), ev=4.0, temp=5500) | aim(mug, az=38, el=42, dist=5.0)
+  + area_light("rim", size=(1.2, 3.0), ev=3.4, temp=7600) | aim(mug, az=-138, el=26, dist=4.6)
+
+cam = camera(fov=40) | frame(mug, fill=0.72, az=32, el=22)
+
+render(engine="pt", res=(1024, 1024), spp=512, tone="agx", denoise="atrous", bloom=0.03, strict=true)

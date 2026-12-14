@@ -1,0 +1,14 @@
+OK [92891.7ms cpu:pt 1024spp] 1280x960 hash=19f3be066a58fdf0 strict=PASS
+cam: pos=(1.15,-1.28,1.11) fov=38 clear=1.11m clip=0 nan=0
+photo: Y_p05=0.17 p50=0.45 p95=0.57 | black=0.0% blown=0.0% stdev=0.14 | noise_p95=0.078 (51.8% conv)
+objs(21):
+  bolt_base: OCCLUDED (vis=0% behind=joint_base)
+  bulb: OCCLUDED (vis=0% behind=shade)
+  stage: uv=[0.00..1.00,0.00..1.00] fill=100x100% vis=100% border=4476 dom=#67656c
+  shade: uv=[0.69..0.87,0.28..0.53] fill=18x25% vis=40% border=0 dom=#c7bbad
+  base: uv=[0.38..0.50,0.66..0.77] fill=12x11% vis=48% border=0 dom=#cabaab
+  lower_arm: uv=[0.43..0.53,0.42..0.67] fill=10x25% vis=27% border=0 dom=#b6a290
+  cable: uv=[0.27..0.69,0.26..0.65] fill=42x39% vis=1% border=0 dom=#2c2826
+  joint_head: uv=[0.66..0.73,0.26..0.33] fill=7x7% vis=91% border=0 dom=#bcaea0
+  ... (+13 more: 13 visible, 0 occluded, 0 off_screen)
+lights(4): key=34% rim=34% bulb_light=17% env=16% (shadow_cov=4%)

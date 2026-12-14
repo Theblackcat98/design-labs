@@ -1,0 +1,7 @@
+OK [40322.8ms cpu:pt 512spp] 1024x1024 hash=279cea13f43712a4 strict=PASS
+cam: pos=(0.31,-0.46,0.29) fov=40 clear=0.29m clip=0 nan=0
+photo: Y_p05=0.40 p50=0.48 p95=0.58 | black=0.0% blown=0.0% stdev=0.06 | noise_p95=0.060 (45.1% conv)
+objs(2):
+  stage: uv=[0.00..1.00,0.00..1.00] fill=100x100% vis=100% border=4092 dom=#797a84
+  mug: uv=[0.27..0.71,0.28..0.73] fill=44x45% vis=88% border=0 dom=#ad5f41
+lights(3): key=42% rim=34% env=24% (shadow_cov=9%)
