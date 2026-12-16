@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e5e4e0">
+  <meta name="description" content="FATHOM Issue No. 07 — an interactive natural-science magazine descending eleven kilometres from sunlight to the deep ocean trenches.">
+  <title>FATHOM · Issue No. 07 — The Deep Ocean</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230b5960'/%3E%3Cpath d='M7 7h18v4H12v4h10v4H12v7H7z' fill='%23f3ead8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#reader">Skip to the magazine</a>
+  <main class="gallery" id="reader" aria-label="FATHOM digital magazine reader">
+    <div class="gallery-grain" aria-hidden="true"></div>
+
+    <header class="reader-header">
+      <button class="wordmark" id="home-button" type="button" aria-label="Return to front cover">FATHOM <span>07</span></button>
+      <p class="reader-status"><span id="section-name">The Deep Ocean Issue</span><i aria-hidden="true"></i><span id="page-status">Cover</span></p>
+      <nav class="reader-tools" aria-label="Reader controls">
+        <button class="tool-button" id="contents-button" type="button" aria-expanded="false" aria-controls="contents-drawer">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14M3 10h14M3 15.5h14"/></svg><span>Contents</span>
+        </button>
+        <span class="tool-divider" aria-hidden="true"></span>
+        <button class="tool-button icon-only" id="zoom-button" type="button" aria-label="Zoom in" aria-pressed="false" data-tooltip="Zoom · Z">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4M8.5 6v5M6 8.5h5"/></svg>
+        </button>
+        <button class="tool-button icon-only" id="fullscreen-button" type="button" aria-label="Enter fullscreen" data-tooltip="Fullscreen · F">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <section class="reading-room" aria-label="Magazine pages">
+      <div class="depth-rail" aria-hidden="true">
+        <span class="depth-rail-label">DEPTH / M</span>
+        <div class="depth-rail-line"><i id="depth-rail-marker"></i></div>
+        <span>0</span><span>11,000</span>
+      </div>
+
+      <button class="page-turn page-turn-prev" id="prev-button" type="button" aria-label="Previous spread" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+
+      <div class="book-scroller" id="book-scroller" tabindex="0" aria-label="Current magazine spread. Use left and right arrow keys to turn pages.">
+        <div class="book-sizer" id="book-sizer">
+          <div class="book" id="book" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <button class="page-turn page-turn-next" id="next-button" type="button" aria-label="Next spread">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+
+      <p class="reader-hint" id="reader-hint"><span>Open the issue</span><kbd>→</kbd></p>
+    </section>
+
+    <footer class="reader-footer">
+      <span class="footer-note">A JOURNAL OF NATURAL SCIENCE</span>
+      <div class="progress-track" id="progress-track" role="navigation" aria-label="Issue progress"></div>
+      <span class="footer-depth" id="footer-depth">SURFACE · 0 M</span>
+    </footer>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="contents-drawer" id="contents-drawer" aria-label="Issue contents" aria-hidden="true">
+      <header class="drawer-header">
+        <div><p class="eyebrow">ISSUE NO. 07</p><h2>Contents</h2></div>
+        <button class="drawer-close" id="contents-close" type="button" aria-label="Close contents">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg>
+        </button>
+      </header>
+      <p class="drawer-intro">Eleven kilometres. Five ocean zones. One remarkable living world.</p>
+      <div class="spread-grid" id="spread-grid"></div>
+      <footer class="drawer-footer"><span>FATHOM · SUMMER EDITION</span><span>21 PAGES</span></footer>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="artwork.js"></script>
+  <script src="pages.js"></script>
+  <script src="reader.js"></script>
+</body>
+</html>
