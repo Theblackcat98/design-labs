@@ -10,3 +10,6 @@ app/public/repo/
 # rendered plates (regenerate with color-studies/palettes/setplates.py / plates.py)
 color-studies/palettes/setplates/
 color-studies/palettes/plates/
+
+# local OpenCode config (contains secret MCP token)
+opencode.json
