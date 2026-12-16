@@ -37,6 +37,8 @@ Size, palette and the other parameters are constants at the top of each script.
 
 Open `interface-systems/ui-kit/index.html` in a browser for the component gallery. `interface-systems/ui-kit/template.html` is the starter shell for a new app; `interface-systems/ui-kit/ui-brief.md` is the written specification both follow.
 
+The expanded Tactile system (131 components, tokens and themes) lives on the Doop canvas `c4ZFEpJzAN` ("new-design-system"). See `interface-systems/ui-kit/hero-ui-coverage.md` for the HeroUI 148-component coverage atlas and `interface-systems/ui-kit/canvas/` for snapshots exported from the canvas.
+
 ## Studio app
 
 See [`app/README.md`](app/README.md) for running the local-first project browser and showcase.

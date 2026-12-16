@@ -1,0 +1,1409 @@
+{
+  "source": {
+    "heroui_index": "https://heroui.com/en/docs/react/components",
+    "canvas_id": "c4ZFEpJzAN",
+    "canvas_name": "new-design-system",
+    "canvas_pages": [
+      "Foundations",
+      "Reference",
+      "Components"
+    ],
+    "canvas_components": 141,
+    "tactile_components": 131,
+    "legacy_components": 10,
+    "generated": "2026-12-16",
+    "method": "Mapped from Doop get_canvas component signatures; ambiguous partials audited with get_component."
+  },
+  "summary": {
+    "total": 148,
+    "have": 59,
+    "partial": 30,
+    "missing": 59,
+    "free_total": 73,
+    "free_covered": 64,
+    "free_missing": 9
+  },
+  "categories": [
+    {
+      "name": "Buttons",
+      "total": 6,
+      "have": 3,
+      "partial": 1,
+      "missing": 2
+    },
+    {
+      "name": "Forms",
+      "total": 27,
+      "have": 10,
+      "partial": 6,
+      "missing": 11
+    },
+    {
+      "name": "Date and Time",
+      "total": 6,
+      "have": 3,
+      "partial": 1,
+      "missing": 2
+    },
+    {
+      "name": "Navigation",
+      "total": 14,
+      "have": 9,
+      "partial": 4,
+      "missing": 1
+    },
+    {
+      "name": "Overlays",
+      "total": 8,
+      "have": 7,
+      "partial": 0,
+      "missing": 1
+    },
+    {
+      "name": "Collections",
+      "total": 3,
+      "have": 0,
+      "partial": 3,
+      "missing": 0
+    },
+    {
+      "name": "Controls",
+      "total": 2,
+      "have": 2,
+      "partial": 0,
+      "missing": 0
+    },
+    {
+      "name": "Feedback",
+      "total": 10,
+      "have": 6,
+      "partial": 4,
+      "missing": 0
+    },
+    {
+      "name": "Layout",
+      "total": 5,
+      "have": 4,
+      "partial": 1,
+      "missing": 0
+    },
+    {
+      "name": "Media",
+      "total": 2,
+      "have": 2,
+      "partial": 0,
+      "missing": 0
+    },
+    {
+      "name": "Pickers",
+      "total": 3,
+      "have": 3,
+      "partial": 0,
+      "missing": 0
+    },
+    {
+      "name": "Typography",
+      "total": 2,
+      "have": 2,
+      "partial": 0,
+      "missing": 0
+    },
+    {
+      "name": "Data Display",
+      "total": 21,
+      "have": 7,
+      "partial": 6,
+      "missing": 8
+    },
+    {
+      "name": "Charts",
+      "total": 8,
+      "have": 0,
+      "partial": 0,
+      "missing": 8
+    },
+    {
+      "name": "AI",
+      "total": 19,
+      "have": 0,
+      "partial": 0,
+      "missing": 19
+    },
+    {
+      "name": "Colors",
+      "total": 6,
+      "have": 1,
+      "partial": 3,
+      "missing": 2
+    },
+    {
+      "name": "Utilities",
+      "total": 1,
+      "have": 0,
+      "partial": 1,
+      "missing": 0
+    },
+    {
+      "name": "Voice",
+      "total": 5,
+      "have": 0,
+      "partial": 0,
+      "missing": 5
+    }
+  ],
+  "items": [
+    {
+      "category": "Buttons",
+      "name": "Button",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Button / Icon Button / Pill",
+      "note": "Primary, icon and pill button variants"
+    },
+    {
+      "category": "Buttons",
+      "name": "ButtonGroup",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Button Group",
+      "note": ""
+    },
+    {
+      "category": "Buttons",
+      "name": "CloseButton",
+      "tier": "free",
+      "status": "missing",
+      "canvas": null,
+      "note": "Small close/dismiss button primitive"
+    },
+    {
+      "category": "Buttons",
+      "name": "EmojiReactionButton",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Defer: emoji reaction + count"
+    },
+    {
+      "category": "Buttons",
+      "name": "ToggleButton",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Toggle Button",
+      "note": ""
+    },
+    {
+      "category": "Buttons",
+      "name": "ToggleButtonGroup",
+      "tier": "free",
+      "status": "partial",
+      "canvas": "Tactile Segmented Control / Mode Tabs",
+      "note": "Single-select segmented exists; multi-select + arbitrary items needed"
+    },
+    {
+      "category": "Forms",
+      "name": "CellColorPicker",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Defer: settings-cell color picker"
+    },
+    {
+      "category": "Forms",
+      "name": "CellSelect",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Defer: settings-cell select"
+    },
+    {
+      "category": "Forms",
+      "name": "CellSlider",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Defer: settings-cell slider"
+    },
+    {
+      "category": "Forms",
+      "name": "CellSwitch",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Defer: settings-cell switch"
+    },
+    {
+      "category": "Forms",
+      "name": "Checkbox",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Checkbox",
+      "note": ""
+    },
+    {
+      "category": "Forms",
+      "name": "CheckboxButtonGroup",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Pro button-card checkbox group"
+    },
+    {
+      "category": "Forms",
+      "name": "CheckboxGroup",
+      "tier": "free",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 1: group + Select-all/indeterminate"
+    },
+    {
+      "category": "Forms",
+      "name": "Description",
+      "tier": "free",
+      "status": "partial",
+      "canvas": "Tactile Form Input hint",
+      "note": "Hint line exists; no standalone Description primitive"
+    },
+    {
+      "category": "Forms",
+      "name": "DropZone",
+      "tier": "pro",
+      "status": "have",
+      "canvas": "Tactile File Upload",
+      "note": "Drag/drop wired in code"
+    },
+    {
+      "category": "Forms",
+      "name": "ErrorMessage",
+      "tier": "free",
+      "status": "partial",
+      "canvas": "Tactile Form Input state=error",
+      "note": "Error styling exists; no standalone ErrorMessage primitive"
+    },
+    {
+      "category": "Forms",
+      "name": "FieldError",
+      "tier": "free",
+      "status": "partial",
+      "canvas": "Tactile Form Input state=error",
+      "note": "No standalone FieldError primitive"
+    },
+    {
+      "category": "Forms",
+      "name": "Fieldset",
+      "tier": "free",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 1: legend/description/actions grouping"
+    },
+    {
+      "category": "Forms",
+      "name": "Form",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Form",
+      "note": ""
+    },
+    {
+      "category": "Forms",
+      "name": "InlineSelect",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Defer: inline text select"
+    },
+    {
+      "category": "Forms",
+      "name": "Input",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Form Input / Typebox Input",
+      "note": ""
+    },
+    {
+      "category": "Forms",
+      "name": "InputGroup",
+      "tier": "free",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 1: prefix/suffix grouping"
+    },
+    {
+      "category": "Forms",
+      "name": "InputOTP",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Pin Input",
+      "note": ""
+    },
+    {
+      "category": "Forms",
+      "name": "Label",
+      "tier": "free",
+      "status": "partial",
+      "canvas": "Tactile Form Input label",
+      "note": "Label baked into field; no standalone Label primitive"
+    },
+    {
+      "category": "Forms",
+      "name": "NativeSelect",
+      "tier": "pro",
+      "status": "partial",
+      "canvas": "Tactile Select",
+      "note": "Menu-button select is not a native-select wrapper"
+    },
+    {
+      "category": "Forms",
+      "name": "NumberField",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Number Input",
+      "note": "Includes stepper buttons"
+    },
+    {
+      "category": "Forms",
+      "name": "NumberStepper",
+      "tier": "pro",
+      "status": "partial",
+      "canvas": "Tactile Number Input",
+      "note": "Stepper is embedded in the number field"
+    },
+    {
+      "category": "Forms",
+      "name": "RadioButtonGroup",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Defer: card-style radio button group"
+    },
+    {
+      "category": "Forms",
+      "name": "RadioGroup",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Radio Group",
+      "note": ""
+    },
+    {
+      "category": "Forms",
+      "name": "RichTextEditor",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Defer: Tiptap-based editor, heavy dependency"
+    },
+    {
+      "category": "Forms",
+      "name": "SearchField",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Search Input",
+      "note": ""
+    },
+    {
+      "category": "Forms",
+      "name": "TextArea",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Textarea",
+      "note": ""
+    },
+    {
+      "category": "Forms",
+      "name": "TextField",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Form Input",
+      "note": ""
+    },
+    {
+      "category": "Date and Time",
+      "name": "Calendar",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Calendar",
+      "note": ""
+    },
+    {
+      "category": "Date and Time",
+      "name": "DateField",
+      "tier": "free",
+      "status": "partial",
+      "canvas": "Tactile Date Picker field",
+      "note": "Field exists inside Date Picker only"
+    },
+    {
+      "category": "Date and Time",
+      "name": "DatePicker",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Date Picker",
+      "note": ""
+    },
+    {
+      "category": "Date and Time",
+      "name": "DateRangePicker",
+      "tier": "free",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 1: range input + two-month calendar"
+    },
+    {
+      "category": "Date and Time",
+      "name": "RangeCalendar",
+      "tier": "free",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 1: range selection grid"
+    },
+    {
+      "category": "Date and Time",
+      "name": "TimeField",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Time Picker",
+      "note": ""
+    },
+    {
+      "category": "Navigation",
+      "name": "Accordion",
+      "tier": "free",
+      "status": "partial",
+      "canvas": "Tactile Fold",
+      "note": "Fold is sub-action fold; no content panel accordion"
+    },
+    {
+      "category": "Navigation",
+      "name": "AppLayout",
+      "tier": "pro",
+      "status": "partial",
+      "canvas": "Tactile Navbar / Sidebar / Navigation Rail / Bottom Nav",
+      "note": "Pieces exist; no scaffold layout composition"
+    },
+    {
+      "category": "Navigation",
+      "name": "Breadcrumbs",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Breadcrumbs",
+      "note": ""
+    },
+    {
+      "category": "Navigation",
+      "name": "Command",
+      "tier": "pro",
+      "status": "partial",
+      "canvas": "Tactile Palette / Palette Groups",
+      "note": "Palette covers command search; no generic Command API"
+    },
+    {
+      "category": "Navigation",
+      "name": "ContextMenu",
+      "tier": "pro",
+      "status": "have",
+      "canvas": "Tactile Context Menu",
+      "note": ""
+    },
+    {
+      "category": "Navigation",
+      "name": "Disclosure",
+      "tier": "free",
+      "status": "partial",
+      "canvas": "Tactile Fold",
+      "note": "No collapsible content section primitive"
+    },
+    {
+      "category": "Navigation",
+      "name": "DisclosureGroup",
+      "tier": "free",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 1: coordinated expanded states"
+    },
+    {
+      "category": "Navigation",
+      "name": "Link",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Link",
+      "note": ""
+    },
+    {
+      "category": "Navigation",
+      "name": "Navbar",
+      "tier": "pro",
+      "status": "have",
+      "canvas": "Tactile Navbar",
+      "note": ""
+    },
+    {
+      "category": "Navigation",
+      "name": "Pagination",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Pagination",
+      "note": ""
+    },
+    {
+      "category": "Navigation",
+      "name": "Segment",
+      "tier": "pro",
+      "status": "have",
+      "canvas": "Tactile Segmented Control",
+      "note": ""
+    },
+    {
+      "category": "Navigation",
+      "name": "Sidebar",
+      "tier": "pro",
+      "status": "have",
+      "canvas": "Tactile Sidebar",
+      "note": ""
+    },
+    {
+      "category": "Navigation",
+      "name": "Stepper",
+      "tier": "pro",
+      "status": "have",
+      "canvas": "Tactile Stepper",
+      "note": ""
+    },
+    {
+      "category": "Navigation",
+      "name": "Tabs",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Tabs / Mode Tabs",
+      "note": ""
+    },
+    {
+      "category": "Overlays",
+      "name": "AlertDialog",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Alert Dialog",
+      "note": ""
+    },
+    {
+      "category": "Overlays",
+      "name": "Drawer",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Drawer",
+      "note": ""
+    },
+    {
+      "category": "Overlays",
+      "name": "EmojiPicker",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 1/2: searchable emoji grid"
+    },
+    {
+      "category": "Overlays",
+      "name": "Modal",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Dialog",
+      "note": ""
+    },
+    {
+      "category": "Overlays",
+      "name": "Popover",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Popover",
+      "note": ""
+    },
+    {
+      "category": "Overlays",
+      "name": "Sheet",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Sheet / Bottom Sheet",
+      "note": ""
+    },
+    {
+      "category": "Overlays",
+      "name": "Toast",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Toast",
+      "note": ""
+    },
+    {
+      "category": "Overlays",
+      "name": "Tooltip",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Tooltip",
+      "note": ""
+    },
+    {
+      "category": "Collections",
+      "name": "Dropdown",
+      "tier": "free",
+      "status": "partial",
+      "canvas": "Tactile Menu / Menu Item",
+      "note": "Menu pieces exist; no trigger + dropdown root"
+    },
+    {
+      "category": "Collections",
+      "name": "ListBox",
+      "tier": "free",
+      "status": "partial",
+      "canvas": "Tactile Select / Combobox options",
+      "note": "No standalone selectable ListBox primitive"
+    },
+    {
+      "category": "Collections",
+      "name": "TagGroup",
+      "tier": "free",
+      "status": "partial",
+      "canvas": "Tactile Tag / MultiSelect tags",
+      "note": "Single Tag exists; no focusable removable group"
+    },
+    {
+      "category": "Controls",
+      "name": "Slider",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Slider",
+      "note": ""
+    },
+    {
+      "category": "Controls",
+      "name": "Switch",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Switch",
+      "note": ""
+    },
+    {
+      "category": "Feedback",
+      "name": "Alert",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Alert",
+      "note": ""
+    },
+    {
+      "category": "Feedback",
+      "name": "Meter",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Meter",
+      "note": ""
+    },
+    {
+      "category": "Feedback",
+      "name": "NumberValue",
+      "tier": "pro",
+      "status": "partial",
+      "canvas": "Tactile Stat",
+      "note": "No locale-aware number formatter component"
+    },
+    {
+      "category": "Feedback",
+      "name": "PressableFeedback",
+      "tier": "pro",
+      "status": "partial",
+      "canvas": "Tactile Button press physics",
+      "note": "Press physics baked into buttons; no generic wrapper"
+    },
+    {
+      "category": "Feedback",
+      "name": "ProgressBar",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Progress Bar",
+      "note": ""
+    },
+    {
+      "category": "Feedback",
+      "name": "ProgressCircle",
+      "tier": "free",
+      "status": "partial",
+      "canvas": "Tactile Ring Button",
+      "note": "Ring is button-rim progress; no standalone circle"
+    },
+    {
+      "category": "Feedback",
+      "name": "Rating",
+      "tier": "pro",
+      "status": "have",
+      "canvas": "Tactile Rating",
+      "note": ""
+    },
+    {
+      "category": "Feedback",
+      "name": "Skeleton",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Skeleton",
+      "note": ""
+    },
+    {
+      "category": "Feedback",
+      "name": "Spinner",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Spinner",
+      "note": ""
+    },
+    {
+      "category": "Feedback",
+      "name": "TrendChip",
+      "tier": "pro",
+      "status": "partial",
+      "canvas": "Tactile Stat delta / Tag",
+      "note": "No standalone trend chip"
+    },
+    {
+      "category": "Layout",
+      "name": "Card",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Card",
+      "note": ""
+    },
+    {
+      "category": "Layout",
+      "name": "Resizable",
+      "tier": "pro",
+      "status": "have",
+      "canvas": "Tactile Resizable",
+      "note": ""
+    },
+    {
+      "category": "Layout",
+      "name": "Separator",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Divider",
+      "note": ""
+    },
+    {
+      "category": "Layout",
+      "name": "Surface",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Box / Card",
+      "note": ""
+    },
+    {
+      "category": "Layout",
+      "name": "Toolbar",
+      "tier": "free",
+      "status": "partial",
+      "canvas": "Tactile Menubar / Contents Nav / Dock",
+      "note": "No generic arrow-key toolbar container"
+    },
+    {
+      "category": "Media",
+      "name": "Avatar",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Avatar",
+      "note": ""
+    },
+    {
+      "category": "Media",
+      "name": "AvatarGroup",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Avatar Group",
+      "note": ""
+    },
+    {
+      "category": "Pickers",
+      "name": "Autocomplete",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Combobox",
+      "note": "Combobox covers filtered autocomplete too"
+    },
+    {
+      "category": "Pickers",
+      "name": "ComboBox",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Combobox",
+      "note": ""
+    },
+    {
+      "category": "Pickers",
+      "name": "Select",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Select",
+      "note": ""
+    },
+    {
+      "category": "Typography",
+      "name": "Kbd",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Keycap",
+      "note": ""
+    },
+    {
+      "category": "Typography",
+      "name": "Typography",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Heading / Text / Blockquote",
+      "note": ""
+    },
+    {
+      "category": "Data Display",
+      "name": "ActionBar",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Defer: contextual floating toolbar"
+    },
+    {
+      "category": "Data Display",
+      "name": "Agenda",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Defer: drag calendar agenda; heavy"
+    },
+    {
+      "category": "Data Display",
+      "name": "Badge",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Badge",
+      "note": ""
+    },
+    {
+      "category": "Data Display",
+      "name": "Carousel",
+      "tier": "pro",
+      "status": "have",
+      "canvas": "Tactile Carousel",
+      "note": ""
+    },
+    {
+      "category": "Data Display",
+      "name": "Chip",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Tag",
+      "note": ""
+    },
+    {
+      "category": "Data Display",
+      "name": "DataGrid",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Defer: sorting/pinning/virtualisation; extends Table"
+    },
+    {
+      "category": "Data Display",
+      "name": "EmptyState",
+      "tier": "pro",
+      "status": "have",
+      "canvas": "Tactile Empty State",
+      "note": ""
+    },
+    {
+      "category": "Data Display",
+      "name": "FileTree",
+      "tier": "pro",
+      "status": "partial",
+      "canvas": "Tactile TreeView",
+      "note": "Tree exists; no file icons/drag/multi-select"
+    },
+    {
+      "category": "Data Display",
+      "name": "FloatingTOC",
+      "tier": "pro",
+      "status": "partial",
+      "canvas": "Tactile Contents Nav",
+      "note": "Static links; no scroll tracking/floating rail"
+    },
+    {
+      "category": "Data Display",
+      "name": "HoloCard",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Defer: pointer-tracked 3D glare card"
+    },
+    {
+      "category": "Data Display",
+      "name": "HoverCard",
+      "tier": "pro",
+      "status": "have",
+      "canvas": "Tactile Hover Card",
+      "note": ""
+    },
+    {
+      "category": "Data Display",
+      "name": "ItemCard",
+      "tier": "pro",
+      "status": "partial",
+      "canvas": "Tactile Card / List Row",
+      "note": "No icon+trailing-action list card"
+    },
+    {
+      "category": "Data Display",
+      "name": "ItemCardGroup",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Defer: list/grid grouping with section headers"
+    },
+    {
+      "category": "Data Display",
+      "name": "Kanban",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Defer: drag-and-drop board"
+    },
+    {
+      "category": "Data Display",
+      "name": "KPI",
+      "tier": "pro",
+      "status": "partial",
+      "canvas": "Tactile Stat",
+      "note": "Stat covers metric+delta; no sparkline/trend chip"
+    },
+    {
+      "category": "Data Display",
+      "name": "KPIGroup",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Defer: layout grouping for KPIs"
+    },
+    {
+      "category": "Data Display",
+      "name": "ListView",
+      "tier": "pro",
+      "status": "partial",
+      "canvas": "Tactile List Row / TreeView",
+      "note": "No single-column keyboard-selectable list"
+    },
+    {
+      "category": "Data Display",
+      "name": "Map",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Defer/skip: needs MapLibre; out of zero-dependency scope"
+    },
+    {
+      "category": "Data Display",
+      "name": "Table",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Table",
+      "note": ""
+    },
+    {
+      "category": "Data Display",
+      "name": "Timeline",
+      "tier": "pro",
+      "status": "have",
+      "canvas": "Tactile Timeline",
+      "note": ""
+    },
+    {
+      "category": "Data Display",
+      "name": "Widget",
+      "tier": "pro",
+      "status": "partial",
+      "canvas": "Tactile Card",
+      "note": "No shell + elevated content area container"
+    },
+    {
+      "category": "Charts",
+      "name": "AreaChart",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: token-driven SVG chart set"
+    },
+    {
+      "category": "Charts",
+      "name": "BarChart",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3"
+    },
+    {
+      "category": "Charts",
+      "name": "ChartTooltip",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3"
+    },
+    {
+      "category": "Charts",
+      "name": "ComposedChart",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3"
+    },
+    {
+      "category": "Charts",
+      "name": "LineChart",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3"
+    },
+    {
+      "category": "Charts",
+      "name": "PieChart",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3"
+    },
+    {
+      "category": "Charts",
+      "name": "RadarChart",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3"
+    },
+    {
+      "category": "Charts",
+      "name": "RadialChart",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3"
+    },
+    {
+      "category": "AI",
+      "name": "AgentProgress",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: AI set"
+    },
+    {
+      "category": "AI",
+      "name": "ApprovalCard",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: AI set"
+    },
+    {
+      "category": "AI",
+      "name": "ChainOfThought",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: AI set"
+    },
+    {
+      "category": "AI",
+      "name": "ChatAttachment",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: AI set"
+    },
+    {
+      "category": "AI",
+      "name": "ChatConversation",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: AI set"
+    },
+    {
+      "category": "AI",
+      "name": "ChatListView",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: AI set"
+    },
+    {
+      "category": "AI",
+      "name": "ChatLoader",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: AI set"
+    },
+    {
+      "category": "AI",
+      "name": "ChatMessage",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: AI set"
+    },
+    {
+      "category": "AI",
+      "name": "ChatMessageActions",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: AI set"
+    },
+    {
+      "category": "AI",
+      "name": "ChatSource",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: AI set"
+    },
+    {
+      "category": "AI",
+      "name": "ChatTool",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: AI set"
+    },
+    {
+      "category": "AI",
+      "name": "CodeBlock",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: AI set"
+    },
+    {
+      "category": "AI",
+      "name": "Loader",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: AI set"
+    },
+    {
+      "category": "AI",
+      "name": "Markdown",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: AI set"
+    },
+    {
+      "category": "AI",
+      "name": "ModelSelector",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: AI set"
+    },
+    {
+      "category": "AI",
+      "name": "PromptInput",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: AI set (extends Typebox/Keycap)"
+    },
+    {
+      "category": "AI",
+      "name": "PromptSuggestion",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: AI set"
+    },
+    {
+      "category": "AI",
+      "name": "Reasoning",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: AI set"
+    },
+    {
+      "category": "AI",
+      "name": "TextShimmer",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: AI set"
+    },
+    {
+      "category": "Colors",
+      "name": "ColorArea",
+      "tier": "free",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 1: 2D saturation/value area"
+    },
+    {
+      "category": "Colors",
+      "name": "ColorField",
+      "tier": "free",
+      "status": "partial",
+      "canvas": "Tactile Color Picker field",
+      "note": "Field + hex exist inside Color Picker popover"
+    },
+    {
+      "category": "Colors",
+      "name": "ColorPicker",
+      "tier": "free",
+      "status": "partial",
+      "canvas": "Tactile Color Picker",
+      "note": "Preset swatch popover; no area/slider composition"
+    },
+    {
+      "category": "Colors",
+      "name": "ColorSlider",
+      "tier": "free",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 1: channel slider"
+    },
+    {
+      "category": "Colors",
+      "name": "ColorSwatch",
+      "tier": "free",
+      "status": "have",
+      "canvas": "Tactile Swatch",
+      "note": ""
+    },
+    {
+      "category": "Colors",
+      "name": "ColorSwatchPicker",
+      "tier": "free",
+      "status": "partial",
+      "canvas": "Tactile Preset Grid / Theme Picker Popover",
+      "note": "Theme presets only; no generic swatch picker API"
+    },
+    {
+      "category": "Utilities",
+      "name": "ScrollShadow",
+      "tier": "free",
+      "status": "partial",
+      "canvas": "Tactile ScrollArea",
+      "note": "Scrollable region exists; no edge shadow indicator"
+    },
+    {
+      "category": "Voice",
+      "name": "AudioPlayer",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: Voice set; natural fit with Tactile audio"
+    },
+    {
+      "category": "Voice",
+      "name": "MicSelector",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: Voice set"
+    },
+    {
+      "category": "Voice",
+      "name": "SpeechInput",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: Voice set"
+    },
+    {
+      "category": "Voice",
+      "name": "VoiceVisualizer",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: Voice set"
+    },
+    {
+      "category": "Voice",
+      "name": "Waveform",
+      "tier": "pro",
+      "status": "missing",
+      "canvas": null,
+      "note": "Phase 3: Voice set (WebAudio analyser)"
+    }
+  ],
+  "legacy_audit": [
+    {
+      "name": "Badge",
+      "instances": 0,
+      "main_frame": null,
+      "recommendation": "retire candidate (unused, no main frame)"
+    },
+    {
+      "name": "Button",
+      "instances": 0,
+      "main_frame": null,
+      "recommendation": "retire candidate (unused, no main frame)"
+    },
+    {
+      "name": "Callout",
+      "instances": 0,
+      "main_frame": null,
+      "recommendation": "retire candidate (unused, no main frame)"
+    },
+    {
+      "name": "Card",
+      "instances": 0,
+      "main_frame": null,
+      "recommendation": "retire candidate (unused, no main frame)"
+    },
+    {
+      "name": "filter-chip",
+      "instances": 0,
+      "main_frame": null,
+      "recommendation": "retire candidate (unused, no main frame)"
+    },
+    {
+      "name": "Input",
+      "instances": 0,
+      "main_frame": null,
+      "recommendation": "retire candidate (unused, no main frame)"
+    },
+    {
+      "name": "list-row",
+      "instances": 0,
+      "main_frame": null,
+      "recommendation": "retire candidate (unused, no main frame)"
+    },
+    {
+      "name": "NavItem",
+      "instances": 0,
+      "main_frame": null,
+      "recommendation": "retire candidate (unused, no main frame)"
+    },
+    {
+      "name": "tag",
+      "instances": 0,
+      "main_frame": null,
+      "recommendation": "retire candidate (unused, no main frame)"
+    },
+    {
+      "name": "thematic-chip",
+      "instances": 0,
+      "main_frame": null,
+      "recommendation": "retire candidate (unused, no main frame)"
+    }
+  ],
+  "parked": [
+    "Tactile Marquee Overlay",
+    "Tactile Param Handle",
+    "Tactile Swatch Button",
+    "Tactile Sound Toggle",
+    "Tactile Gesture Dim"
+  ]
+}
