@@ -1,0 +1,15 @@
+.tslider {position:relative;width:280px;height:24px;box-sizing:border-box;cursor:pointer}
+.tslider:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none;border-radius:999px}
+.tslider-track {position:absolute;left:0;right:0;top:10px;height:4px;border-radius:999px;background:color-mix(in oklab,var(--ink) 14%,transparent)}
+.tslider-fill {display:block;height:100%;border-radius:999px;background:var(--accent)}
+.tslider-thumb {position:absolute;top:4px;width:16px;height:16px;border-radius:50%;background:var(--lift);box-shadow:inset 0 0 0 1px var(--hairline),0 1px 3px rgba(0,0,0,0.18)}
+.tslider[data-level="0"] .tslider-fill {width:0}
+.tslider[data-level="0"] .tslider-thumb {left:0}
+.tslider[data-level="25"] .tslider-fill {width:25%}
+.tslider[data-level="25"] .tslider-thumb {left:calc(25% - 8px)}
+.tslider[data-level="50"] .tslider-fill {width:50%}
+.tslider[data-level="50"] .tslider-thumb {left:calc(50% - 8px)}
+.tslider[data-level="75"] .tslider-fill {width:75%}
+.tslider[data-level="75"] .tslider-thumb {left:calc(75% - 8px)}
+.tslider[data-level="100"] .tslider-fill {width:100%}
+.tslider[data-level="100"] .tslider-thumb {left:calc(100% - 16px)}

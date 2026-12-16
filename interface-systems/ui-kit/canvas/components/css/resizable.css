@@ -1,0 +1,6 @@
+.tresize {display:flex;width:420px;height:144px;box-sizing:border-box;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 .5px var(--hairline-soft);font-family:var(--tactile-font-sans)}
+.tresize-pane {flex:1;padding:12px;background:var(--card);color:var(--ink)}
+.tresize-pane.is-second {background:var(--pill)}
+.tresize-handle {width:12px;flex:none;display:grid;place-items:center;background:var(--card);cursor:col-resize}
+.tresize-handle span {width:4px;height:32px;border-radius:999px;background:var(--hairline)}
+.tresize-ph {font-family:var(--tactile-font-mono);font-size:11px;color:color-mix(in oklab,var(--ink) 45%,transparent)}

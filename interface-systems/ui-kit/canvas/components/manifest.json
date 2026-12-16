@@ -1,0 +1,4869 @@
+{
+  "source": {
+    "canvas_id": "c4ZFEpJzAN",
+    "canvas_name": "new-design-system",
+    "exported_at": "2026-12-16T20:24:43+00:00",
+    "exported_by": "tactile-planner",
+    "method": "Doop MCP get_canvas + get_component (153 Tactile components)",
+    "count": 153,
+    "legacy_omitted": [
+      "Badge",
+      "Button",
+      "Callout",
+      "Card",
+      "filter-chip",
+      "Input",
+      "list-row",
+      "NavItem",
+      "tag",
+      "thematic-chip"
+    ],
+    "tokens_snapshot": "../tokens.css",
+    "guideline_snapshot": "../tactile-ui-guideline.md",
+    "coverage_atlas": "../../hero-ui-coverage.md"
+  },
+  "components": [
+    {
+      "name": "Tactile Alert",
+      "slug": "alert",
+      "id": "ct797eouhz",
+      "description": "Inline feedback banner: info (accent tint), neutral (pill) or strong (solid ink) tone, title + message + dismiss. Semantic status colours remain an open system decision.",
+      "signature": "Tactile Alert(tone: info|neutral|strong = info, title: text, text: text)",
+      "usage": "<doop-use component=\"Tactile Alert\" tone=\"info\" title=\"\u2026\" text=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "tone",
+          "type": "enum",
+          "default": "info",
+          "options": [
+            "info",
+            "neutral",
+            "strong"
+          ],
+          "description": "info accent tint, neutral pill, or solid ink strong"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "description": "Alert heading"
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "description": "Alert message"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Icon Button"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:48.999Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "Ai6f6w9T2V",
+      "main_image_url": "/i/Ai6f6w9T2V.png?scale=2",
+      "files": {
+        "html": "html/alert.html",
+        "css": "css/alert.css"
+      }
+    },
+    {
+      "name": "Tactile Alert Dialog",
+      "slug": "alert-dialog",
+      "id": "cpzdl9pveg",
+      "description": "Confirmation alert dialog: warning glyph, title, body slot and Cancel/confirm actions. Pair with Scrim; focus trap wired in code.",
+      "signature": "Tactile Alert Dialog(aria-label: text, title: text, confirm: text)",
+      "usage": "<doop-use component=\"Tactile Alert Dialog\" aria-label=\"\u2026\" title=\"\u2026\" confirm=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "text"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "description": "Alert dialog heading"
+        },
+        {
+          "name": "confirm",
+          "type": "text",
+          "description": "Confirm button label"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:23.211Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "rhX0Tq54oy",
+      "main_image_url": "/i/rhX0Tq54oy.png?scale=2",
+      "files": {
+        "html": "html/alert-dialog.html",
+        "css": "css/alert-dialog.css"
+      }
+    },
+    {
+      "name": "Tactile AspectRatio",
+      "slug": "aspect-ratio",
+      "id": "c5stwebd8v",
+      "description": "Aspect-ratio frame for media and previews: 16/9, 4/3 or square, card surface with centred slot.",
+      "signature": "Tactile AspectRatio(ratio: 16/9|4/3|1/1 = 16/9)",
+      "usage": "<doop-use component=\"Tactile AspectRatio\" ratio=\"16/9\"></doop-use>",
+      "props": [
+        {
+          "name": "ratio",
+          "type": "enum",
+          "default": "16/9",
+          "options": [
+            "16/9",
+            "4/3",
+            "1/1"
+          ],
+          "description": "Frame aspect ratio"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:49.005Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "v6I2Oj8OrE",
+      "main_image_url": "/i/v6I2Oj8OrE.png?scale=2",
+      "files": {
+        "html": "html/aspect-ratio.html",
+        "css": "css/aspect-ratio.css"
+      }
+    },
+    {
+      "name": "Tactile Avatar",
+      "slug": "avatar",
+      "id": "ccz8w5olyx",
+      "description": "Initials avatar with presence dot (online accent, away muted, off hairline). Image mode wired in code.",
+      "signature": "Tactile Avatar(presence: online|away|off = online, aria-label: text, initials: text)",
+      "usage": "<doop-use component=\"Tactile Avatar\" presence=\"online\" aria-label=\"\u2026\" initials=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "presence",
+          "type": "enum",
+          "default": "online",
+          "options": [
+            "online",
+            "away",
+            "off"
+          ],
+          "description": "Presence dot state"
+        },
+        {
+          "name": "aria-label",
+          "type": "text"
+        },
+        {
+          "name": "initials",
+          "type": "text",
+          "description": "Avatar initials text (also the accessible name)"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:01.565Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "LsavSwIf3k",
+      "main_image_url": "/i/LsavSwIf3k.png?scale=2",
+      "files": {
+        "html": "html/avatar.html",
+        "css": "css/avatar.css"
+      }
+    },
+    {
+      "name": "Tactile Avatar Group",
+      "slug": "avatar-group",
+      "id": "czl9sgfhyy",
+      "description": "Overlapping avatar stack with overflow count. Avatars via nested Avatar components; count in code.",
+      "signature": "Tactile Avatar Group()",
+      "usage": "<doop-use component=\"Tactile Avatar Group\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [
+        "Tactile Avatar"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:01.569Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "rh__cKbt0U",
+      "main_image_url": "/i/rh__cKbt0U.png?scale=2",
+      "files": {
+        "html": "html/avatar-group.html",
+        "css": "css/avatar-group.css"
+      }
+    },
+    {
+      "name": "Tactile Badge",
+      "slug": "badge",
+      "id": "c7zzkrh64k",
+      "description": "Compact status badge: leading dot plus mono label. Use Tag for categorical labels without a dot.",
+      "signature": "Tactile Badge(tone: resting|accent|ink = accent, label: text)",
+      "usage": "<doop-use component=\"Tactile Badge\" tone=\"resting\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "tone",
+          "type": "enum",
+          "default": "accent",
+          "options": [
+            "resting",
+            "accent",
+            "ink"
+          ],
+          "description": "resting ring, accent tint, or solid ink"
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "description": "Badge text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:23.738Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "WEn7Fpl9Tq",
+      "main_image_url": "/i/WEn7Fpl9Tq.png?scale=2",
+      "files": {
+        "html": "html/badge.html",
+        "css": "css/badge.css"
+      }
+    },
+    {
+      "name": "Tactile Blockquote",
+      "slug": "blockquote",
+      "id": "cvsgut5jh9",
+      "description": "Pull-quote treatment: accent rule, ink quote copy and mono citation.",
+      "signature": "Tactile Blockquote(text: text, cite: text)",
+      "usage": "<doop-use component=\"Tactile Blockquote\" text=\"\u2026\" cite=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "text",
+          "type": "text",
+          "description": "Quote copy"
+        },
+        {
+          "name": "cite",
+          "type": "text",
+          "description": "Citation line"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:23.229Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "CDpSDRnIKF",
+      "main_image_url": "/i/CDpSDRnIKF.png?scale=2",
+      "files": {
+        "html": "html/blockquote.html",
+        "css": "css/blockquote.css"
+      }
+    },
+    {
+      "name": "Tactile Bottom Nav",
+      "slug": "bottom-nav",
+      "id": "c125nyno5j",
+      "description": "Bottom navigation bar (dock material): four icon+label destinations, first active. Switching wired in code; destinations via the default slot.",
+      "signature": "Tactile Bottom Nav()",
+      "usage": "<doop-use component=\"Tactile Bottom Nav\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:41.841Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "koy4ZqaXhn",
+      "main_image_url": "/i/koy4ZqaXhn.png?scale=2",
+      "files": {
+        "html": "html/bottom-nav.html",
+        "css": "css/bottom-nav.css"
+      }
+    },
+    {
+      "name": "Tactile Bottom Sheet",
+      "slug": "bottom-sheet",
+      "id": "cu3r8o1bn4",
+      "description": "Bottom sheet surface: top-rounded card with drag handle, title and body slot anchored to the bottom edge. Pair with Scrim.",
+      "signature": "Tactile Bottom Sheet(title: text)",
+      "usage": "<doop-use component=\"Tactile Bottom Sheet\" title=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "title",
+          "type": "text",
+          "description": "Sheet heading"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:23.219Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "eeaBvfpYrL",
+      "main_image_url": "/i/eeaBvfpYrL.png?scale=2",
+      "files": {
+        "html": "html/bottom-sheet.html",
+        "css": "css/bottom-sheet.css"
+      }
+    },
+    {
+      "name": "Tactile Box",
+      "slug": "box",
+      "id": "cujqjkc77s",
+      "description": "Generic surface box: card material with hairline ring and 16px padding. Content goes in the default slot.",
+      "signature": "Tactile Box()",
+      "usage": "<doop-use component=\"Tactile Box\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:23.720Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "us69zmUm4s",
+      "main_image_url": "/i/us69zmUm4s.png?scale=2",
+      "files": {
+        "html": "html/box.html",
+        "css": "css/box.css"
+      }
+    },
+    {
+      "name": "Tactile Brand Row",
+      "slug": "brand-row",
+      "id": "cagipmhewy",
+      "description": "Tactile masthead top row (.brand-row): logo, mono meta label, spring, and the App template pill. The pill label is fixed in the main ('App template').",
+      "signature": "Tactile Brand Row(meta: text)",
+      "usage": "<doop-use component=\"Tactile Brand Row\" meta=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "meta",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Logo",
+        "Tactile Pill"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:28:05.928Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "pU_pjqUC-k",
+      "main_image_url": "/i/pU_pjqUC-k.png?scale=2",
+      "files": {
+        "html": "html/brand-row.html",
+        "css": "css/brand-row.css"
+      }
+    },
+    {
+      "name": "Tactile Breadcrumbs",
+      "slug": "breadcrumbs",
+      "id": "ctyu0r47zl",
+      "description": "Mono breadcrumb trail with slash separators and aria-current endpoint. Trail links via the default slot.",
+      "signature": "Tactile Breadcrumbs()",
+      "usage": "<doop-use component=\"Tactile Breadcrumbs\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:41.847Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "DTg2hAONUn",
+      "main_image_url": "/i/DTg2hAONUn.png?scale=2",
+      "files": {
+        "html": "html/breadcrumbs.html",
+        "css": "css/breadcrumbs.css"
+      }
+    },
+    {
+      "name": "Tactile Button",
+      "slug": "button",
+      "id": "czhay13kqx",
+      "description": "Primary action button: primary/secondary/ghost/destructive tones, default/sm sizes, loading and disabled states. Hover/active/focus are live CSS states.",
+      "signature": "Tactile Button(tone: primary|secondary|ghost|destructive = primary, size: default|sm = default, state: default|loading|disabled = default, label: text)",
+      "usage": "<doop-use component=\"Tactile Button\" tone=\"primary\" size=\"default\" state=\"default\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "tone",
+          "type": "enum",
+          "default": "primary",
+          "options": [
+            "primary",
+            "secondary",
+            "ghost",
+            "destructive"
+          ],
+          "description": "Button tone"
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "default": "default",
+          "options": [
+            "default",
+            "sm"
+          ],
+          "description": "Height 32 or 28"
+        },
+        {
+          "name": "state",
+          "type": "enum",
+          "default": "default",
+          "options": [
+            "default",
+            "loading",
+            "disabled"
+          ],
+          "description": "Loading shows spinner; disabled dims and blocks clicks"
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "description": "Button text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:23.702Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "UNYSSuor8C",
+      "main_image_url": "/i/UNYSSuor8C.png?scale=2",
+      "files": {
+        "html": "html/button.html",
+        "css": "css/button.css"
+      }
+    },
+    {
+      "name": "Tactile Button Group",
+      "slug": "button-group",
+      "id": "cvnunklh3l",
+      "description": "Joined button segment: three secondary buttons sharing edges. Labels via label-1/2/3; active state wired in code.",
+      "signature": "Tactile Button Group(label-1: text, label-2: text, label-3: text)",
+      "usage": "<doop-use component=\"Tactile Button Group\" label-1=\"\u2026\" label-2=\"\u2026\" label-3=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label-1",
+          "type": "text",
+          "description": "First button label"
+        },
+        {
+          "name": "label-2",
+          "type": "text",
+          "description": "Second button label"
+        },
+        {
+          "name": "label-3",
+          "type": "text",
+          "description": "Third button label"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:49.010Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "LGvBWx9FnF",
+      "main_image_url": "/i/LGvBWx9FnF.png?scale=2",
+      "files": {
+        "html": "html/button-group.html",
+        "css": "css/button-group.css"
+      }
+    },
+    {
+      "name": "Tactile Calendar",
+      "slug": "calendar",
+      "id": "ckdu9zs36i",
+      "description": "Full month calendar surface (December 2026, today accent-filled). Month navigation and day selection wired in code.",
+      "signature": "Tactile Calendar(month: text)",
+      "usage": "<doop-use component=\"Tactile Calendar\" month=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "month",
+          "type": "text",
+          "description": "Visible month and year"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:01.587Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "QCLLvQBB5u",
+      "main_image_url": "/i/QCLLvQBB5u.png?scale=2",
+      "files": {
+        "html": "html/calendar.html",
+        "css": "css/calendar.css"
+      }
+    },
+    {
+      "name": "Tactile Canvas Bar",
+      "slug": "canvas-bar",
+      "id": "ckv87qpqrl",
+      "description": "Standalone workspace canvas mini-bar (guides toggle + reset layout) extracted from the HUD Canvas. Position it in code.",
+      "signature": "Tactile Canvas Bar()",
+      "usage": "<doop-use component=\"Tactile Canvas Bar\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [
+        "Tactile Icon Button"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:53:29.553Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "vwgyT_C8ht",
+      "main_image_url": "/i/vwgyT_C8ht.png?scale=2",
+      "files": {
+        "html": "html/canvas-bar.html",
+        "css": "css/canvas-bar.css"
+      }
+    },
+    {
+      "name": "Tactile Card",
+      "slug": "card",
+      "id": "cmj6ovjv0u",
+      "description": "Foundational surface container for grouping related information: card material, elevation token, optional title. Body goes in the default slot.",
+      "signature": "Tactile Card(title: text)",
+      "usage": "<doop-use component=\"Tactile Card\" title=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "title",
+          "type": "text",
+          "description": "Card heading"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:23.736Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "Pqa18Q0SR3",
+      "main_image_url": "/i/Pqa18Q0SR3.png?scale=2",
+      "files": {
+        "html": "html/card.html",
+        "css": "css/card.css"
+      }
+    },
+    {
+      "name": "Tactile Carousel",
+      "slug": "carousel",
+      "id": "cvtipn68bt",
+      "description": "Slide carousel frame: 16/9 slide surface, prev/next icon buttons and pill-dot indicators. Sliding wired in code; slide content via the default slot.",
+      "signature": "Tactile Carousel(title: text)",
+      "usage": "<doop-use component=\"Tactile Carousel\" title=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "title",
+          "type": "text",
+          "description": "Default slide label shown in the slot placeholder"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Icon Button"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:01.583Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "zOafKyMih_",
+      "main_image_url": "/i/zOafKyMih_.png?scale=2",
+      "files": {
+        "html": "html/carousel.html",
+        "css": "css/carousel.css"
+      }
+    },
+    {
+      "name": "Tactile Checkbox",
+      "slug": "checkbox",
+      "id": "cr7o3gi6kt",
+      "description": "Checkbox selection control: 18px box, accent fill and check when checked. Toggle behaviour wired in code.",
+      "signature": "Tactile Checkbox(state: checked|unchecked = checked, aria-label: text, text: text)",
+      "usage": "<doop-use component=\"Tactile Checkbox\" state=\"checked\" aria-label=\"\u2026\" text=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "state",
+          "type": "enum",
+          "default": "checked",
+          "options": [
+            "checked",
+            "unchecked"
+          ],
+          "description": "Checked accent box or unchecked empty box"
+        },
+        {
+          "name": "aria-label",
+          "type": "text"
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "description": "Visible label beside the box"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:23.731Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "zwia-Ugdcr",
+      "main_image_url": "/i/zwia-Ugdcr.png?scale=2",
+      "files": {
+        "html": "html/checkbox.html",
+        "css": "css/checkbox.css"
+      }
+    },
+    {
+      "name": "Tactile Checkbox Group",
+      "slug": "checkbox-group",
+      "id": "c5ftxyghs9",
+      "description": "Caption over a vertical group of Tactile Checkbox instances; single or multiple selection wired in code.",
+      "signature": "Tactile Checkbox Group(caption: text) slots: default",
+      "usage": "<doop-use component=\"Tactile Checkbox Group\" caption=\"\u2026\"><template slot=\"default\">\u2026</template></doop-use>",
+      "props": [
+        {
+          "name": "caption",
+          "type": "text",
+          "description": "Group caption above the options"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "suggested": []
+        }
+      ],
+      "uses": [
+        "Tactile Checkbox"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T20:03:15.277Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "BfK7o94pYb",
+      "main_image_url": "/i/BfK7o94pYb.png?scale=2",
+      "files": {
+        "html": "html/checkbox-group.html",
+        "css": "css/checkbox-group.css"
+      }
+    },
+    {
+      "name": "Tactile Close Button",
+      "slug": "close-button",
+      "id": "cjkj4abvzq",
+      "description": "Small circular close/dismiss button (28px) with an X glyph; uses hover fill, press scale and accent focus ring.",
+      "signature": "Tactile Close Button()",
+      "usage": "<doop-use component=\"Tactile Close Button\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T20:03:15.259Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "FcFT_EzCwD",
+      "main_image_url": "/i/FcFT_EzCwD.png?scale=2",
+      "files": {
+        "html": "html/close-button.html",
+        "css": "css/close-button.css"
+      }
+    },
+    {
+      "name": "Tactile Color Area",
+      "slug": "color-area",
+      "id": "cx07gmekbg",
+      "description": "2D saturation/value color area with a draggable thumb, built from paper/accent/ink Oklab mixes; pointer dragging wired in code.",
+      "signature": "Tactile Color Area(tcarea-val: text)",
+      "usage": "<doop-use component=\"Tactile Color Area\" tcarea-val=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "tcarea-val",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T20:03:15.312Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "-izU8Yu29V",
+      "main_image_url": "/i/-izU8Yu29V.png?scale=2",
+      "files": {
+        "html": "html/color-area.html",
+        "css": "css/color-area.css"
+      }
+    },
+    {
+      "name": "Tactile Color Field",
+      "slug": "color-field",
+      "id": "ch1nenij35",
+      "description": "Labelled color field displaying a swatch and hex value; standalone input piece for color pickers and settings.",
+      "signature": "Tactile Color Field(label: text, value: text)",
+      "usage": "<doop-use component=\"Tactile Color Field\" label=\"\u2026\" value=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text",
+          "description": "Field label"
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "description": "Hex color text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T20:05:39.546Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "8FnxnQsyg-",
+      "main_image_url": "/i/8FnxnQsyg-.png?scale=2",
+      "files": {
+        "html": "html/color-field.html",
+        "css": "css/color-field.css"
+      }
+    },
+    {
+      "name": "Tactile Color Picker",
+      "slug": "color-picker",
+      "id": "c665s59vx4",
+      "description": "Color field with preset swatch popover: current swatch + hex value, Preset Grid below. Custom color entry wired in code.",
+      "signature": "Tactile Color Picker(value: text)",
+      "usage": "<doop-use component=\"Tactile Color Picker\" value=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "value",
+          "type": "text",
+          "description": "Current color value, e.g. #ebe6dc"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Preset Grid"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:16.937Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "XAPXQQQekO",
+      "main_image_url": "/i/XAPXQQQekO.png?scale=2",
+      "files": {
+        "html": "html/color-picker.html",
+        "css": "css/color-picker.css"
+      }
+    },
+    {
+      "name": "Tactile Color Slider",
+      "slug": "color-slider",
+      "id": "coyvj49748",
+      "description": "One-channel color slider with a token-derived gradient track, fill and thumb; keyboard/pointer handling wired in code.",
+      "signature": "Tactile Color Slider()",
+      "usage": "<doop-use component=\"Tactile Color Slider\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T20:03:15.317Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "QUtToKOLH1",
+      "main_image_url": "/i/QUtToKOLH1.png?scale=2",
+      "files": {
+        "html": "html/color-slider.html",
+        "css": "css/color-slider.css"
+      }
+    },
+    {
+      "name": "Tactile Color Swatch Picker",
+      "slug": "color-swatch-picker",
+      "id": "c6nh8z7lsl",
+      "description": "Row of preset color swatches using Tactile Swatch, with a selected accent ring; role=radiogroup, selection wired in code.",
+      "signature": "Tactile Color Swatch Picker()",
+      "usage": "<doop-use component=\"Tactile Color Swatch Picker\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [
+        "Tactile Swatch"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T20:05:39.553Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "9z5tmGUrTp",
+      "main_image_url": "/i/9z5tmGUrTp.png?scale=2",
+      "files": {
+        "html": "html/color-swatch-picker.html",
+        "css": "css/color-swatch-picker.css"
+      }
+    },
+    {
+      "name": "Tactile Combobox",
+      "slug": "combobox",
+      "id": "c83s14g11g",
+      "description": "Autocomplete picker: field button over a popover option list with one active option. Filtering and selection wired in code; replace options via the options slot.",
+      "signature": "Tactile Combobox(value: text)",
+      "usage": "<doop-use component=\"Tactile Combobox\" value=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "value",
+          "type": "text",
+          "description": "Currently selected option shown in the field"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:16.912Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "NwPnLzM9We",
+      "main_image_url": "/i/NwPnLzM9We.png?scale=2",
+      "files": {
+        "html": "html/combobox.html",
+        "css": "css/combobox.css"
+      }
+    },
+    {
+      "name": "Tactile Container",
+      "slug": "container",
+      "id": "cpehb61mx2",
+      "description": "Page container: max-width 1080 centred column with 32px gutters (the gallery .col). Content goes in the default slot.",
+      "signature": "Tactile Container()",
+      "usage": "<doop-use component=\"Tactile Container\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:49.002Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "ufb-BwCK1H",
+      "main_image_url": "/i/ufb-BwCK1H.png?scale=2",
+      "files": {
+        "html": "html/container.html",
+        "css": "css/container.css"
+      }
+    },
+    {
+      "name": "Tactile Contents Nav",
+      "slug": "contents-nav",
+      "id": "cu8d4eqv9g",
+      "description": "Mono section-link row from the gallery masthead. Links are static defaults; instances keep them as the section index.",
+      "signature": "Tactile Contents Nav(count: 5|10 = 10, href: text, label-1: text, label-2: text, label-3: text, label-4: text, label-5: text, label-6: text, label-7: text, label-8: text, label-9: text, label-10: text)",
+      "usage": "<doop-use component=\"Tactile Contents Nav\" count=\"5\" href=\"\u2026\" label-1=\"\u2026\" label-2=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "count",
+          "type": "enum",
+          "default": "10",
+          "options": [
+            "5",
+            "10"
+          ],
+          "description": "Number of visible links (5 or 10)"
+        },
+        {
+          "name": "href",
+          "type": "text"
+        },
+        {
+          "name": "label-1",
+          "type": "text",
+          "description": "Link 1 text"
+        },
+        {
+          "name": "label-2",
+          "type": "text",
+          "description": "Link 2 text"
+        },
+        {
+          "name": "label-3",
+          "type": "text",
+          "description": "Link 3 text"
+        },
+        {
+          "name": "label-4",
+          "type": "text",
+          "description": "Link 4 text"
+        },
+        {
+          "name": "label-5",
+          "type": "text",
+          "description": "Link 5 text"
+        },
+        {
+          "name": "label-6",
+          "type": "text",
+          "description": "Link 6 text"
+        },
+        {
+          "name": "label-7",
+          "type": "text",
+          "description": "Link 7 text"
+        },
+        {
+          "name": "label-8",
+          "type": "text",
+          "description": "Link 8 text"
+        },
+        {
+          "name": "label-9",
+          "type": "text",
+          "description": "Link 9 text"
+        },
+        {
+          "name": "label-10",
+          "type": "text",
+          "description": "Link 10 text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 3,
+      "updated_at": "2026-12-16T08:02:50.276Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "cyvUwh1iK6",
+      "main_image_url": "/i/cyvUwh1iK6.png?scale=2",
+      "files": {
+        "html": "html/contents-nav.html",
+        "css": "css/contents-nav.css"
+      }
+    },
+    {
+      "name": "Tactile Context Menu",
+      "slug": "context-menu",
+      "id": "crlg9yptip",
+      "description": "Right-click context menu surface: popover material holding Menu Items. Positioning at the pointer wired in code.",
+      "signature": "Tactile Context Menu()",
+      "usage": "<doop-use component=\"Tactile Context Menu\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [
+        "Tactile Menu Item"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:41.871Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "rMMQ5hE0vu",
+      "main_image_url": "/i/rMMQ5hE0vu.png?scale=2",
+      "files": {
+        "html": "html/context-menu.html",
+        "css": "css/context-menu.css"
+      }
+    },
+    {
+      "name": "Tactile Date Field",
+      "slug": "date-field",
+      "id": "cd829fl65w",
+      "description": "Standalone labelled date input field with calendar icon; pair with Tactile Calendar or Date Picker in code.",
+      "signature": "Tactile Date Field(label: text, value: text)",
+      "usage": "<doop-use component=\"Tactile Date Field\" label=\"\u2026\" value=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text",
+          "description": "Field label"
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "description": "Date text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T20:05:39.541Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "UX15m4HLbE",
+      "main_image_url": "/i/UX15m4HLbE.png?scale=2",
+      "files": {
+        "html": "html/date-field.html",
+        "css": "css/date-field.css"
+      }
+    },
+    {
+      "name": "Tactile Date Picker",
+      "slug": "date-picker",
+      "id": "c25sakkveu",
+      "description": "Date field with mini calendar popover (December 2026 shown, today ringed in accent). Month navigation wired in code.",
+      "signature": "Tactile Date Picker(value: text, month: text)",
+      "usage": "<doop-use component=\"Tactile Date Picker\" value=\"\u2026\" month=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "value",
+          "type": "text",
+          "description": "Selected date shown in the field"
+        },
+        {
+          "name": "month",
+          "type": "text",
+          "description": "Visible month label"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:16.921Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "K-Fd8R-N12",
+      "main_image_url": "/i/K-Fd8R-N12.png?scale=2",
+      "files": {
+        "html": "html/date-picker.html",
+        "css": "css/date-picker.css"
+      }
+    },
+    {
+      "name": "Tactile Date Range Picker",
+      "slug": "date-range-picker",
+      "id": "cty8fablie",
+      "description": "Date range field showing a start\u2013end range with a Range Calendar popover; composes Tactile Range Calendar and wires selection in code.",
+      "signature": "Tactile Date Range Picker(value: text)",
+      "usage": "<doop-use component=\"Tactile Date Range Picker\" value=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "value",
+          "type": "text",
+          "description": "Selected range label"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Range Calendar"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T20:05:39.520Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "di0QLO2cgw",
+      "main_image_url": "/i/di0QLO2cgw.png?scale=2",
+      "files": {
+        "html": "html/date-range-picker.html",
+        "css": "css/date-range-picker.css"
+      }
+    },
+    {
+      "name": "Tactile Description",
+      "slug": "description",
+      "id": "cli2z4srgc",
+      "description": "Supplementary helper text for form fields and groups: 11px quiet ink, 1.5 line-height.",
+      "signature": "Tactile Description(text: text)",
+      "usage": "<doop-use component=\"Tactile Description\" text=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "text",
+          "type": "text",
+          "description": "Description text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T20:03:15.266Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "l1NnSmaUgf",
+      "main_image_url": "/i/l1NnSmaUgf.png?scale=2",
+      "files": {
+        "html": "html/description.html",
+        "css": "css/description.css"
+      }
+    },
+    {
+      "name": "Tactile DescriptionList",
+      "slug": "description-list",
+      "id": "cu0ry8mqlo",
+      "description": "Key-value description list: term/value rows on a card surface. Rows via the default slot.",
+      "signature": "Tactile DescriptionList()",
+      "usage": "<doop-use component=\"Tactile DescriptionList\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:01.562Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "gN-lipT4h9",
+      "main_image_url": "/i/gN-lipT4h9.png?scale=2",
+      "files": {
+        "html": "html/description-list.html",
+        "css": "css/description-list.css"
+      }
+    },
+    {
+      "name": "Tactile Dialog",
+      "slug": "dialog",
+      "id": "csej65vpvb",
+      "description": "Primary modal dialog pattern (focus trap wired in code): card surface, title, body slot and action row slot. Pair with Scrim for the veil.",
+      "signature": "Tactile Dialog(aria-label: text, title: text)",
+      "usage": "<doop-use component=\"Tactile Dialog\" aria-label=\"\u2026\" title=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "text"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "description": "Dialog heading"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:48.995Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "IKVxWJD7WO",
+      "main_image_url": "/i/IKVxWJD7WO.png?scale=2",
+      "files": {
+        "html": "html/dialog.html",
+        "css": "css/dialog.css"
+      }
+    },
+    {
+      "name": "Tactile Disclosure",
+      "slug": "disclosure",
+      "id": "clstyfctou",
+      "description": "Collapsible content section: header with title and chevron, panel below. Closed state hides the panel and rotates the chevron.",
+      "signature": "Tactile Disclosure(state: open|closed = open, title: text)",
+      "usage": "<doop-use component=\"Tactile Disclosure\" state=\"open\" title=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "state",
+          "type": "enum",
+          "default": "open",
+          "options": [
+            "open",
+            "closed"
+          ],
+          "description": "Expanded or collapsed"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "description": "Section heading"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T20:03:15.306Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "N_2RcMmPSU",
+      "main_image_url": "/i/N_2RcMmPSU.png?scale=2",
+      "files": {
+        "html": "html/disclosure.html",
+        "css": "css/disclosure.css"
+      }
+    },
+    {
+      "name": "Tactile Disclosure Group",
+      "slug": "disclosure-group",
+      "id": "c1c5gcxdwr",
+      "description": "Coordinated stack of Tactile Disclosure sections; one open by default, expanded state managed in code.",
+      "signature": "Tactile Disclosure Group()",
+      "usage": "<doop-use component=\"Tactile Disclosure Group\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [
+        "Tactile Disclosure"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T20:05:39.531Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "uBkZrbJ2k-",
+      "main_image_url": "/i/uBkZrbJ2k-.png?scale=2",
+      "files": {
+        "html": "html/disclosure-group.html",
+        "css": "css/disclosure-group.css"
+      }
+    },
+    {
+      "name": "Tactile Divider",
+      "slug": "divider",
+      "id": "cd3a1aoas2",
+      "description": "Hairline separator with optional centred mono label.",
+      "signature": "Tactile Divider(label: text)",
+      "usage": "<doop-use component=\"Tactile Divider\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text",
+          "description": "Optional centred label; leave empty for a plain rule"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:23.728Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "cpKuh2_W01",
+      "main_image_url": "/i/cpKuh2_W01.png?scale=2",
+      "files": {
+        "html": "html/divider.html",
+        "css": "css/divider.css"
+      }
+    },
+    {
+      "name": "Tactile Dock",
+      "slug": "dock",
+      "id": "ccenbs3sfy",
+      "description": "Tactile floating dock (.bar): the bottom-centre toolbar \u2014 search, undo/redo, segmented tools, style folds, material swatch, shortcuts, sound and overflow. Static (in-flow) presentation of the fixed bar.",
+      "signature": "Tactile Dock()",
+      "usage": "<doop-use component=\"Tactile Dock\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [
+        "Tactile Icon Button",
+        "Tactile Segmented Control",
+        "Tactile Fold",
+        "Tactile Swatch"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:21:22.636Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "Enr6CTvFLk",
+      "main_image_url": "/i/Enr6CTvFLk.png?scale=2",
+      "files": {
+        "html": "html/dock.html",
+        "css": "css/dock.css"
+      }
+    },
+    {
+      "name": "Tactile Drawer",
+      "slug": "drawer",
+      "id": "ccssf0k7mt",
+      "description": "Right-edge drawer surface: sheet material flush to the end edge, header with close, body slot. Slide-in wired in code; pair with Scrim.",
+      "signature": "Tactile Drawer(title: text)",
+      "usage": "<doop-use component=\"Tactile Drawer\" title=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "title",
+          "type": "text",
+          "description": "Drawer heading"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Icon Button"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:23.216Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "3sg75SHuHS",
+      "main_image_url": "/i/3sg75SHuHS.png?scale=2",
+      "files": {
+        "html": "html/drawer.html",
+        "css": "css/drawer.css"
+      }
+    },
+    {
+      "name": "Tactile Dropdown",
+      "slug": "dropdown",
+      "id": "c14mkve1ln",
+      "description": "Menu-button trigger with an anchored Tactile Popover holding Tactile Menu actions; open, focus and dismiss wired in code.",
+      "signature": "Tactile Dropdown(label: text)",
+      "usage": "<doop-use component=\"Tactile Dropdown\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text",
+          "description": "Trigger label"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Popover",
+        "Tactile Menu"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T20:05:39.573Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "0LVe2sXSPM",
+      "main_image_url": "/i/0LVe2sXSPM.png?scale=2",
+      "files": {
+        "html": "html/dropdown.html",
+        "css": "css/dropdown.css"
+      }
+    },
+    {
+      "name": "Tactile Empty State",
+      "slug": "empty-state",
+      "id": "cdddf381wu",
+      "description": "Placeholder-free empty surface: glyph circle, title, body and action slot centred on card material.",
+      "signature": "Tactile Empty State(title: text, text: text)",
+      "usage": "<doop-use component=\"Tactile Empty State\" title=\"\u2026\" text=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "title",
+          "type": "text",
+          "description": "Empty-state heading"
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "description": "Empty-state body copy"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Pill"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:01.590Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "lSZAfyHt9p",
+      "main_image_url": "/i/lSZAfyHt9p.png?scale=2",
+      "files": {
+        "html": "html/empty-state.html",
+        "css": "css/empty-state.css"
+      }
+    },
+    {
+      "name": "Tactile Error Message",
+      "slug": "error-message",
+      "id": "cs7g0nc3yn",
+      "description": "Low-level validation error line: accent text with a 12px alert glyph; pair with an invalid field.",
+      "signature": "Tactile Error Message(text: text)",
+      "usage": "<doop-use component=\"Tactile Error Message\" text=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "text",
+          "type": "text",
+          "description": "Error message"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T20:03:15.271Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "zRAL-Qbups",
+      "main_image_url": "/i/zRAL-Qbups.png?scale=2",
+      "files": {
+        "html": "html/error-message.html",
+        "css": "css/error-message.css"
+      }
+    },
+    {
+      "name": "Tactile Exam Badge",
+      "slug": "exam-badge",
+      "id": "co72mfstw2",
+      "description": "Tactile corner action badge (.exam): 26px accent-ringed spark button pinned to a selected HUD node's corner to inspect it.",
+      "signature": "Tactile Exam Badge(label: text)",
+      "usage": "<doop-use component=\"Tactile Exam Badge\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:21:38.418Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "Zb9QqTIYRu",
+      "main_image_url": "/i/Zb9QqTIYRu.png?scale=2",
+      "files": {
+        "html": "html/exam-badge.html",
+        "css": "css/exam-badge.css"
+      }
+    },
+    {
+      "name": "Tactile FAB",
+      "slug": "fab",
+      "id": "cjcqp8y4ws",
+      "description": "Floating action button: 56px solid ink circle with plus icon and popover elevation. Action wired in code.",
+      "signature": "Tactile FAB(aria-label: text)",
+      "usage": "<doop-use component=\"Tactile FAB\" aria-label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:49.016Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "jeNX0EbTc_",
+      "main_image_url": "/i/jeNX0EbTc_.png?scale=2",
+      "files": {
+        "html": "html/fab.html",
+        "css": "css/fab.css"
+      }
+    },
+    {
+      "name": "Tactile Fieldset",
+      "slug": "fieldset",
+      "id": "ccyef6o1pz",
+      "description": "Groups related form controls with a legend, description and body; actions can be placed in the body or default slot.",
+      "signature": "Tactile Fieldset(legend: text, description: text) slots: default",
+      "usage": "<doop-use component=\"Tactile Fieldset\" legend=\"\u2026\" description=\"\u2026\"><template slot=\"default\">\u2026</template></doop-use>",
+      "props": [
+        {
+          "name": "legend",
+          "type": "text",
+          "description": "Group legend"
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "description": "Helper line under the legend"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "suggested": []
+        }
+      ],
+      "uses": [
+        "Tactile Form Input"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T20:03:15.285Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "6HRXuTRJE8",
+      "main_image_url": "/i/6HRXuTRJE8.png?scale=2",
+      "files": {
+        "html": "html/fieldset.html",
+        "css": "css/fieldset.css"
+      }
+    },
+    {
+      "name": "Tactile File Upload",
+      "slug": "file-upload",
+      "id": "cqufaaqw2z",
+      "description": "Dropzone: dashed hairline surface with upload glyph and browse action. Drag/drop handling wired in code.",
+      "signature": "Tactile File Upload(title: text, hint: text)",
+      "usage": "<doop-use component=\"Tactile File Upload\" title=\"\u2026\" hint=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "title",
+          "type": "text",
+          "description": "Dropzone heading"
+        },
+        {
+          "name": "hint",
+          "type": "text",
+          "description": "Sub-line above the browse action"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Pill"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:16.930Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "TiFSrR0ciF",
+      "main_image_url": "/i/TiFSrR0ciF.png?scale=2",
+      "files": {
+        "html": "html/file-upload.html",
+        "css": "css/file-upload.css"
+      }
+    },
+    {
+      "name": "Tactile Fold",
+      "slug": "fold",
+      "id": "czwciusxnv",
+      "description": "Tactile progressive-disclosure fold (.fold/.fold2): zero-width when closed so the dock never reflows; open expands over 500ms. Supply icon buttons in the default slot; variant count1 holds one, count2 holds two.",
+      "signature": "Tactile Fold(state: closed|open = open, variant: count1|count2 = count1) slots: default",
+      "usage": "<doop-use component=\"Tactile Fold\" state=\"closed\" variant=\"count1\"><template slot=\"default\">\u2026</template></doop-use>",
+      "props": [
+        {
+          "name": "state",
+          "type": "enum",
+          "default": "open",
+          "options": [
+            "closed",
+            "open"
+          ]
+        },
+        {
+          "name": "variant",
+          "type": "enum",
+          "default": "count1",
+          "options": [
+            "count1",
+            "count2"
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "suggested": []
+        }
+      ],
+      "uses": [
+        "Tactile Icon Button"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:21:22.624Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "F7IbrTdZ7C",
+      "main_image_url": "/i/F7IbrTdZ7C.png?scale=2",
+      "files": {
+        "html": "html/fold.html",
+        "css": "css/fold.css"
+      }
+    },
+    {
+      "name": "Tactile Form",
+      "slug": "form",
+      "id": "c273ajbvfq",
+      "description": "Form/fieldset wrapper: card surface with mono legend and a fields slot, submit action in code.",
+      "signature": "Tactile Form(aria-label: text, title: text)",
+      "usage": "<doop-use component=\"Tactile Form\" aria-label=\"\u2026\" title=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "text"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "description": "Fieldset legend"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Form Input"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:23.228Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "8__3a7eU0A",
+      "main_image_url": "/i/8__3a7eU0A.png?scale=2",
+      "files": {
+        "html": "html/form.html",
+        "css": "css/form.css"
+      }
+    },
+    {
+      "name": "Tactile Form Input",
+      "slug": "form-input",
+      "id": "c99aozch5w",
+      "description": "Labelled single-line form field generalised from the Typebox recipe: label above, 32px field, hint/error line below. Use state=error for accent-toned hint.",
+      "signature": "Tactile Form Input(state: resting|error = resting, label: text, value: text, placeholder: text, hint: text)",
+      "usage": "<doop-use component=\"Tactile Form Input\" state=\"resting\" label=\"\u2026\" value=\"\u2026\" placeholder=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "state",
+          "type": "enum",
+          "default": "resting",
+          "options": [
+            "resting",
+            "error"
+          ],
+          "description": "resting field, or error (accent ring + hint)"
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "description": "Field label above the input"
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "description": "Input value"
+        },
+        {
+          "name": "placeholder",
+          "type": "text",
+          "description": "Input placeholder"
+        },
+        {
+          "name": "hint",
+          "type": "text",
+          "description": "Hint or error line below the field"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:53:40.426Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "PGcvWkEPLg",
+      "main_image_url": "/i/PGcvWkEPLg.png?scale=2",
+      "files": {
+        "html": "html/form-input.html",
+        "css": "css/form-input.css"
+      }
+    },
+    {
+      "name": "Tactile Gauge Button",
+      "slug": "gauge-button",
+      "id": "c16p9rx0nj",
+      "description": "Tactile live gauge button: the SVG fill rect is bound to the parameter (drag vertically), with a mono readout beside it. Main shows 35%.",
+      "signature": "Tactile Gauge Button(readout: text)",
+      "usage": "<doop-use component=\"Tactile Gauge Button\" readout=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "readout",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Icon Button"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:20:31.999Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "gkDmxZED-6",
+      "main_image_url": "/i/gkDmxZED-6.png?scale=2",
+      "files": {
+        "html": "html/gauge-button.html",
+        "css": "css/gauge-button.css"
+      }
+    },
+    {
+      "name": "Tactile Grid",
+      "slug": "grid",
+      "id": "ceb6kocjde",
+      "description": "CSS grid layout primitive: 2/3/4 equal columns with sm/default/lg gaps. Cells go in the default slot.",
+      "signature": "Tactile Grid(cols: 2|3|4 = 3, gap: sm|default|lg = default)",
+      "usage": "<doop-use component=\"Tactile Grid\" cols=\"2\" gap=\"sm\"></doop-use>",
+      "props": [
+        {
+          "name": "cols",
+          "type": "enum",
+          "default": "3",
+          "options": [
+            "2",
+            "3",
+            "4"
+          ],
+          "description": "Number of equal columns"
+        },
+        {
+          "name": "gap",
+          "type": "enum",
+          "default": "default",
+          "options": [
+            "sm",
+            "default",
+            "lg"
+          ],
+          "description": "Gap 8/12/18"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:23.725Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "o9VmsiEK9Y",
+      "main_image_url": "/i/o9VmsiEK9Y.png?scale=2",
+      "files": {
+        "html": "html/grid.html",
+        "css": "css/grid.css"
+      }
+    },
+    {
+      "name": "Tactile HUD Canvas",
+      "slug": "hud-canvas",
+      "id": "cfsqsipvxf",
+      "description": "Tactile workspace HUD canvas (.canvas): reference grid with centre guides, mini canvas bar, and three draggable nodes (A selected). Static presentation of the live gizmo surface.",
+      "signature": "Tactile HUD Canvas()",
+      "usage": "<doop-use component=\"Tactile HUD Canvas\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [
+        "Tactile Icon Button",
+        "Tactile HUD Node"
+      ],
+      "rev": 7,
+      "updated_at": "2026-12-16T07:49:44.568Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "r1yqkzZjzL",
+      "main_image_url": "/i/r1yqkzZjzL.png?scale=2",
+      "files": {
+        "html": "html/hud-canvas.html",
+        "css": "css/hud-canvas.css"
+      }
+    },
+    {
+      "name": "Tactile HUD Node",
+      "slug": "hud-node",
+      "id": "c6cqx1zgei",
+      "description": "Tactile workspace HUD node (.node): draggable card on the reference canvas. States: resting, selected (accent cage), marquee (soft accent ring).",
+      "signature": "Tactile HUD Node(state: resting|selected|marquee = selected, label: text)",
+      "usage": "<doop-use component=\"Tactile HUD Node\" state=\"resting\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "state",
+          "type": "enum",
+          "default": "selected",
+          "options": [
+            "resting",
+            "selected",
+            "marquee"
+          ]
+        },
+        {
+          "name": "label",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:21:38.416Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "RHKmOryKsf",
+      "main_image_url": "/i/RHKmOryKsf.png?scale=2",
+      "files": {
+        "html": "html/hud-node.html",
+        "css": "css/hud-node.css"
+      }
+    },
+    {
+      "name": "Tactile Heading",
+      "slug": "heading",
+      "id": "cni465cto7",
+      "description": "Standardised heading wrapper: level 1 display, 2 section, 3 title.",
+      "signature": "Tactile Heading(level: 1|2|3 = 2, text: text)",
+      "usage": "<doop-use component=\"Tactile Heading\" level=\"1\" text=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "level",
+          "type": "enum",
+          "default": "2",
+          "options": [
+            "1",
+            "2",
+            "3"
+          ],
+          "description": "Heading level and size step"
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "description": "Heading copy"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:23.714Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "EyfAaJWYtu",
+      "main_image_url": "/i/EyfAaJWYtu.png?scale=2",
+      "files": {
+        "html": "html/heading.html",
+        "css": "css/heading.css"
+      }
+    },
+    {
+      "name": "Tactile Hover Card",
+      "slug": "hover-card",
+      "id": "c1b46bsou0",
+      "description": "Hover-triggered preview card: avatar identity row, body slot and mono meta line. Hover intent delays wired in code.",
+      "signature": "Tactile Hover Card(name: text, role: text, meta: text)",
+      "usage": "<doop-use component=\"Tactile Hover Card\" name=\"\u2026\" role=\"\u2026\" meta=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "name",
+          "type": "text",
+          "description": "Person or entity name"
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "description": "Role subtitle under the name"
+        },
+        {
+          "name": "meta",
+          "type": "text",
+          "description": "Mono meta line at the foot"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Avatar"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:23.223Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "sFgCp6c8Ad",
+      "main_image_url": "/i/sFgCp6c8Ad.png?scale=2",
+      "files": {
+        "html": "html/hover-card.html",
+        "css": "css/hover-card.css"
+      }
+    },
+    {
+      "name": "Tactile Icon",
+      "slug": "icon",
+      "id": "cxr5729k04",
+      "description": "Unified icon wrapper: inherits currentColor, sizes sm/default/lg, optional accessible label. Supply any 16x16 svg in the default slot.",
+      "signature": "Tactile Icon(size: sm|default|lg = default, aria-label: text)",
+      "usage": "<doop-use component=\"Tactile Icon\" size=\"sm\" aria-label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "size",
+          "type": "enum",
+          "default": "default",
+          "options": [
+            "sm",
+            "default",
+            "lg"
+          ],
+          "description": "Icon glyph size 12/16/20"
+        },
+        {
+          "name": "aria-label",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:23.711Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "UG6NOoJTfF",
+      "main_image_url": "/i/UG6NOoJTfF.png?scale=2",
+      "files": {
+        "html": "html/icon.html",
+        "css": "css/icon.css"
+      }
+    },
+    {
+      "name": "Tactile Icon Button",
+      "slug": "icon-button",
+      "id": "c6i1a7xjpr",
+      "description": "Tactile 32px circular icon button (.btn): resting, on (accent tint), cue pulse, disabled. Supply the glyph through the icon slot; tooltip text is a prop.",
+      "signature": "Tactile Icon Button(state: resting|on|cue|disabled = resting, label: text, show-tooltip: boolean = true, tooltip: text) slots: icon",
+      "usage": "<doop-use component=\"Tactile Icon Button\" state=\"resting\" label=\"\u2026\" tooltip=\"\u2026\"><template slot=\"icon\">\u2026</template></doop-use>",
+      "props": [
+        {
+          "name": "state",
+          "type": "enum",
+          "default": "resting",
+          "options": [
+            "resting",
+            "on",
+            "cue",
+            "disabled"
+          ]
+        },
+        {
+          "name": "label",
+          "type": "text"
+        },
+        {
+          "name": "show-tooltip",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "tooltip",
+          "type": "text"
+        }
+      ],
+      "slots": [
+        {
+          "name": "icon",
+          "suggested": []
+        }
+      ],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:20:31.982Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "UVceu464xc",
+      "main_image_url": "/i/UVceu464xc.png?scale=2",
+      "files": {
+        "html": "html/icon-button.html",
+        "css": "css/icon-button.css"
+      }
+    },
+    {
+      "name": "Tactile Image",
+      "slug": "image",
+      "id": "cu46wbogp1",
+      "description": "Media image frame: 16/9 surface with centred glyph placeholder and mono caption. Swap the slot for a real image in code.",
+      "signature": "Tactile Image(caption: text)",
+      "usage": "<doop-use component=\"Tactile Image\" caption=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "caption",
+          "type": "text",
+          "description": "Figure caption"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:23.231Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "Pk5g60fiTn",
+      "main_image_url": "/i/Pk5g60fiTn.png?scale=2",
+      "files": {
+        "html": "html/image.html",
+        "css": "css/image.css"
+      }
+    },
+    {
+      "name": "Tactile Input Group",
+      "slug": "input-group",
+      "id": "cu6a8x2tss",
+      "description": "Single-line input with prefix and suffix addons \u2014 URLs, units, currency or tags \u2014 sharing one hairline field ring.",
+      "signature": "Tactile Input Group(prefix: text, value: text, placeholder: text, suffix: text)",
+      "usage": "<doop-use component=\"Tactile Input Group\" prefix=\"\u2026\" value=\"\u2026\" placeholder=\"\u2026\" suffix=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "prefix",
+          "type": "text",
+          "description": "Leading addon text"
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "description": "Field value"
+        },
+        {
+          "name": "placeholder",
+          "type": "text",
+          "description": "Placeholder"
+        },
+        {
+          "name": "suffix",
+          "type": "text",
+          "description": "Trailing addon text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T20:03:15.291Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "0SExF9aM0-",
+      "main_image_url": "/i/0SExF9aM0-.png?scale=2",
+      "files": {
+        "html": "html/input-group.html",
+        "css": "css/input-group.css"
+      }
+    },
+    {
+      "name": "Tactile Key Row",
+      "slug": "key-row",
+      "id": "c9tu22qdaj",
+      "description": "Shortcut-inspector row (.key-row): action label left, tactile keycaps right (supply one or more kbd elements in the default slot).",
+      "signature": "Tactile Key Row(label: text) slots: default",
+      "usage": "<doop-use component=\"Tactile Key Row\" label=\"\u2026\"><template slot=\"default\">\u2026</template></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "suggested": []
+        }
+      ],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:21:22.653Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "XM3LD5_CJ5",
+      "main_image_url": "/i/XM3LD5_CJ5.png?scale=2",
+      "files": {
+        "html": "html/key-row.html",
+        "css": "css/key-row.css"
+      }
+    },
+    {
+      "name": "Tactile Keycap",
+      "slug": "keycap",
+      "id": "c038kv2rmh",
+      "description": "Tactile keyboard keycap (.kbds kbd): pressed-in key with a 1px inner under-shadow. Used in tooltips, menus and the shortcut inspector.",
+      "signature": "Tactile Keycap(label: text)",
+      "usage": "<doop-use component=\"Tactile Keycap\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:20:31.992Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "43FSijodyy",
+      "main_image_url": "/i/43FSijodyy.png?scale=2",
+      "files": {
+        "html": "html/keycap.html",
+        "css": "css/keycap.css"
+      }
+    },
+    {
+      "name": "Tactile Label",
+      "slug": "label",
+      "id": "cql61u14fi",
+      "description": "Standalone form label primitive: 11px semibold quiet-ink label used above fields and groups.",
+      "signature": "Tactile Label(text: text)",
+      "usage": "<doop-use component=\"Tactile Label\" text=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "text",
+          "type": "text",
+          "description": "Label text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T20:03:15.263Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "wIAbADDVyI",
+      "main_image_url": "/i/wIAbADDVyI.png?scale=2",
+      "files": {
+        "html": "html/label.html",
+        "css": "css/label.css"
+      }
+    },
+    {
+      "name": "Tactile Link",
+      "slug": "link",
+      "id": "cnqti9hszw",
+      "description": "Inline text link: accent with offset underline, ink on hover. Destination via the href prop.",
+      "signature": "Tactile Link(href: text, label: text)",
+      "usage": "<doop-use component=\"Tactile Link\" href=\"\u2026\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "href",
+          "type": "text",
+          "description": "Link destination"
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "description": "Link text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:49.015Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "WGA1uEhixb",
+      "main_image_url": "/i/WGA1uEhixb.png?scale=2",
+      "files": {
+        "html": "html/link.html",
+        "css": "css/link.css"
+      }
+    },
+    {
+      "name": "Tactile List Box",
+      "slug": "list-box",
+      "id": "cqr5m507gb",
+      "description": "Single-select option list with selected accent state, hover fill and check glyph; role=listbox with arrow-key navigation wired in code.",
+      "signature": "Tactile List Box(label: text, label-2: text, label-3: text, label-4: text)",
+      "usage": "<doop-use component=\"Tactile List Box\" label=\"\u2026\" label-2=\"\u2026\" label-3=\"\u2026\" label-4=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text"
+        },
+        {
+          "name": "label-2",
+          "type": "text"
+        },
+        {
+          "name": "label-3",
+          "type": "text"
+        },
+        {
+          "name": "label-4",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T20:05:39.581Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "ogvTgt0QdK",
+      "main_image_url": "/i/ogvTgt0QdK.png?scale=2",
+      "files": {
+        "html": "html/list-box.html",
+        "css": "css/list-box.css"
+      }
+    },
+    {
+      "name": "Tactile List Row",
+      "slug": "list-row",
+      "id": "cbtvx8qqp4",
+      "description": "Standard list row: monogram mark, title + subtitle, trailing slot (Tag, chevron\u2026). Rows stack inside a Box surface.",
+      "signature": "Tactile List Row(mark: text, title: text, subtitle: text)",
+      "usage": "<doop-use component=\"Tactile List Row\" mark=\"\u2026\" title=\"\u2026\" subtitle=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "mark",
+          "type": "text",
+          "description": "One-letter monogram in the leading tile"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "description": "Row title"
+        },
+        {
+          "name": "subtitle",
+          "type": "text",
+          "description": "Row subtitle / meta line"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Tag"
+      ],
+      "rev": 2,
+      "updated_at": "2026-12-16T08:01:45.522Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "tR_I4GyO8a",
+      "main_image_url": "/i/tR_I4GyO8a.png?scale=2",
+      "files": {
+        "html": "html/list-row.html",
+        "css": "css/list-row.css"
+      }
+    },
+    {
+      "name": "Tactile Logo",
+      "slug": "logo",
+      "id": "cbewchl21r",
+      "description": "Tactile brand mark: 28px ink disc with the paper teardrop. Hover scales 1.08, press 0.94, focus ring is paper inside accent.",
+      "signature": "Tactile Logo(label: text)",
+      "usage": "<doop-use component=\"Tactile Logo\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:20:31.989Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "cHYtcGie8_",
+      "main_image_url": "/i/cHYtcGie8_.png?scale=2",
+      "files": {
+        "html": "html/logo.html",
+        "css": "css/logo.css"
+      }
+    },
+    {
+      "name": "Tactile Look Grid",
+      "slug": "look-grid",
+      "id": "c3x1gi7e5o",
+      "description": "The four material Theme Looks as a radiogroup row (Linen checked). Wrap it in a switching container (see Foundations frame) to drive data-doop-theme.",
+      "signature": "Tactile Look Grid()",
+      "usage": "<doop-use component=\"Tactile Look Grid\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [
+        "Tactile Theme Look"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:28:35.931Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "LUOozyMAc-",
+      "main_image_url": "/i/LUOozyMAc-.png?scale=2",
+      "files": {
+        "html": "html/look-grid.html",
+        "css": "css/look-grid.css"
+      }
+    },
+    {
+      "name": "Tactile Masthead",
+      "slug": "masthead",
+      "id": "cmhsvp5osj",
+      "description": "Full gallery header: brand row, headline, lede and contents nav. Use as the top of any Tactile document/gallery frame.",
+      "signature": "Tactile Masthead(title: text, lede: text, sub: text)",
+      "usage": "<doop-use component=\"Tactile Masthead\" title=\"\u2026\" lede=\"\u2026\" sub=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "title",
+          "type": "text",
+          "description": "Masthead headline"
+        },
+        {
+          "name": "lede",
+          "type": "text",
+          "description": "Intro paragraph under the headline"
+        },
+        {
+          "name": "sub",
+          "type": "text",
+          "description": "Small mono sub-line under the lede"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Brand Row",
+        "Tactile Contents Nav"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:53:29.534Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "1FiUp-VOVi",
+      "main_image_url": "/i/1FiUp-VOVi.png?scale=2",
+      "files": {
+        "html": "html/masthead.html",
+        "css": "css/masthead.css"
+      }
+    },
+    {
+      "name": "Tactile Material Row",
+      "slug": "material-row",
+      "id": "cndmek5orn",
+      "description": "The four surface recipes as a row of Material Tiles (dock, popover, modal, toast) with their Oklab mixes.",
+      "signature": "Tactile Material Row()",
+      "usage": "<doop-use component=\"Tactile Material Row\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [
+        "Tactile Material Tile"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:28:05.933Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "OdxOjgRDiN",
+      "main_image_url": "/i/OdxOjgRDiN.png?scale=2",
+      "files": {
+        "html": "html/material-row.html",
+        "css": "css/material-row.css"
+      }
+    },
+    {
+      "name": "Tactile Material Tile",
+      "slug": "material-tile",
+      "id": "cb3185vuw0",
+      "description": "Tactile surface recipe tile (.material): demonstrates one derived surface \u2014 dock, popover, modal or toast \u2014 with its mix recipe in mono.",
+      "signature": "Tactile Material Tile(variant: dock|popover|modal|toast = dock, title: text, recipe: text)",
+      "usage": "<doop-use component=\"Tactile Material Tile\" variant=\"dock\" title=\"\u2026\" recipe=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "default": "dock",
+          "options": [
+            "dock",
+            "popover",
+            "modal",
+            "toast"
+          ]
+        },
+        {
+          "name": "title",
+          "type": "text"
+        },
+        {
+          "name": "recipe",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:21:22.659Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "HXc-e5DE2B",
+      "main_image_url": "/i/HXc-e5DE2B.png?scale=2",
+      "files": {
+        "html": "html/material-tile.html",
+        "css": "css/material-tile.css"
+      }
+    },
+    {
+      "name": "Tactile Menu",
+      "slug": "menu",
+      "id": "c06gaqm04r",
+      "description": "Tactile command menu (.menu): Duplicate, Group, Export and Keyboard shortcuts with a separator. Drop into a Tactile Popover default slot.",
+      "signature": "Tactile Menu()",
+      "usage": "<doop-use component=\"Tactile Menu\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [
+        "Tactile Menu Item"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:28:35.935Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "FiSytTUzOd",
+      "main_image_url": "/i/FiSytTUzOd.png?scale=2",
+      "files": {
+        "html": "html/menu.html",
+        "css": "css/menu.css"
+      }
+    },
+    {
+      "name": "Tactile Menu Item",
+      "slug": "menu-item",
+      "id": "cdpzqgfe6s",
+      "description": "Tactile command-menu row (.item): label left, shortcut hint right. Choosing an item reports through the toast in the source; the action name never changes.",
+      "signature": "Tactile Menu Item(label: text, show-hint: boolean = true, hint: text)",
+      "usage": "<doop-use component=\"Tactile Menu Item\" label=\"\u2026\" hint=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text"
+        },
+        {
+          "name": "show-hint",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "hint",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:21:22.651Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "YXJssnav8-",
+      "main_image_url": "/i/YXJssnav8-.png?scale=2",
+      "files": {
+        "html": "html/menu-item.html",
+        "css": "css/menu-item.css"
+      }
+    },
+    {
+      "name": "Tactile Menubar",
+      "slug": "menubar",
+      "id": "cmuj7gk4xd",
+      "description": "Horizontal menu bar: pill-surface row of menu labels (File, Edit, View\u2026). Menu opening wired in code; labels via the default slot.",
+      "signature": "Tactile Menubar()",
+      "usage": "<doop-use component=\"Tactile Menubar\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:41.876Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "ysfd6wrBIX",
+      "main_image_url": "/i/ysfd6wrBIX.png?scale=2",
+      "files": {
+        "html": "html/menubar.html",
+        "css": "css/menubar.css"
+      }
+    },
+    {
+      "name": "Tactile Meter",
+      "slug": "meter",
+      "id": "c766z0fveu",
+      "description": "Gauge meter: progress track with 0/100 scale labels. Value steps via the level prop until code binds arbitrary values.",
+      "signature": "Tactile Meter(level: 0|25|50|75|100 = 75, aria-label: text, value: text)",
+      "usage": "<doop-use component=\"Tactile Meter\" level=\"0\" aria-label=\"\u2026\" value=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "level",
+          "type": "enum",
+          "default": "75",
+          "options": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "description": "Meter value step"
+        },
+        {
+          "name": "aria-label",
+          "type": "text"
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "description": "Centre scale label showing the current value"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:01.596Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "vXXkKqJD7l",
+      "main_image_url": "/i/vXXkKqJD7l.png?scale=2",
+      "files": {
+        "html": "html/meter.html",
+        "css": "css/meter.css"
+      }
+    },
+    {
+      "name": "Tactile Mode Tabs",
+      "slug": "mode-tabs",
+      "id": "c2si67m916",
+      "description": "Tactile text segmented pills (.sheet-modes .mode): format-style choices (PNG/SVG/PDF in the sheet). Labels and active index are props; active 0, 1 or 2.",
+      "signature": "Tactile Mode Tabs(active: 0|1|2 = 0, label: text, label-1: text, label-2: text, label-3: text)",
+      "usage": "<doop-use component=\"Tactile Mode Tabs\" active=\"0\" label=\"\u2026\" label-1=\"\u2026\" label-2=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "active",
+          "type": "enum",
+          "default": "0",
+          "options": [
+            "0",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "name": "label",
+          "type": "text"
+        },
+        {
+          "name": "label-1",
+          "type": "text"
+        },
+        {
+          "name": "label-2",
+          "type": "text"
+        },
+        {
+          "name": "label-3",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:28:05.924Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "mfBsBM9jbq",
+      "main_image_url": "/i/mfBsBM9jbq.png?scale=2",
+      "files": {
+        "html": "html/mode-tabs.html",
+        "css": "css/mode-tabs.css"
+      }
+    },
+    {
+      "name": "Tactile Motion Row",
+      "slug": "motion-row",
+      "id": "c47s2w1736",
+      "description": "One motion specimen row: animated dot stage, curve meta and replay button. Replay animation is wired in code (add .play to the dot).",
+      "signature": "Tactile Motion Row(tone: resting|dock|alt = dock, mark: text, name: text, curve: text)",
+      "usage": "<doop-use component=\"Tactile Motion Row\" tone=\"resting\" mark=\"\u2026\" name=\"\u2026\" curve=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "tone",
+          "type": "enum",
+          "default": "dock",
+          "options": [
+            "resting",
+            "dock",
+            "alt"
+          ],
+          "description": "Dot material: resting ink, dock surface, or accent"
+        },
+        {
+          "name": "mark",
+          "type": "text",
+          "description": "Short label inside the dot, e.g. bar, pop, cue"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "description": "Motion name, e.g. Boot rise"
+        },
+        {
+          "name": "curve",
+          "type": "text",
+          "description": "Duration and cubic-bezier meta line"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Icon Button"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:53:29.546Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "Gx3318KViq",
+      "main_image_url": "/i/Gx3318KViq.png?scale=2",
+      "files": {
+        "html": "html/motion-row.html",
+        "css": "css/motion-row.css"
+      }
+    },
+    {
+      "name": "Tactile MultiSelect",
+      "slug": "multi-select",
+      "id": "cf72p3ydhj",
+      "description": "Multi-option picker: field showing the selection count, with chosen values as Tags below. Selection wired in code.",
+      "signature": "Tactile MultiSelect(value: text)",
+      "usage": "<doop-use component=\"Tactile MultiSelect\" value=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "value",
+          "type": "text",
+          "description": "Selection summary shown in the field, e.g. 3 selected"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Tag"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:16.916Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "T6KVK6FXtj",
+      "main_image_url": "/i/T6KVK6FXtj.png?scale=2",
+      "files": {
+        "html": "html/multi-select.html",
+        "css": "css/multi-select.css"
+      }
+    },
+    {
+      "name": "Tactile Navbar",
+      "slug": "navbar",
+      "id": "c3vytt7ef4",
+      "description": "Top app bar: dock material, logo + title left, actions slot right. Sticky behaviour wired in code.",
+      "signature": "Tactile Navbar(title: text)",
+      "usage": "<doop-use component=\"Tactile Navbar\" title=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "title",
+          "type": "text",
+          "description": "App or page title next to the logo"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Logo",
+        "Tactile Pill"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:41.788Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "n1CowoebuN",
+      "main_image_url": "/i/n1CowoebuN.png?scale=2",
+      "files": {
+        "html": "html/navbar.html",
+        "css": "css/navbar.css"
+      }
+    },
+    {
+      "name": "Tactile Navigation Rail",
+      "slug": "navigation-rail",
+      "id": "cz77l9hznl",
+      "description": "Icon-only navigation rail: vertical dock surface with four icon buttons, first active. Section switching wired in code.",
+      "signature": "Tactile Navigation Rail()",
+      "usage": "<doop-use component=\"Tactile Navigation Rail\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [
+        "Tactile Icon Button"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:41.832Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "JlCqIHBHYr",
+      "main_image_url": "/i/JlCqIHBHYr.png?scale=2",
+      "files": {
+        "html": "html/navigation-rail.html",
+        "css": "css/navigation-rail.css"
+      }
+    },
+    {
+      "name": "Tactile Number Input",
+      "slug": "number-input",
+      "id": "c1qrjeg7gp",
+      "description": "Numeric field with stepper buttons: value via the value prop, steppers wired in code.",
+      "signature": "Tactile Number Input(label: text, value: text, hint: text)",
+      "usage": "<doop-use component=\"Tactile Number Input\" label=\"\u2026\" value=\"\u2026\" hint=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text",
+          "description": "Field label"
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "description": "Numeric value"
+        },
+        {
+          "name": "hint",
+          "type": "text",
+          "description": "Hint line below"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:16.898Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "vEtIK3uzeV",
+      "main_image_url": "/i/vEtIK3uzeV.png?scale=2",
+      "files": {
+        "html": "html/number-input.html",
+        "css": "css/number-input.css"
+      }
+    },
+    {
+      "name": "Tactile Pad",
+      "slug": "pad",
+      "id": "c4p3ubvdpr",
+      "description": "Tactile spatial pad (.pad): 64px pluck surface; click position pans and quantizes pitch to the pentatonic scale in the source.",
+      "signature": "Tactile Pad(label: text)",
+      "usage": "<doop-use component=\"Tactile Pad\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:20:32.005Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "AQdBxBtsTS",
+      "main_image_url": "/i/AQdBxBtsTS.png?scale=2",
+      "files": {
+        "html": "html/pad.html",
+        "css": "css/pad.css"
+      }
+    },
+    {
+      "name": "Tactile Pad Grid",
+      "slug": "pad-grid",
+      "id": "cqppfsvr50",
+      "description": "Tactile spatial pad grid (3\u00d73): each Pad plucks a pentatonic note in the source \u2014 position pans, both axes quantize pitch from A220.",
+      "signature": "Tactile Pad Grid()",
+      "usage": "<doop-use component=\"Tactile Pad Grid\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [
+        "Tactile Pad"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:28:35.949Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "y0TvaCRK3e",
+      "main_image_url": "/i/y0TvaCRK3e.png?scale=2",
+      "files": {
+        "html": "html/pad-grid.html",
+        "css": "css/pad-grid.css"
+      }
+    },
+    {
+      "name": "Tactile Pagination",
+      "slug": "pagination",
+      "id": "cyj8e8yxsd",
+      "description": "Keycap-style page controls: prev/next icon buttons around numbered pages with the current page solid ink.",
+      "signature": "Tactile Pagination()",
+      "usage": "<doop-use component=\"Tactile Pagination\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [
+        "Tactile Icon Button"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:41.856Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "QFk0Xea2ZY",
+      "main_image_url": "/i/QFk0Xea2ZY.png?scale=2",
+      "files": {
+        "html": "html/pagination.html",
+        "css": "css/pagination.css"
+      }
+    },
+    {
+      "name": "Tactile Palette",
+      "slug": "palette",
+      "id": "cvkvcqojx8",
+      "description": "Tactile command palette (.palette): \u2318K hero query (fuzzy, subsequence filter) over grouped rows, with move/run hints and a result count. Supply rows in the default slot.",
+      "signature": "Tactile Palette(value: text, placeholder: text, count: text) slots: default",
+      "usage": "<doop-use component=\"Tactile Palette\" value=\"\u2026\" placeholder=\"\u2026\" count=\"\u2026\"><template slot=\"default\">\u2026</template></doop-use>",
+      "props": [
+        {
+          "name": "value",
+          "type": "text"
+        },
+        {
+          "name": "placeholder",
+          "type": "text"
+        },
+        {
+          "name": "count",
+          "type": "text"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "suggested": []
+        }
+      ],
+      "uses": [
+        "Tactile Palette Row"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:21:38.421Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "26qLupcVS9",
+      "main_image_url": "/i/26qLupcVS9.png?scale=2",
+      "files": {
+        "html": "html/palette.html",
+        "css": "css/palette.css"
+      }
+    },
+    {
+      "name": "Tactile Palette Groups",
+      "slug": "palette-groups",
+      "id": "c05epfdulv",
+      "description": "Command-palette group header row (pal-group). Place between Palette Rows inside the Palette.",
+      "signature": "Tactile Palette Groups(label: text)",
+      "usage": "<doop-use component=\"Tactile Palette Groups\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text",
+          "description": "Group heading, e.g. Materials, Tools, Actions"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:53:29.544Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "38jdbqnze1",
+      "main_image_url": "/i/38jdbqnze1.png?scale=2",
+      "files": {
+        "html": "html/palette-groups.html",
+        "css": "css/palette-groups.css"
+      }
+    },
+    {
+      "name": "Tactile Palette Row",
+      "slug": "palette-row",
+      "id": "c5c9ajiroh",
+      "description": "Tactile command-palette row (.pal-item): matched characters take the accent in the source; active state is the accent tint. Use inside Tactile Palette or a menu.",
+      "signature": "Tactile Palette Row(state: resting|active = resting, label: text, show-hint: boolean = true, hint: text)",
+      "usage": "<doop-use component=\"Tactile Palette Row\" state=\"resting\" label=\"\u2026\" hint=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "state",
+          "type": "enum",
+          "default": "resting",
+          "options": [
+            "resting",
+            "active"
+          ]
+        },
+        {
+          "name": "label",
+          "type": "text"
+        },
+        {
+          "name": "show-hint",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "hint",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:21:22.672Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "CfxRtm54tJ",
+      "main_image_url": "/i/CfxRtm54tJ.png?scale=2",
+      "files": {
+        "html": "html/palette-row.html",
+        "css": "css/palette-row.css"
+      }
+    },
+    {
+      "name": "Tactile Password Input",
+      "slug": "password-input",
+      "id": "c2a1zdqdb0",
+      "description": "Password field with show/hide eye toggle (IconButton). Visibility behaviour wired in code.",
+      "signature": "Tactile Password Input(label: text, value: text, hint: text)",
+      "usage": "<doop-use component=\"Tactile Password Input\" label=\"\u2026\" value=\"\u2026\" hint=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text",
+          "description": "Field label"
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "description": "Password value (masked by type)"
+        },
+        {
+          "name": "hint",
+          "type": "text",
+          "description": "Hint line below"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Icon Button"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:16.904Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "xbF2hIDOQr",
+      "main_image_url": "/i/xbF2hIDOQr.png?scale=2",
+      "files": {
+        "html": "html/password-input.html",
+        "css": "css/password-input.css"
+      }
+    },
+    {
+      "name": "Tactile Pill",
+      "slug": "pill",
+      "id": "c8wwi8sbfi",
+      "description": "Tactile text pill (.pill): default or primary ink fill, sm size, and the away state that lifts it out of the dock.",
+      "signature": "Tactile Pill(tone: default|primary = default, size: default|sm = default, state: resting|away = resting, label: text)",
+      "usage": "<doop-use component=\"Tactile Pill\" tone=\"default\" size=\"default\" state=\"resting\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "tone",
+          "type": "enum",
+          "default": "default",
+          "options": [
+            "default",
+            "primary"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "default": "default",
+          "options": [
+            "default",
+            "sm"
+          ]
+        },
+        {
+          "name": "state",
+          "type": "enum",
+          "default": "resting",
+          "options": [
+            "resting",
+            "away"
+          ]
+        },
+        {
+          "name": "label",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 2,
+      "updated_at": "2026-12-16T07:42:25.166Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "pw8jeQ5QaE",
+      "main_image_url": "/i/pw8jeQ5QaE.png?scale=2",
+      "files": {
+        "html": "html/pill.html",
+        "css": "css/pill.css"
+      }
+    },
+    {
+      "name": "Tactile Pin Input",
+      "slug": "pin-input",
+      "id": "cxvribjx38",
+      "description": "OTP/PIN boxes: four digit cells, active cell ringed in accent. Typing/auto-advance wired in code.",
+      "signature": "Tactile Pin Input(label: text)",
+      "usage": "<doop-use component=\"Tactile Pin Input\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text",
+          "description": "Field label above the PIN boxes"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:16.945Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "cCtHlked5p",
+      "main_image_url": "/i/cCtHlked5p.png?scale=2",
+      "files": {
+        "html": "html/pin-input.html",
+        "css": "css/pin-input.css"
+      }
+    },
+    {
+      "name": "Tactile Popover",
+      "slug": "popover",
+      "id": "ck7xftkg5x",
+      "description": "Tactile popover surface (.pop): blurred paper-88% card with hairline, top rim and tall lift shadow. Supply menus, preset grids, inputs or inspectors in the default slot.",
+      "signature": "Tactile Popover(title: text, meta: text, show-meta: boolean = true) slots: default",
+      "usage": "<doop-use component=\"Tactile Popover\" title=\"\u2026\" meta=\"\u2026\"><template slot=\"default\">\u2026</template></doop-use>",
+      "props": [
+        {
+          "name": "title",
+          "type": "text"
+        },
+        {
+          "name": "meta",
+          "type": "text"
+        },
+        {
+          "name": "show-meta",
+          "type": "boolean",
+          "default": "true"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "suggested": []
+        }
+      ],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:21:22.644Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "MgtxLcrrOU",
+      "main_image_url": "/i/MgtxLcrrOU.png?scale=2",
+      "files": {
+        "html": "html/popover.html",
+        "css": "css/popover.css"
+      }
+    },
+    {
+      "name": "Tactile Preset Grid",
+      "slug": "preset-grid",
+      "id": "cm17ulvwbp",
+      "description": "Tactile preset popover (.popPresets): 12-preset grid cascading at 14ms steps, user collection with corner deletes, and the save-current add cell. Drop into a Tactile Popover.",
+      "signature": "Tactile Preset Grid()",
+      "usage": "<doop-use component=\"Tactile Preset Grid\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [
+        "Tactile Preset Thumb"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:28:35.944Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "e4OX2SW82a",
+      "main_image_url": "/i/e4OX2SW82a.png?scale=2",
+      "files": {
+        "html": "html/preset-grid.html",
+        "css": "css/preset-grid.css"
+      }
+    },
+    {
+      "name": "Tactile Preset Thumb",
+      "slug": "preset-thumb",
+      "id": "c3gl768tv3",
+      "description": "Tactile preset-grid thumb (.thumb): 44px cell with a two-tone swatch. Set saved=true for the user-collection corner delete badge; paper/ink take any preset pair.",
+      "signature": "Tactile Preset Thumb(name: text, paper: text, ink: text, saved: boolean = false)",
+      "usage": "<doop-use component=\"Tactile Preset Thumb\" name=\"\u2026\" paper=\"\u2026\" ink=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "paper",
+          "type": "text"
+        },
+        {
+          "name": "ink",
+          "type": "text"
+        },
+        {
+          "name": "saved",
+          "type": "boolean",
+          "default": "false"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:21:22.647Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "An_hCUMTQY",
+      "main_image_url": "/i/An_hCUMTQY.png?scale=2",
+      "files": {
+        "html": "html/preset-thumb.html",
+        "css": "css/preset-thumb.css"
+      }
+    },
+    {
+      "name": "Tactile Progress Bar",
+      "slug": "progress-bar",
+      "id": "cwc3ya0od4",
+      "description": "Linear progress bar generalised from the perimeter ring: hairline track, accent fill. Level steps 0/25/50/75/100 until code binds arbitrary values.",
+      "signature": "Tactile Progress Bar(level: 0|25|50|75|100 = 50, aria-label: text)",
+      "usage": "<doop-use component=\"Tactile Progress Bar\" level=\"0\" aria-label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "level",
+          "type": "enum",
+          "default": "50",
+          "options": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "description": "Fill amount as a percentage step"
+        },
+        {
+          "name": "aria-label",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:53:40.434Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "kCwmhZjqwz",
+      "main_image_url": "/i/kCwmhZjqwz.png?scale=2",
+      "files": {
+        "html": "html/progress-bar.html",
+        "css": "css/progress-bar.css"
+      }
+    },
+    {
+      "name": "Tactile Progress Circle",
+      "slug": "progress-circle",
+      "id": "c0a41607y8",
+      "description": "Circular determinate progress indicator with an accent ring on a hairline track and a centered percentage readout.",
+      "signature": "Tactile Progress Circle(value: text)",
+      "usage": "<doop-use component=\"Tactile Progress Circle\" value=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "value",
+          "type": "text",
+          "description": "Centered value label, e.g. 75%"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T20:03:15.333Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "A7fyWzsl1d",
+      "main_image_url": "/i/A7fyWzsl1d.png?scale=2",
+      "files": {
+        "html": "html/progress-circle.html",
+        "css": "css/progress-circle.css"
+      }
+    },
+    {
+      "name": "Tactile Radio",
+      "slug": "radio",
+      "id": "cs59mgbbp2",
+      "description": "Radio selection control: ring with accent dot when selected. Group behaviour wired in code (see Radiogroup patterns).",
+      "signature": "Tactile Radio(state: checked|unchecked = checked, aria-label: text, text: text)",
+      "usage": "<doop-use component=\"Tactile Radio\" state=\"checked\" aria-label=\"\u2026\" text=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "state",
+          "type": "enum",
+          "default": "checked",
+          "options": [
+            "checked",
+            "unchecked"
+          ],
+          "description": "Selected accent dot or empty ring"
+        },
+        {
+          "name": "aria-label",
+          "type": "text"
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "description": "Visible label beside the ring"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:23.734Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "P6Xn4k_Tno",
+      "main_image_url": "/i/P6Xn4k_Tno.png?scale=2",
+      "files": {
+        "html": "html/radio.html",
+        "css": "css/radio.css"
+      }
+    },
+    {
+      "name": "Tactile Radio Group",
+      "slug": "radio-group",
+      "id": "ct6f9gvmo9",
+      "description": "Radio group container: labelled stack of Radio options with single selection wired in code. Options via the default slot.",
+      "signature": "Tactile Radio Group(aria-label: text, caption: text)",
+      "usage": "<doop-use component=\"Tactile Radio Group\" aria-label=\"\u2026\" caption=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "text"
+        },
+        {
+          "name": "caption",
+          "type": "text",
+          "description": "Group caption above the options"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Radio"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:23.236Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "znsQgEmTM3",
+      "main_image_url": "/i/znsQgEmTM3.png?scale=2",
+      "files": {
+        "html": "html/radio-group.html",
+        "css": "css/radio-group.css"
+      }
+    },
+    {
+      "name": "Tactile Range Calendar",
+      "slug": "range-calendar",
+      "id": "ctesbimu5y",
+      "description": "Month grid with a highlighted start\u2013end date range on React-Aria-style semantics; month label is a prop, selection wired in code.",
+      "signature": "Tactile Range Calendar(month: text)",
+      "usage": "<doop-use component=\"Tactile Range Calendar\" month=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "month",
+          "type": "text",
+          "description": "Month and year label"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 2,
+      "updated_at": "2026-12-16T20:04:50.009Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "54X_3Yar6A",
+      "main_image_url": "/i/54X_3Yar6A.png?scale=2",
+      "files": {
+        "html": "html/range-calendar.html",
+        "css": "css/range-calendar.css"
+      }
+    },
+    {
+      "name": "Tactile Rating",
+      "slug": "rating",
+      "id": "cr3emcaadx",
+      "description": "Star rating: 1\u20135 accent stars via the rating prop. Hover preview and keyboard support wired in code.",
+      "signature": "Tactile Rating(rating: 0|1|2|3|4|5 = 4, aria-label: text)",
+      "usage": "<doop-use component=\"Tactile Rating\" rating=\"0\" aria-label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "rating",
+          "type": "enum",
+          "default": "4",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "description": "Number of filled stars"
+        },
+        {
+          "name": "aria-label",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:16.949Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "WxYaD78rTJ",
+      "main_image_url": "/i/WxYaD78rTJ.png?scale=2",
+      "files": {
+        "html": "html/rating.html",
+        "css": "css/rating.css"
+      }
+    },
+    {
+      "name": "Tactile Resizable",
+      "slug": "resizable",
+      "id": "c316fvvt1z",
+      "description": "Split pane with drag handle: two panes either side of a grip bar. Resize behaviour wired in code; panes via default and second slots.",
+      "signature": "Tactile Resizable()",
+      "usage": "<doop-use component=\"Tactile Resizable\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:49.008Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "8z9AZy-vH3",
+      "main_image_url": "/i/8z9AZy-vH3.png?scale=2",
+      "files": {
+        "html": "html/resizable.html",
+        "css": "css/resizable.css"
+      }
+    },
+    {
+      "name": "Tactile Ring Button",
+      "slug": "ring-button",
+      "id": "c748ek6ouw",
+      "description": "Tactile perimeter progress ring: the button rim becomes a radial progress bar (dashoffset 94.2 to 0) while the timed action runs.",
+      "signature": "Tactile Ring Button(label: text, readout: text)",
+      "usage": "<doop-use component=\"Tactile Ring Button\" label=\"\u2026\" readout=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text"
+        },
+        {
+          "name": "readout",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:20:32.002Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "xYkjSzcKo0",
+      "main_image_url": "/i/xYkjSzcKo0.png?scale=2",
+      "files": {
+        "html": "html/ring-button.html",
+        "css": "css/ring-button.css"
+      }
+    },
+    {
+      "name": "Tactile Rotation Button",
+      "slug": "rotation-button",
+      "id": "ck8dnoc45n",
+      "description": "Tactile accumulating rotation control: presses add 90\u00b0 on an integer counter (five presses = 450\u00b0, never wraps), with readout and reset. Source: accumulating rotation spec.",
+      "signature": "Tactile Rotation Button(label: text, readout: text)",
+      "usage": "<doop-use component=\"Tactile Rotation Button\" label=\"\u2026\" readout=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text"
+        },
+        {
+          "name": "readout",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Icon Button"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:28:05.919Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "gYU7QdE8zo",
+      "main_image_url": "/i/gYU7QdE8zo.png?scale=2",
+      "files": {
+        "html": "html/rotation-button.html",
+        "css": "css/rotation-button.css"
+      }
+    },
+    {
+      "name": "Tactile Scrim",
+      "slug": "scrim",
+      "id": "cxy8k24eq8",
+      "description": "Modal scrim wrapper: ink veil with blur that centres its content (a Sheet or dialog) on a grid. Place a sheet in the default slot.",
+      "signature": "Tactile Scrim()",
+      "usage": "<doop-use component=\"Tactile Scrim\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [],
+      "rev": 2,
+      "updated_at": "2026-12-16T07:54:30.187Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "Ykk2gATwLG",
+      "main_image_url": "/i/Ykk2gATwLG.png?scale=2",
+      "files": {
+        "html": "html/scrim.html",
+        "css": "css/scrim.css"
+      }
+    },
+    {
+      "name": "Tactile Scroll Shadow",
+      "slug": "scroll-shadow",
+      "id": "cvgc5wllbt",
+      "description": "Scrollable region with top and bottom fade shadows that signal more content; scroll-position detection wired in code.",
+      "signature": "Tactile Scroll Shadow(text: text, text-2: text, text-3: text, text-4: text, text-5: text)",
+      "usage": "<doop-use component=\"Tactile Scroll Shadow\" text=\"\u2026\" text-2=\"\u2026\" text-3=\"\u2026\" text-4=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "text",
+          "type": "text"
+        },
+        {
+          "name": "text-2",
+          "type": "text"
+        },
+        {
+          "name": "text-3",
+          "type": "text"
+        },
+        {
+          "name": "text-4",
+          "type": "text"
+        },
+        {
+          "name": "text-5",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 3,
+      "updated_at": "2026-12-16T20:13:22.430Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "m7SU0GfdKl",
+      "main_image_url": "/i/m7SU0GfdKl.png?scale=2",
+      "files": {
+        "html": "html/scroll-shadow.html",
+        "css": "css/scroll-shadow.css"
+      }
+    },
+    {
+      "name": "Tactile ScrollArea",
+      "slug": "scroll-area",
+      "id": "ca9n4pjgot",
+      "description": "Bounded scroll region with hairline ring and thin scrollbar. Long content goes in the default slot.",
+      "signature": "Tactile ScrollArea()",
+      "usage": "<doop-use component=\"Tactile ScrollArea\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:49.006Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "_Zvmi3FPVU",
+      "main_image_url": "/i/_Zvmi3FPVU.png?scale=2",
+      "files": {
+        "html": "html/scroll-area.html",
+        "css": "css/scroll-area.css"
+      }
+    },
+    {
+      "name": "Tactile Scrubber",
+      "slug": "scrubber",
+      "id": "chnfx5irp7",
+      "description": "Tactile inline scrubber (.speed): drag horizontally or use arrow keys; each step re-mounts the readout and plays a pitch-ratcheted notch.",
+      "signature": "Tactile Scrubber(label: text, value: text)",
+      "usage": "<doop-use component=\"Tactile Scrubber\" label=\"\u2026\" value=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text"
+        },
+        {
+          "name": "value",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:20:31.995Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "S0bI1kRkp-",
+      "main_image_url": "/i/S0bI1kRkp-.png?scale=2",
+      "files": {
+        "html": "html/scrubber.html",
+        "css": "css/scrubber.css"
+      }
+    },
+    {
+      "name": "Tactile Search Input",
+      "slug": "search-input",
+      "id": "ctasvcuox8",
+      "description": "Search field: leading magnifier icon inside the standard field surface. Live filtering wired in code.",
+      "signature": "Tactile Search Input(value: text, placeholder: text)",
+      "usage": "<doop-use component=\"Tactile Search Input\" value=\"\u2026\" placeholder=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "value",
+          "type": "text",
+          "description": "Current search query"
+        },
+        {
+          "name": "placeholder",
+          "type": "text",
+          "description": "Placeholder text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:16.909Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "fxrBJHnf0j",
+      "main_image_url": "/i/fxrBJHnf0j.png?scale=2",
+      "files": {
+        "html": "html/search-input.html",
+        "css": "css/search-input.css"
+      }
+    },
+    {
+      "name": "Tactile Section Head",
+      "slug": "section-head",
+      "id": "cw804y6ofl",
+      "description": "Tactile gallery section heading (.sec-head): 21px title with a quiet note beside it. The repeating unit above every spec group in the source.",
+      "signature": "Tactile Section Head(title: text, note: text, show-note: boolean = true)",
+      "usage": "<doop-use component=\"Tactile Section Head\" title=\"\u2026\" note=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "title",
+          "type": "text"
+        },
+        {
+          "name": "note",
+          "type": "text"
+        },
+        {
+          "name": "show-note",
+          "type": "boolean",
+          "default": "true"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:28:05.926Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "mfRz-4JEJI",
+      "main_image_url": "/i/mfRz-4JEJI.png?scale=2",
+      "files": {
+        "html": "html/section-head.html",
+        "css": "css/section-head.css"
+      }
+    },
+    {
+      "name": "Tactile Segmented Control",
+      "slug": "segmented-control",
+      "id": "czabixeox9",
+      "description": "Tactile sliding-pill segmented control (.seg): three gallery tools (Move/Frame/Type); the ink pill glides 34px per stop on a 1.3-overshoot spring. Set active to 0, 1 or 2.",
+      "signature": "Tactile Segmented Control(active: 0|1|2 = 0, label: text)",
+      "usage": "<doop-use component=\"Tactile Segmented Control\" active=\"0\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "active",
+          "type": "enum",
+          "default": "0",
+          "options": [
+            "0",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "name": "label",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:20:32.010Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "yEbtYTKnI6",
+      "main_image_url": "/i/yEbtYTKnI6.png?scale=2",
+      "files": {
+        "html": "html/segmented-control.html",
+        "css": "css/segmented-control.css"
+      }
+    },
+    {
+      "name": "Tactile Select",
+      "slug": "select",
+      "id": "c2gcbecou7",
+      "description": "Menu-button select: pill surface with current value and chevron, composing to a Menu in code. Value text via the value prop.",
+      "signature": "Tactile Select(aria-label: text, value: text)",
+      "usage": "<doop-use component=\"Tactile Select\" aria-label=\"\u2026\" value=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "text"
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "description": "Currently selected option shown on the button"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:53:40.429Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "xflDsH56sb",
+      "main_image_url": "/i/xflDsH56sb.png?scale=2",
+      "files": {
+        "html": "html/select.html",
+        "css": "css/select.css"
+      }
+    },
+    {
+      "name": "Tactile Sheet",
+      "slug": "sheet",
+      "id": "ca9u8zye49",
+      "description": "Tactile modal sheet (.sheet): preview slot, PNG/SVG/PDF mode pills, filename + meta, Cancel/Export actions. Shown without its scrim; set format to png, svg or pdf.",
+      "signature": "Tactile Sheet(format: png|svg|pdf = png, file: text, meta: text) slots: preview",
+      "usage": "<doop-use component=\"Tactile Sheet\" format=\"png\" file=\"\u2026\" meta=\"\u2026\"><template slot=\"preview\">\u2026</template></doop-use>",
+      "props": [
+        {
+          "name": "format",
+          "type": "enum",
+          "default": "png",
+          "options": [
+            "png",
+            "svg",
+            "pdf"
+          ]
+        },
+        {
+          "name": "file",
+          "type": "text"
+        },
+        {
+          "name": "meta",
+          "type": "text"
+        }
+      ],
+      "slots": [
+        {
+          "name": "preview",
+          "suggested": []
+        }
+      ],
+      "uses": [
+        "Tactile Pill"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:21:38.409Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "K-Oe6m21Gh",
+      "main_image_url": "/i/K-Oe6m21Gh.png?scale=2",
+      "files": {
+        "html": "html/sheet.html",
+        "css": "css/sheet.css"
+      }
+    },
+    {
+      "name": "Tactile Shortcuts Card",
+      "slug": "shortcuts-card",
+      "id": "c22k83jzzm",
+      "description": "Tactile shortcut inspector (.keys): the full key list with tactile keycaps. Escape peels layers in priority order in the source.",
+      "signature": "Tactile Shortcuts Card()",
+      "usage": "<doop-use component=\"Tactile Shortcuts Card\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [
+        "Tactile Key Row"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:28:35.938Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "ELoufd9jRh",
+      "main_image_url": "/i/ELoufd9jRh.png?scale=2",
+      "files": {
+        "html": "html/shortcuts-card.html",
+        "css": "css/shortcuts-card.css"
+      }
+    },
+    {
+      "name": "Tactile Sidebar",
+      "slug": "sidebar",
+      "id": "c3km871nq5",
+      "description": "Left navigation drawer surface: brand head, nav item stack slot, footer meta. Collapse behaviour wired in code.",
+      "signature": "Tactile Sidebar(title: text, foot: text)",
+      "usage": "<doop-use component=\"Tactile Sidebar\" title=\"\u2026\" foot=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "title",
+          "type": "text",
+          "description": "Sidebar workspace title"
+        },
+        {
+          "name": "foot",
+          "type": "text",
+          "description": "Footer meta line"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Logo",
+        "Tactile Sidebar Item"
+      ],
+      "rev": 2,
+      "updated_at": "2026-12-16T08:32:44.019Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "85rjjF0NEK",
+      "main_image_url": "/i/85rjjF0NEK.png?scale=2",
+      "files": {
+        "html": "html/sidebar.html",
+        "css": "css/sidebar.css"
+      }
+    },
+    {
+      "name": "Tactile Sidebar Item",
+      "slug": "sidebar-item",
+      "id": "cndxs05sai",
+      "description": "Sidebar navigation item: label with optional mono count badge, resting or active (accent tint) state. Use inside Sidebar or any vertical app nav.",
+      "signature": "Tactile Sidebar Item(state: resting|active = resting, label: text, count: text)",
+      "usage": "<doop-use component=\"Tactile Sidebar Item\" state=\"resting\" label=\"\u2026\" count=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "state",
+          "type": "enum",
+          "default": "resting",
+          "options": [
+            "resting",
+            "active"
+          ],
+          "description": "active renders the accent-tint selected state"
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "description": "Item label"
+        },
+        {
+          "name": "count",
+          "type": "text",
+          "description": "Optional count badge; empty hides it"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:32:34.648Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "PC7IU0VxDI",
+      "main_image_url": "/i/PC7IU0VxDI.png?scale=2",
+      "files": {
+        "html": "html/sidebar-item.html",
+        "css": "css/sidebar-item.css"
+      }
+    },
+    {
+      "name": "Tactile Skeleton",
+      "slug": "skeleton",
+      "id": "cdk3hyf88l",
+      "description": "Loading skeleton: pulsing title and text bars on card material. Card padding included.",
+      "signature": "Tactile Skeleton()",
+      "usage": "<doop-use component=\"Tactile Skeleton\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:01.594Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "nreuHc2VjS",
+      "main_image_url": "/i/nreuHc2VjS.png?scale=2",
+      "files": {
+        "html": "html/skeleton.html",
+        "css": "css/skeleton.css"
+      }
+    },
+    {
+      "name": "Tactile Skip Nav",
+      "slug": "skip-nav",
+      "id": "chbpvko6vc",
+      "description": "Skip-to-content link: solid ink pill that reveals on keyboard focus in code (visually hidden until focused).",
+      "signature": "Tactile Skip Nav(label: text)",
+      "usage": "<doop-use component=\"Tactile Skip Nav\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text",
+          "description": "Skip link text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:41.879Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "ojErfAmrf0",
+      "main_image_url": "/i/ojErfAmrf0.png?scale=2",
+      "files": {
+        "html": "html/skip-nav.html",
+        "css": "css/skip-nav.css"
+      }
+    },
+    {
+      "name": "Tactile Slider",
+      "slug": "slider",
+      "id": "c3m3dto812",
+      "description": "Horizontal range slider: accent fill, lift thumb with hairline ring, stepped values until code binds continuous input.",
+      "signature": "Tactile Slider(level: 0|25|50|75|100 = 50, aria-label: text)",
+      "usage": "<doop-use component=\"Tactile Slider\" level=\"0\" aria-label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "level",
+          "type": "enum",
+          "default": "50",
+          "options": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "description": "Slider value step"
+        },
+        {
+          "name": "aria-label",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:23.226Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "nsdfyIokc1",
+      "main_image_url": "/i/nsdfyIokc1.png?scale=2",
+      "files": {
+        "html": "html/slider.html",
+        "css": "css/slider.css"
+      }
+    },
+    {
+      "name": "Tactile Spacer",
+      "slug": "spacer",
+      "id": "csitqwvd18",
+      "description": "Vertical rhythm spacer: empty block at 8/16/24/40px heights.",
+      "signature": "Tactile Spacer(size: sm|default|lg|xl = default)",
+      "usage": "<doop-use component=\"Tactile Spacer\" size=\"sm\"></doop-use>",
+      "props": [
+        {
+          "name": "size",
+          "type": "enum",
+          "default": "default",
+          "options": [
+            "sm",
+            "default",
+            "lg",
+            "xl"
+          ],
+          "description": "Spacer height 8/16/24/40"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:49.003Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "jObNEfBmkG",
+      "main_image_url": "/i/jObNEfBmkG.png?scale=2",
+      "files": {
+        "html": "html/spacer.html",
+        "css": "css/spacer.css"
+      }
+    },
+    {
+      "name": "Tactile Spec Card",
+      "slug": "spec-card",
+      "id": "c2o6fly0q6",
+      "description": "Tactile gallery spec card (.spec): title + mono meta head, sunken stage slot for the live demo, and a hint slot for the spec note. The repeating unit of the source gallery.",
+      "signature": "Tactile Spec Card(title: text, meta: text, show-meta: boolean = true) slots: stage, hint",
+      "usage": "<doop-use component=\"Tactile Spec Card\" title=\"\u2026\" meta=\"\u2026\"><template slot=\"stage\">\u2026</template><template slot=\"hint\">\u2026</template></doop-use>",
+      "props": [
+        {
+          "name": "title",
+          "type": "text"
+        },
+        {
+          "name": "meta",
+          "type": "text"
+        },
+        {
+          "name": "show-meta",
+          "type": "boolean",
+          "default": "true"
+        }
+      ],
+      "slots": [
+        {
+          "name": "stage",
+          "suggested": []
+        },
+        {
+          "name": "hint",
+          "suggested": []
+        }
+      ],
+      "uses": [
+        "Tactile Icon Button"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:21:22.664Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "F92G8OMkcg",
+      "main_image_url": "/i/F92G8OMkcg.png?scale=2",
+      "files": {
+        "html": "html/spec-card.html",
+        "css": "css/spec-card.css"
+      }
+    },
+    {
+      "name": "Tactile Spinner",
+      "slug": "spinner",
+      "id": "cksqeh276k",
+      "description": "Circular progress spinner: accent-arc ring spinning on the motion loop. Size via the size prop.",
+      "signature": "Tactile Spinner(size: sm|default|lg = default, aria-label: text)",
+      "usage": "<doop-use component=\"Tactile Spinner\" size=\"sm\" aria-label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "size",
+          "type": "enum",
+          "default": "default",
+          "options": [
+            "sm",
+            "default",
+            "lg"
+          ],
+          "description": "Spinner diameter 16/24/36"
+        },
+        {
+          "name": "aria-label",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:01.592Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "g354JouUbH",
+      "main_image_url": "/i/g354JouUbH.png?scale=2",
+      "files": {
+        "html": "html/spinner.html",
+        "css": "css/spinner.css"
+      }
+    },
+    {
+      "name": "Tactile Split Button",
+      "slug": "split-button",
+      "id": "cqgt3hvyej",
+      "description": "Primary action plus chevron menu trigger, split by a hairline. Menu opening wired in code.",
+      "signature": "Tactile Split Button(label: text)",
+      "usage": "<doop-use component=\"Tactile Split Button\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text",
+          "description": "Primary action text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:49.012Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "DYsdnjlvv7",
+      "main_image_url": "/i/DYsdnjlvv7.png?scale=2",
+      "files": {
+        "html": "html/split-button.html",
+        "css": "css/split-button.css"
+      }
+    },
+    {
+      "name": "Tactile Stack",
+      "slug": "stack",
+      "id": "c30fb4d4we",
+      "description": "Flex stack layout primitive: vertical or horizontal direction with sm/default/lg gaps. Children go in the default slot.",
+      "signature": "Tactile Stack(direction: vertical|horizontal = vertical, gap: sm|default|lg = default)",
+      "usage": "<doop-use component=\"Tactile Stack\" direction=\"vertical\" gap=\"sm\"></doop-use>",
+      "props": [
+        {
+          "name": "direction",
+          "type": "enum",
+          "default": "vertical",
+          "options": [
+            "vertical",
+            "horizontal"
+          ],
+          "description": "Stack axis"
+        },
+        {
+          "name": "gap",
+          "type": "enum",
+          "default": "default",
+          "options": [
+            "sm",
+            "default",
+            "lg"
+          ],
+          "description": "Gap 8/12/18"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:23.723Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "U3aMMu5ux_",
+      "main_image_url": "/i/U3aMMu5ux_.png?scale=2",
+      "files": {
+        "html": "html/stack.html",
+        "css": "css/stack.css"
+      }
+    },
+    {
+      "name": "Tactile Stat",
+      "slug": "stat",
+      "id": "cgilx1p3ga",
+      "description": "KPI metric block: mono label, large tabular value, accent delta line.",
+      "signature": "Tactile Stat(label: text, value: text, delta: text)",
+      "usage": "<doop-use component=\"Tactile Stat\" label=\"\u2026\" value=\"\u2026\" delta=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text",
+          "description": "Metric label"
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "description": "Metric value"
+        },
+        {
+          "name": "delta",
+          "type": "text",
+          "description": "Delta / trend line"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:01.573Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "YXbkf4LUwD",
+      "main_image_url": "/i/YXbkf4LUwD.png?scale=2",
+      "files": {
+        "html": "html/stat.html",
+        "css": "css/stat.css"
+      }
+    },
+    {
+      "name": "Tactile Stepper",
+      "slug": "stepper",
+      "id": "cdxasghklr",
+      "description": "Wizard progress stepper: done (accent check), current (accent ring) and upcoming steps joined by hairlines. Step state wired in code.",
+      "signature": "Tactile Stepper()",
+      "usage": "<doop-use component=\"Tactile Stepper\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:41.864Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "5NoJPeu4V1",
+      "main_image_url": "/i/5NoJPeu4V1.png?scale=2",
+      "files": {
+        "html": "html/stepper.html",
+        "css": "css/stepper.css"
+      }
+    },
+    {
+      "name": "Tactile Swatch",
+      "slug": "swatch",
+      "id": "cwhcvi6us1",
+      "description": "Tactile two-tone material swatch: paper disc under an ink petal. Bind paper/ink colors per instance; lg is the theme-picker size.",
+      "signature": "Tactile Swatch(size: sm|lg = sm, paper: text, ink: text)",
+      "usage": "<doop-use component=\"Tactile Swatch\" size=\"sm\" paper=\"\u2026\" ink=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "size",
+          "type": "enum",
+          "default": "sm",
+          "options": [
+            "sm",
+            "lg"
+          ]
+        },
+        {
+          "name": "paper",
+          "type": "text"
+        },
+        {
+          "name": "ink",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:20:31.991Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "PVIUENbMP1",
+      "main_image_url": "/i/PVIUENbMP1.png?scale=2",
+      "files": {
+        "html": "html/swatch.html",
+        "css": "css/swatch.css"
+      }
+    },
+    {
+      "name": "Tactile Switch",
+      "slug": "switch",
+      "id": "cdkgh4gijl",
+      "description": "Toggle switch generalised from the is-on icon-button pattern: accent track when on. Wire the toggle behaviour in code.",
+      "signature": "Tactile Switch(state: off|on = on, aria-label: text)",
+      "usage": "<doop-use component=\"Tactile Switch\" state=\"off\" aria-label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "state",
+          "type": "enum",
+          "default": "on",
+          "options": [
+            "off",
+            "on"
+          ],
+          "description": "on = accent track, knob right; off = muted track, knob left"
+        },
+        {
+          "name": "aria-label",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:53:40.431Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "5ZVF0Z8ioR",
+      "main_image_url": "/i/5ZVF0Z8ioR.png?scale=2",
+      "files": {
+        "html": "html/switch.html",
+        "css": "css/switch.css"
+      }
+    },
+    {
+      "name": "Tactile Table",
+      "slug": "table",
+      "id": "clevbe2izb",
+      "description": "Data table surface: mono uppercase header row over slotted rows (Name / Status / Updated grid). Sorting wired in code.",
+      "signature": "Tactile Table()",
+      "usage": "<doop-use component=\"Tactile Table\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:41.888Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "PgetnsdH-7",
+      "main_image_url": "/i/PgetnsdH-7.png?scale=2",
+      "files": {
+        "html": "html/table.html",
+        "css": "css/table.css"
+      }
+    },
+    {
+      "name": "Tactile Table Row",
+      "slug": "table-row",
+      "id": "cxqdohw50u",
+      "description": "Single data table row (Name / Status / Updated grid) for slotting into Tactile Table. Status chip tone via the status prop.",
+      "signature": "Tactile Table Row(title: text, status: text, meta: text)",
+      "usage": "<doop-use component=\"Tactile Table Row\" title=\"\u2026\" status=\"\u2026\" meta=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "title",
+          "type": "text",
+          "description": "Row name (first column)"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "description": "Status chip text"
+        },
+        {
+          "name": "meta",
+          "type": "text",
+          "description": "Date/meta column text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:23.238Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "xlOa45XOd6",
+      "main_image_url": "/i/xlOa45XOd6.png?scale=2",
+      "files": {
+        "html": "html/table-row.html",
+        "css": "css/table-row.css"
+      }
+    },
+    {
+      "name": "Tactile Tabs",
+      "slug": "tabs",
+      "id": "c8ngkq92kn",
+      "description": "Standalone underline tabs generalised from Mode Tabs: three text tabs, active one ink with accent underline. Labels via label-1/2/3, active via active.",
+      "signature": "Tactile Tabs(active: 0|1|2 = 0, label-1: text, label-2: text, label-3: text)",
+      "usage": "<doop-use component=\"Tactile Tabs\" active=\"0\" label-1=\"\u2026\" label-2=\"\u2026\" label-3=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "active",
+          "type": "enum",
+          "default": "0",
+          "options": [
+            "0",
+            "1",
+            "2"
+          ],
+          "description": "Index of the active tab"
+        },
+        {
+          "name": "label-1",
+          "type": "text",
+          "description": "First tab label"
+        },
+        {
+          "name": "label-2",
+          "type": "text",
+          "description": "Second tab label"
+        },
+        {
+          "name": "label-3",
+          "type": "text",
+          "description": "Third tab label"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:53:40.436Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "tSdyG-YBrg",
+      "main_image_url": "/i/tSdyG-YBrg.png?scale=2",
+      "files": {
+        "html": "html/tabs.html",
+        "css": "css/tabs.css"
+      }
+    },
+    {
+      "name": "Tactile Tag",
+      "slug": "tag",
+      "id": "cvpyrgdqqh",
+      "description": "Small status tag from the sm pill: mono uppercase label with hairline ring, accent tint, or solid ink tone.",
+      "signature": "Tactile Tag(tone: resting|accent|ink = resting, label: text)",
+      "usage": "<doop-use component=\"Tactile Tag\" tone=\"resting\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "tone",
+          "type": "enum",
+          "default": "resting",
+          "options": [
+            "resting",
+            "accent",
+            "ink"
+          ],
+          "description": "resting ring, accent tint, or solid ink"
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "description": "Tag text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:53:40.433Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "rwvDnO3y8C",
+      "main_image_url": "/i/rwvDnO3y8C.png?scale=2",
+      "files": {
+        "html": "html/tag.html",
+        "css": "css/tag.css"
+      }
+    },
+    {
+      "name": "Tactile Tag Group",
+      "slug": "tag-group",
+      "id": "c07l25k8qg",
+      "description": "Focusable group of Tactile Tags with removable \u00d7 controls; keyboard navigation and removal wired in code.",
+      "signature": "Tactile Tag Group()",
+      "usage": "<doop-use component=\"Tactile Tag Group\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [
+        "Tactile Tag"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T20:05:39.587Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "Tt1_RB3yJe",
+      "main_image_url": "/i/Tt1_RB3yJe.png?scale=2",
+      "files": {
+        "html": "html/tag-group.html",
+        "css": "css/tag-group.css"
+      }
+    },
+    {
+      "name": "Tactile Text",
+      "slug": "text",
+      "id": "cshqnbugck",
+      "description": "Standardised text wrapper: body, caption, meta (mono) and code tones.",
+      "signature": "Tactile Text(tone: body|caption|meta|code = body, text: text)",
+      "usage": "<doop-use component=\"Tactile Text\" tone=\"body\" text=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "tone",
+          "type": "enum",
+          "default": "body",
+          "options": [
+            "body",
+            "caption",
+            "meta",
+            "code"
+          ],
+          "description": "body / caption / meta mono / inline code"
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "description": "Text content"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:23.717Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "NZZFhKHhtR",
+      "main_image_url": "/i/NZZFhKHhtR.png?scale=2",
+      "files": {
+        "html": "html/text.html",
+        "css": "css/text.css"
+      }
+    },
+    {
+      "name": "Tactile Textarea",
+      "slug": "textarea",
+      "id": "cd2er04tlm",
+      "description": "Multi-line text field generalised from Form Input: taller surface, same label/hint rhythm.",
+      "signature": "Tactile Textarea(label: text, value: text, placeholder: text, hint: text)",
+      "usage": "<doop-use component=\"Tactile Textarea\" label=\"\u2026\" value=\"\u2026\" placeholder=\"\u2026\" hint=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text",
+          "description": "Field label"
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "description": "Textarea content"
+        },
+        {
+          "name": "placeholder",
+          "type": "text",
+          "description": "Placeholder text"
+        },
+        {
+          "name": "hint",
+          "type": "text",
+          "description": "Hint line below"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:16.893Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "SpoGyWwJOI",
+      "main_image_url": "/i/SpoGyWwJOI.png?scale=2",
+      "files": {
+        "html": "html/textarea.html",
+        "css": "css/textarea.css"
+      }
+    },
+    {
+      "name": "Tactile Theme Look",
+      "slug": "theme-look",
+      "id": "c7z2r4e1as",
+      "description": "Tactile material-theme radio (.look): large two-tone swatch over its name. Checked earns a paper ring inside an accent ring, legible on every material.",
+      "signature": "Tactile Theme Look(checked: false|true = true, paper: text, ink: text, label: text)",
+      "usage": "<doop-use component=\"Tactile Theme Look\" checked=\"false\" paper=\"\u2026\" ink=\"\u2026\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "checked",
+          "type": "enum",
+          "default": "true",
+          "options": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "paper",
+          "type": "text"
+        },
+        {
+          "name": "ink",
+          "type": "text"
+        },
+        {
+          "name": "label",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:21:22.649Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "7YEpcWmmmV",
+      "main_image_url": "/i/7YEpcWmmmV.png?scale=2",
+      "files": {
+        "html": "html/theme-look.html",
+        "css": "css/theme-look.css"
+      }
+    },
+    {
+      "name": "Tactile Theme Picker Popover",
+      "slug": "theme-picker-popover",
+      "id": "cr0zybo3dh",
+      "description": "Material theme picker: popover surface holding the four Theme Looks radiogroup. Anchored by the dock/swatch theme button in code.",
+      "signature": "Tactile Theme Picker Popover()",
+      "usage": "<doop-use component=\"Tactile Theme Picker Popover\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [
+        "Tactile Look Grid"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:53:29.539Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "TjxZcplj9l",
+      "main_image_url": "/i/TjxZcplj9l.png?scale=2",
+      "files": {
+        "html": "html/theme-picker-popover.html",
+        "css": "css/theme-picker-popover.css"
+      }
+    },
+    {
+      "name": "Tactile Time Picker",
+      "slug": "time-picker",
+      "id": "cgzqocyihd",
+      "description": "Time field with hour/minute popover columns. Column selection wired in code.",
+      "signature": "Tactile Time Picker(value: text)",
+      "usage": "<doop-use component=\"Tactile Time Picker\" value=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "value",
+          "type": "text",
+          "description": "Selected time shown in the field"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:00:16.926Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "S9LzQcvi13",
+      "main_image_url": "/i/S9LzQcvi13.png?scale=2",
+      "files": {
+        "html": "html/time-picker.html",
+        "css": "css/time-picker.css"
+      }
+    },
+    {
+      "name": "Tactile Timeline",
+      "slug": "timeline",
+      "id": "cbzotj0lsx",
+      "description": "Vertical event timeline: accent-start dot rail with mono timestamps. Events via the default slot.",
+      "signature": "Tactile Timeline()",
+      "usage": "<doop-use component=\"Tactile Timeline\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:01.576Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "FRlUI8_zvs",
+      "main_image_url": "/i/FRlUI8_zvs.png?scale=2",
+      "files": {
+        "html": "html/timeline.html",
+        "css": "css/timeline.css"
+      }
+    },
+    {
+      "name": "Tactile Toast",
+      "slug": "toast",
+      "id": "cmpf5oh8ol",
+      "description": "Tactile toast pill (.toast): ink-92% confirmation that morphs width per message and retriggers in place. Static presentation; fixed bottom-centre in the source.",
+      "signature": "Tactile Toast(label: text)",
+      "usage": "<doop-use component=\"Tactile Toast\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:21:22.669Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "XUnWnBW5bX",
+      "main_image_url": "/i/XUnWnBW5bX.png?scale=2",
+      "files": {
+        "html": "html/toast.html",
+        "css": "css/toast.css"
+      }
+    },
+    {
+      "name": "Tactile Toggle Button",
+      "slug": "toggle-button",
+      "id": "c5ywquf0po",
+      "description": "Pressed-state toggle button: outline at rest, solid ink when on. Press behaviour wired in code.",
+      "signature": "Tactile Toggle Button(state: off|on = on, label: text)",
+      "usage": "<doop-use component=\"Tactile Toggle Button\" state=\"off\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "state",
+          "type": "enum",
+          "default": "on",
+          "options": [
+            "off",
+            "on"
+          ],
+          "description": "off = outline, on = solid ink"
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "description": "Toggle label"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:59:49.014Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "7dxYWmSCUF",
+      "main_image_url": "/i/7dxYWmSCUF.png?scale=2",
+      "files": {
+        "html": "html/toggle-button.html",
+        "css": "css/toggle-button.css"
+      }
+    },
+    {
+      "name": "Tactile Token Strip",
+      "slug": "token-strip",
+      "id": "cjq5vvdujh",
+      "description": "The six foundation tokens as a strip of Token Tiles (--ink, --paper, --accent, --line, --lift, --rim). Drop into any foundations layout.",
+      "signature": "Tactile Token Strip()",
+      "usage": "<doop-use component=\"Tactile Token Strip\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [
+        "Tactile Token Tile"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:28:05.930Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "ZVb1hc7Zuk",
+      "main_image_url": "/i/ZVb1hc7Zuk.png?scale=2",
+      "files": {
+        "html": "html/token-strip.html",
+        "css": "css/token-strip.css"
+      }
+    },
+    {
+      "name": "Tactile Token Tile",
+      "slug": "token-tile",
+      "id": "cqwcmjaaf8",
+      "description": "Tactile foundation token swatch (.token): name and role over the token's own color. Bind bg/fg to any token pair (defaults --ink on --paper).",
+      "signature": "Tactile Token Tile(bg: text, fg: text, name: text, description: text)",
+      "usage": "<doop-use component=\"Tactile Token Tile\" bg=\"\u2026\" fg=\"\u2026\" name=\"\u2026\" description=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "bg",
+          "type": "text"
+        },
+        {
+          "name": "fg",
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:21:22.656Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "rK8wYDK1hQ",
+      "main_image_url": "/i/rK8wYDK1hQ.png?scale=2",
+      "files": {
+        "html": "html/token-tile.html",
+        "css": "css/token-tile.css"
+      }
+    },
+    {
+      "name": "Tactile Toolbar",
+      "slug": "toolbar",
+      "id": "cl2i497dc3",
+      "description": "Generic container for interactive controls with role=toolbar and arrow-key navigation wired in code; composes Tactile Buttons.",
+      "signature": "Tactile Toolbar()",
+      "usage": "<doop-use component=\"Tactile Toolbar\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [
+        "Tactile Button"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T20:05:39.560Z",
+      "updated_by": "tactile-planner",
+      "main_frame_id": "XWJK5K9SWT",
+      "main_image_url": "/i/XWJK5K9SWT.png?scale=2",
+      "files": {
+        "html": "html/toolbar.html",
+        "css": "css/toolbar.css"
+      }
+    },
+    {
+      "name": "Tactile Tooltip",
+      "slug": "tooltip",
+      "id": "c17e3tz87x",
+      "description": "Mini tooltip chip: solid ink label with centre caret. Hover/focus delay and placement wired in code.",
+      "signature": "Tactile Tooltip(text: text)",
+      "usage": "<doop-use component=\"Tactile Tooltip\" text=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "text",
+          "type": "text",
+          "description": "Tooltip copy"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:23.221Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "pn5PCga6eC",
+      "main_image_url": "/i/pn5PCga6eC.png?scale=2",
+      "files": {
+        "html": "html/tooltip.html",
+        "css": "css/tooltip.css"
+      }
+    },
+    {
+      "name": "Tactile Top Pill",
+      "slug": "top-pill",
+      "id": "c1ozy2qr0b",
+      "description": "Tactile contextual top pill (.tutor/.back): Tips at rest; entering a sub-view swaps it for Back (esc) after a 250ms handoff so the two never overlap in the source.",
+      "signature": "Tactile Top Pill(variant: tutor|back = tutor, label: text)",
+      "usage": "<doop-use component=\"Tactile Top Pill\" variant=\"tutor\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "default": "tutor",
+          "options": [
+            "tutor",
+            "back"
+          ]
+        },
+        {
+          "name": "label",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:21:38.424Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "qHt1c11RXX",
+      "main_image_url": "/i/qHt1c11RXX.png?scale=2",
+      "files": {
+        "html": "html/top-pill.html",
+        "css": "css/top-pill.css"
+      }
+    },
+    {
+      "name": "Tactile Tour Card",
+      "slug": "tour-card",
+      "id": "cacfmvxysn",
+      "description": "Tactile onboarding tour card (.tour): non-modal coachmark with step counter, Try-it state and Back/Next. Set try-state to done after the step's real action succeeds.",
+      "signature": "Tactile Tour Card(try-state: resting|done = resting, step: text, title: text, body: text, next-label: text)",
+      "usage": "<doop-use component=\"Tactile Tour Card\" try-state=\"resting\" step=\"\u2026\" title=\"\u2026\" body=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "try-state",
+          "type": "enum",
+          "default": "resting",
+          "options": [
+            "resting",
+            "done"
+          ]
+        },
+        {
+          "name": "step",
+          "type": "text"
+        },
+        {
+          "name": "title",
+          "type": "text"
+        },
+        {
+          "name": "body",
+          "type": "text"
+        },
+        {
+          "name": "next-label",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [
+        "Tactile Icon Button"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:21:38.414Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "s2DyoqpG82",
+      "main_image_url": "/i/s2DyoqpG82.png?scale=2",
+      "files": {
+        "html": "html/tour-card.html",
+        "css": "css/tour-card.css"
+      }
+    },
+    {
+      "name": "Tactile Tour Step",
+      "slug": "tour-step",
+      "id": "c1u6p2d0ti",
+      "description": "Onboarding step body: step number, title, body copy and the try-it cue row swapped per step inside a Tour Card.",
+      "signature": "Tactile Tour Step(try: resting|done = resting, step: text, title: text, body: text, try-label: text)",
+      "usage": "<doop-use component=\"Tactile Tour Step\" try=\"resting\" step=\"\u2026\" title=\"\u2026\" body=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "try",
+          "type": "enum",
+          "default": "resting",
+          "options": [
+            "resting",
+            "done"
+          ],
+          "description": "Cue state: resting grey, done accent once tried"
+        },
+        {
+          "name": "step",
+          "type": "text",
+          "description": "Step counter, e.g. STEP 1 / 3"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "description": "Step title"
+        },
+        {
+          "name": "body",
+          "type": "text",
+          "description": "Step body copy"
+        },
+        {
+          "name": "try-label",
+          "type": "text",
+          "description": "Try-it cue label"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:53:29.557Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "kKt_DCg1P3",
+      "main_image_url": "/i/kKt_DCg1P3.png?scale=2",
+      "files": {
+        "html": "html/tour-step.html",
+        "css": "css/tour-step.css"
+      }
+    },
+    {
+      "name": "Tactile TreeView",
+      "slug": "tree-view",
+      "id": "cp7kdxcw0x",
+      "description": "Nested tree list: disclosure chevrons, indent levels and folder/file dots. Expansion wired in code; rows via the default slot.",
+      "signature": "Tactile TreeView()",
+      "usage": "<doop-use component=\"Tactile TreeView\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:01.579Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "ZiyLuSjekj",
+      "main_image_url": "/i/ZiyLuSjekj.png?scale=2",
+      "files": {
+        "html": "html/tree-view.html",
+        "css": "css/tree-view.css"
+      }
+    },
+    {
+      "name": "Tactile Typebox Input",
+      "slug": "typebox-input",
+      "id": "c9a1kdjzz1",
+      "description": "Tactile live-preview typebox: uppercase mono-feel field inside the popover surface; every keystroke rewrites the canvas glyph in the source.",
+      "signature": "Tactile Typebox Input(value: text, label: text)",
+      "usage": "<doop-use component=\"Tactile Typebox Input\" value=\"\u2026\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "value",
+          "type": "text"
+        },
+        {
+          "name": "label",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 2,
+      "updated_at": "2026-12-16T07:49:44.504Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "VhM3_0m45D",
+      "main_image_url": "/i/VhM3_0m45D.png?scale=2",
+      "files": {
+        "html": "html/typebox-input.html",
+        "css": "css/typebox-input.css"
+      }
+    },
+    {
+      "name": "Tactile Typebox Popover",
+      "slug": "typebox-popover",
+      "id": "cusdjfcow2",
+      "description": "Live-preview label popover: the Typebox Input field in its popover flow (keystroke \u2192 canvas preview, commit/revert in code).",
+      "signature": "Tactile Typebox Popover()",
+      "usage": "<doop-use component=\"Tactile Typebox Popover\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [
+        "Tactile Typebox Input"
+      ],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:53:29.542Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "D1WyWvoRop",
+      "main_image_url": "/i/D1WyWvoRop.png?scale=2",
+      "files": {
+        "html": "html/typebox-popover.html",
+        "css": "css/typebox-popover.css"
+      }
+    },
+    {
+      "name": "Tactile Video",
+      "slug": "video",
+      "id": "cwl9b65amm",
+      "description": "Video frame: solid ink surface, centred play button and duration badge. Media playback wired in code.",
+      "signature": "Tactile Video(aria-label: text, duration: text, caption: text)",
+      "usage": "<doop-use component=\"Tactile Video\" aria-label=\"\u2026\" duration=\"\u2026\" caption=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "text"
+        },
+        {
+          "name": "duration",
+          "type": "text",
+          "description": "Duration badge, e.g. 1:24"
+        },
+        {
+          "name": "caption",
+          "type": "text",
+          "description": "Figure caption"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T08:01:23.234Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "gFc1gMgM_4",
+      "main_image_url": "/i/gFc1gMgM_4.png?scale=2",
+      "files": {
+        "html": "html/video.html",
+        "css": "css/video.css"
+      }
+    },
+    {
+      "name": "Tactile Voice Pill",
+      "slug": "voice-pill",
+      "id": "cw1vlctuxf",
+      "description": "Tactile synthesized-voice pill (.voice): mono label with an accent dot; plays its WebAudio voice on press in the source.",
+      "signature": "Tactile Voice Pill(label: text)",
+      "usage": "<doop-use component=\"Tactile Voice Pill\" label=\"\u2026\"></doop-use>",
+      "props": [
+        {
+          "name": "label",
+          "type": "text"
+        }
+      ],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:20:32.003Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "9H-t6XUG6O",
+      "main_image_url": "/i/9H-t6XUG6O.png?scale=2",
+      "files": {
+        "html": "html/voice-pill.html",
+        "css": "css/voice-pill.css"
+      }
+    },
+    {
+      "name": "Tactile Voice Row",
+      "slug": "voice-row",
+      "id": "cmir5m0qsm",
+      "description": "Synthesized voice demo set: mono voice pills with accent dot. Replace the buttons via the default slot for other voice sets.",
+      "signature": "Tactile Voice Row()",
+      "usage": "<doop-use component=\"Tactile Voice Row\"></doop-use>",
+      "props": [],
+      "slots": [],
+      "uses": [],
+      "rev": 1,
+      "updated_at": "2026-12-16T07:53:29.550Z",
+      "updated_by": "OpenCode",
+      "main_frame_id": "2UwetiTdUL",
+      "main_image_url": "/i/2UwetiTdUL.png?scale=2",
+      "files": {
+        "html": "html/voice-row.html",
+        "css": "css/voice-row.css"
+      }
+    }
+  ]
+}

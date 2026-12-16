@@ -1,0 +1,4 @@
+.tavatar {position:relative;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;box-sizing:border-box;background:color-mix(in oklab,var(--ink) 10%,transparent);font-family:var(--tactile-font-mono);font-size:12px;font-weight:600;color:var(--ink)}
+.tavatar-dot {position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:color-mix(in oklab,var(--ink) 35%,transparent);box-shadow:0 0 0 2px var(--paper)}
+.tavatar[data-presence="online"] .tavatar-dot {background:var(--accent)}
+.tavatar[data-presence="away"] .tavatar-dot {background:color-mix(in oklab,var(--ink) 55%,transparent)}

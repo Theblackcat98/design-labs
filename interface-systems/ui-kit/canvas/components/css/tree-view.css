@@ -1,0 +1,8 @@
+.ttree {display:flex;flex-direction:column;width:280px;padding:6px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 .5px var(--hairline-soft);box-sizing:border-box;font-family:var(--tactile-font-sans);font-size:12.5px;font-weight:500;color:var(--ink)}
+.ttree-row {display:flex;align-items:center;gap:7px;height:30px;padding:0 8px;border-radius:8px;box-sizing:border-box}
+.ttree-row.is-l1 {padding-left:26px}
+.ttree-chev {width:14px;height:14px;flex:none;color:color-mix(in oklab,var(--ink) 50%,transparent);transition:transform .18s ease}
+.ttree-chev.is-open {transform:rotate(90deg)}
+.ttree-spacer {width:14px;flex:none}
+.ttree-dot {width:7px;height:7px;flex:none;border-radius:2px;background:color-mix(in oklab,var(--ink) 25%,transparent)}
+.ttree-dot.is-folder {background:var(--accent)}

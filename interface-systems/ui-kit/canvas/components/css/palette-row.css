@@ -1,0 +1,11 @@
+@keyframes tin{from{opacity:0;transform:scale(.8)}}
+.tpal-item {display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;padding:8px 10px;border-radius:10px;border:0;background:transparent;cursor:pointer;text-align:left;font-family:var(--tactile-font-sans);font-size:12.5px;font-weight:500;line-height:1.4;color:var(--ink);transition:background-color .14s ease;animation:tin .3s cubic-bezier(.2,.9,.3,1) backwards}
+@media(hover:hover) {
+.tpal-item:hover {background:var(--hover)}
+}
+.tpal-item:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tpal-item[data-state="active"] {background:var(--accent-tint)}
+.pal-name {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pal-name mark {background:none;color:var(--accent);font-weight:650}
+.pal-hint {flex:none}
+.pal-hint kbd {font-family:var(--tactile-font-mono);font-size:10.5px;color:color-mix(in oklab,var(--ink) 45%,transparent)}

@@ -1,0 +1,5 @@
+@keyframes tspin{to{transform:rotate(360deg)}}
+.tspinner {display:inline-block;border-radius:50%;box-sizing:border-box;border:2px solid color-mix(in oklab,var(--ink) 18%,transparent);border-top-color:var(--accent);animation:tspin .7s linear infinite}
+.tspinner[data-size="sm"] {width:16px;height:16px}
+.tspinner[data-size="default"] {width:24px;height:24px}
+.tspinner[data-size="lg"] {width:36px;height:36px;border-width:3px}

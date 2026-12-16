@@ -1,0 +1,1241 @@
+/* Tactile UI — exported component CSS (153 components) from Doop canvas c4ZFEpJzAN.
+   Exported 2026-12-16T20:24:43+00:00.
+   Requires ../tokens.css and app-level reset/box-sizing/font links. Component CSS has no global * reset.
+   Component rules were authored scoped inside Doop; shared class names may overlap across components.
+   Prefer css/<slug>.css for per-component use; this bundle is a convenience concatenation. */
+
+/* ==== Tactile Alert (alert) ==== */
+.talert {display:flex;align-items:flex-start;gap:10px;width:360px;box-sizing:border-box;padding:12px;border-radius:14px;background:var(--accent-tint);font-family:var(--tactile-font-sans);color:var(--ink)}
+.talert[data-tone="neutral"] {background:var(--pill)}
+.talert[data-tone="strong"] {background:var(--ink);color:var(--paper)}
+.talert-dot {width:8px;height:8px;flex:none;margin-top:5px;border-radius:50%;background:var(--accent)}
+.talert[data-tone="neutral"] .talert-dot {background:color-mix(in oklab,var(--ink) 45%,transparent)}
+.talert[data-tone="strong"] .talert-dot {background:var(--paper)}
+.talert-text {flex:1;min-width:0}
+.talert-title {margin:0;font-size:12.5px;font-weight:600}
+.talert[data-tone="info"] .talert-title {color:var(--accent)}
+.talert-body {margin:2px 0 0;font-size:12px;line-height:1.5;color:color-mix(in oklab,var(--ink) 72%,transparent)}
+.talert[data-tone="strong"] .talert-body {color:color-mix(in oklab,var(--paper) 78%,transparent)}
+
+/* ==== Tactile Alert Dialog (alert-dialog) ==== */
+.talertdialog {width:340px;box-sizing:border-box;padding:20px;border-radius:20px;background:var(--card);box-shadow:var(--elevation-pop);font-family:var(--tactile-font-sans);color:var(--ink)}
+.talertdialog-icon {width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--accent-tint);color:var(--accent)}
+.talertdialog-icon svg {width:18px;height:18px}
+.talertdialog-title {margin:12px 0 0;font-size:15px;font-weight:600}
+.talertdialog-body {margin:6px 0 0;font-size:12.5px;line-height:1.55;color:color-mix(in oklab,var(--ink) 62%,transparent)}
+.talertdialog-actions {display:flex;justify-content:flex-end;gap:6px;margin-top:16px}
+.talertdialog-btn {height:28px;padding:0 12px;border:0;border-radius:999px;box-sizing:border-box;font-family:var(--tactile-font-sans);font-size:12px;font-weight:600;color:var(--ink);background:color-mix(in oklab,var(--ink) 7%,transparent);cursor:pointer}
+.talertdialog-btn.is-danger {background:var(--accent);color:var(--paper)}
+.talertdialog-btn:active {transform:scale(.96)}
+.talertdialog-btn:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+
+/* ==== Tactile AspectRatio (aspect-ratio) ==== */
+.taspect {width:320px;box-sizing:border-box;display:grid;place-items:center;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 .5px var(--hairline-soft);font-family:var(--tactile-font-sans);color:color-mix(in oklab,var(--ink) 45%,transparent)}
+.taspect[data-ratio="16/9"] {aspect-ratio:16/9}
+.taspect[data-ratio="4/3"] {aspect-ratio:4/3}
+.taspect[data-ratio="1/1"] {aspect-ratio:1/1}
+.taspect-ph {font-family:var(--tactile-font-mono);font-size:11px}
+
+/* ==== Tactile Avatar (avatar) ==== */
+.tavatar {position:relative;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;box-sizing:border-box;background:color-mix(in oklab,var(--ink) 10%,transparent);font-family:var(--tactile-font-mono);font-size:12px;font-weight:600;color:var(--ink)}
+.tavatar-dot {position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:color-mix(in oklab,var(--ink) 35%,transparent);box-shadow:0 0 0 2px var(--paper)}
+.tavatar[data-presence="online"] .tavatar-dot {background:var(--accent)}
+.tavatar[data-presence="away"] .tavatar-dot {background:color-mix(in oklab,var(--ink) 55%,transparent)}
+
+/* ==== Tactile Avatar Group (avatar-group) ==== */
+.tavatar-group {display:inline-flex;align-items:center;box-sizing:border-box}
+.tavatar-group > * {box-shadow:0 0 0 2px var(--paper)}
+.tavatar-group > *:not(:first-child) {margin-left:-8px}
+.tavatar-more {width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--pill);font-family:var(--tactile-font-mono);font-size:11px;font-weight:600;color:color-mix(in oklab,var(--ink) 62%,transparent)}
+
+/* ==== Tactile Badge (badge) ==== */
+.tbadge {display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 10px;border-radius:999px;box-sizing:border-box;font-family:var(--tactile-font-mono);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:color-mix(in oklab,var(--ink) 62%,transparent);box-shadow:inset 0 0 0 1px var(--hairline)}
+.tbadge i {width:6px;height:6px;flex:none;border-radius:50%;background:currentColor}
+.tbadge[data-tone="accent"] {background:var(--accent-tint);color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--accent) 35%,transparent)}
+.tbadge[data-tone="ink"] {background:var(--ink);color:var(--paper);box-shadow:none}
+
+/* ==== Tactile Blockquote (blockquote) ==== */
+.tquote {margin:0;padding:2px 0 2px 14px;border-left:2px solid var(--accent);box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tquote-text {margin:0;font-size:15px;line-height:1.5;font-weight:500;color:var(--ink);text-wrap:pretty}
+.tquote-cite {margin-top:8px;font-family:var(--tactile-font-mono);font-size:11px;color:color-mix(in oklab,var(--ink) 50%,transparent)}
+
+/* ==== Tactile Bottom Nav (bottom-nav) ==== */
+.tbottomnav {display:flex;width:360px;padding:8px;border-radius:22px;box-sizing:border-box;background:var(--dock);backdrop-filter:blur(18px) saturate(1.5);box-shadow:var(--elevation-dock);font-family:var(--tactile-font-sans)}
+.tbnav-item {flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0 4px;border:0;border-radius:14px;background:none;box-sizing:border-box;font:inherit;font-family:var(--tactile-font-mono);font-size:9.5px;font-weight:600;letter-spacing:.04em;color:color-mix(in oklab,var(--ink) 55%,transparent);cursor:pointer;transition:color .15s ease,background-color .15s ease}
+.tbnav-item svg {width:20px;height:20px}
+.tbnav-item.is-active {color:var(--accent);background:var(--accent-tint)}
+@media (hover:hover) {
+.tbnav-item:hover {color:var(--ink)}
+}
+.tbnav-item.is-active:hover {color:var(--accent)}
+.tbnav-item:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+
+/* ==== Tactile Bottom Sheet (bottom-sheet) ==== */
+.tbottomsheet {width:360px;padding:8px 18px 18px;border-radius:20px 20px 0 0;box-sizing:border-box;background:var(--card);box-shadow:var(--elevation-pop);font-family:var(--tactile-font-sans);color:var(--ink)}
+.tbottomsheet-handle {display:block;width:36px;height:4px;margin:2px auto 12px;border-radius:999px;background:var(--hairline)}
+.tbottomsheet-title {margin:0;font-size:15px;font-weight:600}
+.tbottomsheet-body {margin:6px 0 0;font-size:12.5px;line-height:1.55;color:color-mix(in oklab,var(--ink) 62%,transparent)}
+
+/* ==== Tactile Box (box) ==== */
+.tbox {box-sizing:border-box;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 .5px var(--hairline-soft);padding:16px;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tbox-ph {font-family:var(--tactile-font-mono);font-size:11px;color:color-mix(in oklab,var(--ink) 45%,transparent)}
+
+/* ==== Tactile Brand Row (brand-row) ==== */
+.tbrand-row {display:flex;align-items:center;gap:12px;font-family:var(--tactile-font-sans);color:var(--ink)}
+.brand-meta {font-size:11px;font-weight:500;letter-spacing:.08em;color:color-mix(in oklab,var(--ink) 50%,transparent)}
+.tbrand-spring {flex:1}
+
+/* ==== Tactile Breadcrumbs (breadcrumbs) ==== */
+.tcrumbs {display:flex;align-items:center;flex-wrap:wrap;gap:8px;box-sizing:border-box;font-family:var(--tactile-font-mono);font-size:11.5px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.tcrumbs a {color:inherit;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px;transition:color .15s ease,border-color .15s ease}
+.tcrumbs a:hover {color:var(--ink);border-color:color-mix(in oklab,var(--ink) 30%,transparent)}
+.tcrumbs-current {color:var(--ink);font-weight:600}
+
+/* ==== Tactile Button (button) ==== */
+@keyframes tb-spin{to{transform:rotate(360deg)}}
+.tbutton {display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 16px;border:0;border-radius:999px;box-sizing:border-box;font-family:var(--tactile-font-sans);font-size:12.5px;font-weight:600;cursor:pointer;transition:background-color .16s ease,color .16s ease,transform var(--motion-press) cubic-bezier(.3,1.6,.5,1)}
+.tbutton[data-size="sm"] {height:28px;padding:0 12px;font-size:12px}
+.tbutton[data-tone="primary"] {background:var(--ink);color:var(--paper)}
+@media (hover:hover) {
+.tbutton[data-tone="primary"]:hover {background:color-mix(in oklab,var(--ink) 85%,transparent)}
+}
+.tbutton[data-tone="secondary"] {background:var(--pill);color:var(--ink)}
+@media (hover:hover) {
+.tbutton[data-tone="secondary"]:hover {background:var(--hover-strong)}
+}
+.tbutton[data-tone="ghost"] {background:transparent;color:var(--ink)}
+@media (hover:hover) {
+.tbutton[data-tone="ghost"]:hover {background:var(--hover)}
+}
+.tbutton[data-tone="destructive"] {background:var(--accent);color:var(--paper)}
+@media (hover:hover) {
+.tbutton[data-tone="destructive"]:hover {background:color-mix(in oklab,var(--accent) 88%,transparent)}
+}
+.tbutton:active {transform:scale(.96)}
+.tbutton:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tbutton[data-state="disabled"] {opacity:.45;cursor:default;pointer-events:none}
+.tbutton-spin {display:none;width:14px;height:14px;flex:none;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:tb-spin .7s linear infinite}
+.tbutton[data-state="loading"] .tbutton-spin {display:block}
+
+/* ==== Tactile Button Group (button-group) ==== */
+.tbtngroup {display:inline-flex;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tbtngroup-btn {height:32px;padding:0 14px;border:0;background:var(--pill);box-sizing:border-box;font:inherit;font-size:12.5px;font-weight:500;color:var(--ink);cursor:pointer;transition:background-color .16s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}
+.tbtngroup-btn:first-child {border-radius:999px 0 0 999px}
+.tbtngroup-btn:last-child {border-radius:0 999px 999px 0}
+.tbtngroup-btn:not(:first-child) {box-shadow:inset 1px 0 0 var(--hairline-soft)}
+@media (hover:hover) {
+.tbtngroup-btn:hover {background:var(--hover-strong)}
+}
+.tbtngroup-btn:active {transform:scale(.97)}
+.tbtngroup-btn:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none;position:relative;z-index:1}
+
+/* ==== Tactile Calendar (calendar) ==== */
+.tcal {width:280px;padding:14px;border-radius:16px;background:var(--card);box-shadow:var(--elevation-card);box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tcal-month {margin:0 0 10px;font-size:13px;font-weight:600;text-align:center}
+.tcal-week, .tcal-grid {display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.tcal-week span {font-family:var(--tactile-font-mono);font-size:9.5px;font-weight:600;color:color-mix(in oklab,var(--ink) 45%,transparent);padding:2px 0}
+.tcal-day {font-size:12px;font-variant-numeric:tabular-nums;padding:6px 0;border-radius:8px}
+.tcal-day.is-out {color:color-mix(in oklab,var(--ink) 35%,transparent)}
+.tcal-day.is-today {background:var(--accent);color:var(--paper);font-weight:600}
+
+/* ==== Tactile Canvas Bar (canvas-bar) ==== */
+.tcanvas-bar {display:inline-flex;gap:2px;padding:4px;border-radius:14px;box-sizing:border-box;background:var(--dock);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px var(--hairline),inset 0 1px 0 0 var(--rim),0 10px 24px -12px color-mix(in oklab,var(--ink) 45%,transparent);font-family:var(--tactile-font-sans)}
+
+/* ==== Tactile Card (card) ==== */
+.tcard {width:280px;box-sizing:border-box;padding:16px;border-radius:16px;background:var(--card);box-shadow:var(--elevation-card);font-family:var(--tactile-font-sans);color:var(--ink)}
+.tcard-title {margin:0 0 6px;font-size:var(--tactile-text-title);font-weight:600;letter-spacing:-.005em}
+.tcard-body {margin:0;font-size:var(--tactile-text-body);line-height:1.55;color:color-mix(in oklab,var(--ink) 62%,transparent)}
+
+/* ==== Tactile Carousel (carousel) ==== */
+.tcarousel {position:relative;width:420px;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tcarousel-slide {aspect-ratio:16/9;display:grid;place-items:center;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 .5px var(--hairline-soft);color:var(--ink)}
+.tcarousel-ph {font-size:15px;font-weight:600}
+.tcarousel-prev, .tcarousel-next {position:absolute;top:50%;margin-top:-16px}
+.tcarousel-prev {left:10px}
+.tcarousel-next {right:10px}
+.tcarousel-dots {position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px}
+.tcarousel-dots span {width:7px;height:7px;border-radius:999px;background:color-mix(in oklab,var(--ink) 30%,transparent)}
+.tcarousel-dots span.is-active {width:18px;background:var(--accent)}
+
+/* ==== Tactile Checkbox (checkbox) ==== */
+.tcheck {display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;padding:4px 2px;border:0;background:none;font-family:var(--tactile-font-sans);font-size:13px;font-weight:500;color:var(--ink);cursor:pointer}
+.tcheck-box {width:18px;height:18px;flex:none;border-radius:5px;display:grid;place-items:center;background:var(--lift);box-shadow:inset 0 0 0 1px var(--hairline);color:var(--paper);transition:background-color .16s ease}
+.tcheck-box svg {width:12px;height:12px;opacity:1;transition:opacity .16s ease}
+.tcheck[data-state="checked"] .tcheck-box {background:var(--accent);box-shadow:none}
+.tcheck[data-state="unchecked"] .tcheck-box svg {opacity:0}
+.tcheck:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none;border-radius:6px}
+.tcheck[data-state="unchecked"] {color:color-mix(in oklab,var(--ink) 78%,transparent)}
+
+/* ==== Tactile Checkbox Group (checkbox-group) ==== */
+.tcgroup {display:flex;flex-direction:column;align-items:flex-start;gap:4px;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tcgroup-cap {margin:0 0 2px;font-size:11px;font-weight:600;letter-spacing:.04em;color:color-mix(in oklab,var(--ink) 62%,transparent)}
+.tcgroup-opts {display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+
+/* ==== Tactile Close Button (close-button) ==== */
+.tclose {width:28px;height:28px;display:grid;place-items:center;border:0;padding:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;font-family:var(--tactile-font-sans);transition:background-color .16s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}
+.tclose svg {width:14px;height:14px;display:block}
+@media(hover:hover) {
+.tclose:hover {background:var(--hover)}
+}
+.tclose:active {transform:scale(.9);transition-duration:.08s}
+.tclose:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+
+/* ==== Tactile Color Area (color-area) ==== */
+.tcarea {display:flex;flex-direction:column;gap:8px;width:220px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tcarea-box {position:relative;width:220px;height:136px;border-radius:12px;background:linear-gradient(to top, var(--ink), transparent), linear-gradient(to right, var(--paper), var(--accent));box-shadow:inset 0 0 0 1px var(--hairline-soft)}
+.tcarea-thumb {position:absolute;left:66%;top:46%;width:14px;height:14px;border-radius:50%;margin:-7px 0 0 -7px;background:var(--accent);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--hairline),0 1px 4px color-mix(in oklab,var(--ink) 40%,transparent)}
+.tcarea-val {font-family:var(--tactile-font-mono);font-size:11px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+
+/* ==== Tactile Color Field (color-field) ==== */
+.tcolorfield {display:flex;flex-direction:column;gap:6px;width:248px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tcolorfield-label {font-size:11px;font-weight:600;letter-spacing:.04em;color:color-mix(in oklab,var(--ink) 62%,transparent)}
+.tcolorfield-input {display:flex;align-items:center;gap:10px;width:100%;height:32px;padding:0 12px;border:0;border-radius:11px;box-sizing:border-box;font:inherit;background:color-mix(in oklab,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 1px var(--hairline);cursor:pointer}
+.tcolorfield-input:hover {background:color-mix(in oklab,var(--ink) 7%,transparent)}
+.tcolorfield-input:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tcolorfield-swatch {width:20px;height:20px;flex:none;border-radius:6px;background:var(--preset-linen-bg);box-shadow:inset 0 0 0 1px var(--hairline)}
+.tcolorfield-hex {font-family:var(--tactile-font-mono);font-size:12px;font-weight:500}
+
+/* ==== Tactile Color Picker (color-picker) ==== */
+.tcolor {width:284px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tcolor-field {display:flex;align-items:center;gap:10px;width:100%;height:32px;padding:0 12px;border:0;border-radius:11px;box-sizing:border-box;font:inherit;background:color-mix(in oklab,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 1px var(--hairline);cursor:pointer}
+.tcolor-field svg {width:16px;height:16px;margin-left:auto;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.tcolor-field:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tcolor-swatch {width:20px;height:20px;flex:none;border-radius:6px}
+.tcolor-hex {font-family:var(--tactile-font-mono);font-size:12px;font-weight:500}
+.tcolor-pop {margin-top:6px;padding:8px;border-radius:16px;background:var(--pop);box-shadow:var(--elevation-pop);backdrop-filter:blur(18px) saturate(1.5)}
+
+/* ==== Tactile Color Slider (color-slider) ==== */
+.tcslide {position:relative;width:240px;height:24px;box-sizing:border-box;cursor:pointer;font-family:var(--tactile-font-sans)}
+.tcslide:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none;border-radius:999px}
+.tcslide-track {position:absolute;left:0;right:0;top:10px;height:4px;border-radius:999px;background:linear-gradient(90deg,var(--paper),var(--accent),var(--ink));box-shadow:inset 0 0 0 .5px var(--hairline-soft)}
+.tcslide-fill {display:block;height:100%;width:62%;border-radius:999px;background:transparent}
+.tcslide-thumb {position:absolute;left:calc(62% - 8px);top:4px;width:16px;height:16px;border-radius:50%;background:var(--lift);box-shadow:inset 0 0 0 1px var(--hairline),0 1px 3px color-mix(in oklab,var(--ink) 35%,transparent)}
+
+/* ==== Tactile Color Swatch Picker (color-swatch-picker) ==== */
+.tcswatches {display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:var(--pill);box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tcswatches-btn {width:32px;height:32px;display:grid;place-items:center;border:0;padding:0;border-radius:999px;background:transparent;cursor:pointer;transition:background-color .16s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}
+@media(hover:hover) {
+.tcswatches-btn:hover {background:var(--hover)}
+}
+.tcswatches-btn:active {transform:scale(.92)}
+.tcswatches-btn:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tcswatches-btn.is-selected {box-shadow:inset 0 0 0 2px var(--accent)}
+
+/* ==== Tactile Combobox (combobox) ==== */
+.tcombo {position:relative;width:248px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tcombo-field {display:flex;align-items:center;justify-content:space-between;width:100%;height:32px;padding:0 12px;border:0;border-radius:11px;box-sizing:border-box;font:inherit;font-size:13px;font-weight:500;color:var(--ink);background:color-mix(in oklab,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 1px var(--hairline);cursor:pointer}
+.tcombo-field svg {width:16px;height:16px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.tcombo-field:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tcombo-panel {margin-top:6px;padding:6px;border-radius:16px;background:var(--pop);box-shadow:var(--elevation-pop);backdrop-filter:blur(18px) saturate(1.5)}
+.tcombo-opt {display:block;width:100%;padding:7px 10px;border:0;border-radius:10px;background:none;box-sizing:border-box;font:inherit;font-size:12.5px;font-weight:500;color:var(--ink);text-align:left;cursor:pointer}
+.tcombo-opt.is-active {background:var(--accent-tint);color:var(--accent)}
+@media (hover:hover) {
+.tcombo-opt:hover {background:var(--hover)}
+}
+.tcombo-opt.is-active:hover {background:var(--accent-tint)}
+
+/* ==== Tactile Container (container) ==== */
+.tcontainer {width:100%;max-width:1080px;margin:0 auto;padding:0 32px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tcontainer-ph {font-family:var(--tactile-font-mono);font-size:11px;color:color-mix(in oklab,var(--ink) 45%,transparent)}
+
+/* ==== Tactile Contents Nav (contents-nav) ==== */
+.tcontents {display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:0;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tcontents a {font-family:var(--tactile-font-mono);font-size:11.5px;letter-spacing:.01em;text-decoration:none;color:color-mix(in oklab,var(--ink) 55%,transparent);border-bottom:1px solid transparent;padding-bottom:1px;transition:color .15s ease,border-color .15s ease}
+.tcontents a:hover {color:var(--ink);border-color:color-mix(in oklab,var(--ink) 30%,transparent)}
+.tcontents a:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none;border-radius:3px}
+.tcontents[data-count="5"] a:nth-child(n+6) {display:none}
+
+/* ==== Tactile Context Menu (context-menu) ==== */
+.tctx {width:200px;padding:6px;border-radius:16px;box-sizing:border-box;background:var(--pop);box-shadow:var(--elevation-pop);backdrop-filter:blur(18px) saturate(1.5);font-family:var(--tactile-font-sans)}
+
+/* ==== Tactile Date Field (date-field) ==== */
+.tdatefield {display:flex;flex-direction:column;gap:6px;width:248px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tdatefield-label {font-size:11px;font-weight:600;letter-spacing:.04em;color:color-mix(in oklab,var(--ink) 62%,transparent)}
+.tdatefield-input {display:flex;align-items:center;gap:8px;width:100%;height:32px;padding:0 12px;border:0;border-radius:11px;box-sizing:border-box;font:inherit;font-size:13px;font-weight:500;color:var(--ink);background:color-mix(in oklab,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 1px var(--hairline);cursor:pointer}
+.tdatefield-input:hover {background:color-mix(in oklab,var(--ink) 7%,transparent)}
+.tdatefield-input:focus-visible {box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--accent) 85%,transparent);outline:none}
+.tdatefield-input svg {width:16px;height:16px;flex:none;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+
+/* ==== Tactile Date Picker (date-picker) ==== */
+.tdate {width:248px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tdate-field {display:flex;align-items:center;gap:8px;width:100%;height:32px;padding:0 12px;border:0;border-radius:11px;box-sizing:border-box;font:inherit;font-size:13px;font-weight:500;color:var(--ink);background:color-mix(in oklab,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 1px var(--hairline);cursor:pointer}
+.tdate-field svg {width:16px;height:16px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.tdate-field:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tdate-cal {margin-top:6px;padding:10px;border-radius:16px;background:var(--pop);box-shadow:var(--elevation-pop);backdrop-filter:blur(18px) saturate(1.5)}
+.tdate-head {margin:0 0 8px;font-family:var(--tactile-font-mono);font-size:11px;font-weight:600;letter-spacing:.04em;text-align:center}
+.tdate-week, .tdate-grid {display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.tdate-week span {font-family:var(--tactile-font-mono);font-size:9.5px;font-weight:600;color:color-mix(in oklab,var(--ink) 45%,transparent);padding:2px 0}
+.tdate-day {font-size:12px;font-variant-numeric:tabular-nums;padding:5px 0;border-radius:8px;color:var(--ink)}
+.tdate-day.is-out {color:color-mix(in oklab,var(--ink) 35%,transparent)}
+.tdate-day.is-today {background:var(--accent);color:var(--paper);font-weight:600}
+
+/* ==== Tactile Date Range Picker (date-range-picker) ==== */
+.tdaterange {width:280px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tdaterange-field {display:flex;align-items:center;gap:8px;width:100%;height:32px;padding:0 12px;border:0;border-radius:11px;box-sizing:border-box;font:inherit;font-size:13px;font-weight:500;color:var(--ink);background:color-mix(in oklab,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 1px var(--hairline);cursor:pointer}
+.tdaterange-field svg {width:16px;height:16px;flex:none;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.tdaterange-field:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tdaterange-pop {display:inline-block;margin-top:6px;padding:8px;border-radius:16px;background:var(--pop);box-shadow:var(--elevation-pop);backdrop-filter:blur(18px) saturate(1.5)}
+
+/* ==== Tactile Description (description) ==== */
+.tdesc {margin:0;font-family:var(--tactile-font-sans);font-size:11px;line-height:1.5;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+
+/* ==== Tactile DescriptionList (description-list) ==== */
+.tdesc {width:360px;margin:0;padding:6px 14px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 .5px var(--hairline-soft);box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tdesc-row {display:grid;grid-template-columns:110px 1fr;gap:12px;padding:9px 0}
+.tdesc-row:not(:first-child) {border-top:1px solid var(--hairline-soft)}
+.tdesc dt {font-size:11px;font-weight:600;letter-spacing:.04em;color:color-mix(in oklab,var(--ink) 55%,transparent);margin:0;padding-top:1px}
+.tdesc dd {margin:0;font-size:12.5px;font-weight:500;color:var(--ink)}
+
+/* ==== Tactile Dialog (dialog) ==== */
+.tdialog {width:360px;box-sizing:border-box;padding:18px;border-radius:20px;background:var(--card);box-shadow:var(--elevation-pop);font-family:var(--tactile-font-sans);color:var(--ink)}
+.tdialog-title {margin:0;font-size:var(--tactile-text-title);font-weight:600;letter-spacing:-.005em}
+.tdialog-body {margin:8px 0 0;font-size:var(--tactile-text-body);line-height:1.55;color:color-mix(in oklab,var(--ink) 62%,transparent)}
+.tdialog-actions {display:flex;justify-content:flex-end;gap:6px;margin-top:16px}
+.tdialog-btn {height:28px;padding:0 12px;border:0;border-radius:999px;box-sizing:border-box;font-family:var(--tactile-font-sans);font-size:12px;font-weight:600;color:var(--ink);background:color-mix(in oklab,var(--ink) 7%,transparent);cursor:pointer;transition:background-color .16s ease,transform .18s cubic-bezier(.3,1.6,.5,1)}
+.tdialog-btn.is-main {color:var(--paper);background:var(--ink)}
+.tdialog-btn:active {transform:scale(.96)}
+.tdialog-btn:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+
+/* ==== Tactile Disclosure (disclosure) ==== */
+.tdisc {width:300px;box-sizing:border-box;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 .5px var(--hairline-soft);font-family:var(--tactile-font-sans);color:var(--ink);overflow:hidden}
+.tdisc-head {display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 14px;border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);text-align:left;cursor:pointer}
+.tdisc-head:hover {background:var(--hover)}
+.tdisc-head:focus-visible {box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tdisc-chev {width:14px;height:14px;flex:none;color:color-mix(in oklab,var(--ink) 50%,transparent);transition:transform .2s cubic-bezier(.2,.9,.3,1)}
+.tdisc[data-state="closed"] .tdisc-chev {transform:rotate(-90deg)}
+.tdisc[data-state="closed"] .tdisc-panel {display:none}
+.tdisc-panel {padding:0 14px 13px;font-size:12.5px;line-height:1.55;color:color-mix(in oklab,var(--ink) 72%,transparent)}
+.tdisc-panel p {margin:0}
+
+/* ==== Tactile Disclosure Group (disclosure-group) ==== */
+.tdgroup {display:flex;flex-direction:column;gap:6px;width:300px;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+
+/* ==== Tactile Divider (divider) ==== */
+.tdivider {display:flex;align-items:center;gap:12px;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tdivider::before, .tdivider::after {content:"";flex:1;height:1px;background:var(--hairline)}
+.tdivider-label {font-family:var(--tactile-font-mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 45%,transparent)}
+.tdivider-label:empty {display:none}
+
+/* ==== Tactile Dock (dock) ==== */
+.tdock {position:relative;display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px;padding:5px;border-radius:var(--tactile-radius-dock);background:var(--dock);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px var(--hairline),inset 0 1px 0 0 var(--rim),0 14px 34px -16px color-mix(in oklab,var(--ink) 50%,transparent),0 2px 6px -2px color-mix(in oklab,var(--ink) 14%,transparent);font-family:var(--tactile-font-sans)}
+.tdock .sep {width:.5px;height:20px;flex:none;background:var(--sep);margin:0 3px}
+
+/* ==== Tactile Drawer (drawer) ==== */
+.tdrawer {display:flex;flex-direction:column;width:300px;height:320px;padding:16px;border-radius:20px 0 0 20px;box-sizing:border-box;background:var(--card);box-shadow:var(--elevation-pop);font-family:var(--tactile-font-sans);color:var(--ink)}
+.tdrawer-head {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.tdrawer-title {margin:0;font-size:15px;font-weight:600}
+.tdrawer-body {margin:0;font-size:12.5px;line-height:1.55;color:color-mix(in oklab,var(--ink) 62%,transparent)}
+
+/* ==== Tactile Dropdown (dropdown) ==== */
+.tdropdown {display:inline-flex;flex-direction:column;align-items:flex-start;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tdropdown-trigger {display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:0;border-radius:999px;background:var(--pill);font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;transition:background-color .16s ease}
+@media(hover:hover) {
+.tdropdown-trigger:hover {background:var(--hover-strong)}
+}
+.tdropdown-trigger:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tdropdown-trigger svg {width:14px;height:14px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.tdropdown-panel {margin-top:6px}
+
+/* ==== Tactile Empty State (empty-state) ==== */
+.tempty {display:flex;flex-direction:column;align-items:center;text-align:center;width:360px;padding:28px 20px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 .5px var(--hairline-soft);box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tempty-glyph {width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--pill);color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.tempty-glyph svg {width:20px;height:20px}
+.tempty-title {margin:12px 0 0;font-size:14px;font-weight:600}
+.tempty-body {margin:4px 0 0;font-size:12.5px;line-height:1.55;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.tempty-actions {margin-top:14px}
+
+/* ==== Tactile Error Message (error-message) ==== */
+.terr {display:inline-flex;align-items:center;gap:6px;margin:0;font-family:var(--tactile-font-sans);font-size:11px;font-weight:500;line-height:1.4;color:var(--accent)}
+.terr svg {width:12px;height:12px;flex:none}
+
+/* ==== Tactile Exam Badge (exam-badge) ==== */
+.texam {position:relative;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:0;padding:0;cursor:pointer;color:var(--accent);background:color-mix(in oklab,var(--paper) 86%,var(--lift));box-shadow:0 0 0 1.5px var(--accent),0 4px 10px -4px color-mix(in oklab,var(--ink) 40%,transparent);transition:transform .22s cubic-bezier(.3,1.6,.5,1),box-shadow .2s ease}
+.texam:hover {transform:scale(1.1)}
+.texam:active {transform:scale(.9)}
+.texam:focus-visible {box-shadow:0 0 0 1.5px var(--accent),0 0 0 4px color-mix(in oklab,var(--accent) 30%,transparent);outline:none}
+.texam svg {width:13px;height:13px;display:block}
+
+/* ==== Tactile FAB (fab) ==== */
+.tfab {width:56px;height:56px;display:grid;place-items:center;border:0;border-radius:50%;box-sizing:border-box;background:var(--ink);color:var(--paper);box-shadow:var(--elevation-pop);cursor:pointer;transition:transform .22s cubic-bezier(.3,1.6,.5,1),background-color .16s ease}
+.tfab svg {width:20px;height:20px}
+@media (hover:hover) {
+.tfab:hover {background:color-mix(in oklab,var(--ink) 88%,transparent)}
+}
+.tfab:active {transform:scale(.94)}
+.tfab:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+
+/* ==== Tactile Fieldset (fieldset) ==== */
+.tfieldset {display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:0;padding:0;border:0;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tfieldset-legend {padding:0;font-size:13px;font-weight:600;letter-spacing:-.005em;line-height:1.35}
+.tfieldset-desc {margin:4px 0 0;font-size:11px;line-height:1.5;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.tfieldset-body {display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:12px;width:100%}
+
+/* ==== Tactile File Upload (file-upload) ==== */
+.tupload {display:flex;flex-direction:column;align-items:center;gap:6px;width:320px;box-sizing:border-box;padding:24px 16px;border-radius:16px;border:1.5px dashed var(--hairline);background:color-mix(in oklab,var(--ink) 2%,transparent);font-family:var(--tactile-font-sans);color:var(--ink);text-align:center}
+.tupload svg {width:24px;height:24px;color:color-mix(in oklab,var(--ink) 50%,transparent)}
+.tupload-title {margin:2px 0 0;font-size:13px;font-weight:600}
+.tupload-sub {margin:0 0 4px;font-size:11px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+
+/* ==== Tactile Fold (fold) ==== */
+.tfold {display:flex;gap:2px;width:0;margin-left:-2px;opacity:0;pointer-events:none;overflow:visible;transition:width .5s cubic-bezier(.32,.72,0,1),margin-left .5s cubic-bezier(.32,.72,0,1),opacity .16s ease}
+.tfold-slot {display:contents}
+.tfold[data-state="open"] {opacity:1;pointer-events:auto;transition:width .5s cubic-bezier(.32,.72,0,1),margin-left .5s cubic-bezier(.32,.72,0,1),opacity .28s ease;transition-delay:0s,0s,.14s}
+.tfold[data-variant="count1"][data-state="open"] {width:32px;margin-left:0}
+.tfold[data-variant="count2"][data-state="open"] {width:66px;margin-left:0}
+
+/* ==== Tactile Form (form) ==== */
+.tformwrap {width:320px;margin:0;padding:16px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 .5px var(--hairline-soft);box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tformwrap-field {margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:14px}
+.tformwrap-legend {font-family:var(--tactile-font-mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 50%,transparent);padding:0;margin-bottom:14px}
+
+/* ==== Tactile Form Input (form-input) ==== */
+.tform {display:block;width:248px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tform-label {display:block;font-size:11px;font-weight:600;letter-spacing:.04em;color:color-mix(in oklab,var(--ink) 62%,transparent);margin-bottom:6px}
+.tform input {box-sizing:border-box;width:100%;height:32px;padding:0 12px;border:0;border-radius:11px;font:inherit;font-size:13px;font-weight:500;color:var(--ink);background:color-mix(in oklab,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 1px var(--hairline);caret-color:var(--accent);outline:none;transition:background-color .16s ease,box-shadow .16s ease}
+.tform input:hover {background:color-mix(in oklab,var(--ink) 7%,transparent)}
+.tform input:focus {box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--accent) 85%,transparent);background:color-mix(in oklab,var(--ink) 4%,transparent)}
+.tform input::placeholder {color:color-mix(in oklab,var(--ink) 45%,transparent);font-weight:400}
+.tform-hint {display:block;margin-top:6px;font-size:11px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.tform[data-state="error"] .tform-hint {color:var(--accent)}
+.tform[data-state="error"] input {box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--accent) 85%,transparent)}
+
+/* ==== Tactile Gauge Button (gauge-button) ==== */
+.tgauge {display:inline-flex;align-items:center;gap:8px;font-family:var(--tactile-font-sans)}
+.tgauge-out {font-family:var(--tactile-font-mono);font-size:11px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+
+/* ==== Tactile Grid (grid) ==== */
+.tgrid {display:grid;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tgrid[data-cols="2"] {grid-template-columns:repeat(2,1fr)}
+.tgrid[data-cols="3"] {grid-template-columns:repeat(3,1fr)}
+.tgrid[data-cols="4"] {grid-template-columns:repeat(4,1fr)}
+.tgrid[data-gap="sm"] {gap:8px}
+.tgrid[data-gap="default"] {gap:12px}
+.tgrid[data-gap="lg"] {gap:18px}
+.tgrid-cell {padding:12px;border-radius:10px;background:var(--pill);font-size:12px;font-weight:500;color:var(--ink);text-align:center}
+
+/* ==== Tactile HUD Canvas (hud-canvas) ==== */
+.thud-canvas {position:relative;width:640px;height:400px;border-radius:14px;overflow:hidden;background:repeating-linear-gradient(0deg,transparent,transparent 39px,color-mix(in oklab,var(--line) 10%,transparent) 39px,color-mix(in oklab,var(--line) 10%,transparent) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,color-mix(in oklab,var(--line) 10%,transparent) 39px,color-mix(in oklab,var(--line) 10%,transparent) 40px),var(--paper);box-shadow:inset 0 0 0 .5px var(--hairline-soft);font-family:var(--tactile-font-sans)}
+.thud-canvas::before {content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1.5px dashed color-mix(in oklab,var(--accent) 85%,transparent);pointer-events:none;z-index:4}
+.thud-canvas::after {content:"";position:absolute;top:50%;left:0;right:0;border-top:1.5px dashed color-mix(in oklab,var(--accent) 85%,transparent);pointer-events:none;z-index:4}
+.canvas-bar {position:absolute;left:10px;top:10px;z-index:5;display:flex;gap:2px;padding:4px;border-radius:14px;background:var(--dock);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px var(--hairline),inset 0 1px 0 0 var(--rim),0 10px 24px -12px color-mix(in oklab,var(--ink) 45%,transparent)}
+
+/* ==== Tactile HUD Node (hud-node) ==== */
+.tnode {position:relative;width:176px;height:112px;border-radius:10px;background:color-mix(in oklab,var(--paper) 82%,var(--lift));box-shadow:0 0 0 .5px var(--hairline),inset 0 1px 0 0 var(--rim),0 6px 16px -8px color-mix(in oklab,var(--ink) 40%,transparent);cursor:grab;user-select:none;touch-action:none;font-family:var(--tactile-font-sans)}
+.tnode:active {cursor:grabbing}
+.tnode b {position:absolute;left:10px;top:8px;font-family:var(--tactile-font-mono);font-size:10px;font-weight:500;letter-spacing:.02em;color:color-mix(in oklab,var(--ink) 45%,transparent)}
+.tnode[data-state="selected"] {box-shadow:0 0 0 1.5px var(--accent),inset 0 1px 0 0 var(--rim),0 6px 16px -8px color-mix(in oklab,var(--ink) 40%,transparent)}
+.tnode[data-state="marquee"] {box-shadow:0 0 0 1px color-mix(in oklab,var(--accent) 55%,transparent)}
+
+/* ==== Tactile Heading (heading) ==== */
+.theading {margin:0;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink);text-wrap:balance}
+.theading[data-level="1"] {font-size:var(--tactile-text-display);font-weight:650;letter-spacing:-.02em;line-height:1.05}
+.theading[data-level="2"] {font-size:var(--tactile-text-h2);font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.theading[data-level="3"] {font-size:var(--tactile-text-title);font-weight:600;letter-spacing:-.005em;line-height:1.25}
+
+/* ==== Tactile Hover Card (hover-card) ==== */
+.thovercard {width:280px;padding:14px;border-radius:16px;box-sizing:border-box;background:var(--pop);box-shadow:var(--elevation-pop);backdrop-filter:blur(18px) saturate(1.5);font-family:var(--tactile-font-sans);color:var(--ink)}
+.thovercard-head {display:flex;align-items:center;gap:10px}
+.thovercard-name {margin:0;font-size:13px;font-weight:600}
+.thovercard-role {margin:1px 0 0;font-size:11.5px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.thovercard-body {margin:10px 0 0;font-size:12.5px;line-height:1.55;color:color-mix(in oklab,var(--ink) 72%,transparent)}
+.thovercard-meta {margin:10px 0 0;font-family:var(--tactile-font-mono);font-size:10.5px;color:color-mix(in oklab,var(--ink) 45%,transparent)}
+
+/* ==== Tactile Icon (icon) ==== */
+.ticon {display:inline-grid;place-items:center;box-sizing:border-box;color:inherit}
+.ticon svg {width:16px;height:16px;display:block}
+.ticon[data-size="sm"] svg {width:12px;height:12px}
+.ticon[data-size="lg"] svg {width:20px;height:20px}
+
+/* ==== Tactile Icon Button (icon-button) ==== */
+@keyframes tcue{0%,100%{box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--accent) 85%,transparent),0 0 0 0 color-mix(in oklab,var(--accent) 30%,transparent)}50%{box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--accent) 85%,transparent),0 0 0 5px color-mix(in oklab,var(--accent) 0%,transparent)}}
+.tbtn {position:relative;width:32px;height:32px;display:grid;place-items:center;border-radius:999px;border:0;padding:0;background:transparent;color:var(--ink);cursor:pointer;font-family:var(--tactile-font-sans);transition:background-color .16s ease,color .2s ease,opacity .2s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}
+@media(hover:hover) {
+.tbtn:hover {background:var(--hover)}
+}
+.tbtn:active {transform:scale(.88);transition-duration:.08s}
+.tbtn:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tbtn[data-state="on"] {color:var(--accent);background:var(--accent-tint)}
+.tbtn[data-state="cue"] {animation:tcue 1.6s ease-in-out infinite}
+.tbtn[data-state="disabled"] {opacity:.3;cursor:default;background:transparent}
+.tbtn[data-state="disabled"]:active {transform:none}
+.tbtn svg {width:16px;height:16px;display:block}
+.tbtn .tip {position:absolute;left:50%;bottom:calc(100% + 11px);z-index:2;pointer-events:none;white-space:nowrap;display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:7px;color:var(--paper);background:var(--ink);box-shadow:0 6px 18px -6px rgba(0,0,0,.4);font-size:11.5px;font-weight:500;letter-spacing:.01em;line-height:1;opacity:0;transform:translate(-50%,4px) scale(.96);transition:opacity .12s ease,transform .18s cubic-bezier(.2,.9,.3,1)}
+.tbtn .tip em {font-style:normal;opacity:.6;font-weight:400}
+.tbtn .tip kbd {font-size:10.5px;opacity:.55;font-family:var(--tactile-font-mono)}
+.tbtn:hover .tip, .tbtn:focus-visible .tip {opacity:1;transform:translate(-50%,0) scale(1);transition-delay:.5s}
+
+/* ==== Tactile Image (image) ==== */
+.timage {margin:0;width:320px;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.timage-frame {aspect-ratio:16/9;display:grid;place-items:center;border-radius:14px;background:var(--pill);box-shadow:inset 0 0 0 .5px var(--hairline-soft);color:color-mix(in oklab,var(--ink) 45%,transparent);overflow:hidden}
+.timage-caption {margin-top:8px;font-family:var(--tactile-font-mono);font-size:11px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+
+/* ==== Tactile Input Group (input-group) ==== */
+.tigroup {display:flex;align-items:center;width:280px;height:32px;box-sizing:border-box;border-radius:11px;background:color-mix(in oklab,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 1px var(--hairline);font-family:var(--tactile-font-sans);overflow:hidden;transition:background-color .16s ease,box-shadow .16s ease}
+.tigroup:hover {background:color-mix(in oklab,var(--ink) 7%,transparent)}
+.tigroup:focus-within {box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--accent) 85%,transparent);background:color-mix(in oklab,var(--ink) 4%,transparent)}
+.tigroup-addon {display:inline-flex;align-items:center;align-self:stretch;padding:0 10px;font-family:var(--tactile-font-mono);font-size:11.5px;font-weight:500;color:color-mix(in oklab,var(--ink) 55%,transparent);background:color-mix(in oklab,var(--ink) 4%,transparent);white-space:nowrap}
+.tigroup-addon:first-child {border-right:.5px solid var(--hairline)}
+.tigroup-addon:last-child {border-left:.5px solid var(--hairline)}
+.tigroup-input {flex:1;min-width:0;height:100%;padding:0 10px;border:0;outline:none;background:transparent;font:inherit;font-size:13px;font-weight:500;color:var(--ink);caret-color:var(--accent)}
+.tigroup-input::placeholder {color:color-mix(in oklab,var(--ink) 45%,transparent);font-weight:400}
+
+/* ==== Tactile Key Row (key-row) ==== */
+.tkeyrow {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 0;font-family:var(--tactile-font-sans);font-size:12.5px;color:var(--ink);border-bottom:.5px solid color-mix(in oklab,var(--ink) 10%,transparent)}
+.tkbds {display:flex;gap:3px}
+.tkbds kbd {font-family:var(--tactile-font-mono);padding:2px 6px;border-radius:5px;line-height:1.4;font-size:11.5px;color:var(--ink);background:color-mix(in oklab,var(--ink) 7%,transparent);box-shadow:inset 0 -1px 0 color-mix(in oklab,var(--ink) 12%,transparent)}
+
+/* ==== Tactile Keycap (keycap) ==== */
+.tkbd {display:inline-block;padding:2px 6px;border-radius:5px;line-height:1.4;font-size:11.5px;font-family:var(--tactile-font-mono);font-variant-numeric:tabular-nums;color:var(--ink);background:color-mix(in oklab,var(--ink) 7%,transparent);box-shadow:inset 0 -1px 0 color-mix(in oklab,var(--ink) 12%,transparent)}
+
+/* ==== Tactile Label (label) ==== */
+.tlabel {display:inline-block;font-family:var(--tactile-font-sans);font-size:11px;font-weight:600;letter-spacing:.04em;line-height:1.4;color:color-mix(in oklab,var(--ink) 62%,transparent)}
+
+/* ==== Tactile Link (link) ==== */
+.tlink {font-family:var(--tactile-font-sans);font-size:13px;font-weight:500;color:var(--accent);text-decoration-line:underline;text-underline-offset:3px;text-decoration-color:color-mix(in oklab,var(--accent) 40%,transparent);text-underline-position:from-font;text-decoration-skip-ink:auto;transition:color .15s ease}
+.tlink:hover {color:var(--ink);text-decoration-color:color-mix(in oklab,var(--ink) 40%,transparent)}
+.tlink:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none;border-radius:3px}
+
+/* ==== Tactile List Box (list-box) ==== */
+.tlistbox {display:flex;flex-direction:column;gap:1px;width:220px;padding:6px;border-radius:14px;box-sizing:border-box;background:var(--pop);backdrop-filter:blur(18px) saturate(1.5);box-shadow:var(--elevation-pop);font-family:var(--tactile-font-sans)}
+.tlistbox-opt {display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:8px 10px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:12.5px;font-weight:500;line-height:1.4;color:var(--ink);text-align:left;cursor:pointer;transition:background-color .14s ease}
+@media(hover:hover) {
+.tlistbox-opt:hover {background:var(--hover)}
+}
+.tlistbox-opt:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tlistbox-opt.is-selected {background:var(--accent-tint);color:var(--accent)}
+.tlistbox-opt svg {width:14px;height:14px;flex:none}
+
+/* ==== Tactile List Row (list-row) ==== */
+.tlistrow {display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:12px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink);transition:background-color .15s ease}
+@media (hover:hover) {
+.tlistrow:hover {background:var(--hover)}
+}
+.tlistrow-mark {width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--pill);font-family:var(--tactile-font-mono);font-size:12px;font-weight:600;color:var(--ink)}
+.tlistrow-main {flex:1;min-width:0}
+.tlistrow-title {margin:0;font-size:13px;font-weight:600;line-height:1.35}
+.tlistrow-sub {margin:1px 0 0;font-size:11.5px;line-height:1.4;color:color-mix(in oklab,var(--ink) 55%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ==== Tactile Logo (logo) ==== */
+.tlogo {width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);border:0;padding:0;cursor:pointer;transition:transform .22s cubic-bezier(.3,1.6,.5,1),background-color .4s ease,color .4s ease}
+@media(hover:hover) {
+.tlogo:hover {transform:scale(1.08)}
+}
+.tlogo:active {transform:scale(.94)}
+.tlogo:focus-visible {box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--accent);outline:none}
+.tlogo svg {width:13px;height:13px;display:block}
+
+/* ==== Tactile Look Grid (look-grid) ==== */
+.tlook-grid {display:grid;grid-template-columns:repeat(4,72px);gap:2px;justify-content:start;font-family:var(--tactile-font-sans)}
+
+/* ==== Tactile Masthead (masthead) ==== */
+.tmasthead {width:1080px;box-sizing:border-box;padding:72px 0 8px;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tmasthead h1 {margin:34px 0 0;font-size:44px;font-weight:650;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+.tmast-lede {margin:14px 0 0;max-width:62ch;font-size:14.5px;line-height:1.6;color:color-mix(in oklab,var(--ink) 78%,transparent);text-wrap:pretty}
+.tmast-sub {margin:10px 0 0;font-size:11.5px;letter-spacing:.01em;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.tmast-contents {margin-top:22px}
+
+/* ==== Tactile Material Row (material-row) ==== */
+.tmaterial-row {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;font-family:var(--tactile-font-sans)}
+
+/* ==== Tactile Material Tile (material-tile) ==== */
+.tmaterial {border-radius:var(--tactile-radius-material);padding:13px;display:flex;flex-direction:column;gap:6px;font-family:var(--tactile-font-sans);color:var(--ink);background:color-mix(in oklab,var(--paper) 90%,var(--lift))}
+.tmaterial[data-variant="dock"] {background:var(--dock);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px var(--hairline),inset 0 1px 0 0 var(--rim),0 14px 34px -16px color-mix(in oklab,var(--ink) 50%,transparent),0 2px 6px -2px color-mix(in oklab,var(--ink) 14%,transparent)}
+.tmaterial[data-variant="popover"] {background:var(--pop);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px var(--hairline),inset 0 1px 0 0 var(--rim),0 22px 48px -18px color-mix(in oklab,var(--ink) 55%,transparent)}
+.tmaterial[data-variant="modal"] {background:var(--card);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px var(--hairline),inset 0 1px 0 0 var(--rim),0 22px 48px -18px color-mix(in oklab,var(--ink) 55%,transparent)}
+.tmaterial[data-variant="toast"] {background:var(--toast-bg);color:var(--paper);box-shadow:0 10px 26px -10px color-mix(in oklab,var(--ink) 60%,transparent)}
+.tmaterial b {font-size:12px;font-weight:600}
+.tmaterial code {font-family:var(--tactile-font-mono);font-size:9.5px;letter-spacing:-.02em;opacity:.6;line-height:1.45}
+
+/* ==== Tactile Menu (menu) ==== */
+.tmenu {min-width:176px;display:flex;flex-direction:column;font-family:var(--tactile-font-sans)}
+.tmenu .item-sep {height:.5px;margin:4px 8px;background:color-mix(in oklab,var(--ink) 12%,transparent)}
+
+/* ==== Tactile Menu Item (menu-item) ==== */
+.titem {display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;padding:8px 10px;border-radius:10px;border:0;background:transparent;cursor:pointer;text-align:left;font-family:var(--tactile-font-sans);font-size:12.5px;font-weight:500;line-height:1.4;color:var(--ink);transition:background-color .14s ease}
+@media(hover:hover) {
+.titem:hover {background:var(--hover)}
+}
+.titem:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.titem kbd {font-family:var(--tactile-font-mono);font-size:10.5px;color:color-mix(in oklab,var(--ink) 45%,transparent);padding:2px 6px;border-radius:5px;background:color-mix(in oklab,var(--ink) 7%,transparent);box-shadow:inset 0 -1px 0 color-mix(in oklab,var(--ink) 12%,transparent)}
+
+/* ==== Tactile Menubar (menubar) ==== */
+.tmenubar {display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:12px;box-sizing:border-box;background:var(--pill);font-family:var(--tactile-font-sans)}
+.tmenubar-item {height:28px;padding:0 10px;border:0;border-radius:8px;background:none;box-sizing:border-box;font:inherit;font-size:12.5px;font-weight:500;color:var(--ink);cursor:pointer;transition:background-color .15s ease}
+@media (hover:hover) {
+.tmenubar-item:hover {background:var(--hover-strong)}
+}
+.tmenubar-item:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+
+/* ==== Tactile Meter (meter) ==== */
+.tmeter {width:240px;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tmeter-track {height:8px;border-radius:999px;background:color-mix(in oklab,var(--ink) 10%,transparent);overflow:hidden}
+.tmeter-fill {display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .3s cubic-bezier(.2,.9,.3,1)}
+.tmeter[data-level="0"] .tmeter-fill {width:0}
+.tmeter[data-level="25"] .tmeter-fill {width:25%}
+.tmeter[data-level="50"] .tmeter-fill {width:50%}
+.tmeter[data-level="75"] .tmeter-fill {width:75%}
+.tmeter[data-level="100"] .tmeter-fill {width:100%}
+.tmeter-scale {display:flex;justify-content:space-between;margin-top:5px;font-family:var(--tactile-font-mono);font-size:10px;font-weight:600;color:color-mix(in oklab,var(--ink) 45%,transparent);font-variant-numeric:tabular-nums}
+
+/* ==== Tactile Mode Tabs (mode-tabs) ==== */
+.tmodes {display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:color-mix(in oklab,var(--ink) 7%,transparent);font-family:var(--tactile-font-sans)}
+.tmode {height:26px;padding:0 12px;border-radius:999px;border:0;background:transparent;cursor:pointer;font-family:var(--tactile-font-sans);font-size:12px;font-weight:500;color:var(--ink);opacity:.6;transition:opacity .18s ease,background-color .18s ease,box-shadow .18s ease}
+.tmode:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tmodes[data-active="0"] .tmode:nth-of-type(1), .tmodes[data-active="1"] .tmode:nth-of-type(2), .tmodes[data-active="2"] .tmode:nth-of-type(3) {opacity:1;background:color-mix(in oklab,var(--paper) 70%,var(--lift));box-shadow:0 1px 2px color-mix(in oklab,var(--ink) 18%,transparent)}
+
+/* ==== Tactile Motion Row (motion-row) ==== */
+.tmotion-row {display:flex;align-items:center;gap:14px;width:720px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tmotion-stage {position:relative;flex:1;height:64px;border-radius:10px;overflow:hidden;background:color-mix(in oklab,var(--ink) 3%,transparent);box-shadow:inset 0 0 0 .5px color-mix(in oklab,var(--ink) 7%,transparent)}
+.tmotion-dot {position:absolute;left:14px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:999px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--tactile-font-mono);font-size:9px;letter-spacing:.04em}
+.tmotion-row[data-tone="alt"] .tmotion-dot {background:var(--accent);color:var(--paper)}
+.tmotion-row[data-tone="dock"] .tmotion-dot {background:var(--dock);color:var(--ink);box-shadow:0 0 0 .5px var(--hairline),inset 0 1px 0 0 var(--rim),0 8px 18px -8px color-mix(in oklab,var(--ink) 45%,transparent)}
+.tmotion-meta {width:196px;flex:none;display:flex;flex-direction:column;gap:2px}
+.tmotion-meta b {font-size:12px;font-weight:600}
+.tmotion-meta span {font-family:var(--tactile-font-mono);font-size:10px;color:color-mix(in oklab,var(--ink) 50%,transparent);letter-spacing:-.01em;line-height:1.5}
+
+/* ==== Tactile MultiSelect (multi-select) ==== */
+.tmulti {width:248px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tmulti-field {display:flex;align-items:center;justify-content:space-between;width:100%;height:32px;padding:0 12px;border:0;border-radius:11px;box-sizing:border-box;font:inherit;font-size:13px;font-weight:500;color:var(--ink);background:color-mix(in oklab,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 1px var(--hairline);cursor:pointer}
+.tmulti-field svg {width:16px;height:16px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.tmulti-field:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tmulti-tags {display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+/* ==== Tactile Navbar (navbar) ==== */
+.tnavbar {display:flex;align-items:center;gap:12px;width:640px;height:56px;padding:0 16px;box-sizing:border-box;background:var(--dock);backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid var(--hairline-soft);border-radius:0 0 16px 16px;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tnavbar-title {font-size:13px;font-weight:600;letter-spacing:-.005em}
+.tnavbar-spring {flex:1}
+
+/* ==== Tactile Navigation Rail (navigation-rail) ==== */
+.trailnav {display:inline-flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:22px;box-sizing:border-box;background:var(--dock);backdrop-filter:blur(18px) saturate(1.5);box-shadow:var(--elevation-dock);font-family:var(--tactile-font-sans)}
+
+/* ==== Tactile Number Input (number-input) ==== */
+.tnum {display:block;width:248px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tnum-label {display:block;font-size:11px;font-weight:600;letter-spacing:.04em;color:color-mix(in oklab,var(--ink) 62%,transparent);margin-bottom:6px}
+.tnum-box {display:flex;align-items:stretch;height:32px;border-radius:11px;background:color-mix(in oklab,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 1px var(--hairline);overflow:hidden;transition:box-shadow .16s ease}
+.tnum-box:focus-within {box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--accent) 85%,transparent)}
+.tnum-field {flex:1;min-width:0;padding:0 12px;border:0;background:none;font:inherit;font-size:13px;font-weight:500;color:var(--ink);outline:none;box-sizing:border-box;font-variant-numeric:tabular-nums}
+.tnum-steps {display:flex;flex-direction:column;width:28px;flex:none;box-shadow:inset 1px 0 0 var(--hairline)}
+.tnum-steps button {flex:1;display:grid;place-items:center;border:0;background:none;color:color-mix(in oklab,var(--ink) 55%,transparent);cursor:pointer;padding:0}
+.tnum-steps button svg {width:12px;height:12px}
+.tnum-steps button:hover {color:var(--ink);background:var(--hover)}
+.tnum-hint {display:block;margin-top:6px;font-size:11px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+
+/* ==== Tactile Pad (pad) ==== */
+.tpad {width:64px;height:64px;border-radius:12px;display:grid;place-items:center;border:0;cursor:pointer;font-family:var(--tactile-font-mono);font-size:10px;letter-spacing:.05em;color:color-mix(in oklab,var(--ink) 55%,transparent);background:color-mix(in oklab,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 .5px color-mix(in oklab,var(--ink) 9%,transparent);transition:transform .22s cubic-bezier(.3,1.6,.5,1),background-color .16s ease,color .16s ease}
+@media(hover:hover) {
+.tpad:hover {background:var(--hover);color:var(--ink)}
+}
+.tpad:active {transform:scale(.92)}
+.tpad:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+
+/* ==== Tactile Pad Grid (pad-grid) ==== */
+.tpad-grid {display:grid;grid-template-columns:repeat(3,64px);gap:6px;font-family:var(--tactile-font-mono)}
+
+/* ==== Tactile Pagination (pagination) ==== */
+.tpager {display:inline-flex;align-items:center;gap:4px;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tpager-page {width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:10px;background:none;box-sizing:border-box;font:inherit;font-family:var(--tactile-font-mono);font-size:12px;font-weight:500;color:color-mix(in oklab,var(--ink) 72%,transparent);cursor:pointer;transition:background-color .15s ease,color .15s ease}
+@media (hover:hover) {
+.tpager-page:hover {background:var(--hover);color:var(--ink)}
+}
+.tpager-page.is-active {background:var(--ink);color:var(--paper);font-weight:600}
+.tpager-page:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tpager-ellipsis {padding:0 2px;color:color-mix(in oklab,var(--ink) 45%,transparent)}
+
+/* ==== Tactile Palette (palette) ==== */
+@keyframes tpopin{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+.tpalette {width:560px;max-width:100%;padding:6px;border-radius:var(--tactile-radius-pop);background:var(--pop);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px var(--hairline),inset 0 1px 0 0 var(--rim),0 22px 48px -18px color-mix(in oklab,var(--ink) 55%,transparent);font-family:var(--tactile-font-sans);color:var(--ink);animation:tpopin .28s cubic-bezier(.2,1,.3,1.15) backwards}
+.pal-query {display:flex;align-items:center;gap:9px;padding:4px 8px 8px;border-bottom:1px solid color-mix(in oklab,var(--ink) 9%,transparent)}
+.pal-query svg {width:16px;height:16px;flex:none;color:color-mix(in oklab,var(--ink) 45%,transparent);display:block}
+.pal-query input {flex:1;min-width:0;height:36px;padding:0;border:0;background:transparent;outline:none;font:inherit;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);caret-color:var(--accent)}
+.pal-query input::placeholder {color:color-mix(in oklab,var(--ink) 38%,transparent);font-weight:500;letter-spacing:.01em;text-transform:none}
+.pal-list {padding:4px 2px 2px}
+.pal-foot {display:flex;align-items:center;gap:14px;padding:7px 8px 3px;font-size:11px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.pal-count {margin-left:auto;font-family:var(--tactile-font-mono);font-size:10.5px;letter-spacing:-.02em}
+
+/* ==== Tactile Palette Groups (palette-groups) ==== */
+.tpal-group {box-sizing:border-box;padding:8px 10px 4px;font-family:var(--tactile-font-sans);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 50%,transparent)}
+
+/* ==== Tactile Palette Row (palette-row) ==== */
+@keyframes tin{from{opacity:0;transform:scale(.8)}}
+.tpal-item {display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;padding:8px 10px;border-radius:10px;border:0;background:transparent;cursor:pointer;text-align:left;font-family:var(--tactile-font-sans);font-size:12.5px;font-weight:500;line-height:1.4;color:var(--ink);transition:background-color .14s ease;animation:tin .3s cubic-bezier(.2,.9,.3,1) backwards}
+@media(hover:hover) {
+.tpal-item:hover {background:var(--hover)}
+}
+.tpal-item:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tpal-item[data-state="active"] {background:var(--accent-tint)}
+.pal-name {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pal-name mark {background:none;color:var(--accent);font-weight:650}
+.pal-hint {flex:none}
+.pal-hint kbd {font-family:var(--tactile-font-mono);font-size:10.5px;color:color-mix(in oklab,var(--ink) 45%,transparent)}
+
+/* ==== Tactile Password Input (password-input) ==== */
+.tpw {display:block;width:248px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tpw-label {display:block;font-size:11px;font-weight:600;letter-spacing:.04em;color:color-mix(in oklab,var(--ink) 62%,transparent);margin-bottom:6px}
+.tpw-box {display:flex;align-items:center;gap:2px;height:32px;padding:0 2px 0 12px;border-radius:11px;background:color-mix(in oklab,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 1px var(--hairline);transition:box-shadow .16s ease}
+.tpw-box:focus-within {box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--accent) 85%,transparent)}
+.tpw-field {flex:1;min-width:0;padding:0;border:0;background:none;font:inherit;font-size:13px;font-weight:500;color:var(--ink);outline:none;box-sizing:border-box}
+.tpw-hint {display:block;margin-top:6px;font-size:11px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+
+/* ==== Tactile Pill (pill) ==== */
+.tpill {display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;border:0;cursor:pointer;font-family:var(--tactile-font-sans);font-size:12.5px;font-weight:500;line-height:1;color:var(--ink);background:var(--pill);transition:background-color .16s ease,color .2s ease,opacity .25s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}
+@media(hover:hover) {
+.tpill:hover {background:var(--hover-strong)}
+}
+.tpill:active {transform:scale(.96)}
+.tpill:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tpill[data-tone="primary"] {color:var(--paper);background:var(--ink)}
+@media(hover:hover) {
+.tpill[data-tone="primary"]:hover {background:color-mix(in oklab,var(--ink) 86%,var(--paper))}
+}
+.tpill[data-size="sm"] {height:28px;padding:0 12px;font-size:12px;font-weight:600}
+.tpill[data-state="away"] {opacity:0;transform:translateY(-6px);pointer-events:none}
+
+/* ==== Tactile Pin Input (pin-input) ==== */
+.tpin {box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tpin-label {display:block;font-size:11px;font-weight:600;letter-spacing:.04em;color:color-mix(in oklab,var(--ink) 62%,transparent);margin-bottom:6px}
+.tpin-row {display:flex;gap:8px}
+.tpin-cell {width:40px;height:48px;padding:0;border:0;border-radius:11px;box-sizing:border-box;background:color-mix(in oklab,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 1px var(--hairline);font:inherit;font-family:var(--tactile-font-mono);font-size:16px;font-weight:600;text-align:center;color:var(--ink);outline:none;caret-color:var(--accent)}
+.tpin-cell.is-active {box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--accent) 85%,transparent)}
+.tpin-cell:focus {box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--accent) 85%,transparent)}
+
+/* ==== Tactile Popover (popover) ==== */
+@keyframes tpopin{from{opacity:0;transform:translateY(6px) scale(.94)}}
+.tpop {display:inline-block;min-width:176px;padding:6px;border-radius:var(--tactile-radius-pop);background:var(--pop);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px var(--hairline),inset 0 1px 0 0 var(--rim),0 22px 48px -18px color-mix(in oklab,var(--ink) 55%,transparent);font-family:var(--tactile-font-sans);color:var(--ink);animation:tpopin .26s cubic-bezier(.2,1,.3,1.15) backwards}
+.pop-head {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 8px 5px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 50%,transparent)}
+.pop-head .mono {font-family:var(--tactile-font-mono);letter-spacing:-.02em;text-transform:none;font-weight:500}
+.pop-note {margin:0;padding:6px 8px;font-size:12.5px;line-height:1.55;color:color-mix(in oklab,var(--ink) 78%,transparent)}
+
+/* ==== Tactile Preset Grid (preset-grid) ==== */
+.tpreset-pop {padding:6px;border-radius:var(--tactile-radius-pop);background:var(--pop);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px var(--hairline),inset 0 1px 0 0 var(--rim),0 22px 48px -18px color-mix(in oklab,var(--ink) 55%,transparent);font-family:var(--tactile-font-sans);color:var(--ink)}
+.pop-head {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 8px 5px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 50%,transparent)}
+.pop-head .mono {font-family:var(--tactile-font-mono);letter-spacing:-.02em;text-transform:none;font-weight:500}
+.preset-grid {display:grid;grid-template-columns:repeat(6,44px);gap:2px}
+.tmine {margin-top:6px;padding-top:6px;border-top:1px solid color-mix(in oklab,var(--ink) 9%,transparent);display:grid;grid-template-columns:repeat(6,44px);gap:2px}
+.tadd {width:44px;height:44px;border-radius:var(--tactile-radius-thumb);display:grid;place-items:center;background:transparent;border:0;padding:0;cursor:pointer;color:color-mix(in oklab,var(--ink) 45%,transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--ink) 11%,transparent);transition:background-color .16s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}
+@media(hover:hover) {
+.tadd:hover {background:var(--hover)}
+}
+.tadd:active {transform:scale(.92)}
+.tadd svg {width:16px;height:16px;display:block}
+
+/* ==== Tactile Preset Thumb (preset-thumb) ==== */
+@keyframes tin{from{opacity:0;transform:scale(.8)}}
+.tthumb {position:relative;width:44px;height:44px;border-radius:var(--tactile-radius-thumb);display:grid;place-items:center;background:transparent;border:0;padding:0;cursor:pointer;font-family:var(--tactile-font-sans);transition:background-color .16s ease,transform .22s cubic-bezier(.3,1.6,.5,1);animation:tin .3s cubic-bezier(.2,.9,.3,1) backwards}
+@media(hover:hover) {
+.tthumb:hover {background:var(--hover)}
+}
+.tthumb:active {transform:scale(.92)}
+.tthumb:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tswatch {position:relative;display:block;width:20px;height:20px;border-radius:999px;background:var(--sw-p);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--sw-i) 40%,transparent)}
+.tswatch::after {content:"";position:absolute;inset:27%;background:var(--sw-i);border-radius:999px 999px 999px 35%}
+.xbtn {position:absolute;top:-4px;right:-4px;z-index:2;width:18px;height:18px;border-radius:999px;display:grid;place-items:center;background:var(--ink);color:var(--paper);transition:background-color .16s ease}
+.xbtn svg {width:9px;height:9px;display:block}
+@media(hover:hover) {
+.tthumb:hover .xbtn {background:var(--accent)}
+}
+
+/* ==== Tactile Progress Bar (progress-bar) ==== */
+.tprogress {width:240px;height:6px;border-radius:999px;box-sizing:border-box;background:color-mix(in oklab,var(--ink) 10%,transparent);overflow:hidden}
+.tprogress-fill {display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .3s cubic-bezier(.2,.9,.3,1)}
+.tprogress[data-level="0"] .tprogress-fill {width:0}
+.tprogress[data-level="25"] .tprogress-fill {width:25%}
+.tprogress[data-level="50"] .tprogress-fill {width:50%}
+.tprogress[data-level="75"] .tprogress-fill {width:75%}
+.tprogress[data-level="100"] .tprogress-fill {width:100%}
+
+/* ==== Tactile Progress Circle (progress-circle) ==== */
+.tpcircle {display:inline-flex;align-items:center;gap:10px;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tpcircle-ring {position:relative;width:44px;height:44px;display:grid;place-items:center}
+.tpcircle-ring svg {width:44px;height:44px;transform:rotate(-90deg);display:block}
+.tpcircle-track {fill:none;stroke:color-mix(in oklab,var(--ink) 12%,transparent);stroke-width:3}
+.tpcircle-fill {fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:119.4;stroke-dashoffset:29.8}
+.tpcircle-val {position:absolute;inset:0;display:grid;place-items:center;font-family:var(--tactile-font-mono);font-size:9.5px;font-weight:600;color:var(--ink)}
+
+/* ==== Tactile Radio (radio) ==== */
+.tradio {display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;padding:4px 2px;border:0;background:none;font-family:var(--tactile-font-sans);font-size:13px;font-weight:500;color:var(--ink);cursor:pointer}
+.tradio-ring {position:relative;width:18px;height:18px;flex:none;border-radius:50%;background:var(--lift);box-shadow:inset 0 0 0 1px var(--hairline)}
+.tradio-ring::after {content:"";position:absolute;inset:5px;border-radius:50%;background:var(--accent);transform:scale(0);transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.tradio[data-state="checked"] .tradio-ring {box-shadow:inset 0 0 0 1.5px var(--accent)}
+.tradio[data-state="checked"] .tradio-ring::after {transform:scale(1)}
+.tradio:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none;border-radius:6px}
+
+/* ==== Tactile Radio Group (radio-group) ==== */
+.tradiogroup {display:flex;flex-direction:column;align-items:flex-start;gap:2px;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tradiogroup-cap {margin:0 0 4px;font-size:11px;font-weight:600;letter-spacing:.04em;color:color-mix(in oklab,var(--ink) 62%,transparent)}
+
+/* ==== Tactile Range Calendar (range-calendar) ==== */
+.trange {width:280px;padding:14px;border-radius:16px;box-sizing:border-box;background:var(--card);box-shadow:var(--elevation-card);font-family:var(--tactile-font-sans);color:var(--ink)}
+.trange-month {margin:0 0 10px;font-size:13px;font-weight:600;text-align:center}
+.trange-week, .trange-grid {display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.trange-week span {padding:2px 0;font-family:var(--tactile-font-mono);font-size:9.5px;font-weight:600;color:color-mix(in oklab,var(--ink) 45%,transparent)}
+.trange-day {padding:6px 0;border-radius:8px;font-size:12px;font-variant-numeric:tabular-nums}
+.trange-day.is-out {color:color-mix(in oklab,var(--ink) 35%,transparent)}
+.trange-day.is-mid {background:var(--accent-tint);color:var(--accent);border-radius:4px}
+.trange-day.is-start, .trange-day.is-end {background:var(--accent);color:var(--paper);font-weight:600}
+.trange-day.is-start {border-radius:8px 4px 4px 8px}
+.trange-day.is-end {border-radius:4px 8px 8px 4px}
+
+/* ==== Tactile Rating (rating) ==== */
+.trating {display:inline-flex;gap:2px;box-sizing:border-box}
+.trating-star {width:28px;height:28px;display:grid;place-items:center;padding:0;border:0;background:none;color:color-mix(in oklab,var(--ink) 22%,transparent);cursor:pointer;transition:color .15s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}
+.trating-star svg {width:20px;height:20px}
+.trating[data-rating="1"] .trating-star:nth-child(-n+1), .trating[data-rating="2"] .trating-star:nth-child(-n+2), .trating[data-rating="3"] .trating-star:nth-child(-n+3), .trating[data-rating="4"] .trating-star:nth-child(-n+4), .trating[data-rating="5"] .trating-star:nth-child(-n+5) {color:var(--accent)}
+.trating-star:active {transform:scale(.88)}
+.trating-star:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none;border-radius:6px}
+
+/* ==== Tactile Resizable (resizable) ==== */
+.tresize {display:flex;width:420px;height:144px;box-sizing:border-box;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 .5px var(--hairline-soft);font-family:var(--tactile-font-sans)}
+.tresize-pane {flex:1;padding:12px;background:var(--card);color:var(--ink)}
+.tresize-pane.is-second {background:var(--pill)}
+.tresize-handle {width:12px;flex:none;display:grid;place-items:center;background:var(--card);cursor:col-resize}
+.tresize-handle span {width:4px;height:32px;border-radius:999px;background:var(--hairline)}
+.tresize-ph {font-family:var(--tactile-font-mono);font-size:11px;color:color-mix(in oklab,var(--ink) 45%,transparent)}
+
+/* ==== Tactile Ring Button (ring-button) ==== */
+.tring {display:inline-flex;align-items:center;gap:8px;font-family:var(--tactile-font-sans)}
+.tring-btn {position:relative;width:32px;height:32px;display:grid;place-items:center;border-radius:999px;border:0;padding:0;background:transparent;color:var(--ink);cursor:pointer;transition:background-color .16s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}
+@media(hover:hover) {
+.tring-btn:hover {background:var(--hover)}
+}
+.tring-btn:active {transform:scale(.88);transition-duration:.08s}
+.tring-btn:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tring-btn svg {width:16px;height:16px;display:block}
+.tring-btn .tring-ring {position:absolute;inset:0;width:32px;height:32px;transform:rotate(-90deg);pointer-events:none}
+.tring-out {font-size:11.5px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.tring-btn .tip {position:absolute;left:50%;bottom:calc(100% + 11px);z-index:2;pointer-events:none;white-space:nowrap;display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:7px;color:var(--paper);background:var(--ink);box-shadow:0 6px 18px -6px rgba(0,0,0,.4);font-size:11.5px;font-weight:500;letter-spacing:.01em;line-height:1;opacity:0;transform:translate(-50%,4px) scale(.96);transition:opacity .12s ease,transform .18s cubic-bezier(.2,.9,.3,1)}
+.tring-btn .tip em {font-style:normal;opacity:.6;font-weight:400}
+.tring-btn .tip kbd {font-size:10.5px;opacity:.55;font-family:var(--tactile-font-mono)}
+.tring-btn:hover .tip, .tring-btn:focus-visible .tip {opacity:1;transform:translate(-50%,0) scale(1);transition-delay:.5s}
+
+/* ==== Tactile Rotation Button (rotation-button) ==== */
+.trot-wrap {display:inline-flex;align-items:center;gap:8px;width:220px;font-family:var(--tactile-font-sans)}
+.trot-btn {position:relative;width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:999px;border:0;padding:0;background:transparent;color:var(--ink);cursor:pointer;transition:background-color .16s ease,transform .5s cubic-bezier(.3,1.2,.4,1)}
+@media(hover:hover) {
+.trot-btn:hover {background:var(--hover)}
+}
+.trot-btn:active {transform:scale(.88)}
+.trot-btn:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.trot-btn svg {width:16px;height:16px;display:block}
+.trot-out {font-family:var(--tactile-font-mono);font-size:11px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.trot-flex {flex:1}
+
+/* ==== Tactile Scrim (scrim) ==== */
+.tscrim {position:relative;width:100%;height:320px;box-sizing:border-box;display:grid;place-items:center;padding:24px;background:var(--scrim);backdrop-filter:blur(6px);font-family:var(--tactile-font-sans)}
+.tscrim-card {padding:18px 22px;border-radius:16px;background:var(--card);box-shadow:0 0 0 .5px var(--hairline),inset 0 1px 0 0 var(--rim);font-family:var(--tactile-font-mono);font-size:11px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+
+/* ==== Tactile Scroll Shadow (scroll-shadow) ==== */
+.tshadowscroll {position:relative;width:280px;height:160px;box-sizing:border-box;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 .5px var(--hairline-soft);font-family:var(--tactile-font-sans);overflow:hidden}
+.tshadowscroll-body {height:100%;overflow-y:auto;box-sizing:border-box;padding:12px 14px;font-size:12.5px;line-height:1.55;color:color-mix(in oklab,var(--ink) 78%,transparent);scrollbar-width:thin;scrollbar-color:var(--hairline) transparent}
+.tshadowscroll-body p {margin:0 0 6px}
+.tshadowscroll-body::-webkit-scrollbar {width:8px}
+.tshadowscroll-body::-webkit-scrollbar-thumb {background:var(--hairline);border-radius:999px}
+.tshadowscroll-top, .tshadowscroll-bottom {position:absolute;left:0;right:0;height:22px;pointer-events:none}
+.tshadowscroll-top {top:0;background:linear-gradient(to bottom, var(--card), transparent)}
+.tshadowscroll-bottom {bottom:0;background:linear-gradient(to top, var(--card), transparent)}
+
+/* ==== Tactile ScrollArea (scroll-area) ==== */
+.tscroll {width:280px;height:160px;overflow-y:auto;box-sizing:border-box;padding:12px 14px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 .5px var(--hairline-soft);font-family:var(--tactile-font-sans);font-size:12.5px;line-height:1.55;color:color-mix(in oklab,var(--ink) 78%,transparent);scrollbar-width:thin;scrollbar-color:var(--hairline) transparent}
+.tscroll p {margin:0 0 8px}
+.tscroll::-webkit-scrollbar {width:8px}
+.tscroll::-webkit-scrollbar-thumb {background:var(--hairline);border-radius:999px}
+
+/* ==== Tactile Scrubber (scrubber) ==== */
+@keyframes tfade{from{opacity:0;transform:translateY(3px)}}
+.tspeed {width:calc(5.5ch + 14px);height:32px;display:grid;place-items:center;border-radius:999px;cursor:ew-resize;user-select:none;touch-action:none;font-family:var(--tactile-font-mono);font-variant-numeric:tabular-nums;font-size:12px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.tspeed span {animation:tfade .18s ease}
+.tspeed:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+
+/* ==== Tactile Search Input (search-input) ==== */
+.tsearch {display:block;width:248px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tsearch-box {display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:11px;background:color-mix(in oklab,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 1px var(--hairline);color:color-mix(in oklab,var(--ink) 50%,transparent);transition:box-shadow .16s ease}
+.tsearch-box:focus-within {box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--accent) 85%,transparent);color:var(--ink)}
+.tsearch-box svg {width:16px;height:16px;flex:none}
+.tsearch-field {flex:1;min-width:0;padding:0;border:0;background:none;font:inherit;font-size:13px;font-weight:500;color:var(--ink);outline:none;box-sizing:border-box}
+.tsearch-field::placeholder {color:color-mix(in oklab,var(--ink) 45%,transparent);font-weight:400}
+
+/* ==== Tactile Section Head (section-head) ==== */
+.tsec-head {display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tsec-head h2 {margin:0;font-size:21px;font-weight:600;letter-spacing:-.01em}
+.tsec-note {margin:0;font-size:12.5px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+
+/* ==== Tactile Segmented Control (segmented-control) ==== */
+.tseg {position:relative;display:inline-flex;gap:2px;font-family:var(--tactile-font-sans)}
+.seg-ind {position:absolute;left:0;top:0;width:32px;height:32px;border-radius:999px;pointer-events:none;z-index:0;transition:transform .42s cubic-bezier(.3,1.3,.4,1),opacity .2s ease}
+.seg-ind span {position:absolute;inset:0;border-radius:inherit;background:var(--ink);box-shadow:0 1px 2px color-mix(in oklab,var(--ink) 35%,transparent),inset 0 1px 0 color-mix(in oklab,var(--paper) 18%,transparent)}
+.tseg[data-active="1"] .seg-ind {transform:translateX(34px)}
+.tseg[data-active="2"] .seg-ind {transform:translateX(68px)}
+.tsbtn {position:relative;z-index:1;width:32px;height:32px;display:grid;place-items:center;border-radius:999px;border:0;padding:0;background:transparent;color:var(--ink);cursor:pointer;transition:background-color .16s ease,color .2s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}
+@media(hover:hover) {
+.tsbtn:hover {background:var(--hover)}
+}
+.tsbtn:active {transform:scale(.88);transition-duration:.08s}
+.tsbtn:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tsbtn svg {width:16px;height:16px;display:block}
+.tseg[data-active="0"] .tsbtn:nth-of-type(1), .tseg[data-active="1"] .tsbtn:nth-of-type(2), .tseg[data-active="2"] .tsbtn:nth-of-type(3) {color:var(--paper);background:transparent}
+.tsbtn .tip {position:absolute;left:50%;bottom:calc(100% + 11px);z-index:2;pointer-events:none;white-space:nowrap;display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:7px;color:var(--paper);background:var(--ink);box-shadow:0 6px 18px -6px rgba(0,0,0,.4);font-size:11.5px;font-weight:500;letter-spacing:.01em;line-height:1;opacity:0;transform:translate(-50%,4px) scale(.96);transition:opacity .12s ease,transform .18s cubic-bezier(.2,.9,.3,1)}
+.tsbtn .tip em {font-style:normal;opacity:.6;font-weight:400}
+.tsbtn .tip kbd {font-size:10.5px;opacity:.55;font-family:var(--tactile-font-mono)}
+.tsbtn:hover .tip, .tsbtn:focus-visible .tip {opacity:1;transform:translate(-50%,0) scale(1);transition-delay:.5s}
+
+/* ==== Tactile Select (select) ==== */
+.tselect {display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:0;border-radius:999px;box-sizing:border-box;font-family:var(--tactile-font-sans);font-size:12.5px;font-weight:500;color:var(--ink);background:var(--pill);cursor:pointer;transition:background-color .16s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}
+@media (hover:hover) {
+.tselect:hover {background:var(--hover-strong)}
+}
+.tselect:active {transform:scale(.97)}
+.tselect:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tselect svg {width:16px;height:16px;flex:none;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+
+/* ==== Tactile Sheet (sheet) ==== */
+@keyframes tsheetin{from{opacity:0;transform:translateY(14px) scale(.95)}}
+.tsheet {width:460px;max-width:100%;padding:10px;border-radius:var(--tactile-radius-sheet);background:var(--card);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px var(--hairline),inset 0 1px 0 0 var(--rim),0 22px 48px -18px color-mix(in oklab,var(--ink) 55%,transparent);font-family:var(--tactile-font-sans);color:var(--ink);animation:tsheetin .38s cubic-bezier(.2,1,.3,1.12) backwards}
+.sheet-preview {display:block;width:100%;border-radius:12px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 .5px color-mix(in oklab,var(--ink) 14%,transparent)}
+.sheet-modes {display:flex;gap:2px;margin:10px 2px 0;padding:3px;border-radius:999px;width:max-content;background:color-mix(in oklab,var(--ink) 7%,transparent)}
+.mode {height:26px;padding:0 12px;border-radius:999px;border:0;background:transparent;cursor:pointer;font-family:var(--tactile-font-sans);font-size:12px;font-weight:500;color:var(--ink);opacity:.6;transition:opacity .18s ease,background-color .18s ease,box-shadow .18s ease}
+.mode:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tsheet[data-format="png"] .mode[data-ext="png"], .tsheet[data-format="svg"] .mode[data-ext="svg"], .tsheet[data-format="pdf"] .mode[data-ext="pdf"] {opacity:1;background:color-mix(in oklab,var(--paper) 70%,var(--lift));box-shadow:0 1px 2px color-mix(in oklab,var(--ink) 18%,transparent)}
+.sheet-row {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px 2px 6px;flex-wrap:wrap}
+.sheet-name b {display:block;font-family:var(--tactile-font-mono);font-variant-numeric:tabular-nums;font-size:12px;font-weight:600;letter-spacing:-.02em}
+.sheet-name small {display:block;font-size:11px;opacity:.55;max-width:250px;margin-top:1px}
+.sheet-actions {display:flex;gap:6px}
+
+/* ==== Tactile Shortcuts Card (shortcuts-card) ==== */
+.tkeys {width:304px;padding:12px 14px 10px;border-radius:var(--tactile-radius-pop);background:var(--pop);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px var(--hairline),inset 0 1px 0 0 var(--rim),0 22px 48px -18px color-mix(in oklab,var(--ink) 55%,transparent);font-family:var(--tactile-font-sans);color:var(--ink)}
+.pop-head {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 8px 5px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 50%,transparent)}
+.pop-head .mono {font-family:var(--tactile-font-mono);letter-spacing:-.02em;text-transform:none;font-weight:500}
+
+/* ==== Tactile Sidebar (sidebar) ==== */
+.tsidebar {display:flex;flex-direction:column;width:240px;height:320px;padding:12px;border-radius:16px;box-sizing:border-box;background:var(--card);box-shadow:inset 0 0 0 .5px var(--hairline-soft);font-family:var(--tactile-font-sans);color:var(--ink)}
+.tside-head {display:flex;align-items:center;gap:10px;padding:2px 4px 12px}
+.tside-title {font-size:13px;font-weight:600}
+.tside-nav {display:flex;flex-direction:column;gap:2px}
+.tside-foot {margin:auto 0 0;padding:10px 4px 2px;font-family:var(--tactile-font-mono);font-size:10px;color:color-mix(in oklab,var(--ink) 45%,transparent)}
+
+/* ==== Tactile Sidebar Item (sidebar-item) ==== */
+.tsideitem {display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;height:32px;padding:0 10px;border:0;border-radius:10px;background:none;box-sizing:border-box;font-family:var(--tactile-font-sans);font-size:13px;font-weight:500;color:color-mix(in oklab,var(--ink) 72%,transparent);text-align:left;cursor:pointer;transition:background-color .15s ease,color .15s ease}
+@media (hover:hover) {
+.tsideitem:hover {background:var(--hover);color:var(--ink)}
+}
+.tsideitem[data-state="active"] {background:var(--accent-tint);color:var(--accent);font-weight:600}
+.tsideitem:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tsideitem-count {font-family:var(--tactile-font-mono);font-size:10.5px;opacity:.6}
+.tsideitem-count:empty {display:none}
+
+/* ==== Tactile Skeleton (skeleton) ==== */
+@keyframes tpulse{from{opacity:.55}to{opacity:1}}
+.tskeleton {display:flex;flex-direction:column;gap:9px;width:320px;padding:16px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 .5px var(--hairline-soft);box-sizing:border-box}
+.tskel-bar {height:10px;border-radius:5px;background:color-mix(in oklab,var(--ink) 10%,transparent);animation:tpulse 1.4s ease-in-out infinite alternate}
+.tskel-bar.is-title {width:45%;height:14px}
+.tskel-bar.is-mid {width:88%}
+.tskel-bar.is-short {width:62%}
+
+/* ==== Tactile Skip Nav (skip-nav) ==== */
+.tskip {display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;box-sizing:border-box;background:var(--ink);color:var(--paper);font-family:var(--tactile-font-sans);font-size:12.5px;font-weight:600;text-decoration:none;box-shadow:var(--elevation-pop)}
+.tskip:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+
+/* ==== Tactile Slider (slider) ==== */
+.tslider {position:relative;width:280px;height:24px;box-sizing:border-box;cursor:pointer}
+.tslider:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none;border-radius:999px}
+.tslider-track {position:absolute;left:0;right:0;top:10px;height:4px;border-radius:999px;background:color-mix(in oklab,var(--ink) 14%,transparent)}
+.tslider-fill {display:block;height:100%;border-radius:999px;background:var(--accent)}
+.tslider-thumb {position:absolute;top:4px;width:16px;height:16px;border-radius:50%;background:var(--lift);box-shadow:inset 0 0 0 1px var(--hairline),0 1px 3px rgba(0,0,0,0.18)}
+.tslider[data-level="0"] .tslider-fill {width:0}
+.tslider[data-level="0"] .tslider-thumb {left:0}
+.tslider[data-level="25"] .tslider-fill {width:25%}
+.tslider[data-level="25"] .tslider-thumb {left:calc(25% - 8px)}
+.tslider[data-level="50"] .tslider-fill {width:50%}
+.tslider[data-level="50"] .tslider-thumb {left:calc(50% - 8px)}
+.tslider[data-level="75"] .tslider-fill {width:75%}
+.tslider[data-level="75"] .tslider-thumb {left:calc(75% - 8px)}
+.tslider[data-level="100"] .tslider-fill {width:100%}
+.tslider[data-level="100"] .tslider-thumb {left:calc(100% - 16px)}
+
+/* ==== Tactile Spacer (spacer) ==== */
+.tspacer {width:100%;box-sizing:border-box}
+.tspacer[data-size="sm"] {height:8px}
+.tspacer[data-size="default"] {height:16px}
+.tspacer[data-size="lg"] {height:24px}
+.tspacer[data-size="xl"] {height:40px}
+
+/* ==== Tactile Spec Card (spec-card) ==== */
+.tspec {border-radius:16px;padding:14px 14px 12px;background:var(--card);box-shadow:0 0 0 .5px var(--hairline-soft),inset 0 1px 0 0 var(--rim),0 12px 30px -20px color-mix(in oklab,var(--ink) 38%,transparent);font-family:var(--tactile-font-sans);color:var(--ink)}
+.spec-head {display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.spec-head h3 {margin:0;font-size:13.5px;font-weight:600}
+.spec-head .meta {font-family:var(--tactile-font-mono);font-size:10.5px;color:color-mix(in oklab,var(--ink) 45%,transparent);letter-spacing:-.01em}
+.stage {position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:76px;margin-top:11px;padding:14px;border-radius:12px;background:color-mix(in oklab,var(--ink) 3%,transparent);box-shadow:inset 0 0 0 .5px color-mix(in oklab,var(--ink) 7%,transparent)}
+.hint {margin:10px 2px 0;font-size:11.5px;line-height:1.5;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+
+/* ==== Tactile Spinner (spinner) ==== */
+@keyframes tspin{to{transform:rotate(360deg)}}
+.tspinner {display:inline-block;border-radius:50%;box-sizing:border-box;border:2px solid color-mix(in oklab,var(--ink) 18%,transparent);border-top-color:var(--accent);animation:tspin .7s linear infinite}
+.tspinner[data-size="sm"] {width:16px;height:16px}
+.tspinner[data-size="default"] {width:24px;height:24px}
+.tspinner[data-size="lg"] {width:36px;height:36px;border-width:3px}
+
+/* ==== Tactile Split Button (split-button) ==== */
+.tsplit {display:inline-flex;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tsplit-main, .tsplit-toggle {height:32px;border:0;background:var(--ink);color:var(--paper);box-sizing:border-box;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:background-color .16s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}
+.tsplit-main {padding:0 14px;border-radius:999px 0 0 999px}
+.tsplit-toggle {width:30px;display:grid;place-items:center;border-radius:0 999px 999px 0;box-shadow:inset 1px 0 0 color-mix(in oklab,var(--paper) 25%,transparent)}
+.tsplit-toggle svg {width:16px;height:16px}
+@media (hover:hover) {
+.tsplit-main:hover, .tsplit-toggle:hover {background:color-mix(in oklab,var(--ink) 85%,transparent)}
+}
+.tsplit-main:active, .tsplit-toggle:active {transform:scale(.97)}
+.tsplit-main:focus-visible, .tsplit-toggle:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none;position:relative;z-index:1}
+
+/* ==== Tactile Stack (stack) ==== */
+.tstack {display:flex;flex-direction:column;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tstack[data-dir="horizontal"] {flex-direction:row;align-items:flex-start}
+.tstack[data-gap="sm"] {gap:8px}
+.tstack[data-gap="default"] {gap:12px}
+.tstack[data-gap="lg"] {gap:18px}
+.tstack-cell {padding:10px 12px;border-radius:10px;background:var(--pill);font-size:12px;font-weight:500;color:var(--ink)}
+
+/* ==== Tactile Stat (stat) ==== */
+.tstat {box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tstat-label {margin:0;font-family:var(--tactile-font-mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 50%,transparent)}
+.tstat-value {margin:4px 0 0;font-size:28px;font-weight:650;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums}
+.tstat-delta {margin:4px 0 0;font-family:var(--tactile-font-mono);font-size:11px;font-weight:600;color:var(--accent)}
+
+/* ==== Tactile Stepper (stepper) ==== */
+.tstepper {display:flex;align-items:flex-start;width:420px;margin:0;padding:0;list-style:none;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tstep {display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:500;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.tstep-dot {width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--pill);color:var(--ink);font-family:var(--tactile-font-mono);font-size:11px;font-weight:600;box-sizing:border-box}
+.tstep-dot svg {width:12px;height:12px}
+.tstep.is-done {color:var(--ink)}
+.tstep.is-done .tstep-dot {background:var(--accent);color:var(--paper)}
+.tstep.is-current {color:var(--ink);font-weight:600}
+.tstep.is-current .tstep-dot {background:var(--lift);box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent)}
+.tstep-line {flex:1;height:1px;margin-top:12px;background:var(--hairline)}
+.tstep-line.is-done {background:var(--accent)}
+
+/* ==== Tactile Swatch (swatch) ==== */
+.tswatch {position:relative;display:block;width:16px;height:16px;border-radius:999px;background:var(--sw-p);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--sw-i) 40%,transparent)}
+.tswatch::after {content:"";position:absolute;inset:27%;background:var(--sw-i);border-radius:999px 999px 999px 35%}
+.tswatch[data-size="lg"] {width:30px;height:30px}
+
+/* ==== Tactile Switch (switch) ==== */
+.tswitch {position:relative;width:40px;height:22px;padding:0;border:0;border-radius:999px;box-sizing:border-box;background:color-mix(in oklab,var(--ink) 18%,transparent);cursor:pointer;transition:background-color .18s ease;flex:none}
+.tswitch-knob {position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:999px;background:var(--lift);box-shadow:0 1px 3px color-mix(in oklab,var(--ink) 30%,transparent),inset 0 0 0 .5px var(--hairline);transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
+.tswitch[data-state="on"] {background:var(--accent)}
+.tswitch[data-state="on"] .tswitch-knob {transform:translateX(18px)}
+.tswitch:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tswitch:active {transform:scale(.96)}
+
+/* ==== Tactile Table (table) ==== */
+.ttable {width:480px;border-radius:14px;overflow:hidden;background:var(--card);box-shadow:inset 0 0 0 .5px var(--hairline-soft);box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.ttable-head, .ttable-row {display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;align-items:center;padding:9px 14px}
+.ttable-head {background:var(--pill);font-family:var(--tactile-font-mono);font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 50%,transparent)}
+.ttable-row {border-top:1px solid var(--hairline-soft);font-size:12.5px}
+.ttable-name {font-weight:600}
+.ttable-chip {display:inline-flex;height:20px;align-items:center;padding:0 8px;border-radius:999px;background:var(--accent-tint);color:var(--accent);font-family:var(--tactile-font-mono);font-size:9.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.ttable-chip.is-later {background:transparent;color:color-mix(in oklab,var(--ink) 55%,transparent);box-shadow:inset 0 0 0 1px var(--hairline)}
+.ttable-date {font-family:var(--tactile-font-mono);font-size:11px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+
+/* ==== Tactile Table Row (table-row) ==== */
+.ttablerow {display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;align-items:center;width:480px;padding:10px 14px;border-bottom:1px solid var(--hairline-soft);box-sizing:border-box;font-family:var(--tactile-font-sans);font-size:12.5px;color:var(--ink);transition:background-color .15s ease}
+@media (hover:hover) {
+.ttablerow:hover {background:var(--hover)}
+}
+.ttablerow-name {font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttablerow-chip {display:inline-flex;height:20px;align-items:center;padding:0 8px;border-radius:999px;background:var(--accent-tint);color:var(--accent);font-family:var(--tactile-font-mono);font-size:9.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.ttablerow-chip[data-tone="later"] {background:transparent;color:color-mix(in oklab,var(--ink) 55%,transparent);box-shadow:inset 0 0 0 1px var(--hairline)}
+.ttablerow-date {font-family:var(--tactile-font-mono);font-size:11px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+
+/* ==== Tactile Tabs (tabs) ==== */
+.ttabs {display:inline-flex;gap:18px;box-sizing:border-box;border-bottom:1px solid var(--hairline-soft);font-family:var(--tactile-font-sans)}
+.ttab {padding:8px 2px 9px;border:0;background:none;box-sizing:border-box;font:inherit;font-size:13px;font-weight:500;color:color-mix(in oklab,var(--ink) 55%,transparent);cursor:pointer;transition:color .15s ease}
+@media (hover:hover) {
+.ttab:hover {color:var(--ink)}
+}
+.ttab:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none;border-radius:4px}
+.ttabs[data-active="0"] .ttab:nth-child(1), .ttabs[data-active="1"] .ttab:nth-child(2), .ttabs[data-active="2"] .ttab:nth-child(3) {color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+
+/* ==== Tactile Tag (tag) ==== */
+.ttag {display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;box-sizing:border-box;font-family:var(--tactile-font-mono);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:color-mix(in oklab,var(--ink) 62%,transparent);box-shadow:inset 0 0 0 1px var(--hairline)}
+.ttag[data-tone="accent"] {background:var(--accent-tint);color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--accent) 35%,transparent)}
+.ttag[data-tone="ink"] {background:var(--ink);color:var(--paper);box-shadow:none}
+
+/* ==== Tactile Tag Group (tag-group) ==== */
+.ttaggroups {display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;font-family:var(--tactile-font-sans)}
+.ttaggroups-item {display:inline-flex;align-items:center;gap:3px}
+.ttaggroups-x {width:18px;height:18px;display:grid;place-items:center;border:0;padding:0;border-radius:999px;background:transparent;color:color-mix(in oklab,var(--ink) 50%,transparent);cursor:pointer;transition:background-color .14s ease,color .14s ease}
+@media(hover:hover) {
+.ttaggroups-x:hover {background:var(--hover);color:var(--ink)}
+}
+.ttaggroups-x:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.ttaggroups-x svg {width:10px;height:10px;display:block}
+
+/* ==== Tactile Text (text) ==== */
+.ttext {margin:0;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.ttext[data-tone="body"] {font-size:var(--tactile-text-body);line-height:1.55;color:color-mix(in oklab,var(--ink) 78%,transparent);text-wrap:pretty}
+.ttext[data-tone="caption"] {font-size:var(--tactile-text-caption);line-height:1.45;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.ttext[data-tone="meta"] {font-family:var(--tactile-font-mono);font-size:var(--tactile-text-meta);letter-spacing:.01em;line-height:1.5;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.ttext[data-tone="code"] {display:inline-block;font-family:var(--tactile-font-mono);font-size:12px;line-height:1.5;color:var(--ink);background:color-mix(in oklab,var(--ink) 7%,transparent);padding:1px 6px;border-radius:6px}
+
+/* ==== Tactile Textarea (textarea) ==== */
+.tta {display:block;width:248px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tta-label {display:block;font-size:11px;font-weight:600;letter-spacing:.04em;color:color-mix(in oklab,var(--ink) 62%,transparent);margin-bottom:6px}
+.tta-field {box-sizing:border-box;width:100%;min-height:72px;padding:8px 12px;border:0;border-radius:11px;font:inherit;font-size:13px;line-height:1.5;font-weight:500;color:var(--ink);background:color-mix(in oklab,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 1px var(--hairline);caret-color:var(--accent);outline:none;resize:vertical;transition:background-color .16s ease,box-shadow .16s ease}
+.tta-field:focus {box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--accent) 85%,transparent)}
+.tta-hint {display:block;margin-top:6px;font-size:11px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+
+/* ==== Tactile Theme Look (theme-look) ==== */
+@keyframes tin{from{opacity:0;transform:scale(.8)}}
+.tlook {display:grid;justify-items:center;gap:6px;padding:9px 0 7px;min-width:72px;border-radius:12px;background:transparent;border:0;cursor:pointer;font-family:var(--tactile-font-sans);font-size:11px;font-weight:500;color:var(--ink);animation:tin .3s cubic-bezier(.2,.9,.3,1) backwards}
+.tswatch {position:relative;display:block;width:30px;height:30px;border-radius:999px;background:var(--sw-p);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--sw-i) 40%,transparent);transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
+.tswatch::after {content:"";position:absolute;inset:27%;background:var(--sw-i);border-radius:999px 999px 999px 35%}
+@media(hover:hover) {
+.tlook:hover {background:var(--hover)}
+.tlook:hover .tswatch {transform:scale(1.08)}
+}
+.tlook:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.look-label {opacity:.62;transition:opacity .2s ease}
+.tlook[data-checked="true"] .look-label {opacity:1}
+.tlook[data-checked="true"] .tswatch {box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--accent)}
+
+/* ==== Tactile Theme Picker Popover (theme-picker-popover) ==== */
+.ttheme-pop {box-sizing:border-box;padding:6px;border-radius:16px;background:var(--pop);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px var(--hairline),inset 0 1px 0 0 var(--rim),0 22px 48px -18px color-mix(in oklab,var(--ink) 55%,transparent);font-family:var(--tactile-font-sans)}
+
+/* ==== Tactile Time Picker (time-picker) ==== */
+.ttime {width:248px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.ttime-field {display:flex;align-items:center;gap:8px;width:100%;height:32px;padding:0 12px;border:0;border-radius:11px;box-sizing:border-box;font:inherit;font-size:13px;font-weight:500;color:var(--ink);background:color-mix(in oklab,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 1px var(--hairline);cursor:pointer;font-variant-numeric:tabular-nums}
+.ttime-field svg {width:16px;height:16px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.ttime-field:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.ttime-cols {display:flex;align-items:flex-start;gap:2px;margin-top:6px;padding:8px;border-radius:16px;background:var(--pop);box-shadow:var(--elevation-pop);backdrop-filter:blur(18px) saturate(1.5)}
+.ttime-col {display:flex;flex-direction:column;flex:1;gap:2px}
+.ttime-col button {padding:6px 0;border:0;border-radius:8px;background:none;font:inherit;font-family:var(--tactile-font-mono);font-size:12px;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.ttime-col button.is-active {background:var(--accent-tint);color:var(--accent);font-weight:600}
+.ttime-col button:hover {background:var(--hover)}
+.ttime-col button.is-active:hover {background:var(--accent-tint)}
+.ttime-sep {padding-top:6px;font-family:var(--tactile-font-mono);font-size:12px;color:color-mix(in oklab,var(--ink) 45%,transparent)}
+
+/* ==== Tactile Timeline (timeline) ==== */
+.ttimeline {margin:0;padding:0 0 0 6px;list-style:none;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.ttimeline-item {position:relative;display:flex;gap:12px;padding:0 0 18px 14px;border-left:1px solid var(--hairline)}
+.ttimeline-item:last-child {padding-bottom:2px}
+.ttimeline-dot {position:absolute;left:-5px;top:3px;width:9px;height:9px;border-radius:50%;background:var(--pill);box-shadow:inset 0 0 0 1px var(--hairline)}
+.ttimeline-item.is-first .ttimeline-dot {background:var(--accent);box-shadow:none}
+.ttimeline-text {margin:0;font-size:12.5px;font-weight:500;line-height:1.45}
+.ttimeline-time {margin:2px 0 0;font-family:var(--tactile-font-mono);font-size:10.5px;color:color-mix(in oklab,var(--ink) 45%,transparent)}
+
+/* ==== Tactile Toast (toast) ==== */
+@keyframes tfade{from{opacity:0;transform:translateY(3px)}}
+.ttoast {display:inline-block;padding:7px 13px;border-radius:999px;max-width:100%;color:var(--paper);background:var(--toast-bg);box-shadow:0 10px 26px -10px color-mix(in oklab,var(--ink) 60%,transparent);font-family:var(--tactile-font-sans);font-size:12px;font-weight:500;letter-spacing:.01em}
+.ttoast span {display:block;animation:tfade .22s ease both}
+
+/* ==== Tactile Toggle Button (toggle-button) ==== */
+.ttoggle {display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 14px;border:0;border-radius:999px;box-sizing:border-box;font-family:var(--tactile-font-sans);font-size:12.5px;font-weight:600;color:var(--ink);background:var(--lift);box-shadow:inset 0 0 0 1px var(--hairline);cursor:pointer;transition:background-color .16s ease,color .16s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}
+.ttoggle[data-state="on"] {background:var(--ink);color:var(--paper);box-shadow:none}
+@media (hover:hover) {
+.ttoggle:hover {background:var(--hover)}
+}
+.ttoggle[data-state="on"]:hover {background:color-mix(in oklab,var(--ink) 85%,transparent)}
+.ttoggle:active {transform:scale(.97)}
+.ttoggle:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+
+/* ==== Tactile Token Strip (token-strip) ==== */
+.ttoken-strip {display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;font-family:var(--tactile-font-sans)}
+
+/* ==== Tactile Token Tile (token-tile) ==== */
+.ttoken {border-radius:12px;padding:10px 11px;min-height:74px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;background:var(--tk);color:var(--tk-c);box-shadow:inset 0 0 0 .5px color-mix(in oklab,var(--ink) 10%,transparent),inset 0 1px 0 0 var(--rim);font-family:var(--tactile-font-sans)}
+.ttoken b {font-size:12px;font-weight:600}
+.ttoken span {font-family:var(--tactile-font-mono);font-size:10px;opacity:.72;letter-spacing:-.01em}
+
+/* ==== Tactile Toolbar (toolbar) ==== */
+.ttoolbar {display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:12px;box-sizing:border-box;background:var(--pill);font-family:var(--tactile-font-sans)}
+.ttoolbar-sep {width:1px;height:18px;margin:0 3px;background:var(--sep)}
+
+/* ==== Tactile Tooltip (tooltip) ==== */
+.ttooltip {position:relative;display:inline-flex;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.ttooltip-chip {background:var(--ink);color:var(--paper);font-family:var(--tactile-font-mono);font-size:11px;font-weight:500;line-height:1.4;padding:6px 9px;border-radius:8px;box-shadow:var(--elevation-pop);white-space:nowrap}
+.ttooltip-caret {position:absolute;left:50%;bottom:-3px;width:8px;height:8px;margin-left:-4px;transform:rotate(45deg);background:var(--ink);border-radius:1px}
+
+/* ==== Tactile Top Pill (top-pill) ==== */
+.ttop-pill {display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 13px;border-radius:999px;border:0;cursor:pointer;font-family:var(--tactile-font-sans);font-size:12px;font-weight:600;letter-spacing:.01em;color:color-mix(in oklab,var(--ink) 66%,transparent);background:color-mix(in oklab,var(--ink) 6%,transparent);transition:background-color .16s ease,color .2s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}
+@media(hover:hover) {
+.ttop-pill:hover {color:var(--ink);background:color-mix(in oklab,var(--ink) 12%,transparent)}
+}
+.ttop-pill:active {transform:scale(.96)}
+.ttop-pill:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.ttop-pill[data-variant="back"] {color:var(--ink);padding:0 9px 0 10px}
+.tp-chev svg {width:13px;height:13px;display:block}
+.tp-esc kbd {font-family:var(--tactile-font-mono);font-size:10.5px;opacity:.5;font-weight:500}
+
+/* ==== Tactile Tour Card (tour-card) ==== */
+@keyframes ttourin{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+.ttour {width:280px;padding:12px 14px 14px;border-radius:18px;background:var(--card);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px var(--hairline),inset 0 1px 0 0 var(--rim),0 22px 48px -18px color-mix(in oklab,var(--ink) 55%,transparent);font-family:var(--tactile-font-sans);color:var(--ink);animation:ttourin .4s cubic-bezier(.2,.9,.25,1) both}
+.tour-head {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tour-stepnum {font-size:10.5px;font-weight:600;letter-spacing:.07em;color:color-mix(in oklab,var(--ink) 45%,transparent)}
+.tour-step h3 {margin:9px 0 0;font-size:15px;font-weight:600;letter-spacing:-.005em;line-height:1.25}
+.tour-step p {margin:5px 0 0;font-size:12.5px;line-height:1.55;color:color-mix(in oklab,var(--ink) 78%,transparent)}
+.tour-foot {display:flex;align-items:center;gap:6px;margin-top:13px}
+.tour-try {margin-right:auto;display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:500;color:color-mix(in oklab,var(--ink) 48%,transparent)}
+.tour-try::before {content:"";width:6px;height:6px;border-radius:999px;background:currentColor;opacity:.7}
+.ttour[data-try-state="done"] .tour-try {color:var(--accent)}
+.tour-btn {height:28px;padding:0 12px;border-radius:999px;border:0;cursor:pointer;font-family:var(--tactile-font-sans);font-size:12px;font-weight:600;color:var(--ink);background:color-mix(in oklab,var(--ink) 7%,transparent);transition:background-color .18s ease,color .18s ease,transform .18s cubic-bezier(.3,1.6,.5,1)}
+.tour-btn:active {transform:scale(.96)}
+.tour-btn:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tour-btn:disabled {opacity:.35;cursor:default}
+.tour-btn.is-main {color:var(--paper);background:var(--ink)}
+.ttour[data-try-state="done"] .tour-btn.is-main {background:var(--accent)}
+
+/* ==== Tactile Tour Step (tour-step) ==== */
+.ttour-step {width:252px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.ttour-head {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ttour-stepnum {font-family:var(--tactile-font-mono);font-size:10.5px;font-weight:600;letter-spacing:.07em;color:color-mix(in oklab,var(--ink) 45%,transparent)}
+.ttour-step h3 {margin:9px 0 0;font-size:15px;font-weight:600;letter-spacing:-.005em;line-height:1.25}
+.ttour-step p {margin:5px 0 0;font-size:12.5px;line-height:1.55;color:color-mix(in oklab,var(--ink) 78%,transparent)}
+.ttour-tryrow {margin-top:10px}
+.ttour-try {display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:500;color:color-mix(in oklab,var(--ink) 48%,transparent);transition:color .25s ease}
+.ttour-try::before {content:"";width:6px;height:6px;border-radius:999px;background:currentColor;opacity:.7}
+.ttour-step[data-try="done"] .ttour-try {color:var(--accent)}
+
+/* ==== Tactile TreeView (tree-view) ==== */
+.ttree {display:flex;flex-direction:column;width:280px;padding:6px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 .5px var(--hairline-soft);box-sizing:border-box;font-family:var(--tactile-font-sans);font-size:12.5px;font-weight:500;color:var(--ink)}
+.ttree-row {display:flex;align-items:center;gap:7px;height:30px;padding:0 8px;border-radius:8px;box-sizing:border-box}
+.ttree-row.is-l1 {padding-left:26px}
+.ttree-chev {width:14px;height:14px;flex:none;color:color-mix(in oklab,var(--ink) 50%,transparent);transition:transform .18s ease}
+.ttree-chev.is-open {transform:rotate(90deg)}
+.ttree-spacer {width:14px;flex:none}
+.ttree-dot {width:7px;height:7px;flex:none;border-radius:2px;background:color-mix(in oklab,var(--ink) 25%,transparent)}
+.ttree-dot.is-folder {background:var(--accent)}
+
+/* ==== Tactile Typebox Input (typebox-input) ==== */
+.ttypebox {width:248px;padding:8px;border-radius:var(--tactile-radius-pop);background:var(--pop);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px var(--hairline),inset 0 1px 0 0 var(--rim),0 22px 48px -18px color-mix(in oklab,var(--ink) 55%,transparent);font-family:var(--tactile-font-sans)}
+.ttypebox input {box-sizing:border-box;width:100%;height:38px;padding:0 12px;border:0;border-radius:11px;font:inherit;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:color-mix(in oklab,var(--ink) 7%,transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--ink) 8%,transparent);caret-color:var(--accent);outline:none;transition:box-shadow .16s ease,background-color .16s ease}
+.ttypebox input:focus {box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--accent) 85%,transparent);background:color-mix(in oklab,var(--ink) 4%,transparent)}
+.ttype-note {display:flex;justify-content:space-between;gap:10px;padding:8px 4px 2px;font-size:11px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+
+/* ==== Tactile Typebox Popover (typebox-popover) ==== */
+.ttypebox-pop {box-sizing:border-box;font-family:var(--tactile-font-sans)}
+
+/* ==== Tactile Video (video) ==== */
+.tvideo {margin:0;width:320px;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tvideo-frame {position:relative;aspect-ratio:16/9;display:grid;place-items:center;border-radius:14px;background:var(--ink);overflow:hidden}
+.tvideo-play {width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--lift);color:var(--ink);cursor:pointer;box-shadow:var(--elevation-pop);transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
+.tvideo-play svg {width:18px;height:18px;margin-left:2px}
+.tvideo-play:active {transform:scale(.94)}
+.tvideo-play:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tvideo-duration {position:absolute;right:10px;bottom:10px;padding:2px 7px;border-radius:6px;background:color-mix(in oklab,var(--ink) 55%,transparent);color:var(--paper);font-family:var(--tactile-font-mono);font-size:10px;font-weight:600;font-variant-numeric:tabular-nums}
+.tvideo-caption {margin-top:8px;font-family:var(--tactile-font-mono);font-size:11px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+
+/* ==== Tactile Voice Pill (voice-pill) ==== */
+.tvoice {display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:999px;border:0;cursor:pointer;font-family:var(--tactile-font-mono);font-size:12px;font-weight:500;letter-spacing:-.01em;color:var(--ink);background:var(--pill);transition:background-color .16s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}
+.tvoice i {width:7px;height:7px;border-radius:999px;background:var(--accent);opacity:.85;flex:none}
+@media(hover:hover) {
+.tvoice:hover {background:var(--hover-strong)}
+}
+.tvoice:active {transform:scale(.94)}
+.tvoice:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+
+/* ==== Tactile Voice Row (voice-row) ==== */
+.tvoice-row {display:flex;flex-wrap:wrap;gap:6px;width:640px;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tvoice {display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:0;border-radius:999px;font-family:var(--tactile-font-mono);font-size:12px;font-weight:500;letter-spacing:-.01em;color:var(--ink);background:var(--pill);cursor:pointer;transition:background-color .16s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}
+@media (hover:hover) {
+.tvoice:hover {background:var(--hover-strong)}
+}
+.tvoice:active {transform:scale(.94)}
+.tvoice:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tvoice i {width:7px;height:7px;border-radius:999px;background:var(--accent);opacity:.85;flex:none}

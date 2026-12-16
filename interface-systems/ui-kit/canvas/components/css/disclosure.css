@@ -1,0 +1,9 @@
+.tdisc {width:300px;box-sizing:border-box;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 .5px var(--hairline-soft);font-family:var(--tactile-font-sans);color:var(--ink);overflow:hidden}
+.tdisc-head {display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 14px;border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);text-align:left;cursor:pointer}
+.tdisc-head:hover {background:var(--hover)}
+.tdisc-head:focus-visible {box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tdisc-chev {width:14px;height:14px;flex:none;color:color-mix(in oklab,var(--ink) 50%,transparent);transition:transform .2s cubic-bezier(.2,.9,.3,1)}
+.tdisc[data-state="closed"] .tdisc-chev {transform:rotate(-90deg)}
+.tdisc[data-state="closed"] .tdisc-panel {display:none}
+.tdisc-panel {padding:0 14px 13px;font-size:12.5px;line-height:1.55;color:color-mix(in oklab,var(--ink) 72%,transparent)}
+.tdisc-panel p {margin:0}

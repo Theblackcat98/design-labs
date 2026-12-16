@@ -1,0 +1,7 @@
+.tclose {width:28px;height:28px;display:grid;place-items:center;border:0;padding:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;font-family:var(--tactile-font-sans);transition:background-color .16s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}
+.tclose svg {width:14px;height:14px;display:block}
+@media(hover:hover) {
+.tclose:hover {background:var(--hover)}
+}
+.tclose:active {transform:scale(.9);transition-duration:.08s}
+.tclose:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}

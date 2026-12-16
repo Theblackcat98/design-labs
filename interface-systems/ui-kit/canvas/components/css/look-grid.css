@@ -1,0 +1,1 @@
+.tlook-grid {display:grid;grid-template-columns:repeat(4,72px);gap:2px;justify-content:start;font-family:var(--tactile-font-sans)}

@@ -1,0 +1,6 @@
+.tswitch {position:relative;width:40px;height:22px;padding:0;border:0;border-radius:999px;box-sizing:border-box;background:color-mix(in oklab,var(--ink) 18%,transparent);cursor:pointer;transition:background-color .18s ease;flex:none}
+.tswitch-knob {position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:999px;background:var(--lift);box-shadow:0 1px 3px color-mix(in oklab,var(--ink) 30%,transparent),inset 0 0 0 .5px var(--hairline);transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
+.tswitch[data-state="on"] {background:var(--accent)}
+.tswitch[data-state="on"] .tswitch-knob {transform:translateX(18px)}
+.tswitch:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tswitch:active {transform:scale(.96)}

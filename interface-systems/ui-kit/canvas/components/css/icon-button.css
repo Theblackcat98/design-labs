@@ -1,0 +1,16 @@
+@keyframes tcue{0%,100%{box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--accent) 85%,transparent),0 0 0 0 color-mix(in oklab,var(--accent) 30%,transparent)}50%{box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--accent) 85%,transparent),0 0 0 5px color-mix(in oklab,var(--accent) 0%,transparent)}}
+.tbtn {position:relative;width:32px;height:32px;display:grid;place-items:center;border-radius:999px;border:0;padding:0;background:transparent;color:var(--ink);cursor:pointer;font-family:var(--tactile-font-sans);transition:background-color .16s ease,color .2s ease,opacity .2s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}
+@media(hover:hover) {
+.tbtn:hover {background:var(--hover)}
+}
+.tbtn:active {transform:scale(.88);transition-duration:.08s}
+.tbtn:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tbtn[data-state="on"] {color:var(--accent);background:var(--accent-tint)}
+.tbtn[data-state="cue"] {animation:tcue 1.6s ease-in-out infinite}
+.tbtn[data-state="disabled"] {opacity:.3;cursor:default;background:transparent}
+.tbtn[data-state="disabled"]:active {transform:none}
+.tbtn svg {width:16px;height:16px;display:block}
+.tbtn .tip {position:absolute;left:50%;bottom:calc(100% + 11px);z-index:2;pointer-events:none;white-space:nowrap;display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:7px;color:var(--paper);background:var(--ink);box-shadow:0 6px 18px -6px rgba(0,0,0,.4);font-size:11.5px;font-weight:500;letter-spacing:.01em;line-height:1;opacity:0;transform:translate(-50%,4px) scale(.96);transition:opacity .12s ease,transform .18s cubic-bezier(.2,.9,.3,1)}
+.tbtn .tip em {font-style:normal;opacity:.6;font-weight:400}
+.tbtn .tip kbd {font-size:10.5px;opacity:.55;font-family:var(--tactile-font-mono)}
+.tbtn:hover .tip, .tbtn:focus-visible .tip {opacity:1;transform:translate(-50%,0) scale(1);transition-delay:.5s}

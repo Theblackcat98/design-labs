@@ -1,0 +1,7 @@
+.tvoice {display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:999px;border:0;cursor:pointer;font-family:var(--tactile-font-mono);font-size:12px;font-weight:500;letter-spacing:-.01em;color:var(--ink);background:var(--pill);transition:background-color .16s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}
+.tvoice i {width:7px;height:7px;border-radius:999px;background:var(--accent);opacity:.85;flex:none}
+@media(hover:hover) {
+.tvoice:hover {background:var(--hover-strong)}
+}
+.tvoice:active {transform:scale(.94)}
+.tvoice:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}

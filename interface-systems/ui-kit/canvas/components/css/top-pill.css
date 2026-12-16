@@ -1,0 +1,9 @@
+.ttop-pill {display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 13px;border-radius:999px;border:0;cursor:pointer;font-family:var(--tactile-font-sans);font-size:12px;font-weight:600;letter-spacing:.01em;color:color-mix(in oklab,var(--ink) 66%,transparent);background:color-mix(in oklab,var(--ink) 6%,transparent);transition:background-color .16s ease,color .2s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}
+@media(hover:hover) {
+.ttop-pill:hover {color:var(--ink);background:color-mix(in oklab,var(--ink) 12%,transparent)}
+}
+.ttop-pill:active {transform:scale(.96)}
+.ttop-pill:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.ttop-pill[data-variant="back"] {color:var(--ink);padding:0 9px 0 10px}
+.tp-chev svg {width:13px;height:13px;display:block}
+.tp-esc kbd {font-family:var(--tactile-font-mono);font-size:10.5px;opacity:.5;font-weight:500}

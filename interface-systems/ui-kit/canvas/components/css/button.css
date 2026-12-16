@@ -1,0 +1,24 @@
+@keyframes tb-spin{to{transform:rotate(360deg)}}
+.tbutton {display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 16px;border:0;border-radius:999px;box-sizing:border-box;font-family:var(--tactile-font-sans);font-size:12.5px;font-weight:600;cursor:pointer;transition:background-color .16s ease,color .16s ease,transform var(--motion-press) cubic-bezier(.3,1.6,.5,1)}
+.tbutton[data-size="sm"] {height:28px;padding:0 12px;font-size:12px}
+.tbutton[data-tone="primary"] {background:var(--ink);color:var(--paper)}
+@media (hover:hover) {
+.tbutton[data-tone="primary"]:hover {background:color-mix(in oklab,var(--ink) 85%,transparent)}
+}
+.tbutton[data-tone="secondary"] {background:var(--pill);color:var(--ink)}
+@media (hover:hover) {
+.tbutton[data-tone="secondary"]:hover {background:var(--hover-strong)}
+}
+.tbutton[data-tone="ghost"] {background:transparent;color:var(--ink)}
+@media (hover:hover) {
+.tbutton[data-tone="ghost"]:hover {background:var(--hover)}
+}
+.tbutton[data-tone="destructive"] {background:var(--accent);color:var(--paper)}
+@media (hover:hover) {
+.tbutton[data-tone="destructive"]:hover {background:color-mix(in oklab,var(--accent) 88%,transparent)}
+}
+.tbutton:active {transform:scale(.96)}
+.tbutton:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tbutton[data-state="disabled"] {opacity:.45;cursor:default;pointer-events:none}
+.tbutton-spin {display:none;width:14px;height:14px;flex:none;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:tb-spin .7s linear infinite}
+.tbutton[data-state="loading"] .tbutton-spin {display:block}

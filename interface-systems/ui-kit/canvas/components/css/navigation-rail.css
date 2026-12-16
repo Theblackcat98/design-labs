@@ -1,0 +1,1 @@
+.trailnav {display:inline-flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:22px;box-sizing:border-box;background:var(--dock);backdrop-filter:blur(18px) saturate(1.5);box-shadow:var(--elevation-dock);font-family:var(--tactile-font-sans)}

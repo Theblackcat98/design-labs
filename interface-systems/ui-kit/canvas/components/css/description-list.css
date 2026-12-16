@@ -1,0 +1,5 @@
+.tdesc {width:360px;margin:0;padding:6px 14px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 .5px var(--hairline-soft);box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tdesc-row {display:grid;grid-template-columns:110px 1fr;gap:12px;padding:9px 0}
+.tdesc-row:not(:first-child) {border-top:1px solid var(--hairline-soft)}
+.tdesc dt {font-size:11px;font-weight:600;letter-spacing:.04em;color:color-mix(in oklab,var(--ink) 55%,transparent);margin:0;padding-top:1px}
+.tdesc dd {margin:0;font-size:12.5px;font-weight:500;color:var(--ink)}

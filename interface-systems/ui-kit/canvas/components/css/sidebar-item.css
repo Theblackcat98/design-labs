@@ -1,0 +1,8 @@
+.tsideitem {display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;height:32px;padding:0 10px;border:0;border-radius:10px;background:none;box-sizing:border-box;font-family:var(--tactile-font-sans);font-size:13px;font-weight:500;color:color-mix(in oklab,var(--ink) 72%,transparent);text-align:left;cursor:pointer;transition:background-color .15s ease,color .15s ease}
+@media (hover:hover) {
+.tsideitem:hover {background:var(--hover);color:var(--ink)}
+}
+.tsideitem[data-state="active"] {background:var(--accent-tint);color:var(--accent);font-weight:600}
+.tsideitem:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tsideitem-count {font-family:var(--tactile-font-mono);font-size:10.5px;opacity:.6}
+.tsideitem-count:empty {display:none}

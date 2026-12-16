@@ -1,0 +1,4 @@
+.theading {margin:0;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink);text-wrap:balance}
+.theading[data-level="1"] {font-size:var(--tactile-text-display);font-weight:650;letter-spacing:-.02em;line-height:1.05}
+.theading[data-level="2"] {font-size:var(--tactile-text-h2);font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.theading[data-level="3"] {font-size:var(--tactile-text-title);font-weight:600;letter-spacing:-.005em;line-height:1.25}

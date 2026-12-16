@@ -1,0 +1,4 @@
+.tdrawer {display:flex;flex-direction:column;width:300px;height:320px;padding:16px;border-radius:20px 0 0 20px;box-sizing:border-box;background:var(--card);box-shadow:var(--elevation-pop);font-family:var(--tactile-font-sans);color:var(--ink)}
+.tdrawer-head {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.tdrawer-title {margin:0;font-size:15px;font-weight:600}
+.tdrawer-body {margin:0;font-size:12.5px;line-height:1.55;color:color-mix(in oklab,var(--ink) 62%,transparent)}

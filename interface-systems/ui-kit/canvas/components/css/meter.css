@@ -1,0 +1,9 @@
+.tmeter {width:240px;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tmeter-track {height:8px;border-radius:999px;background:color-mix(in oklab,var(--ink) 10%,transparent);overflow:hidden}
+.tmeter-fill {display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .3s cubic-bezier(.2,.9,.3,1)}
+.tmeter[data-level="0"] .tmeter-fill {width:0}
+.tmeter[data-level="25"] .tmeter-fill {width:25%}
+.tmeter[data-level="50"] .tmeter-fill {width:50%}
+.tmeter[data-level="75"] .tmeter-fill {width:75%}
+.tmeter[data-level="100"] .tmeter-fill {width:100%}
+.tmeter-scale {display:flex;justify-content:space-between;margin-top:5px;font-family:var(--tactile-font-mono);font-size:10px;font-weight:600;color:color-mix(in oklab,var(--ink) 45%,transparent);font-variant-numeric:tabular-nums}

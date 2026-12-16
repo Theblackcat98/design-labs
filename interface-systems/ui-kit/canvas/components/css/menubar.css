@@ -1,0 +1,6 @@
+.tmenubar {display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:12px;box-sizing:border-box;background:var(--pill);font-family:var(--tactile-font-sans)}
+.tmenubar-item {height:28px;padding:0 10px;border:0;border-radius:8px;background:none;box-sizing:border-box;font:inherit;font-size:12.5px;font-weight:500;color:var(--ink);cursor:pointer;transition:background-color .15s ease}
+@media (hover:hover) {
+.tmenubar-item:hover {background:var(--hover-strong)}
+}
+.tmenubar-item:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}

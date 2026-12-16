@@ -1,0 +1,9 @@
+.tbottomnav {display:flex;width:360px;padding:8px;border-radius:22px;box-sizing:border-box;background:var(--dock);backdrop-filter:blur(18px) saturate(1.5);box-shadow:var(--elevation-dock);font-family:var(--tactile-font-sans)}
+.tbnav-item {flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0 4px;border:0;border-radius:14px;background:none;box-sizing:border-box;font:inherit;font-family:var(--tactile-font-mono);font-size:9.5px;font-weight:600;letter-spacing:.04em;color:color-mix(in oklab,var(--ink) 55%,transparent);cursor:pointer;transition:color .15s ease,background-color .15s ease}
+.tbnav-item svg {width:20px;height:20px}
+.tbnav-item.is-active {color:var(--accent);background:var(--accent-tint)}
+@media (hover:hover) {
+.tbnav-item:hover {color:var(--ink)}
+}
+.tbnav-item.is-active:hover {color:var(--accent)}
+.tbnav-item:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}

@@ -1,0 +1,5 @@
+.ttext {margin:0;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.ttext[data-tone="body"] {font-size:var(--tactile-text-body);line-height:1.55;color:color-mix(in oklab,var(--ink) 78%,transparent);text-wrap:pretty}
+.ttext[data-tone="caption"] {font-size:var(--tactile-text-caption);line-height:1.45;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.ttext[data-tone="meta"] {font-family:var(--tactile-font-mono);font-size:var(--tactile-text-meta);letter-spacing:.01em;line-height:1.5;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.ttext[data-tone="code"] {display:inline-block;font-family:var(--tactile-font-mono);font-size:12px;line-height:1.5;color:var(--ink);background:color-mix(in oklab,var(--ink) 7%,transparent);padding:1px 6px;border-radius:6px}

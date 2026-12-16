@@ -1,0 +1,7 @@
+.tcal {width:280px;padding:14px;border-radius:16px;background:var(--card);box-shadow:var(--elevation-card);box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tcal-month {margin:0 0 10px;font-size:13px;font-weight:600;text-align:center}
+.tcal-week, .tcal-grid {display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.tcal-week span {font-family:var(--tactile-font-mono);font-size:9.5px;font-weight:600;color:color-mix(in oklab,var(--ink) 45%,transparent);padding:2px 0}
+.tcal-day {font-size:12px;font-variant-numeric:tabular-nums;padding:6px 0;border-radius:8px}
+.tcal-day.is-out {color:color-mix(in oklab,var(--ink) 35%,transparent)}
+.tcal-day.is-today {background:var(--accent);color:var(--paper);font-weight:600}

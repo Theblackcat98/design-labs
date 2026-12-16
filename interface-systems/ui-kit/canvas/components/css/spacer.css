@@ -1,0 +1,5 @@
+.tspacer {width:100%;box-sizing:border-box}
+.tspacer[data-size="sm"] {height:8px}
+.tspacer[data-size="default"] {height:16px}
+.tspacer[data-size="lg"] {height:24px}
+.tspacer[data-size="xl"] {height:40px}

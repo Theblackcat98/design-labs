@@ -1,0 +1,4 @@
+.tstat {box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tstat-label {margin:0;font-family:var(--tactile-font-mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 50%,transparent)}
+.tstat-value {margin:4px 0 0;font-size:28px;font-weight:650;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums}
+.tstat-delta {margin:4px 0 0;font-family:var(--tactile-font-mono);font-size:11px;font-weight:600;color:var(--accent)}

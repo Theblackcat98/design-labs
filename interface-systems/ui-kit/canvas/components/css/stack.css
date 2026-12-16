@@ -1,0 +1,6 @@
+.tstack {display:flex;flex-direction:column;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tstack[data-dir="horizontal"] {flex-direction:row;align-items:flex-start}
+.tstack[data-gap="sm"] {gap:8px}
+.tstack[data-gap="default"] {gap:12px}
+.tstack[data-gap="lg"] {gap:18px}
+.tstack-cell {padding:10px 12px;border-radius:10px;background:var(--pill);font-size:12px;font-weight:500;color:var(--ink)}

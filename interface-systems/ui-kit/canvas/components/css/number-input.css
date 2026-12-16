@@ -1,0 +1,10 @@
+.tnum {display:block;width:248px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tnum-label {display:block;font-size:11px;font-weight:600;letter-spacing:.04em;color:color-mix(in oklab,var(--ink) 62%,transparent);margin-bottom:6px}
+.tnum-box {display:flex;align-items:stretch;height:32px;border-radius:11px;background:color-mix(in oklab,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 1px var(--hairline);overflow:hidden;transition:box-shadow .16s ease}
+.tnum-box:focus-within {box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--accent) 85%,transparent)}
+.tnum-field {flex:1;min-width:0;padding:0 12px;border:0;background:none;font:inherit;font-size:13px;font-weight:500;color:var(--ink);outline:none;box-sizing:border-box;font-variant-numeric:tabular-nums}
+.tnum-steps {display:flex;flex-direction:column;width:28px;flex:none;box-shadow:inset 1px 0 0 var(--hairline)}
+.tnum-steps button {flex:1;display:grid;place-items:center;border:0;background:none;color:color-mix(in oklab,var(--ink) 55%,transparent);cursor:pointer;padding:0}
+.tnum-steps button svg {width:12px;height:12px}
+.tnum-steps button:hover {color:var(--ink);background:var(--hover)}
+.tnum-hint {display:block;margin-top:6px;font-size:11px;color:color-mix(in oklab,var(--ink) 55%,transparent)}

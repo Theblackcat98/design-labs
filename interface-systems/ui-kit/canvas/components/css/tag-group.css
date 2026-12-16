@@ -1,0 +1,8 @@
+.ttaggroups {display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;font-family:var(--tactile-font-sans)}
+.ttaggroups-item {display:inline-flex;align-items:center;gap:3px}
+.ttaggroups-x {width:18px;height:18px;display:grid;place-items:center;border:0;padding:0;border-radius:999px;background:transparent;color:color-mix(in oklab,var(--ink) 50%,transparent);cursor:pointer;transition:background-color .14s ease,color .14s ease}
+@media(hover:hover) {
+.ttaggroups-x:hover {background:var(--hover);color:var(--ink)}
+}
+.ttaggroups-x:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.ttaggroups-x svg {width:10px;height:10px;display:block}

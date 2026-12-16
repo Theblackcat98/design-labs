@@ -1,0 +1,10 @@
+.talertdialog {width:340px;box-sizing:border-box;padding:20px;border-radius:20px;background:var(--card);box-shadow:var(--elevation-pop);font-family:var(--tactile-font-sans);color:var(--ink)}
+.talertdialog-icon {width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--accent-tint);color:var(--accent)}
+.talertdialog-icon svg {width:18px;height:18px}
+.talertdialog-title {margin:12px 0 0;font-size:15px;font-weight:600}
+.talertdialog-body {margin:6px 0 0;font-size:12.5px;line-height:1.55;color:color-mix(in oklab,var(--ink) 62%,transparent)}
+.talertdialog-actions {display:flex;justify-content:flex-end;gap:6px;margin-top:16px}
+.talertdialog-btn {height:28px;padding:0 12px;border:0;border-radius:999px;box-sizing:border-box;font-family:var(--tactile-font-sans);font-size:12px;font-weight:600;color:var(--ink);background:color-mix(in oklab,var(--ink) 7%,transparent);cursor:pointer}
+.talertdialog-btn.is-danger {background:var(--accent);color:var(--paper)}
+.talertdialog-btn:active {transform:scale(.96)}
+.talertdialog-btn:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}

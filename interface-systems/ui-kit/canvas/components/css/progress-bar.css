@@ -1,0 +1,7 @@
+.tprogress {width:240px;height:6px;border-radius:999px;box-sizing:border-box;background:color-mix(in oklab,var(--ink) 10%,transparent);overflow:hidden}
+.tprogress-fill {display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .3s cubic-bezier(.2,.9,.3,1)}
+.tprogress[data-level="0"] .tprogress-fill {width:0}
+.tprogress[data-level="25"] .tprogress-fill {width:25%}
+.tprogress[data-level="50"] .tprogress-fill {width:50%}
+.tprogress[data-level="75"] .tprogress-fill {width:75%}
+.tprogress[data-level="100"] .tprogress-fill {width:100%}

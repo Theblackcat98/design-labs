@@ -1,0 +1,9 @@
+.ttour-step {width:252px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.ttour-head {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ttour-stepnum {font-family:var(--tactile-font-mono);font-size:10.5px;font-weight:600;letter-spacing:.07em;color:color-mix(in oklab,var(--ink) 45%,transparent)}
+.ttour-step h3 {margin:9px 0 0;font-size:15px;font-weight:600;letter-spacing:-.005em;line-height:1.25}
+.ttour-step p {margin:5px 0 0;font-size:12.5px;line-height:1.55;color:color-mix(in oklab,var(--ink) 78%,transparent)}
+.ttour-tryrow {margin-top:10px}
+.ttour-try {display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:500;color:color-mix(in oklab,var(--ink) 48%,transparent);transition:color .25s ease}
+.ttour-try::before {content:"";width:6px;height:6px;border-radius:999px;background:currentColor;opacity:.7}
+.ttour-step[data-try="done"] .ttour-try {color:var(--accent)}

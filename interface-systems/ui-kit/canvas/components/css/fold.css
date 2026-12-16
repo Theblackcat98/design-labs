@@ -1,0 +1,5 @@
+.tfold {display:flex;gap:2px;width:0;margin-left:-2px;opacity:0;pointer-events:none;overflow:visible;transition:width .5s cubic-bezier(.32,.72,0,1),margin-left .5s cubic-bezier(.32,.72,0,1),opacity .16s ease}
+.tfold-slot {display:contents}
+.tfold[data-state="open"] {opacity:1;pointer-events:auto;transition:width .5s cubic-bezier(.32,.72,0,1),margin-left .5s cubic-bezier(.32,.72,0,1),opacity .28s ease;transition-delay:0s,0s,.14s}
+.tfold[data-variant="count1"][data-state="open"] {width:32px;margin-left:0}
+.tfold[data-variant="count2"][data-state="open"] {width:66px;margin-left:0}

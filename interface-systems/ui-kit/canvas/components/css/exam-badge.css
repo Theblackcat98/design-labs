@@ -1,0 +1,5 @@
+.texam {position:relative;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:0;padding:0;cursor:pointer;color:var(--accent);background:color-mix(in oklab,var(--paper) 86%,var(--lift));box-shadow:0 0 0 1.5px var(--accent),0 4px 10px -4px color-mix(in oklab,var(--ink) 40%,transparent);transition:transform .22s cubic-bezier(.3,1.6,.5,1),box-shadow .2s ease}
+.texam:hover {transform:scale(1.1)}
+.texam:active {transform:scale(.9)}
+.texam:focus-visible {box-shadow:0 0 0 1.5px var(--accent),0 0 0 4px color-mix(in oklab,var(--accent) 30%,transparent);outline:none}
+.texam svg {width:13px;height:13px;display:block}

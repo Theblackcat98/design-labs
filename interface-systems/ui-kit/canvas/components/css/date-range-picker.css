@@ -1,0 +1,5 @@
+.tdaterange {width:280px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tdaterange-field {display:flex;align-items:center;gap:8px;width:100%;height:32px;padding:0 12px;border:0;border-radius:11px;box-sizing:border-box;font:inherit;font-size:13px;font-weight:500;color:var(--ink);background:color-mix(in oklab,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 1px var(--hairline);cursor:pointer}
+.tdaterange-field svg {width:16px;height:16px;flex:none;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.tdaterange-field:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tdaterange-pop {display:inline-block;margin-top:6px;padding:8px;border-radius:16px;background:var(--pop);box-shadow:var(--elevation-pop);backdrop-filter:blur(18px) saturate(1.5)}

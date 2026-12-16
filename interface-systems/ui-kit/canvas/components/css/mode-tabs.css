@@ -1,0 +1,4 @@
+.tmodes {display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:color-mix(in oklab,var(--ink) 7%,transparent);font-family:var(--tactile-font-sans)}
+.tmode {height:26px;padding:0 12px;border-radius:999px;border:0;background:transparent;cursor:pointer;font-family:var(--tactile-font-sans);font-size:12px;font-weight:500;color:var(--ink);opacity:.6;transition:opacity .18s ease,background-color .18s ease,box-shadow .18s ease}
+.tmode:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tmodes[data-active="0"] .tmode:nth-of-type(1), .tmodes[data-active="1"] .tmode:nth-of-type(2), .tmodes[data-active="2"] .tmode:nth-of-type(3) {opacity:1;background:color-mix(in oklab,var(--paper) 70%,var(--lift));box-shadow:0 1px 2px color-mix(in oklab,var(--ink) 18%,transparent)}

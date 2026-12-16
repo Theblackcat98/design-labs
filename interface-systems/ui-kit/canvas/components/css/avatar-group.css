@@ -1,0 +1,4 @@
+.tavatar-group {display:inline-flex;align-items:center;box-sizing:border-box}
+.tavatar-group > * {box-shadow:0 0 0 2px var(--paper)}
+.tavatar-group > *:not(:first-child) {margin-left:-8px}
+.tavatar-more {width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--pill);font-family:var(--tactile-font-mono);font-size:11px;font-weight:600;color:color-mix(in oklab,var(--ink) 62%,transparent)}

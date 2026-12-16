@@ -1,0 +1,6 @@
+.tradio {display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;padding:4px 2px;border:0;background:none;font-family:var(--tactile-font-sans);font-size:13px;font-weight:500;color:var(--ink);cursor:pointer}
+.tradio-ring {position:relative;width:18px;height:18px;flex:none;border-radius:50%;background:var(--lift);box-shadow:inset 0 0 0 1px var(--hairline)}
+.tradio-ring::after {content:"";position:absolute;inset:5px;border-radius:50%;background:var(--accent);transform:scale(0);transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.tradio[data-state="checked"] .tradio-ring {box-shadow:inset 0 0 0 1.5px var(--accent)}
+.tradio[data-state="checked"] .tradio-ring::after {transform:scale(1)}
+.tradio:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none;border-radius:6px}

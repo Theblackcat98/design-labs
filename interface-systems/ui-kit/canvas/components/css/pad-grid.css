@@ -1,0 +1,1 @@
+.tpad-grid {display:grid;grid-template-columns:repeat(3,64px);gap:6px;font-family:var(--tactile-font-mono)}

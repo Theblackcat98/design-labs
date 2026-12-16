@@ -1,0 +1,6 @@
+.trating {display:inline-flex;gap:2px;box-sizing:border-box}
+.trating-star {width:28px;height:28px;display:grid;place-items:center;padding:0;border:0;background:none;color:color-mix(in oklab,var(--ink) 22%,transparent);cursor:pointer;transition:color .15s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}
+.trating-star svg {width:20px;height:20px}
+.trating[data-rating="1"] .trating-star:nth-child(-n+1), .trating[data-rating="2"] .trating-star:nth-child(-n+2), .trating[data-rating="3"] .trating-star:nth-child(-n+3), .trating[data-rating="4"] .trating-star:nth-child(-n+4), .trating[data-rating="5"] .trating-star:nth-child(-n+5) {color:var(--accent)}
+.trating-star:active {transform:scale(.88)}
+.trating-star:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none;border-radius:6px}

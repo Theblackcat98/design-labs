@@ -1,0 +1,5 @@
+.tcontents {display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:0;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tcontents a {font-family:var(--tactile-font-mono);font-size:11.5px;letter-spacing:.01em;text-decoration:none;color:color-mix(in oklab,var(--ink) 55%,transparent);border-bottom:1px solid transparent;padding-bottom:1px;transition:color .15s ease,border-color .15s ease}
+.tcontents a:hover {color:var(--ink);border-color:color-mix(in oklab,var(--ink) 30%,transparent)}
+.tcontents a:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none;border-radius:3px}
+.tcontents[data-count="5"] a:nth-child(n+6) {display:none}

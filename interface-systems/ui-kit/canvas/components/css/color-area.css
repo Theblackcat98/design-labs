@@ -1,0 +1,4 @@
+.tcarea {display:flex;flex-direction:column;gap:8px;width:220px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tcarea-box {position:relative;width:220px;height:136px;border-radius:12px;background:linear-gradient(to top, var(--ink), transparent), linear-gradient(to right, var(--paper), var(--accent));box-shadow:inset 0 0 0 1px var(--hairline-soft)}
+.tcarea-thumb {position:absolute;left:66%;top:46%;width:14px;height:14px;border-radius:50%;margin:-7px 0 0 -7px;background:var(--accent);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--hairline),0 1px 4px color-mix(in oklab,var(--ink) 40%,transparent)}
+.tcarea-val {font-family:var(--tactile-font-mono);font-size:11px;color:color-mix(in oklab,var(--ink) 55%,transparent)}

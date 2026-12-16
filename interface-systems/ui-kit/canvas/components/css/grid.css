@@ -1,0 +1,8 @@
+.tgrid {display:grid;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tgrid[data-cols="2"] {grid-template-columns:repeat(2,1fr)}
+.tgrid[data-cols="3"] {grid-template-columns:repeat(3,1fr)}
+.tgrid[data-cols="4"] {grid-template-columns:repeat(4,1fr)}
+.tgrid[data-gap="sm"] {gap:8px}
+.tgrid[data-gap="default"] {gap:12px}
+.tgrid[data-gap="lg"] {gap:18px}
+.tgrid-cell {padding:12px;border-radius:10px;background:var(--pill);font-size:12px;font-weight:500;color:var(--ink);text-align:center}

@@ -1,0 +1,6 @@
+.titem {display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;padding:8px 10px;border-radius:10px;border:0;background:transparent;cursor:pointer;text-align:left;font-family:var(--tactile-font-sans);font-size:12.5px;font-weight:500;line-height:1.4;color:var(--ink);transition:background-color .14s ease}
+@media(hover:hover) {
+.titem:hover {background:var(--hover)}
+}
+.titem:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.titem kbd {font-family:var(--tactile-font-mono);font-size:10.5px;color:color-mix(in oklab,var(--ink) 45%,transparent);padding:2px 6px;border-radius:5px;background:color-mix(in oklab,var(--ink) 7%,transparent);box-shadow:inset 0 -1px 0 color-mix(in oklab,var(--ink) 12%,transparent)}

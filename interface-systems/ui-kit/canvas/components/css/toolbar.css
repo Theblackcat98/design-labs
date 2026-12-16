@@ -1,0 +1,2 @@
+.ttoolbar {display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:12px;box-sizing:border-box;background:var(--pill);font-family:var(--tactile-font-sans)}
+.ttoolbar-sep {width:1px;height:18px;margin:0 3px;background:var(--sep)}

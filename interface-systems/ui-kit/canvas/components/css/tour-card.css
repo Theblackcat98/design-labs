@@ -1,0 +1,16 @@
+@keyframes ttourin{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+.ttour {width:280px;padding:12px 14px 14px;border-radius:18px;background:var(--card);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px var(--hairline),inset 0 1px 0 0 var(--rim),0 22px 48px -18px color-mix(in oklab,var(--ink) 55%,transparent);font-family:var(--tactile-font-sans);color:var(--ink);animation:ttourin .4s cubic-bezier(.2,.9,.25,1) both}
+.tour-head {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tour-stepnum {font-size:10.5px;font-weight:600;letter-spacing:.07em;color:color-mix(in oklab,var(--ink) 45%,transparent)}
+.tour-step h3 {margin:9px 0 0;font-size:15px;font-weight:600;letter-spacing:-.005em;line-height:1.25}
+.tour-step p {margin:5px 0 0;font-size:12.5px;line-height:1.55;color:color-mix(in oklab,var(--ink) 78%,transparent)}
+.tour-foot {display:flex;align-items:center;gap:6px;margin-top:13px}
+.tour-try {margin-right:auto;display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:500;color:color-mix(in oklab,var(--ink) 48%,transparent)}
+.tour-try::before {content:"";width:6px;height:6px;border-radius:999px;background:currentColor;opacity:.7}
+.ttour[data-try-state="done"] .tour-try {color:var(--accent)}
+.tour-btn {height:28px;padding:0 12px;border-radius:999px;border:0;cursor:pointer;font-family:var(--tactile-font-sans);font-size:12px;font-weight:600;color:var(--ink);background:color-mix(in oklab,var(--ink) 7%,transparent);transition:background-color .18s ease,color .18s ease,transform .18s cubic-bezier(.3,1.6,.5,1)}
+.tour-btn:active {transform:scale(.96)}
+.tour-btn:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tour-btn:disabled {opacity:.35;cursor:default}
+.tour-btn.is-main {color:var(--paper);background:var(--ink)}
+.ttour[data-try-state="done"] .tour-btn.is-main {background:var(--accent)}

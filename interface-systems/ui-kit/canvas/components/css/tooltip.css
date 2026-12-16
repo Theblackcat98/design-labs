@@ -1,0 +1,3 @@
+.ttooltip {position:relative;display:inline-flex;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.ttooltip-chip {background:var(--ink);color:var(--paper);font-family:var(--tactile-font-mono);font-size:11px;font-weight:500;line-height:1.4;padding:6px 9px;border-radius:8px;box-shadow:var(--elevation-pop);white-space:nowrap}
+.ttooltip-caret {position:absolute;left:50%;bottom:-3px;width:8px;height:8px;margin-left:-4px;transform:rotate(45deg);background:var(--ink);border-radius:1px}

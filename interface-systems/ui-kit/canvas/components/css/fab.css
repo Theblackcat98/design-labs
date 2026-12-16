@@ -1,0 +1,7 @@
+.tfab {width:56px;height:56px;display:grid;place-items:center;border:0;border-radius:50%;box-sizing:border-box;background:var(--ink);color:var(--paper);box-shadow:var(--elevation-pop);cursor:pointer;transition:transform .22s cubic-bezier(.3,1.6,.5,1),background-color .16s ease}
+.tfab svg {width:20px;height:20px}
+@media (hover:hover) {
+.tfab:hover {background:color-mix(in oklab,var(--ink) 88%,transparent)}
+}
+.tfab:active {transform:scale(.94)}
+.tfab:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}

@@ -1,0 +1,2 @@
+.tgauge {display:inline-flex;align-items:center;gap:8px;font-family:var(--tactile-font-sans)}
+.tgauge-out {font-family:var(--tactile-font-mono);font-size:11px;color:color-mix(in oklab,var(--ink) 55%,transparent)}

@@ -1,0 +1,5 @@
+.tmasthead {width:1080px;box-sizing:border-box;padding:72px 0 8px;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tmasthead h1 {margin:34px 0 0;font-size:44px;font-weight:650;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+.tmast-lede {margin:14px 0 0;max-width:62ch;font-size:14.5px;line-height:1.6;color:color-mix(in oklab,var(--ink) 78%,transparent);text-wrap:pretty}
+.tmast-sub {margin:10px 0 0;font-size:11.5px;letter-spacing:.01em;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.tmast-contents {margin-top:22px}

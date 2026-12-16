@@ -1,0 +1,2 @@
+.tmenu {min-width:176px;display:flex;flex-direction:column;font-family:var(--tactile-font-sans)}
+.tmenu .item-sep {height:.5px;margin:4px 8px;background:color-mix(in oklab,var(--ink) 12%,transparent)}

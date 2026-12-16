@@ -1,0 +1,14 @@
+@keyframes tin{from{opacity:0;transform:scale(.8)}}
+.tthumb {position:relative;width:44px;height:44px;border-radius:var(--tactile-radius-thumb);display:grid;place-items:center;background:transparent;border:0;padding:0;cursor:pointer;font-family:var(--tactile-font-sans);transition:background-color .16s ease,transform .22s cubic-bezier(.3,1.6,.5,1);animation:tin .3s cubic-bezier(.2,.9,.3,1) backwards}
+@media(hover:hover) {
+.tthumb:hover {background:var(--hover)}
+}
+.tthumb:active {transform:scale(.92)}
+.tthumb:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tswatch {position:relative;display:block;width:20px;height:20px;border-radius:999px;background:var(--sw-p);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--sw-i) 40%,transparent)}
+.tswatch::after {content:"";position:absolute;inset:27%;background:var(--sw-i);border-radius:999px 999px 999px 35%}
+.xbtn {position:absolute;top:-4px;right:-4px;z-index:2;width:18px;height:18px;border-radius:999px;display:grid;place-items:center;background:var(--ink);color:var(--paper);transition:background-color .16s ease}
+.xbtn svg {width:9px;height:9px;display:block}
+@media(hover:hover) {
+.tthumb:hover .xbtn {background:var(--accent)}
+}

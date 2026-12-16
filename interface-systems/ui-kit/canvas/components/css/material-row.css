@@ -1,0 +1,1 @@
+.tmaterial-row {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;font-family:var(--tactile-font-sans)}

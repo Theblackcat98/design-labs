@@ -1,0 +1,8 @@
+.tvideo {margin:0;width:320px;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tvideo-frame {position:relative;aspect-ratio:16/9;display:grid;place-items:center;border-radius:14px;background:var(--ink);overflow:hidden}
+.tvideo-play {width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--lift);color:var(--ink);cursor:pointer;box-shadow:var(--elevation-pop);transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
+.tvideo-play svg {width:18px;height:18px;margin-left:2px}
+.tvideo-play:active {transform:scale(.94)}
+.tvideo-play:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tvideo-duration {position:absolute;right:10px;bottom:10px;padding:2px 7px;border-radius:6px;background:color-mix(in oklab,var(--ink) 55%,transparent);color:var(--paper);font-family:var(--tactile-font-mono);font-size:10px;font-weight:600;font-variant-numeric:tabular-nums}
+.tvideo-caption {margin-top:8px;font-family:var(--tactile-font-mono);font-size:11px;color:color-mix(in oklab,var(--ink) 55%,transparent)}

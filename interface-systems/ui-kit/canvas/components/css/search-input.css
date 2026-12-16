@@ -1,0 +1,6 @@
+.tsearch {display:block;width:248px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tsearch-box {display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:11px;background:color-mix(in oklab,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 1px var(--hairline);color:color-mix(in oklab,var(--ink) 50%,transparent);transition:box-shadow .16s ease}
+.tsearch-box:focus-within {box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--accent) 85%,transparent);color:var(--ink)}
+.tsearch-box svg {width:16px;height:16px;flex:none}
+.tsearch-field {flex:1;min-width:0;padding:0;border:0;background:none;font:inherit;font-size:13px;font-weight:500;color:var(--ink);outline:none;box-sizing:border-box}
+.tsearch-field::placeholder {color:color-mix(in oklab,var(--ink) 45%,transparent);font-weight:400}

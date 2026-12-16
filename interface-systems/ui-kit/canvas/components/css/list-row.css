@@ -1,0 +1,8 @@
+.tlistrow {display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:12px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink);transition:background-color .15s ease}
+@media (hover:hover) {
+.tlistrow:hover {background:var(--hover)}
+}
+.tlistrow-mark {width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--pill);font-family:var(--tactile-font-mono);font-size:12px;font-weight:600;color:var(--ink)}
+.tlistrow-main {flex:1;min-width:0}
+.tlistrow-title {margin:0;font-size:13px;font-weight:600;line-height:1.35}
+.tlistrow-sub {margin:1px 0 0;font-size:11.5px;line-height:1.4;color:color-mix(in oklab,var(--ink) 55%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

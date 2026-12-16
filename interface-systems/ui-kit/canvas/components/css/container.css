@@ -1,0 +1,2 @@
+.tcontainer {width:100%;max-width:1080px;margin:0 auto;padding:0 32px;box-sizing:border-box;font-family:var(--tactile-font-sans);color:var(--ink)}
+.tcontainer-ph {font-family:var(--tactile-font-mono);font-size:11px;color:color-mix(in oklab,var(--ink) 45%,transparent)}

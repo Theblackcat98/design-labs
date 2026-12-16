@@ -1,0 +1,5 @@
+.taspect {width:320px;box-sizing:border-box;display:grid;place-items:center;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 .5px var(--hairline-soft);font-family:var(--tactile-font-sans);color:color-mix(in oklab,var(--ink) 45%,transparent)}
+.taspect[data-ratio="16/9"] {aspect-ratio:16/9}
+.taspect[data-ratio="4/3"] {aspect-ratio:4/3}
+.taspect[data-ratio="1/1"] {aspect-ratio:1/1}
+.taspect-ph {font-family:var(--tactile-font-mono);font-size:11px}

@@ -1,0 +1,11 @@
+.talert {display:flex;align-items:flex-start;gap:10px;width:360px;box-sizing:border-box;padding:12px;border-radius:14px;background:var(--accent-tint);font-family:var(--tactile-font-sans);color:var(--ink)}
+.talert[data-tone="neutral"] {background:var(--pill)}
+.talert[data-tone="strong"] {background:var(--ink);color:var(--paper)}
+.talert-dot {width:8px;height:8px;flex:none;margin-top:5px;border-radius:50%;background:var(--accent)}
+.talert[data-tone="neutral"] .talert-dot {background:color-mix(in oklab,var(--ink) 45%,transparent)}
+.talert[data-tone="strong"] .talert-dot {background:var(--paper)}
+.talert-text {flex:1;min-width:0}
+.talert-title {margin:0;font-size:12.5px;font-weight:600}
+.talert[data-tone="info"] .talert-title {color:var(--accent)}
+.talert-body {margin:2px 0 0;font-size:12px;line-height:1.5;color:color-mix(in oklab,var(--ink) 72%,transparent)}
+.talert[data-tone="strong"] .talert-body {color:color-mix(in oklab,var(--paper) 78%,transparent)}

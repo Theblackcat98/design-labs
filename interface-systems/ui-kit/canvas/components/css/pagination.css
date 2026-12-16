@@ -1,0 +1,8 @@
+.tpager {display:inline-flex;align-items:center;gap:4px;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tpager-page {width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:10px;background:none;box-sizing:border-box;font:inherit;font-family:var(--tactile-font-mono);font-size:12px;font-weight:500;color:color-mix(in oklab,var(--ink) 72%,transparent);cursor:pointer;transition:background-color .15s ease,color .15s ease}
+@media (hover:hover) {
+.tpager-page:hover {background:var(--hover);color:var(--ink)}
+}
+.tpager-page.is-active {background:var(--ink);color:var(--paper);font-weight:600}
+.tpager-page:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}
+.tpager-ellipsis {padding:0 2px;color:color-mix(in oklab,var(--ink) 45%,transparent)}

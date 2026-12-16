@@ -1,0 +1,7 @@
+.tcheck {display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;padding:4px 2px;border:0;background:none;font-family:var(--tactile-font-sans);font-size:13px;font-weight:500;color:var(--ink);cursor:pointer}
+.tcheck-box {width:18px;height:18px;flex:none;border-radius:5px;display:grid;place-items:center;background:var(--lift);box-shadow:inset 0 0 0 1px var(--hairline);color:var(--paper);transition:background-color .16s ease}
+.tcheck-box svg {width:12px;height:12px;opacity:1;transition:opacity .16s ease}
+.tcheck[data-state="checked"] .tcheck-box {background:var(--accent);box-shadow:none}
+.tcheck[data-state="unchecked"] .tcheck-box svg {opacity:0}
+.tcheck:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none;border-radius:6px}
+.tcheck[data-state="unchecked"] {color:color-mix(in oklab,var(--ink) 78%,transparent)}

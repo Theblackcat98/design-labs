@@ -1,0 +1,4 @@
+.tbottomsheet {width:360px;padding:8px 18px 18px;border-radius:20px 20px 0 0;box-sizing:border-box;background:var(--card);box-shadow:var(--elevation-pop);font-family:var(--tactile-font-sans);color:var(--ink)}
+.tbottomsheet-handle {display:block;width:36px;height:4px;margin:2px auto 12px;border-radius:999px;background:var(--hairline)}
+.tbottomsheet-title {margin:0;font-size:15px;font-weight:600}
+.tbottomsheet-body {margin:6px 0 0;font-size:12.5px;line-height:1.55;color:color-mix(in oklab,var(--ink) 62%,transparent)}

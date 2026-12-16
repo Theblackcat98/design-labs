@@ -1,0 +1,3 @@
+.tbrand-row {display:flex;align-items:center;gap:12px;font-family:var(--tactile-font-sans);color:var(--ink)}
+.brand-meta {font-size:11px;font-weight:500;letter-spacing:.08em;color:color-mix(in oklab,var(--ink) 50%,transparent)}
+.tbrand-spring {flex:1}

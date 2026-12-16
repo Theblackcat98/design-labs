@@ -1,0 +1,5 @@
+.tcslide {position:relative;width:240px;height:24px;box-sizing:border-box;cursor:pointer;font-family:var(--tactile-font-sans)}
+.tcslide:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none;border-radius:999px}
+.tcslide-track {position:absolute;left:0;right:0;top:10px;height:4px;border-radius:999px;background:linear-gradient(90deg,var(--paper),var(--accent),var(--ink));box-shadow:inset 0 0 0 .5px var(--hairline-soft)}
+.tcslide-fill {display:block;height:100%;width:62%;border-radius:999px;background:transparent}
+.tcslide-thumb {position:absolute;left:calc(62% - 8px);top:4px;width:16px;height:16px;border-radius:50%;background:var(--lift);box-shadow:inset 0 0 0 1px var(--hairline),0 1px 3px color-mix(in oklab,var(--ink) 35%,transparent)}

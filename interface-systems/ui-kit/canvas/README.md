@@ -14,6 +14,7 @@ The Doop canvas is the source of truth for the expanded Tactile UI system. This 
 
 - `tokens.css` — exported with Doop `get_tokens(format="css")` on 2026-12-16. Includes the Linen default and the `paper`, `blueprint`, `graphite` themes.
 - `tactile-ui-guideline.md` — snapshot of the `tactile-ui` guideline after the 2026-12-16 inventory update.
+- `components/` — exported backup of all 153 Tactile components: `raw.json`, `manifest.json`, cleaned `html/<slug>.html`, `css/<slug>.css`, and `tactile.css`. See `components/README.md`.
 
 The documented HTTP endpoints (`/api/canvases/c4ZFEpJzAN/tokens?format=css` and `/api/canvases/c4ZFEpJzAN/styleguide.md`) return `401 unauthorized` to an unauthenticated local request, so the MCP tools were used instead.
 

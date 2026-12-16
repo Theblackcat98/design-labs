@@ -1,0 +1,7 @@
+.tlogo {width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);border:0;padding:0;cursor:pointer;transition:transform .22s cubic-bezier(.3,1.6,.5,1),background-color .4s ease,color .4s ease}
+@media(hover:hover) {
+.tlogo:hover {transform:scale(1.08)}
+}
+.tlogo:active {transform:scale(.94)}
+.tlogo:focus-visible {box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--accent);outline:none}
+.tlogo svg {width:13px;height:13px;display:block}

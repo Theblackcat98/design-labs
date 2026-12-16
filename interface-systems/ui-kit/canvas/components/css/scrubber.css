@@ -1,0 +1,4 @@
+@keyframes tfade{from{opacity:0;transform:translateY(3px)}}
+.tspeed {width:calc(5.5ch + 14px);height:32px;display:grid;place-items:center;border-radius:999px;cursor:ew-resize;user-select:none;touch-action:none;font-family:var(--tactile-font-mono);font-variant-numeric:tabular-nums;font-size:12px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.tspeed span {animation:tfade .18s ease}
+.tspeed:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}

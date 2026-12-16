@@ -1,0 +1,9 @@
+.tcarousel {position:relative;width:420px;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tcarousel-slide {aspect-ratio:16/9;display:grid;place-items:center;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 .5px var(--hairline-soft);color:var(--ink)}
+.tcarousel-ph {font-size:15px;font-weight:600}
+.tcarousel-prev, .tcarousel-next {position:absolute;top:50%;margin-top:-16px}
+.tcarousel-prev {left:10px}
+.tcarousel-next {right:10px}
+.tcarousel-dots {position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px}
+.tcarousel-dots span {width:7px;height:7px;border-radius:999px;background:color-mix(in oklab,var(--ink) 30%,transparent)}
+.tcarousel-dots span.is-active {width:18px;background:var(--accent)}

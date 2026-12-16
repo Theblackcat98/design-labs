@@ -1,0 +1,6 @@
+.tpad {width:64px;height:64px;border-radius:12px;display:grid;place-items:center;border:0;cursor:pointer;font-family:var(--tactile-font-mono);font-size:10px;letter-spacing:.05em;color:color-mix(in oklab,var(--ink) 55%,transparent);background:color-mix(in oklab,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 .5px color-mix(in oklab,var(--ink) 9%,transparent);transition:transform .22s cubic-bezier(.3,1.6,.5,1),background-color .16s ease,color .16s ease}
+@media(hover:hover) {
+.tpad:hover {background:var(--hover);color:var(--ink)}
+}
+.tpad:active {transform:scale(.92)}
+.tpad:focus-visible {box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 80%,transparent);outline:none}

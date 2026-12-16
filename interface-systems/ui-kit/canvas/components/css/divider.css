@@ -1,0 +1,4 @@
+.tdivider {display:flex;align-items:center;gap:12px;box-sizing:border-box;font-family:var(--tactile-font-sans)}
+.tdivider::before, .tdivider::after {content:"";flex:1;height:1px;background:var(--hairline)}
+.tdivider-label {font-family:var(--tactile-font-mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 45%,transparent)}
+.tdivider-label:empty {display:none}
