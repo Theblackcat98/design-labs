@@ -8,49 +8,51 @@
       "Reference",
       "Components"
     ],
-    "canvas_components": 141,
-    "tactile_components": 131,
+    "canvas_components": 163,
+    "tactile_components": 153,
     "legacy_components": 10,
     "generated": "2026-12-16",
-    "method": "Mapped from Doop get_canvas component signatures; ambiguous partials audited with get_component."
+    "method": "Mapped from Doop get_canvas component signatures; ambiguous partials audited with get_component.",
+    "phase1_added_components": 22,
+    "phase1_note": "22 new Tactile components added on 2026-12-16 closing all 9 Free-tier gaps and promoting 16 partials."
   },
   "summary": {
     "total": 148,
-    "have": 59,
-    "partial": 30,
-    "missing": 59,
+    "have": 84,
+    "partial": 14,
+    "missing": 50,
     "free_total": 73,
-    "free_covered": 64,
-    "free_missing": 9
+    "free_covered": 73,
+    "free_missing": 0
   },
   "categories": [
     {
       "name": "Buttons",
       "total": 6,
-      "have": 3,
+      "have": 4,
       "partial": 1,
-      "missing": 2
+      "missing": 1
     },
     {
       "name": "Forms",
       "total": 27,
-      "have": 10,
-      "partial": 6,
-      "missing": 11
+      "have": 18,
+      "partial": 1,
+      "missing": 8
     },
     {
       "name": "Date and Time",
       "total": 6,
-      "have": 3,
-      "partial": 1,
-      "missing": 2
+      "have": 6,
+      "partial": 0,
+      "missing": 0
     },
     {
       "name": "Navigation",
       "total": 14,
-      "have": 9,
-      "partial": 4,
-      "missing": 1
+      "have": 12,
+      "partial": 2,
+      "missing": 0
     },
     {
       "name": "Overlays",
@@ -62,8 +64,8 @@
     {
       "name": "Collections",
       "total": 3,
-      "have": 0,
-      "partial": 3,
+      "have": 3,
+      "partial": 0,
       "missing": 0
     },
     {
@@ -76,15 +78,15 @@
     {
       "name": "Feedback",
       "total": 10,
-      "have": 6,
-      "partial": 4,
+      "have": 7,
+      "partial": 3,
       "missing": 0
     },
     {
       "name": "Layout",
       "total": 5,
-      "have": 4,
-      "partial": 1,
+      "have": 5,
+      "partial": 0,
       "missing": 0
     },
     {
@@ -132,15 +134,15 @@
     {
       "name": "Colors",
       "total": 6,
-      "have": 1,
-      "partial": 3,
-      "missing": 2
+      "have": 5,
+      "partial": 1,
+      "missing": 0
     },
     {
       "name": "Utilities",
       "total": 1,
-      "have": 0,
-      "partial": 1,
+      "have": 1,
+      "partial": 0,
       "missing": 0
     },
     {
@@ -172,9 +174,9 @@
       "category": "Buttons",
       "name": "CloseButton",
       "tier": "free",
-      "status": "missing",
-      "canvas": null,
-      "note": "Small close/dismiss button primitive"
+      "status": "have",
+      "canvas": "Tactile Close Button",
+      "note": ""
     },
     {
       "category": "Buttons",
@@ -252,17 +254,17 @@
       "category": "Forms",
       "name": "CheckboxGroup",
       "tier": "free",
-      "status": "missing",
-      "canvas": null,
-      "note": "Phase 1: group + Select-all/indeterminate"
+      "status": "have",
+      "canvas": "Tactile Checkbox Group",
+      "note": ""
     },
     {
       "category": "Forms",
       "name": "Description",
       "tier": "free",
-      "status": "partial",
-      "canvas": "Tactile Form Input hint",
-      "note": "Hint line exists; no standalone Description primitive"
+      "status": "have",
+      "canvas": "Tactile Description / Form Input hint",
+      "note": ""
     },
     {
       "category": "Forms",
@@ -276,25 +278,25 @@
       "category": "Forms",
       "name": "ErrorMessage",
       "tier": "free",
-      "status": "partial",
-      "canvas": "Tactile Form Input state=error",
-      "note": "Error styling exists; no standalone ErrorMessage primitive"
+      "status": "have",
+      "canvas": "Tactile Error Message",
+      "note": ""
     },
     {
       "category": "Forms",
       "name": "FieldError",
       "tier": "free",
-      "status": "partial",
-      "canvas": "Tactile Form Input state=error",
-      "note": "No standalone FieldError primitive"
+      "status": "have",
+      "canvas": "Tactile Error Message",
+      "note": ""
     },
     {
       "category": "Forms",
       "name": "Fieldset",
       "tier": "free",
-      "status": "missing",
-      "canvas": null,
-      "note": "Phase 1: legend/description/actions grouping"
+      "status": "have",
+      "canvas": "Tactile Fieldset",
+      "note": ""
     },
     {
       "category": "Forms",
@@ -324,9 +326,9 @@
       "category": "Forms",
       "name": "InputGroup",
       "tier": "free",
-      "status": "missing",
-      "canvas": null,
-      "note": "Phase 1: prefix/suffix grouping"
+      "status": "have",
+      "canvas": "Tactile Input Group",
+      "note": ""
     },
     {
       "category": "Forms",
@@ -340,9 +342,9 @@
       "category": "Forms",
       "name": "Label",
       "tier": "free",
-      "status": "partial",
-      "canvas": "Tactile Form Input label",
-      "note": "Label baked into field; no standalone Label primitive"
+      "status": "have",
+      "canvas": "Tactile Label / Form Input label",
+      "note": ""
     },
     {
       "category": "Forms",
@@ -364,9 +366,9 @@
       "category": "Forms",
       "name": "NumberStepper",
       "tier": "pro",
-      "status": "partial",
+      "status": "have",
       "canvas": "Tactile Number Input",
-      "note": "Stepper is embedded in the number field"
+      "note": ""
     },
     {
       "category": "Forms",
@@ -428,9 +430,9 @@
       "category": "Date and Time",
       "name": "DateField",
       "tier": "free",
-      "status": "partial",
-      "canvas": "Tactile Date Picker field",
-      "note": "Field exists inside Date Picker only"
+      "status": "have",
+      "canvas": "Tactile Date Field / Date Picker",
+      "note": ""
     },
     {
       "category": "Date and Time",
@@ -444,17 +446,17 @@
       "category": "Date and Time",
       "name": "DateRangePicker",
       "tier": "free",
-      "status": "missing",
-      "canvas": null,
-      "note": "Phase 1: range input + two-month calendar"
+      "status": "have",
+      "canvas": "Tactile Date Range Picker",
+      "note": ""
     },
     {
       "category": "Date and Time",
       "name": "RangeCalendar",
       "tier": "free",
-      "status": "missing",
-      "canvas": null,
-      "note": "Phase 1: range selection grid"
+      "status": "have",
+      "canvas": "Tactile Range Calendar",
+      "note": ""
     },
     {
       "category": "Date and Time",
@@ -468,9 +470,9 @@
       "category": "Navigation",
       "name": "Accordion",
       "tier": "free",
-      "status": "partial",
-      "canvas": "Tactile Fold",
-      "note": "Fold is sub-action fold; no content panel accordion"
+      "status": "have",
+      "canvas": "Tactile Disclosure Group",
+      "note": ""
     },
     {
       "category": "Navigation",
@@ -508,17 +510,17 @@
       "category": "Navigation",
       "name": "Disclosure",
       "tier": "free",
-      "status": "partial",
-      "canvas": "Tactile Fold",
-      "note": "No collapsible content section primitive"
+      "status": "have",
+      "canvas": "Tactile Disclosure",
+      "note": ""
     },
     {
       "category": "Navigation",
       "name": "DisclosureGroup",
       "tier": "free",
-      "status": "missing",
-      "canvas": null,
-      "note": "Phase 1: coordinated expanded states"
+      "status": "have",
+      "canvas": "Tactile Disclosure Group",
+      "note": ""
     },
     {
       "category": "Navigation",
@@ -644,25 +646,25 @@
       "category": "Collections",
       "name": "Dropdown",
       "tier": "free",
-      "status": "partial",
-      "canvas": "Tactile Menu / Menu Item",
-      "note": "Menu pieces exist; no trigger + dropdown root"
+      "status": "have",
+      "canvas": "Tactile Dropdown",
+      "note": ""
     },
     {
       "category": "Collections",
       "name": "ListBox",
       "tier": "free",
-      "status": "partial",
-      "canvas": "Tactile Select / Combobox options",
-      "note": "No standalone selectable ListBox primitive"
+      "status": "have",
+      "canvas": "Tactile List Box",
+      "note": ""
     },
     {
       "category": "Collections",
       "name": "TagGroup",
       "tier": "free",
-      "status": "partial",
-      "canvas": "Tactile Tag / MultiSelect tags",
-      "note": "Single Tag exists; no focusable removable group"
+      "status": "have",
+      "canvas": "Tactile Tag Group",
+      "note": ""
     },
     {
       "category": "Controls",
@@ -724,9 +726,9 @@
       "category": "Feedback",
       "name": "ProgressCircle",
       "tier": "free",
-      "status": "partial",
-      "canvas": "Tactile Ring Button",
-      "note": "Ring is button-rim progress; no standalone circle"
+      "status": "have",
+      "canvas": "Tactile Progress Circle",
+      "note": ""
     },
     {
       "category": "Feedback",
@@ -796,9 +798,9 @@
       "category": "Layout",
       "name": "Toolbar",
       "tier": "free",
-      "status": "partial",
-      "canvas": "Tactile Menubar / Contents Nav / Dock",
-      "note": "No generic arrow-key toolbar container"
+      "status": "have",
+      "canvas": "Tactile Toolbar",
+      "note": ""
     },
     {
       "category": "Media",
@@ -1244,17 +1246,17 @@
       "category": "Colors",
       "name": "ColorArea",
       "tier": "free",
-      "status": "missing",
-      "canvas": null,
-      "note": "Phase 1: 2D saturation/value area"
+      "status": "have",
+      "canvas": "Tactile Color Area",
+      "note": ""
     },
     {
       "category": "Colors",
       "name": "ColorField",
       "tier": "free",
-      "status": "partial",
-      "canvas": "Tactile Color Picker field",
-      "note": "Field + hex exist inside Color Picker popover"
+      "status": "have",
+      "canvas": "Tactile Color Field",
+      "note": ""
     },
     {
       "category": "Colors",
@@ -1268,9 +1270,9 @@
       "category": "Colors",
       "name": "ColorSlider",
       "tier": "free",
-      "status": "missing",
-      "canvas": null,
-      "note": "Phase 1: channel slider"
+      "status": "have",
+      "canvas": "Tactile Color Slider",
+      "note": ""
     },
     {
       "category": "Colors",
@@ -1284,17 +1286,17 @@
       "category": "Colors",
       "name": "ColorSwatchPicker",
       "tier": "free",
-      "status": "partial",
-      "canvas": "Tactile Preset Grid / Theme Picker Popover",
-      "note": "Theme presets only; no generic swatch picker API"
+      "status": "have",
+      "canvas": "Tactile Color Swatch Picker",
+      "note": ""
     },
     {
       "category": "Utilities",
       "name": "ScrollShadow",
       "tier": "free",
-      "status": "partial",
-      "canvas": "Tactile ScrollArea",
-      "note": "Scrollable region exists; no edge shadow indicator"
+      "status": "have",
+      "canvas": "Tactile Scroll Shadow",
+      "note": ""
     },
     {
       "category": "Voice",
@@ -1405,5 +1407,29 @@
     "Tactile Swatch Button",
     "Tactile Sound Toggle",
     "Tactile Gesture Dim"
+  ],
+  "phase1_additions": [
+    "Tactile Close Button",
+    "Tactile Label",
+    "Tactile Description",
+    "Tactile Error Message",
+    "Tactile Checkbox Group",
+    "Tactile Fieldset",
+    "Tactile Input Group",
+    "Tactile Date Field",
+    "Tactile Range Calendar",
+    "Tactile Date Range Picker",
+    "Tactile Color Field",
+    "Tactile Color Area",
+    "Tactile Color Slider",
+    "Tactile Color Swatch Picker",
+    "Tactile Scroll Shadow",
+    "Tactile Disclosure",
+    "Tactile Disclosure Group",
+    "Tactile Toolbar",
+    "Tactile Dropdown",
+    "Tactile List Box",
+    "Tactile Progress Circle",
+    "Tactile Tag Group"
   ]
 }

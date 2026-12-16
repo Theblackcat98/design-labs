@@ -8,7 +8,7 @@ Coverage atlas: `HeroUI coverage — 148 components mapped` frame (id `YzJvQlZJg
 ## Pages
 - Foundations (3 frames): `01 · Foundations — Six tokens, four materials` (live sheet; material looks switch via `data-doop-theme`), `02 · Components — Tactile kit in use`, and `Patterns — Recipes in use` (six composed recipes with implementation steps).
 - Reference (4 frames): the verbatim gallery frames — Linen (default), Paper, Blueprint, Graphite.
-- Components (138 frames): 7 numbered group frames + single-component main frames + `HeroUI coverage — 148 components mapped` atlas. The old Roadmap page was deleted; its 5 PARKED reservations are preserved below.
+- Components (161 frames): 7 numbered group frames + single-component main frames + `HeroUI coverage — 148 components mapped` atlas. The old Roadmap page was deleted; its 5 PARKED reservations are preserved below.
 
 ## Tokens (51)
 Core six, default = Linen: `--ink #1d1c1a`, `--paper #ebe6dc`, `--line #3a352d`, `--accent #e5533d`, `--lift #ffffff`, `--rim rgba(255,255,255,.55)`. Themes `paper`/`blueprint`/`graphite` declared; switch a frame with `data-doop-theme="paper|blueprint|graphite"` on its <html>.
@@ -16,7 +16,7 @@ Derived: `--hover` ink 8%, `--hover-strong` 13%, `--hairline` 18%, `--hairline-s
 Presets: `--preset-{linen,paper,blueprint,graphite,walnut,sage,deep-sea,clay,denim,plum,mocha,terracotta}-{bg,fg}`.
 Lifted: `--tactile-font-sans` (Inter…), `--tactile-font-mono`, radii dock22/pop16/sheet20/thumb11/material14, controls 32/28. Focus ring: `0 0 0 2px color-mix(in oklab, var(--accent) 80%, transparent)`.
 
-## Components (131 Tactile-prefixed, mains on the Components page; plus 10 unused legacy v0.1 components)
+## Components (153 Tactile-prefixed, mains on the Components page; plus 10 unused legacy v0.1 components)
 Primitives: Icon Button (icon slot; state resting|on|cue|disabled), Pill, Logo, Swatch (paper/ink), Keycap, Scrubber, Gauge Button, Ring Button, Voice Pill, Pad, Typebox Input, Segmented Control (active 0|1|2), Rotation Button, Mode Tabs (active 0|1|2), Form Input (state resting|error), Select, Switch (state off|on), Tag (tone resting|accent|ink), Progress Bar (level 0|25|50|75|100), Tabs (active 0|1|2).
 Patterns: Fold, Dock, Popover, Preset Thumb, Theme Look, Menu Item, Key Row, Token Tile, Material Tile, Spec Card, Toast, Palette Row, Section Head, Brand Row, Token Strip, Material Row, Look Grid, Menu, Shortcuts Card, Preset Grid, Pad Grid, Masthead, Contents Nav, Theme Picker Popover, Typebox Popover, Palette Groups, Motion Row, Voice Row.
 Overlays/HUD: Sheet (format png|svg|pdf), Tour Card (try-state), HUD Node, Exam Badge, Palette, Top Pill (tutor|back), HUD Canvas, Canvas Bar, Scrim, Tour Step.
@@ -32,14 +32,17 @@ Phase 1 MVP core: tokens (Tactile colour/spacing/type/radii + --motion-* duratio
 Phase 2: every checklist category is covered by a Tactile component or a named equivalent — Accordion = Fold, CodeBlock (Kbd) = Keycap, CommandPalette = Palette, Backdrop (Scrim) = Scrim, BottomNav ≈ Dock (both exist), Modal = Dialog + Sheet, Chip = Tag/Pill, Slider ≈ Scrubber (generic Slider also built), List = List Row, Table/DataGrid = Table + Table Row. Remaining reservations: the 5 PARKED items only.
 
 ## Pages (grouped)
-Components page is navigated through 7 numbered group frames (01 Primitives 40 cells, 02 Surfaces & Overlays 23 cells, 03 Navigation & Menus 14 cells, 04 Data Display 15 cells, 05 Feedback & Status 11 cells, 06 Tactile-specific 18 cells, 07 Foundations & Product Shell 20 cells = 141 live <doop-use> cells covering all 131 Tactile components; a few components repeat across groups). The 130 single-component main frames remain as the component library — deleting a main deletes its component and breaks every group cell instancing it, so do not remove them to save space.
+Components page is navigated through 7 numbered group frames (01 Primitives 54 cells, 02 Surfaces & Overlays 23 cells, 03 Navigation & Menus 19 cells, 04 Data Display 15 cells, 05 Feedback & Status 13 cells, 06 Tactile-specific 18 cells, 07 Foundations & Product Shell 20 cells = 162 live <doop-use> cells covering all 153 Tactile components; a few components repeat across groups). The 130 single-component main frames remain as the component library — deleting a main deletes its component and breaks every group cell instancing it, so do not remove them to save space.
 
 ## HeroUI coverage atlas (added 2026-12-16)
 - Frame: `HeroUI coverage — 148 components mapped` (id `YzJvQlZJgx`) on Components; repo source of truth: `interface-systems/ui-kit/hero-ui-coverage.md` + `.json`.
-- 148 HeroUI components mapped: **59 have · 30 partial · 59 missing**. Free tier: 64/73 covered; 9 Free-tier gaps: CloseButton, CheckboxGroup, Fieldset, InputGroup, DateRangePicker, RangeCalendar, DisclosureGroup, ColorArea, ColorSlider.
+- 148 HeroUI components mapped: **84 have · 14 partial · 50 missing**. Free tier: **73/73 covered; 0 gaps**. Remaining Free-tier partials: ToggleButtonGroup (multi-select not built) and ColorPicker (compose Color Area + Color Slider + Color Field + Color Swatch Picker).
 - Partial = an analog exists; extend or alias it, do not duplicate. HeroUI PascalCase names are reference keys only — do not rename existing Tactile components or regroup the 131 mains.
-- Missing is concentrated in specialist Pro sets: Charts 8, AI 19, Voice 5 (32 of 59); 27 others (18 Pro, 9 Free).
+- Missing is concentrated in specialist Pro sets: Charts 8, AI 19, Voice 5 (32 of 50); 18 others (all Pro).
 - Legacy v0.1 components (Badge, Button, Callout, Card, filter-chip, Input, list-row, NavItem, tag, thematic-chip) have 0 instances and no main frame — retire candidates pending owner confirmation. Keep the `Tactile ` prefix on the live set.
+
+## Phase 1 additions (2026-12-16 — 22 components)
+Closed all 9 Free-tier HeroUI gaps and promoted 16 partials. New components: Close Button, Label, Description, Error Message, Checkbox Group, Fieldset, Input Group, Date Field, Range Calendar, Date Range Picker, Color Field, Color Area, Color Slider, Color Swatch Picker (all 01 Primitives); Scroll Shadow (02); Disclosure, Disclosure Group, Toolbar, Dropdown, List Box (03); Progress Circle, Tag Group (05). Group cell counts above updated; atlas refreshed.
 
 ## PARKED (preserved — Roadmap page deleted)
 The 5 parked reservations survived only here after the Roadmap page (backlog, gaps, reserved frames) was removed from the canvas: Tactile Marquee Overlay (HUD selection rect standalone), Tactile Param Handle (HUD resize-handle SVG standalone), Tactile Swatch Button (dock composite: Icon Button + Swatch + Theme Picker), Tactile Sound Toggle (dock sound button synced with master voice pill), Tactile Gesture Dim (dock active-gesture dimming demo). Build on demand.
