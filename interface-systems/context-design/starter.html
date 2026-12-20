@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" class="cx-theme">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starter — Context UI app shell</title>
+<!-- Minimal working shell in the Context design language.
+     Links the kit files beside it; copy this file + tokens.css + context-ui.css +
+     context-ui.js into your app and replace the sample data.
+     Read design-spec.md §11 before deviating. -->
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="context-ui.css">
+<style>
+  html,body{margin:0;padding:0;background:#0d0d0f}
+  /* the kit deliberately inherits the host's UI font; a standalone page picks a system stack */
+  body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Inter,sans-serif;-webkit-font-smoothing:antialiased}
+  .boot{padding:16px 22px;color:var(--cx-text3);font-size:11px}
+  @media (max-width:760px){.boot{padding:12px}}
+</style>
+</head>
+<body>
+
+<main class="cx-root" id="app">
+  <div class="cx-topbar">
+    <h1 class="cx-title">Pocket Ledger</h1>
+    <div class="cx-chips" role="tablist" aria-label="Window" id="chips">
+      <button type="button" class="cx-chip" role="tab" aria-selected="false">24 hrs</button>
+      <button type="button" class="cx-chip is-on" role="tab" aria-selected="true">7 days</button>
+      <button type="button" class="cx-chip" role="tab" aria-selected="false">30 days</button>
+    </div>
+    <span class="cx-meta cx-num">starter shell · sample data</span>
+  </div>
+
+  <div class="cx-head">
+    <div class="cx-head-l">
+      <!-- ring: C = 2πr = 50.27 for r=8; dash = C × pct/100 -->
+      <svg width="18" height="18" viewBox="0 0 18 18" style="display:block;flex-shrink:0" aria-hidden="true">
+        <circle cx="9" cy="9" r="8" fill="none" stroke="var(--cx-line2)" stroke-width="2"></circle>
+        <circle cx="9" cy="9" r="8" fill="none" stroke="var(--cx-accent)" stroke-width="2" stroke-linecap="round" stroke-dasharray="31.17 50.27" transform="rotate(-90 9 9)"></circle>
+      </svg>
+      <span class="cx-hero cx-num">62%</span>
+      <span class="cx-dot"></span>
+      <span class="cx-num" style="font-size:13px;color:var(--cx-text2)">620k / 1M</span>
+      <span class="cx-dot"></span>
+      <button type="button" class="cx-cache" id="cacheBtn" title="Cache hit 91.40% — click to toggle">Cache hit 91.40%</button>
+    </div>
+    <div class="cx-head-r">
+      <button type="button" class="cx-btn" id="resetBtn">Reset</button>
+    </div>
+  </div>
+
+  <div class="cx-rail" id="rail"></div>
+
+  <section class="cx-sec">
+    <div class="cx-sec-h"><span class="cx-sec-t">Where it goes</span><span class="cx-muted cx-num" id="total" style="font-size:11px"></span></div>
+    <div class="cx-map-tray">
+      <div class="cx-map-inner" id="map" style="height:96px"></div>
+    </div>
+    <div class="cx-group" id="ledger"></div>
+  </section>
+
+  <div class="cx-foot">
+    <span>swatch hover → dim · click a tile or row → filter</span>
+    <span>same system as hermes-context + token-lens</span>
+  </div>
+</main>
+
+<script src="context-ui.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ── your data: id, label, icon, hue, value, children (optional) ─────── */
+  var DATA = [
+    { id: 'files', label: 'Files', icon: 'file', hue: 'cx-hue-files', value: 41000,
+      children: [{ label: 'README.md', tokens: 8200 }, { label: 'app.js', tokens: 6400 }, { label: 'data.json', tokens: 5100 }] },
+    { id: 'reasoning', label: 'Thinking', icon: 'bulb', hue: 'cx-hue-reasoning', value: 33000,
+      children: [{ label: 'Turn 4 thinking', tokens: 9000 }, { label: 'Turn 9 thinking', tokens: 6000 }] },
+    { id: 'shell', label: 'Shell', icon: 'terminal', hue: 'cx-hue-shell', value: 14000,
+      children: [{ label: 'pytest -q', tokens: 5200 }, { label: 'git diff', tokens: 3100 }] },
+    { id: 'web', label: 'Web', icon: 'globe', hue: 'cx-hue-web', value: 9000 },
+    { id: 'catalog', label: 'Tool catalog', icon: 'list', hue: 'cx-hue-catalog', value: 7200 },
+    { id: 'chat', label: 'Messages', icon: 'bubble', hue: 'cx-hue-chat', value: 5100 },
+    { id: 'skills', label: 'Skills', icon: 'cap', hue: 'cx-hue-skills', value: 1900 },
+    { id: 'memory', label: 'Memory', icon: 'stack', hue: 'cx-hue-memory', value: 1300 }
+  ];
+  var TOTAL = DATA.reduce(function (a, d) { return a + d.value; }, 0);
+  var BY_ID = {};
+  DATA.forEach(function (d) { BY_ID[d.id] = d; });
+
+  var state = { sel: null, hov: null, expanded: {}, all: {} };
+  var els = { tiles: {}, rows: {}, subs: {}, chevs: {}, rail: {} };
+  var smalls = [];
+  var mapEl = document.getElementById('map');
+  var mapW = 0;
+
+  /* ── hover state machine (115 ms grace) ───────────────────────────────── */
+  var hover = CX.graceHover(CX.GRACE_MS, function (id) { state.hov = id; paint(); });
+
+  /* ── hit / dim rules (design-spec §7.2) ───────────────────────────────── */
+  function hit(focus, id) {
+    if (!focus) return false;
+    if (focus === CX.SMALL_KEY) return id === CX.SMALL_KEY || smalls.indexOf(id) >= 0;
+    return focus === id || (id === CX.SMALL_KEY && smalls.indexOf(focus) >= 0);
+  }
+  function dim(id) {
+    var f = state.hov || state.sel;
+    if (!f || hit(f, id)) return 0;
+    return state.hov ? 2 : 1; // 2 hover-dim, 1 selection-dim
+  }
+  function isSel(id) {
+    return state.sel === id || (state.sel === CX.SMALL_KEY && (id === CX.SMALL_KEY || smalls.indexOf(id) >= 0));
+  }
+
+  /* ── paint: toggle state classes on everything ────────────────────────── */
+  function paint() {
+    var f = state.hov || state.sel;
+    Object.keys(els.tiles).forEach(function (id) {
+      var el = els.tiles[id], d = dim(id), h = hit(f, id);
+      el.classList.toggle('is-sel', isSel(id));
+      el.classList.toggle('is-hit', Boolean(f) && h);
+      el.classList.toggle('is-dim-hov', d === 2);
+      el.classList.toggle('is-dim-sel', d === 1);
+      el.setAttribute('aria-pressed', isSel(id) ? 'true' : 'false');
+    });
+    Object.keys(els.rows).forEach(function (id) {
+      var el = els.rows[id], d = dim(id), h = hit(f, id);
+      el.classList.toggle('is-sel', state.sel === id);
+      el.classList.toggle('is-hov', state.hov === id);
+      el.classList.toggle('is-hit', Boolean(f) && h);
+      el.classList.toggle('is-dim-hov', d === 2);
+      el.classList.toggle('is-dim-sel', d === 1);
+      el.setAttribute('aria-expanded', String(Boolean(state.expanded[id])));
+      if (els.chevs[id]) els.chevs[id].classList.toggle('is-open', Boolean(state.expanded[id]));
+      if (els.subs[id]) els.subs[id].hidden = !state.expanded[id];
+    });
+    Object.keys(els.rail).forEach(function (id) {
+      var seg = els.rail[id], d = dim(id), h = hit(f, id);
+      seg.classList.toggle('is-hit', Boolean(f) && h);
+      seg.classList.toggle('is-dim-hov', d === 2);
+      seg.classList.toggle('is-dim-sel', d === 1);
+    });
+  }
+
+  /* ── rail ─────────────────────────────────────────────────────────────── */
+  function renderRail() {
+    var host = document.getElementById('rail');
+    var segs = DATA.filter(function (d) { return d.value / TOTAL >= CX.THRESHOLDS.railShare; });
+    host.innerHTML = '<div class="cx-rail-track"></div><div class="cx-rail-segs">' +
+      segs.map(function (d) {
+        return '<span class="cx-rail-seg" data-id="' + d.id + '" style="flex-grow:' + d.value + ';--cx-hue:var(--' + d.hue + ')"></span>';
+      }).join('') + '</div>';
+    els.rail = {};
+    Array.prototype.forEach.call(host.querySelectorAll('.cx-rail-seg'), function (s) { els.rail[s.dataset.id] = s; });
+  }
+
+  /* ── treemap ──────────────────────────────────────────────────────────── */
+  function renderMap() {
+    var map = CX.buildMap(DATA.map(function (d) { return { id: d.id, label: d.label, value: d.value }; }), mapW, { smallLabel: 'Other' });
+    if (!map) return;
+    smalls = map.smalls;
+    mapEl.style.height = map.mapH + 'px';
+    els.tiles = {};
+    mapEl.innerHTML = map.tiles.map(function (t) {
+      var isSmall = t.id === CX.SMALL_KEY;
+      var hueVar = isSmall ? 'var(--cx-hue-small)' : 'var(--' + BY_ID[t.id].hue + ')';
+      var icon = isSmall ? 'dots' : BY_ID[t.id].icon;
+      var inner = '';
+      if (t.showName) {
+        inner += '<span class="cx-tile-name">' + CX.icon(icon, { size: 12, color: hueVar }) + '<span>' + t.label + '</span></span>';
+        if (t.showVal) inner += '<span class="cx-tile-val"><span class="cx-tile-pct cx-num">' + CX.fmtPct(t.share) + '</span>' +
+          (t.tall ? '<span class="cx-tile-tok cx-num">' + CX.fmtTok(t.value) + '</span>' : '') + '</span>';
+      } else {
+        inner += '<span class="cx-tile-ico">' + CX.icon(icon, { size: 14, color: hueVar }) + '</span>';
+      }
+      return '<button type="button" class="cx-tile' + (t.tall ? ' is-tall' : '') + (t.showName ? '' : t.mini ? ' is-mini' : '') + '" data-id="' + t.id + '"' +
+        ' style="left:' + (t.x + 2) + 'px;top:' + (t.y + 2) + 'px;width:' + (t.w - 2) + 'px;height:' + (t.h - 2) + 'px;--cx-hue:' + hueVar + '"' +
+        ' title="' + t.label + ' · ' + CX.fmtTok(t.value) + ' tokens (' + CX.fmtPct(t.share) + ') — click to filter" aria-pressed="false">' +
+        '<span class="cx-tile-in">' + inner + '</span></button>';
+    }).join('');
+    Array.prototype.forEach.call(mapEl.querySelectorAll('.cx-tile'), function (el) {
+      var id = el.dataset.id;
+      els.tiles[id] = el;
+      el.addEventListener('mouseenter', function () { hover.enter(id); });
+      el.addEventListener('mouseleave', function () { hover.leave(id); });
+      el.addEventListener('click', function () {
+        state.sel = state.sel === id ? null : id;
+        if (id !== CX.SMALL_KEY && BY_ID[id] && BY_ID[id].children) {
+          state.expanded[id] = !state.expanded[id];
+          if (state.expanded[id]) renderSub(id);
+        }
+        paint();
+      });
+    });
+    paint();
+  }
+
+  /* ── ledger ───────────────────────────────────────────────────────────── */
+  function renderSub(id) {
+    var d = BY_ID[id];
+    var host = els.subs[id];
+    if (!d || !host || !d.children) return;
+    var all = state.all[id];
+    var vis = all ? d.children : d.children.slice(0, 8);
+    var html = vis.map(function (c) {
+      return '<div class="cx-sub-row is-static"><i class="cx-sub-dot" style="background:var(--' + d.hue + ')"></i>' +
+        '<span class="cx-sub-lbl">' + c.label + '</span><span class="cx-sub-tok cx-num">' + CX.fmtTok(c.tokens) + '</span></div>';
+    }).join('');
+    if (d.children.length > 8 && !all) html += '<button type="button" class="cx-sub-footrow" data-more="' + id + '">Show ' + (d.children.length - 8) + ' more</button>';
+    html += '<button type="button" class="cx-sub-footrow">Largest ' + vis.length + ' of ' + d.children.length + ' · click to view all in Raw</button>';
+    host.innerHTML = html;
+  }
+
+  function renderLedger() {
+    var host = document.getElementById('ledger');
+    var list = DATA.slice().sort(function (a, b) { return b.value - a.value; });
+    host.innerHTML = '<div class="cx-group-h"><span>All categories</span><span class="cx-num">' + CX.fmtTok(TOTAL) + '</span></div>' +
+      '<div class="cx-rows">' + list.map(function (d) {
+        var share = d.value / TOTAL;
+        return '<button type="button" class="cx-row" data-id="' + d.id + '" style="--cx-hue:var(--' + d.hue + ')" aria-expanded="false">' +
+          CX.icon(d.icon, { size: 13, color: 'var(--' + d.hue + ')' }) +
+          '<span class="cx-row-lbl">' + d.label + '</span>' +
+          '<span class="cx-row-bar"><i style="width:' + Math.max(2, Math.min(100, share * 100)) + '%"></i></span>' +
+          '<span class="cx-row-tok cx-num">' + CX.fmtTok(d.value) + '</span>' +
+          '<span class="cx-row-pct cx-num">' + CX.fmtPct(share) + '</span>' +
+          (d.children ? '<span class="cx-row-chev">' + CX.icon('chev', { size: 11 }) + '</span>' : '<span class="cx-row-chev"></span>') +
+          '</button>' +
+          (d.children ? '<div class="cx-sub" hidden data-sub="' + d.id + '"></div>' : '');
+      }).join('') + '</div>';
+
+    els.rows = {}; els.subs = {}; els.chevs = {};
+    Array.prototype.forEach.call(host.querySelectorAll('.cx-row'), function (row) {
+      var id = row.dataset.id;
+      els.rows[id] = row;
+      els.chevs[id] = row.querySelector('.cx-row-chev');
+      els.subs[id] = host.querySelector('[data-sub="' + id + '"]');
+      row.addEventListener('mouseenter', function () { hover.enter(id); });
+      row.addEventListener('mouseleave', function () { hover.leave(id); });
+      row.addEventListener('click', function () {
+        if (!BY_ID[id].children || !BY_ID[id].children.length) return;
+        state.sel = state.sel === id ? null : id;
+        state.expanded[id] = !state.expanded[id];
+        if (state.expanded[id]) renderSub(id);
+        paint();
+      });
+    });
+    host.addEventListener('click', function (e) {
+      var more = e.target.closest('[data-more]');
+      if (more) { state.all[more.dataset.more] = true; renderSub(more.dataset.more); paint(); }
+    });
+    document.getElementById('total').textContent = CX.fmtTok(TOTAL) + ' tokens · ' + DATA.length + ' buckets';
+    paint();
+  }
+
+  /* ── boot ─────────────────────────────────────────────────────────────── */
+  renderRail();
+  renderLedger();
+
+  function measure() {
+    var w = Math.round(mapEl.getBoundingClientRect().width);
+    if (w && w !== mapW) { mapW = w; renderMap(); }
+  }
+  measure();
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(measure).observe(mapEl);
+  else window.addEventListener('resize', measure);
+
+  /* window chips — swap your query here */
+  var chips = document.getElementById('chips');
+  chips.addEventListener('click', function (e) {
+    var b = e.target.closest('.cx-chip');
+    if (!b) return;
+    Array.prototype.forEach.call(chips.querySelectorAll('.cx-chip'), function (o) {
+      o.classList.toggle('is-on', o === b);
+      o.setAttribute('aria-selected', o === b ? 'true' : 'false');
+    });
+    state.sel = null; state.hov = null; hover.reset(); paint();
+  });
+  var cacheBtn = document.getElementById('cacheBtn');
+  cacheBtn.addEventListener('click', function () { cacheBtn.classList.toggle('is-on'); });
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    state.sel = null; state.expanded = {}; state.all = {}; hover.reset(); renderMap(); renderLedger();
+  });
+})();
+</script>
+</body>
+</html>

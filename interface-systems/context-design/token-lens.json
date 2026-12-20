@@ -1,0 +1,283 @@
+{
+  "plugin": "token-lens",
+  "name": "Token Lens",
+  "version": "0.4.0",
+  "repo": "Theblackcat98/hermes-context",
+  "commit": "dd6590c",
+  "sourceFile": "token-lens/desktop/plugin.js",
+  "sourceLines": 1354,
+  "surface": "Hermes Desktop / Webapp page at /token-lens (sidebar entry 'Token Lens', ⌘K 'Open Token Lens')",
+  "cssPrefix": "tl-",
+  "kitPrefix": "cx-",
+  "design": "Same OpenCode Context design language as hermes-context, with window chips, an 11fr/9fr work grid, ledger-grammar tags, stacked time series, by-model rows and a session drilldown dialog",
+  "base": {
+    "fontSize": 13,
+    "lineHeight": 1.35,
+    "fontSizeMobile": 12.5,
+    "columnMaxWidth": 940,
+    "padding": "16px 22px 64px",
+    "paddingMobile": "12px 12px 48px (<=760px)"
+  },
+  "windows": [
+    {
+      "id": "session",
+      "label": "Last session"
+    },
+    {
+      "id": "24h",
+      "label": "24 hrs"
+    },
+    {
+      "id": "7d",
+      "label": "7 days",
+      "default": true
+    },
+    {
+      "id": "30d",
+      "label": "30 days"
+    },
+    {
+      "id": "all",
+      "label": "All time"
+    }
+  ],
+  "categories": [
+    {
+      "id": "history.user",
+      "label": "History (user)",
+      "hue": "hsl(215 60% 58%)",
+      "icon": "bubble"
+    },
+    {
+      "id": "history.assistant",
+      "label": "History (assistant)",
+      "hue": "hsl(195 55% 55%)",
+      "icon": "bubble"
+    },
+    {
+      "id": "tool_results",
+      "label": "Tool results",
+      "hue": "hsl(130 45% 50%)",
+      "icon": "terminal"
+    },
+    {
+      "id": "tool_schemas.mcp",
+      "label": "Tool schemas (MCP)",
+      "hue": "hsl(270 50% 62%)",
+      "icon": "plug"
+    },
+    {
+      "id": "tool_schemas.builtin",
+      "label": "Tool schemas (built-in)",
+      "hue": "hsl(320 45% 60%)",
+      "icon": "list"
+    },
+    {
+      "id": "system_prompt",
+      "label": "System prompt",
+      "hue": "hsl(5 60% 58%)",
+      "icon": "sliders"
+    },
+    {
+      "id": "skill_loading",
+      "label": "Skills",
+      "hue": "hsl(45 70% 52%)",
+      "icon": "cap"
+    },
+    {
+      "id": "memory",
+      "label": "Memory",
+      "hue": "hsl(170 50% 45%)",
+      "icon": "stack"
+    },
+    {
+      "id": "output",
+      "label": "Output",
+      "hue": "hsl(95 40% 52%)",
+      "icon": "code"
+    },
+    {
+      "id": "reasoning",
+      "label": "Reasoning",
+      "hue": "hsl(240 35% 60%)",
+      "icon": "bulb"
+    },
+    {
+      "id": "unattributed",
+      "label": "Unattributed",
+      "hue": "hsl(220 8% 55%)",
+      "icon": "dots"
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "hue": "hsl(220 8% 45%)",
+      "icon": "dots"
+    }
+  ],
+  "foldTile": {
+    "key": "__small",
+    "hue": "hsl(220 10% 60%)",
+    "icon": "dots",
+    "label": "Other",
+    "shareBelow": 0.018
+  },
+  "components": [
+    {
+      "name": "Topbar with window chips",
+      "classes": [
+        "tl-topbar",
+        "tl-title",
+        "tl-chips",
+        "tl-chip",
+        "tl-meta"
+      ],
+      "notes": "chips 11px, text4 at 48% opacity, on = text2/500/92%"
+    },
+    {
+      "name": "Hero header",
+      "classes": [
+        "tl-head",
+        "tl-head-l",
+        "tl-head-r",
+        "tl-hero",
+        "tl-dot"
+      ],
+      "notes": "total tokens hero 16/500, 16px ring (warn <50% cache hit), cache hit %, calls, sessions"
+    },
+    {
+      "name": "Proportional rail",
+      "classes": [
+        "tl-rail",
+        "tl-rail-track",
+        "tl-rail-segs",
+        "tl-rail-seg"
+      ],
+      "notes": "0.25% floor, hit -> inverse ink, dim .36"
+    },
+    {
+      "name": "Work grid",
+      "classes": [
+        "tl-work"
+      ],
+      "notes": "grid-template-columns 11fr 9fr; gap 24px; collapses at 760px"
+    },
+    {
+      "name": "Finding block",
+      "classes": [
+        "tl-savings",
+        "tl-sugg-title",
+        "tl-ev",
+        "tl-gate",
+        "tl-row"
+      ],
+      "notes": "22/600 savings; sibling rows with exact tag + risk tag; evidence lines 12px text3"
+    },
+    {
+      "name": "Tags",
+      "classes": [
+        "tl-tag",
+        "exact",
+        "est",
+        "risk-low",
+        "risk-medium",
+        "risk-high"
+      ],
+      "notes": "10.5px/16px, .5px hairline, 4px radius"
+    },
+    {
+      "name": "Treemap",
+      "classes": [
+        "tl-map-tray",
+        "tl-map-inner",
+        "tl-tile",
+        "tl-tile-in",
+        "soft"
+      ],
+      "notes": "squarified; soft focus outline for top finding category; Tile dim tiers computed inline (see notes)"
+    },
+    {
+      "name": "Category ledger",
+      "classes": [
+        "tl-rows",
+        "tl-row",
+        "tl-row-lbl",
+        "tl-row-bar",
+        "tl-row-tok",
+        "tl-row-pct",
+        "tl-row-chev",
+        "tl-sub",
+        "tl-sub-row"
+      ],
+      "notes": "row bar width relative to max category; children expandable; no foot rows"
+    },
+    {
+      "name": "Stacked time series",
+      "classes": [
+        "tl-card",
+        "tl-dotgrid",
+        "tl-chart",
+        "tl-chart.sm",
+        "tl-bar",
+        "tl-seg",
+        "tl-axis"
+      ],
+      "notes": "72px (56px small); bar max 64px; peak opacity 1 else .82; session bin opens drilldown"
+    },
+    {
+      "name": "By-model ledger",
+      "classes": [
+        "tl-rows",
+        "tl-row",
+        "tl-row-tok",
+        "tl-row-pct",
+        "tl-row-chev",
+        "tl-sub"
+      ],
+      "notes": "icon code; tok column 110px ('in · out'); pct column 52px = call count; children are sessions; '… N more sessions'"
+    },
+    {
+      "name": "Session drilldown dialog",
+      "classes": [
+        "tl-backdrop",
+        "tl-dialog",
+        "tl-dialog-h",
+        "tl-dialog-b",
+        "tl-dialog-t"
+      ],
+      "notes": "min(860px,100%), auto height, max-height min(84vh,720px); body padding 6px 14px 14px; treemap + category ledger"
+    },
+    {
+      "name": "Status / skeleton",
+      "classes": [
+        "tl-status",
+        "tl-skel"
+      ],
+      "notes": "first-run, recorder warning banner, gate message; pulse 1.2s"
+    }
+  ],
+  "interactions": [
+    "Window chip click resets drilldown + selection + hover and re-keys all queries by window",
+    "Hover grace 115ms; two-tier dimming same values as Context",
+    "Tile click toggles category selection; soft focus from the top finding category",
+    "Category ledger row click toggles selection and children expansion",
+    "Session bar click (bin === 'session') opens drilldown dialog; by-model sub row click opens the same dialog for that session",
+    "Sibling finding row click expands its evidence lines",
+    "Esc / backdrop close the drilldown"
+  ],
+  "motion": {
+    "buttonsChips": ".12s",
+    "subRows": ".14s",
+    "barsChevrons": ".15s",
+    "rowsTilesRail": ".18s",
+    "dialogFade": ".15s",
+    "dialogPop": ".18s cubic-bezier(.2,.8,.3,1)",
+    "skeleton": "1.2s infinite"
+  },
+  "notes": [
+    "Deterministic findings only; numbered plan text + Copy button removed in v0.4",
+    "Treemap dimOf() in v0.4 returns 1 only when both sel and hov exist, else 2; thus a lone selection uses the hover-dim fill values (context-ui kit/spec use Context's hover-wins rule)",
+    "By-model rows do not dim other rows on hover",
+    "Class name mapping uses tl- (see design-spec.md section 13)"
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "plugin": "hermes-context",
+  "name": "Context",
+  "repo": "Theblackcat98/hermes-context",
+  "commit": "dd6590c",
+  "sourceFile": "hermes-context/desktop/plugin.js",
+  "sourceLines": 1751,
+  "surface": "Hermes Desktop / Webapp page at /hermes-context (sidebar label 'Context', ⌘K 'Open Context')",
+  "cssPrefix": "hc-",
+  "kitPrefix": "cx-",
+  "design": "OpenCode Desktop Context tab port (MIT-inspired): header ring + gauge, compaction rail, squarified treemap, Added/Total/Cache strip, two-group ledger, raw context dialog with wire-order tape",
+  "base": {
+    "fontSize": 13,
+    "lineHeight": 1.35,
+    "fontSizeMobile": 12.5,
+    "columnMaxWidth": 940,
+    "padding": "16px 22px 80px",
+    "paddingMobile": "12px 12px 64px"
+  },
+  "categories": [
+    {
+      "id": "baseline",
+      "label": "System",
+      "hue": "hsl(215 28% 62%)",
+      "icon": "sliders",
+      "group": "setup"
+    },
+    {
+      "id": "guidance",
+      "label": "Runtime guidance",
+      "hue": "hsl(258 34% 66%)",
+      "icon": "shield",
+      "group": "setup"
+    },
+    {
+      "id": "rules",
+      "label": "Project rules",
+      "hue": "hsl(45 42% 58%)",
+      "icon": "book",
+      "group": "setup"
+    },
+    {
+      "id": "skills",
+      "label": "Skills",
+      "hue": "hsl(38 58% 58%)",
+      "icon": "cap",
+      "group": "setup"
+    },
+    {
+      "id": "memory",
+      "label": "Memory",
+      "hue": "hsl(172 45% 50%)",
+      "icon": "stack",
+      "group": "setup"
+    },
+    {
+      "id": "catalog",
+      "label": "Tool catalog",
+      "hue": "hsl(232 48% 66%)",
+      "icon": "list",
+      "group": "setup"
+    },
+    {
+      "id": "mcp",
+      "label": "MCP instructions",
+      "hue": "hsl(300 40% 62%)",
+      "icon": "plug",
+      "group": "setup"
+    },
+    {
+      "id": "env",
+      "label": "Environment",
+      "hue": "hsl(210 10% 56%)",
+      "icon": "globe",
+      "group": "setup"
+    },
+    {
+      "id": "chat",
+      "label": "Messages",
+      "hue": "hsl(210 55% 60%)",
+      "icon": "bubble",
+      "group": "session"
+    },
+    {
+      "id": "reasoning",
+      "label": "Thinking",
+      "hue": "hsl(270 45% 65%)",
+      "icon": "bulb",
+      "group": "session"
+    },
+    {
+      "id": "shell",
+      "label": "Shell",
+      "hue": "hsl(165 40% 50%)",
+      "icon": "terminal",
+      "group": "session"
+    },
+    {
+      "id": "files",
+      "label": "Files",
+      "hue": "hsl(28 45% 58%)",
+      "icon": "file",
+      "group": "session"
+    },
+    {
+      "id": "codemode",
+      "label": "Code Mode",
+      "hue": "hsl(200 50% 58%)",
+      "icon": "code",
+      "group": "session"
+    },
+    {
+      "id": "subagents",
+      "label": "Subagents",
+      "hue": "hsl(250 45% 64%)",
+      "icon": "branch",
+      "group": "session"
+    },
+    {
+      "id": "web",
+      "label": "Web",
+      "hue": "hsl(190 50% 58%)",
+      "icon": "globe",
+      "group": "session"
+    },
+    {
+      "id": "tools",
+      "label": "Other tools",
+      "hue": "hsl(345 45% 62%)",
+      "icon": "dots",
+      "group": "session"
+    },
+    {
+      "id": "unattributed",
+      "label": "Unattributed",
+      "hue": "hsl(220 8% 55%)",
+      "icon": "dots",
+      "group": "residual"
+    }
+  ],
+  "foldTile": {
+    "key": "__small",
+    "hue": "hsl(220 10% 60%)",
+    "icon": "dots",
+    "labelRule": "'Setup' when every folded bucket is setup, else 'Other'",
+    "shareBelow": 0.018,
+    "minFoldedShare": 0.008
+  },
+  "components": [
+    {
+      "name": "Topbar",
+      "classes": [
+        "hc-topbar",
+        "hc-title",
+        "hc-sel",
+        "hc-meta"
+      ],
+      "notes": "title 15/600; session select max 260px; meta 11px text4 max-width 46%"
+    },
+    {
+      "name": "Hero header",
+      "classes": [
+        "hc-head",
+        "hc-head-l",
+        "hc-head-r",
+        "hc-hero",
+        "hc-dot",
+        "hc-cache",
+        "hc-btn",
+        "hc-btn.icon"
+      ],
+      "notes": "18px ring (2px stroke, danger >=90%); hero 16/500; cache button toggles cache mode; Raw + export icon button"
+    },
+    {
+      "name": "Compaction rail",
+      "classes": [
+        "hc-rail",
+        "hc-rail-track",
+        "hc-rail-segs",
+        "hc-rail-seg",
+        "hc-rail-notch"
+      ],
+      "notes": "4px segments 0.25% floor, 1px gaps, notch at compaction threshold"
+    },
+    {
+      "name": "Treemap",
+      "classes": [
+        "hc-map-tray",
+        "hc-map-inner",
+        "hc-tile",
+        "hc-tile-in",
+        "hc-tile-name",
+        "hc-tile-val",
+        "hc-tile-pct",
+        "hc-tile-tok",
+        "hc-tile-ico"
+      ],
+      "notes": "squarified, mapH 96/88, moat 2px, fold <1.8%, hatch unattributed"
+    },
+    {
+      "name": "Temporal strip",
+      "classes": [
+        "hc-sec",
+        "hc-sec-h",
+        "hc-sec-t",
+        "hc-modes",
+        "hc-mode",
+        "hc-card",
+        "hc-dotgrid",
+        "hc-chart",
+        "hc-bar",
+        "hc-axis",
+        "hc-cache-card",
+        "hc-cache-big",
+        "hc-cache-bar",
+        "hc-cache-fill",
+        "hc-cache-meta"
+      ],
+      "notes": "Added/Total/Cache modes; bins <=48/36/26; bars <=40px"
+    },
+    {
+      "name": "Ledger",
+      "classes": [
+        "hc-group",
+        "hc-group-h",
+        "hc-rows",
+        "hc-row",
+        "hc-row-lbl",
+        "hc-row-hint",
+        "hc-row-bar",
+        "hc-row-tok",
+        "hc-row-pct",
+        "hc-row-chev",
+        "hc-sub",
+        "hc-sub-row",
+        "hc-sub-dot",
+        "hc-sub-lbl",
+        "hc-sub-tok",
+        "hc-sub-chev",
+        "hc-sub-footrow",
+        "hc-sub-note"
+      ],
+      "notes": "Session + Setup & rules groups; row 28px; bar 96x3; sub rows 8 then Show N more; Largest N of M foot row"
+    },
+    {
+      "name": "Status / skeleton / warn",
+      "classes": [
+        "hc-status",
+        "hc-warn",
+        "hc-skel"
+      ],
+      "notes": "status card 22px 16px padding; skeleton pulse 1.2s"
+    },
+    {
+      "name": "Raw context dialog",
+      "classes": [
+        "hc-backdrop",
+        "hc-dialog",
+        "hc-dialog-h",
+        "hc-dialog-b",
+        "hc-tape",
+        "hc-tape-frame",
+        "hc-tape-track",
+        "hc-tape-segs",
+        "hc-tape-seg",
+        "hc-tape-div",
+        "hc-tape-read",
+        "hc-raw-list",
+        "hc-raw-filter",
+        "hc-chip",
+        "hc-raw-head",
+        "hc-raw-item",
+        "hc-raw-view",
+        "hc-raw-view-h",
+        "hc-nav-btn",
+        "hc-raw-pre",
+        "hc-empty-raw"
+      ],
+      "notes": "1000px dialog; wire-order tape 6/10/12px; 270px list; filter All/Setup/Session + text; prev/next resets hidden-filter"
+    }
+  ],
+  "interactions": [
+    "Hover state machine with 115ms leave-grace on the page, 60ms in the raw dialog (idle -> active(id) -> leaving(id))",
+    "Two-tier dimming: hover-dim (tiles .62, rows .70, rail .36, bars .30) vs selection-dim (tiles .42, rows .54, rail .28); hit flips to inverse ink",
+    "Tile click toggles selection and the matching ledger row's expansion; hover cross-highlights rail segment, tile and ledger row",
+    "Ledger row click toggles selection + expansion; child click opens Raw filtered to the bucket; unattributed expands a static note",
+    "Show N more reveals all children (8 shown initially); Largest N of M foot row opens Raw for the bucket",
+    "Cache-hit button toggles the strip into Cache mode (click again -> Added); title carries read/fresh/write/requests",
+    "Mode buttons Added/Total/Cache switch chart panels; Total uses text3 ink, peak .96, rest .62",
+    "Raw dialog: Esc/backdrop close, entrance fade .15s + pop .18s, tape hover readout (label, tokens, offset%), click selects, prev/next steps full array and resets filters when hidden, Copy -> 'Copied' 1.5s",
+    "Focused live session polls every 3.5s while busy and refetches once when busy ends; session change clears selection + hover"
+  ],
+  "motion": {
+    "buttons": ".12s",
+    "subRows": ".14s",
+    "chevronsBarsTapeDialogFade": ".15s",
+    "rowsTilesRail": ".18s",
+    "dialogPop": ".18s cubic-bezier(.2,.8,.3,1)",
+    "cacheFill": ".3s",
+    "skeleton": "1.2s infinite"
+  },
+  "notes": [
+    "Buttons carry min-height:0/min-width:0 reset because the Hermes host enforces 44px touch targets",
+    "Treemap bars/rail hues are inline; hit state is computed inline in the source",
+    "Session select max-width 260px; meta hides on narrow widths (full row below 640px)"
+  ]
+}

@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en" class="cx-theme">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context Design Language — Hermes Context + Token Lens</title>
+<meta name="description" content="Design system for the Hermes Context plugin and Token Lens redesign: tokens, components, interactions and motion for building other apps in the same style.">
+<style id="tokens-css">{{TOKENS_CSS}}</style>
+<style id="kit-css">{{KIT_CSS}}</style>
+<style id="gallery-css">
+  :root{--g-ground:#0d0d0f;--g-line:rgba(255,255,255,.08);--g-dim:rgba(255,255,255,.045)}
+  html,body{margin:0;padding:0}
+  body{background:var(--g-ground);color:var(--cx-text);font:13px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Inter,sans-serif;-webkit-font-smoothing:antialiased}
+  *{box-sizing:border-box}
+  ::selection{background:color-mix(in srgb,var(--cx-accent) 35%,transparent)}
+  a{color:var(--cx-text);text-decoration:none;border-bottom:1px solid var(--cx-line)}
+  a:hover{border-bottom-color:var(--cx-text3)}
+  code{font-family:var(--cx-mono)}
+  .page{max-width:1040px;margin:0 auto;padding:0 24px 96px}
+  .site-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:16px 0 14px;border-bottom:.5px solid var(--cx-line);font-size:10.5px;color:var(--cx-text4);letter-spacing:.09em;text-transform:uppercase}
+  .site-head b{font-weight:400;color:var(--cx-text3)}
+
+  /* hero */
+  .hero{padding:60px 0 34px}
+  .eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cx-text4);display:flex;gap:10px;align-items:center}
+  .eyebrow:before{content:"";width:18px;height:1px;background:var(--cx-text4);display:inline-block}
+  h1{font-size:clamp(30px,5.4vw,46px);font-weight:500;letter-spacing:-.035em;line-height:1.04;margin:14px 0 18px;max-width:15ch}
+  .lede{font-size:15px;line-height:1.62;color:var(--cx-text2);max-width:64ch;margin:0 0 22px}
+  .lede code{font-size:12px;color:var(--cx-text3)}
+  .hero-meta{display:flex;gap:5px 18px;flex-wrap:wrap;font-size:11px;color:var(--cx-text4)}
+  .hero-meta b{color:var(--cx-text3);font-weight:400}
+  .toc{display:flex;gap:2px;flex-wrap:wrap;padding:9px 0;border-top:.5px solid var(--cx-line);border-bottom:.5px solid var(--cx-line);position:sticky;top:0;z-index:20;background:var(--g-ground)}
+  .toc a{font-size:11px;padding:3px 8px;border-radius:4px;color:var(--cx-text3);border:none;transition:background-color .12s ease,color .12s ease}
+  .toc a:hover{background:var(--cx-hover);color:var(--cx-text)}
+  .toc .n{color:var(--cx-text4);font-variant-numeric:tabular-nums;margin-right:5px}
+
+  /* sections */
+  section{padding:56px 0 10px}
+  section + section{border-top:.5px solid var(--cx-line)}
+  .sec-head{display:flex;align-items:baseline;gap:14px}
+  .sec-num{font-size:11px;color:var(--cx-text4);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+  h2{font-size:22px;font-weight:500;letter-spacing:-.02em;margin:0}
+  .sec-sub{color:var(--cx-text3);font-size:13px;line-height:1.62;max-width:68ch;margin:8px 0 24px}
+  h3{font-size:12px;font-weight:500;letter-spacing:-.01em;color:var(--cx-text2);margin:30px 0 10px;display:flex;align-items:center;gap:8px}
+  h3:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--cx-text4);display:inline-block;flex-shrink:0}
+  h3 .count{color:var(--cx-text4);font-weight:400;font-variant-numeric:tabular-nums}
+  h3 .hint{margin-left:auto;font-weight:400;font-size:10.5px;color:var(--cx-text4);letter-spacing:.01em}
+
+  /* stats + principles */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));border:.5px solid var(--cx-line);border-radius:8px;overflow:hidden;background:var(--cx-card)}
+  .stat{padding:14px 16px 13px;border-right:.5px solid var(--cx-line);min-width:0}
+  .stat:last-child{border-right:none}
+  .stat b{display:block;font-size:21px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .stat span{font-size:11px;color:var(--cx-text3)}
+  .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--cx-line);border:.5px solid var(--cx-line);border-radius:8px;overflow:hidden;margin-top:14px}
+  .principle{background:var(--g-ground);padding:15px 17px 16px}
+  .principle .k{font-size:10px;color:var(--cx-text4);letter-spacing:.09em;text-transform:uppercase;display:block;margin-bottom:8px}
+  .principle b{display:block;font-weight:500;font-size:12.5px;margin-bottom:4px;color:var(--cx-text)}
+  .principle p{margin:0;color:var(--cx-text3);font-size:12px;line-height:1.58}
+
+  /* swatches */
+  .swatch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+  .sw{border:.5px solid var(--cx-line);border-radius:8px;overflow:hidden;background:var(--cx-card);min-width:0}
+  .sw .chip{height:62px;position:relative;display:flex;align-items:center;justify-content:center;font-size:26px;letter-spacing:-.03em;border-bottom:.5px solid var(--cx-line)}
+  .sw .chip.surface{font-size:11px;letter-spacing:0}
+  .sw .meta{padding:9px 11px 10px}
+  .sw .name{font-size:12px;color:var(--cx-text);display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+  .sw .name code{font-size:10px;color:var(--cx-text4)}
+  .sw .val{font-family:var(--cx-mono);font-size:10.5px;color:var(--cx-text3);margin-top:3px;overflow-wrap:anywhere}
+  .sw .role{font-size:11px;color:var(--cx-text4);margin-top:5px;line-height:1.45}
+
+  /* category hues */
+  .hues{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1px;background:var(--cx-line);border:.5px solid var(--cx-line);border-radius:8px;overflow:hidden}
+  .hue{background:var(--cx-card);padding:9px 12px;display:flex;gap:10px;align-items:center;min-width:0}
+  .hue-sw{width:30px;height:30px;border-radius:5px;display:grid;place-items:center;flex-shrink:0;background:var(--cx-sheen),color-mix(in srgb,var(--cx-hue) 17%,var(--cx-card));border:1px solid color-mix(in srgb,var(--cx-hue) 55%,transparent)}
+  .hue-txt{min-width:0;display:flex;flex-direction:column;gap:1px}
+  .hue-txt b{font-weight:400;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hue-txt code{font-size:10px;color:var(--cx-text4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+
+  /* recipes */
+  .recipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .recipe{border:.5px solid var(--cx-line);border-radius:8px;background:var(--cx-card);padding:12px 13px 13px}
+  .recipe-vis{height:96px;border-radius:6px;background:var(--g-ground);border:.5px solid var(--cx-line);display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:11px;overflow:hidden}
+  .recipe b{display:block;font-weight:500;font-size:12px}
+  .recipe code{display:block;font-size:10px;color:var(--cx-text4);margin-top:4px;line-height:1.5;overflow-wrap:anywhere}
+  .rc-tile{width:132px;height:56px;border-radius:4px;padding:6px 7px;display:flex;flex-direction:column;justify-content:space-between;background:var(--cx-sheen),color-mix(in srgb,var(--cx-hue-files) 17%,var(--cx-card));border:1px solid color-mix(in srgb,var(--cx-hue-files) 55%,transparent)}
+  .rc-tile .r1{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:500;letter-spacing:-.01em}
+  .rc-tile .r2{display:flex;align-items:baseline;gap:5px;font-size:14px;font-weight:500;letter-spacing:-.02em}
+  .rc-tile .r2 small{font-size:10px;font-weight:400;color:var(--cx-text3);letter-spacing:0}
+  .rc-hatch{width:132px;height:56px;border-radius:4px;padding:6px 7px;display:flex;flex-direction:column;justify-content:space-between;background:repeating-linear-gradient(45deg,var(--cx-hue-unattributed) 0 1px,transparent 1px 5px),color-mix(in srgb,var(--cx-hue-unattributed) 17%,var(--cx-card));border:1px solid color-mix(in srgb,var(--cx-hue-unattributed) 55%,transparent);color:var(--cx-text)}
+  .rc-hatch .r1{font-size:11px;font-weight:500;display:flex;align-items:center;gap:5px}
+  .rc-hatch .r2{font-size:11px;color:var(--cx-text2)}
+  .rc-dots{width:132px;height:56px;border-radius:4px;border:.5px solid var(--cx-line);background:var(--cx-card);padding:0 10px;display:flex;align-items:flex-end;gap:3px}
+  .rc-dots i{flex:1;background:var(--cx-hue-shell);border-radius:1.5px 1.5px 1px 1px;display:block}
+
+  /* type */
+  .type-list{border-top:.5px solid var(--cx-line)}
+  .type-row{display:grid;grid-template-columns:186px 1fr;gap:18px;align-items:baseline;padding:12px 2px;border-bottom:.5px solid var(--cx-line)}
+  .type-spec{font-family:var(--cx-mono);font-size:10.5px;color:var(--cx-text4);line-height:1.45}
+  .type-spec b{color:var(--cx-text3);font-weight:400;display:block}
+  .type-sample{color:var(--cx-text);min-width:0;overflow-wrap:anywhere}
+  .type-note{margin-top:16px;color:var(--cx-text3);font-size:12px;line-height:1.65;max-width:70ch}
+  .type-note code{font-size:10.5px;color:var(--cx-text2);background:var(--cx-card);border:.5px solid var(--cx-line);border-radius:4px;padding:1px 4px}
+
+  /* specimens */
+  .spec{margin:0 0 30px}
+  .spec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:22px 0 8px;flex-wrap:wrap}
+  .spec-title{font-size:11px;color:var(--cx-text3);letter-spacing:.01em;display:flex;align-items:center;gap:8px}
+  .spec-title i{font-style:normal;color:var(--cx-text4);font-family:var(--cx-mono);font-size:10px}
+  .spec-hint{font-size:10.5px;color:var(--cx-text4);line-height:1.5}
+  .spec-body{border:.5px solid var(--cx-line);border-radius:8px;padding:18px;background:rgba(255,255,255,.012);min-width:0}
+  .spec-body.flush{padding:0;overflow:hidden}
+  .spec-body .cx-root.g-root{padding:0;max-width:none;margin:0}
+  .spec-caption{margin-top:9px;font-size:11px;color:var(--cx-text4);line-height:1.6}
+  .spec-caption b{color:var(--cx-text3);font-weight:400}
+  .g-flex{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+
+  /* rings + finding */
+  .rings{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+  .ring-item{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--cx-text2)}
+  .ring-item small{display:block;font-size:10px;color:var(--cx-text4);font-family:var(--cx-mono)}
+  .finding{max-width:560px}
+  .finding-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .tag-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .state-stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:start}
+  .state-stack .cx-status{margin-top:0}
+
+  /* motion table */
+  .tbl-wrap{overflow-x:auto;border:.5px solid var(--cx-line);border-radius:8px;background:var(--cx-card)}
+  table.tbl{border-collapse:collapse;width:100%;font-size:12px;min-width:560px}
+  table.tbl th{text-align:left;font-weight:400;font-size:10.5px;color:var(--cx-text4);letter-spacing:.04em;text-transform:uppercase;padding:9px 14px;border-bottom:.5px solid var(--cx-line)}
+  table.tbl td{padding:9px 14px;border-bottom:.5px solid var(--cx-line);color:var(--cx-text2);vertical-align:top}
+  table.tbl tr:last-child td{border-bottom:none}
+  table.tbl td:first-child{color:var(--cx-text)}
+  table.tbl code{font-size:10.5px;color:var(--cx-text3)}
+  .motion-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+  .note-card{border:.5px solid var(--cx-line);border-radius:8px;background:var(--cx-card);padding:14px 16px;font-size:12px;color:var(--cx-text3);line-height:1.62}
+  .note-card b{color:var(--cx-text);font-weight:500;display:block;margin-bottom:4px;font-size:12.5px}
+  .note-card + .note-card{margin-top:10px}
+  .note-card code{font-size:10.5px;color:var(--cx-text2)}
+  .grace-demo{display:flex;gap:2px;margin:10px 0 4px}
+  .grace-demo span{flex:1;height:18px;border-radius:2px;background:var(--cx-card2);transition:background-color .18s ease,opacity .18s ease}
+  .grace-demo span.is-on{background:var(--cx-text);opacity:.9}
+  .grace-demo span.is-dim{opacity:.4}
+
+  /* rules */
+  .rules{list-style:none;margin:0;padding:0;counter-reset:rule;border-top:.5px solid var(--cx-line)}
+  .rules li{counter-increment:rule;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:13px 2px;border-bottom:.5px solid var(--cx-line);font-size:13px;color:var(--cx-text2);line-height:1.6}
+  .rules li:before{content:counter(rule,decimal-leading-zero);font-family:var(--cx-mono);font-size:10.5px;color:var(--cx-text4);padding-top:2px}
+  .rules li b{color:var(--cx-text);font-weight:500}
+  .rules li code{font-size:11px;color:var(--cx-text3)}
+  .dont{margin:18px 0 0;padding:14px 16px;border:.5px solid color-mix(in srgb,var(--cx-danger) 30%,var(--cx-line));border-radius:8px;background:color-mix(in srgb,var(--cx-danger) 4%,transparent)}
+  .dont b{display:block;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--cx-danger);font-weight:500;margin-bottom:6px}
+  .dont p{margin:0;color:var(--cx-text3);font-size:12px;line-height:1.65}
+
+  footer{padding:40px 0 0;font-size:11px;color:var(--cx-text4);line-height:1.7}
+  footer code{font-size:10.5px;color:var(--cx-text3)}
+  .foot-grid{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+  @media (max-width:760px){
+    .page{padding:0 16px 72px}
+    .hero{padding:40px 0 26px}
+    .lede{font-size:14px}
+    section{padding:42px 0 8px}
+    .type-row{grid-template-columns:1fr;gap:4px;padding:11px 2px}
+    .motion-grid{grid-template-columns:1fr}
+    .spec-body{padding:14px}
+    .toc{overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;scrollbar-width:none}
+    .toc::-webkit-scrollbar{display:none}
+  }
+  @media (max-width:420px){
+    .swatch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stat b{font-size:18px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="site-head">
+    <span><b>design-labs</b> · context-design</span>
+    <span>specimen 01 · v1.0.0</span>
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow">Design language · Hermes Context + Token Lens</div>
+    <h1>The Context design language</h1>
+    <p class="lede">The shared visual system behind Hermes' <b>Context</b> plugin and the redesigned <b>Token Lens</b> — a dark, dense instrument for reading data. One neutral ink ramp, colour only where it encodes a category or a state, half-pixel hairlines, and motion measured in tenths of a second. This page is the living specimen; <code>design-spec.md</code> is the manual; <code>tokens.*</code> and <code>context-ui.*</code> are what you build with.</p>
+    <div class="hero-meta">
+      <span>v<b>1.0.0</b></span>
+      <span>source <b>Theblackcat98/hermes-context @ dd6590c</b></span>
+      <span>base <b>13 px / 1.35</b></span>
+      <span>dark-first <b>host-themed</b></span>
+      <span>zero <b>dependencies</b></span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Sections">
+    <a href="#foundations"><span class="n">01</span>Foundations</a>
+    <a href="#colour"><span class="n">02</span>Colour</a>
+    <a href="#type"><span class="n">03</span>Type</a>
+    <a href="#components"><span class="n">04</span>Components</a>
+    <a href="#motion"><span class="n">05</span>Motion</a>
+    <a href="#rules"><span class="n">06</span>Rules</a>
+  </nav>
+
+  <main>
+
+  <!-- ══════════════ 01 FOUNDATIONS ══════════════ -->
+  <section id="foundations">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Foundations</h2></div>
+    <p class="sec-sub">Two screens, one system: the <b>Context</b> page reads a chat's context window; <b>Token Lens</b> (v0.4) reads token analytics across sessions. Same column, same ink, same rows, same rituals — Token Lens only adds a window selector, a two-column work grid and status tags.</p>
+
+    <div class="stats">
+      <div class="stat"><b>13px</b><span>base type, 1.35 line</span></div>
+      <div class="stat"><b>940px</b><span>content column</span></div>
+      <div class="stat"><b>.5px</b><span>hairline structure</span></div>
+      <div class="stat"><b>115ms</b><span>hover leave-grace</span></div>
+      <div class="stat"><b>.12–.18s</b><span>all transitions, ease</span></div>
+      <div class="stat"><b>17 + 12</b><span>category hues, two families</span></div>
+    </div>
+
+    <div class="principles">
+      <div class="principle"><span class="k">01 / Instrument</span><b>Every pixel reports state</b><p>No hero art, no accent fills, no ornament that isn't data. The page is a gauge with a ledger underneath.</p></div>
+      <div class="principle"><span class="k">02 / One ink ramp</span><b>#e8e8ea → #66666e on #17171a</b><p>Never pure white, never pure black. Four neutral levels; hierarchy is opacity and size, not weight above 600.</p></div>
+      <div class="principle"><span class="k">03 / Colour is identity</span><b>Hues belong to categories only</b><p>Accent, warn and danger are reserved for state. Tiles are 17% tints of a hue over the card, never solid blocks.</p></div>
+      <div class="principle"><span class="k">04 / Hairlines hold it</span><b>.5px rules at #2a2a2f</b><p>Radius 3 for controls, 4 tiles, 6 rows/cards, 7 tray, 10 dialogs. Depth comes from card-vs-ground contrast, not shadow.</p></div>
+      <div class="principle"><span class="k">05 / Dim, don't move</span><b>Two-tier dimming over layout shifts</b><p>Hover or selection recedes everything else (hover-dim wins over selection-dim). Nothing resizes, nothing slides.</p></div>
+      <div class="principle"><span class="k">06 / Motion you feel</span><b>Colour, opacity, transform — nothing else</b><p>120–180ms ease transitions, a 115ms hover grace so sweeps never flicker, and one 180ms pop for dialogs.</p></div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 02 COLOUR ══════════════ -->
+  <section id="colour">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Ink, surfaces, signal</h2></div>
+    <p class="sec-sub">Every role reads the host app's <code>--ui-*</code> variable first and falls back to the dark palette below. The fallbacks are the canonical palette; a host theme (light or dark) swaps the neutrals and the whole page follows, because nothing hard-codes a colour.</p>
+    <div class="swatch-grid" id="swatches"></div>
+
+    <h3>Category hues · Context <span class="count">hermes-context · 17</span></h3>
+    <div class="hues" id="hues-context"></div>
+
+    <h3>Category hues · Token Lens <span class="count">v0.4 · 12</span></h3>
+    <div class="hues" id="hues-tokenlens"></div>
+
+    <h3>Three colour recipes</h3>
+    <div class="recipes">
+      <div class="recipe">
+        <div class="recipe-vis">
+          <div class="rc-tile" style="--cx-hue-files:var(--cx-hue-files)">
+            <span class="r1"><span data-icon="file" data-size="12" data-color="var(--cx-hue-files)"></span>Files</span>
+            <span class="r2">37% <small class="cx-num">99k</small></span>
+          </div>
+        </div>
+        <b>Tile fill — 17% hue mix + sheen</b>
+        <code>linear-gradient(rgba(255,255,255,.05), transparent 60%), color-mix(in srgb, hue 17%, var(--cx-card))</code>
+      </div>
+      <div class="recipe">
+        <div class="recipe-vis">
+          <div class="rc-hatch">
+            <span class="r1"><span data-icon="dots" data-size="12" data-color="var(--cx-hue-unattributed)"></span>Unattributed</span>
+            <span class="r2 cx-num">1%</span>
+          </div>
+        </div>
+        <b>Unattributed — 45° hatch</b>
+        <code>repeating-linear-gradient(45deg, hue 0 1px, transparent 1px 5px), + the tint fill</code>
+      </div>
+      <div class="recipe">
+        <div class="recipe-vis">
+          <div class="rc-dots cx-dotgrid" style="color:var(--cx-text)">
+            <i style="height:14px"></i><i style="height:30px"></i><i style="height:9px"></i><i style="height:42px"></i><i style="height:17px"></i><i style="height:24px"></i><i style="height:11px"></i><i style="height:33px"></i><i style="height:8px"></i>
+          </div>
+        </div>
+        <b>Dot grid — 11% ink, 9px pitch</b>
+        <code>radial-gradient(color-mix(in srgb, currentColor 11%, transparent) 1px, transparent 1px) 0 0 / 9px 9px</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 03 TYPE ══════════════ -->
+  <section id="type">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Type &amp; numbers</h2></div>
+    <p class="sec-sub">The plugins never set a sans font-family — they inherit the host UI face — and set only size, weight and tracking. Every figure uses <code>font-variant-numeric: tabular-nums</code> (.cx-num). Mono appears only in the raw viewer and in icon-sized digits.</p>
+    <div class="type-list">
+      <div class="type-row"><div class="type-spec"><b>savings</b>22 / 600 / -.02em</div><div class="type-sample cx-num" style="font-size:22px;font-weight:600;letter-spacing:-.02em">−40%/week</div></div>
+      <div class="type-row"><div class="type-spec"><b>cache-big</b>20 / 600 / -.02em</div><div class="type-sample cx-num" style="font-size:20px;font-weight:600;letter-spacing:-.02em">97.61%</div></div>
+      <div class="type-row"><div class="type-spec"><b>hero</b>16 / 500 / -.02em</div><div class="type-sample cx-num" style="font-size:16px;font-weight:500;letter-spacing:-.02em">~26% · ~265k / 1M</div></div>
+      <div class="type-row"><div class="type-spec"><b>title</b>15 / 600 / -.01em</div><div class="type-sample" style="font-size:15px;font-weight:600;letter-spacing:-.01em">Context</div></div>
+      <div class="type-row"><div class="type-spec"><b>suggestion</b>14 / 500 / -.01em</div><div class="type-sample" style="font-size:14px;font-weight:500;letter-spacing:-.01em">System prompt is oversized for what it returns</div></div>
+      <div class="type-row"><div class="type-spec"><b>row</b>13 / 400 / -.01em</div><div class="type-sample" style="letter-spacing:-.01em">Files <span class="cx-num" style="color:var(--cx-text2)">99k</span> <span class="cx-num" style="font-size:11px;color:var(--cx-text3)">37%</span></div></div>
+      <div class="type-row"><div class="type-spec"><b>section</b>12 / 400 / -.01em</div><div class="type-sample" style="font-size:12px;color:var(--cx-text2);letter-spacing:-.01em">Context used</div></div>
+      <div class="type-row"><div class="type-spec"><b>button · meta</b>11 / 400</div><div class="type-sample" style="font-size:11px;color:var(--cx-text3)">Raw&ensp;·&ensp;Cache hit 97.61%&ensp;·&ensp;glm-5.3-flash · zai · local</div></div>
+      <div class="type-row"><div class="type-spec"><b>tag</b>10.5 / 400 / 16px line</div><div class="type-sample"><span class="cx-tag is-exact cx-num">−14%/wk</span> <span class="cx-tag is-risk-medium">medium risk</span> <span class="cx-tag is-risk-low">low risk</span></div></div>
+      <div class="type-row"><div class="type-spec"><b>axis</b>10 / 400</div><div class="type-sample cx-num" style="font-size:10px;color:var(--cx-text3)">#1 · 24k&emsp;peak +27k&emsp;<span style="color:var(--cx-text2)">#131 · 264k</span></div></div>
+    </div>
+    <p class="type-note">Number formats are part of the language: <code>fmtTok</code> → <code>1.2k / 12k / 1.2M / 4M</code> (kilo rounds at ≥10k, mega drops decimals at ≥10M); <code>fmtPct</code> → shares under 1% print <code>&lt;1%</code>; <code>fmtInt</code> → grouped thousands for counts and raw token integers. Long labels single-line ellipsize; numeric columns are fixed-width and right-aligned.</p>
+  </section>
+
+  <!-- ══════════════ 04 COMPONENTS ══════════════ -->
+  <section id="components">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Components in motion</h2></div>
+    <p class="sec-sub">Live specimens built from <code>context-ui.css</code> + <code>context-ui.js</code> — hover, click and open them. Each one is the same DOM shape the plugins use, re-prefixed <code>cx-</code> (<code>hc-</code> / <code>tl-</code> in source).</p>
+
+    <!-- S1 topbar -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>01</i>Topbar &amp; window chips</span><span class="spec-hint">Token Lens uses chips; Context swaps the chips for a &lt;select&gt;</span></div>
+      <div class="spec-body"><div class="cx-root g-root">
+        <div class="cx-topbar">
+          <h2 class="cx-title">Token Lens</h2>
+          <div class="cx-chips" role="tablist" aria-label="Analytics window" data-chip-group>
+            <button type="button" class="cx-chip" role="tab" aria-selected="false">Last session</button>
+            <button type="button" class="cx-chip" role="tab" aria-selected="false">24 hrs</button>
+            <button type="button" class="cx-chip is-on" role="tab" aria-selected="true">7 days</button>
+            <button type="button" class="cx-chip" role="tab" aria-selected="false">30 days</button>
+            <button type="button" class="cx-chip" role="tab" aria-selected="false">All time</button>
+          </div>
+          <span class="cx-meta cx-num">overhead 41k tok/wk · analyzer v4 · rules v2</span>
+        </div>
+      </div></div>
+      <p class="spec-caption"><b>11px chips at 48% opacity</b> until hovered/selected; one select at a time; meta is 11px quaternary ink, right-aligned, 46% max-width (full-width on phones).</p>
+    </div>
+
+    <!-- S2 hero -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>02</i>Hero header &amp; cache hit</span><span class="spec-hint">click “Cache hit” to toggle its on-state</span></div>
+      <div class="spec-body"><div class="cx-root g-root">
+        <div class="cx-head">
+          <div class="cx-head-l">
+            <svg width="18" height="18" viewBox="0 0 18 18" style="display:block;flex-shrink:0" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="var(--cx-line2)" stroke-width="2"></circle><circle cx="9" cy="9" r="8" fill="none" stroke="var(--cx-accent)" stroke-width="2" stroke-linecap="round" stroke-dasharray="13.07 50.27" transform="rotate(-90 9 9)"></circle></svg>
+            <span class="cx-hero cx-num">~26%</span>
+            <span class="cx-dot"></span>
+            <span class="cx-num" style="font-size:13px;color:var(--cx-text2)">~265k / 1M</span>
+            <span class="cx-dot"></span>
+            <button type="button" class="cx-cache" data-cache-toggle title="Cache hit 97.61% — click to show cache mode">Cache hit 97.61%</button>
+          </div>
+          <div class="cx-head-r">
+            <button type="button" class="cx-btn">Raw</button>
+            <button type="button" class="cx-btn cx-btn--icon" aria-label="Export session JSON" title="Export session JSON"><span data-icon="download" data-size="13"></span></button>
+          </div>
+        </div>
+      </div></div>
+      <p class="spec-caption"><b>18px ring, 2px stroke:</b> accent stroke normally, danger ≥90%. The cache button flips the temporal strip into Cache mode and turns <code>is-on</code> (active fill, primary ink) or <code>is-warn</code> when the hit rate is under 50%.</p>
+    </div>
+
+    <!-- S2b rings -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>02b</i>Progress ring states</span><span class="spec-hint">stroke-dasharray = C × pct, rotated −90°, round caps</span></div>
+      <div class="spec-body"><div class="cx-root g-root">
+        <div class="rings">
+          <div class="ring-item">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="var(--cx-line2)" stroke-width="2"></circle><circle cx="9" cy="9" r="8" fill="none" stroke="var(--cx-accent)" stroke-width="2" stroke-linecap="round" stroke-dasharray="13.07 50.27" transform="rotate(-90 9 9)"></circle></svg>
+            <span><b class="cx-num" style="font-weight:500">26%</b><small>accent · normal</small></span>
+          </div>
+          <div class="ring-item">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="var(--cx-line2)" stroke-width="2"></circle><circle cx="9" cy="9" r="8" fill="none" stroke="var(--cx-danger)" stroke-width="2" stroke-linecap="round" stroke-dasharray="47.25 50.27" transform="rotate(-90 9 9)"></circle></svg>
+            <span><b class="cx-num" style="font-weight:500">94%</b><small>danger · Context ≥ 90%</small></span>
+          </div>
+          <div class="ring-item">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--cx-line2)" stroke-width="2"></circle><circle cx="8" cy="8" r="7" fill="none" stroke="var(--cx-warn)" stroke-width="2" stroke-linecap="round" stroke-dasharray="18.04 43.98" transform="rotate(-90 8 8)"></circle></svg>
+            <span><b class="cx-num" style="font-weight:500">41%</b><small>warn · Token Lens &lt; 50%</small></span>
+          </div>
+        </div>
+      </div></div>
+      <p class="spec-caption"><b>Two sizes, two rules:</b> Context's 18px ring turns danger at ≥90% used; Token Lens' 16px ring turns warn when the cache-hit rate is below 50%.</p>
+    </div>
+
+    <!-- S3 rail -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>03</i>Compaction rail</span><span class="spec-hint">4px proportional segments · 1px gaps · 1.5px notch</span></div>
+      <div class="spec-body"><div class="cx-root g-root">
+        <div class="cx-rail" id="rail-demo" title="Tick marks auto-compact trigger (160k · 82% of window)"></div>
+      </div></div>
+      <p class="spec-caption"><b>Same data as the treemap,</b> one row high. Segments under 0.25% share are dropped; hovering a category elsewhere flips its segment to inverse ink, the rest drop to 36% / 28%.</p>
+    </div>
+
+    <!-- S4 treemap + ledger -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>04</i>Treemap + ledger — the centrepiece</span><span class="spec-hint">sweep for two-tier dimming · click a tile or row to filter · expand rows for items</span></div>
+      <div class="spec-body"><div class="cx-root g-root" id="map-demo">
+        <div class="cx-sec-h" style="margin-top:0"><span class="cx-sec-t">Context used</span><span class="spec-hint cx-num" id="map-total"></span></div>
+        <div class="cx-map-tray"><div class="cx-map-inner" id="map-inner" style="height:96px"></div></div>
+        <div id="ledger-demo"></div>
+      </div></div>
+      <p class="spec-caption"><b>Squarified treemap (Bruls–Huizing–van Wijk).</b> Buckets under 1.8% fold into one <i>Setup</i>/<i>Other</i> tile when the fold sums to ≥0.8%. Tile borders: 24% hue at rest, 55% focused, 80% selected; fills 17% → 10.5% (hover-dim) → 7% (selection-dim); content opacity 1 → .62 → .42. Ledger rows dim to .70 / .54.</p>
+    </div>
+
+    <!-- S5 temporal strip -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>05</i>Temporal strip — Added / Total / Cache</span><span class="spec-hint">click the modes</span></div>
+      <div class="spec-body"><div class="cx-root g-root">
+        <div class="cx-sec-h" style="margin-top:0">
+          <span class="cx-sec-t" id="strip-title">Added over time</span>
+          <div class="cx-modes" id="strip-modes">
+            <button type="button" class="cx-mode is-on" data-mode="added">Added</button>
+            <button type="button" class="cx-mode" data-mode="total">Total</button>
+            <button type="button" class="cx-mode" data-mode="cache">Cache</button>
+          </div>
+        </div>
+        <div id="strip-panels"></div>
+      </div></div>
+      <p class="spec-caption"><b>Bars are binned assistant turns</b> (max 48 / 36 / 26 by width), heights scaled to the binned max within 40px. Added: hue of each bin's largest category; Total: tertiary ink; Cache: a single 4px fill under a 20px percentage. Axis labels: first · peak · last.</p>
+    </div>
+
+    <!-- S6 stacked bars -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>06</i>Stacked time series (Token Lens)</span><span class="spec-hint">segments in category hue · peak at 1.0, others 0.82</span></div>
+      <div class="spec-body"><div class="cx-root g-root">
+        <div class="cx-sec-h" style="margin-top:0"><span class="cx-sec-t">Daily tokens by category</span></div>
+        <div id="stack-demo"></div>
+      </div></div>
+      <p class="spec-caption"><b>2px gaps, 1.5px top radius,</b> 72px tall (56px at ≤760px). The axis names the first bin, the peak total and the last bin — labels ellipsize before they wrap.</p>
+    </div>
+
+    <!-- S7 finding, tags, states -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>07</i>Finding, ledger-grammar tags &amp; status</span><span class="spec-hint">Token Lens top finding · risk only tints text + border</span></div>
+      <div class="spec-body"><div class="cx-root g-root">
+        <div class="finding">
+          <div class="cx-savings cx-num">−40%/week</div>
+          <div class="cx-sugg-title">One session processed a very large prompt — late turns are the most expensive <span class="cx-tag is-risk-medium">medium risk</span></div>
+          <div class="cx-ev">Session “Redesign Token Lens like context plugin” processed 24,344,867 prompt tokens.</div>
+          <div class="cx-ev">Every turn re-reads the whole history, so cost per turn grows all session.</div>
+          <div class="cx-rows" style="margin-top:12px">
+            <button type="button" class="cx-row" style="height:30px" aria-expanded="false">
+              <span class="cx-row-lbl">System prompt is oversized for what it returns</span>
+              <span class="cx-tag is-exact cx-num">−14%/wk</span>
+              <span class="cx-tag is-risk-low">low risk</span>
+              <span class="cx-row-chev" data-icon="chev" data-size="11"></span>
+            </button>
+          </div>
+          <div class="tag-row" style="margin-top:12px">
+            <span class="cx-tag is-exact cx-num">−14%/wk</span>
+            <span class="cx-tag is-est cx-num">est</span>
+            <span class="cx-tag is-risk-low">low risk</span>
+            <span class="cx-tag is-risk-medium">medium risk</span>
+            <span class="cx-tag is-risk-high">high risk</span>
+          </div>
+        </div>
+        <div class="state-stack" style="margin-top:18px">
+          <div class="cx-status"><div class="t">No data recorded yet.</div><div class="d">Run a Hermes session — the recorder picks it up automatically.</div></div>
+          <div class="cx-status is-warn"><div class="d">Token Lens isn't recording — restart your gateway/CLI session (hooks load at process start).</div></div>
+        </div>
+        <div style="margin-top:14px">
+          <div class="cx-skel" style="height:22px;width:64%;margin-bottom:6px"></div>
+          <div class="cx-skel" style="height:22px;margin-bottom:6px"></div>
+          <div class="cx-skel" style="height:22px;width:82%"></div>
+        </div>
+      </div></div>
+      <p class="spec-caption"><b>Tags are ledger grammar:</b> 10.5px, 16px line, .5px hairline, 4px radius, muted ink; risk-medium/high tint the text and 35% of the border. Skeleton pulse runs 1.2s between .32 and .14 opacity.</p>
+    </div>
+
+    <!-- S8 dialog -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>08</i>Raw context dialog — wire-order tape</span><span class="spec-hint">hover the tape for the 60ms grace · click a segment · ‹ › to step · Esc closes</span></div>
+      <div class="spec-body"><div class="cx-root g-root g-flex">
+        <button type="button" class="cx-btn is-on" data-open-raw>Open Raw context</button>
+        <span class="spec-hint">or click a ledger sub-row above — it deep-links to that bucket</span>
+      </div></div>
+      <p class="spec-caption"><b>Backdrop 55% black + fade .15s; dialog pops .18s</b> from scale .985 / +5px. Segments are the prompt in wire order, 6px at rest, 10 on hover, 12 selected; the readout names label · tokens · offset%. Filters All / Setup / Session sit in the 270px list; stepping onto a hidden part resets the filter.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════ 05 MOTION ══════════════ -->
+  <section id="motion">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Motion</h2></div>
+    <p class="sec-sub">Only colour, opacity, filter and a 5px dialog settle ever animate. There are no moving layouts, no bounce, no scroll effects. Every duration is under 0.2s except the cache bar fill (0.3s) and the skeleton pulse (1.2s).</p>
+    <div class="motion-grid">
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Interaction</th><th>Duration</th><th>Easing</th></tr></thead>
+          <tbody>
+            <tr><td>Buttons, chips, modes, select, cache</td><td><code>.12s</code></td><td>ease</td></tr>
+            <tr><td>Sub-rows, sub-row chevron reveal</td><td><code>.14s</code></td><td>ease</td></tr>
+            <tr><td>Row chevron rotate, bars, tape segments, dialog fade</td><td><code>.15s</code></td><td>ease</td></tr>
+            <tr><td>Rows, tiles, tile border, rail segments</td><td><code>.18s</code></td><td>ease</td></tr>
+            <tr><td>Dialog entrance (opacity + scale .985 + Y 5px)</td><td><code>.18s</code></td><td><code>cubic-bezier(.2,.8,.3,1)</code></td></tr>
+            <tr><td>Cache fill width</td><td><code>.3s</code></td><td>ease</td></tr>
+            <tr><td>Skeleton pulse (.32 ↔ .14)</td><td><code>1.2s ∞</code></td><td>—</td></tr>
+            <tr><td>Hover leave-grace (state machine)</td><td><code>115ms</code> · <code>60ms</code> raw</td><td>timeout</td></tr>
+            <tr><td>Tile hover / press filter</td><td>instant</td><td><code>brightness(1.12)</code> / <code>.88</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="note-card">
+          <b>Hover state machine</b>
+          idle → active(id) → leaving(id). <code>enter</code> cancels a pending leave; re-entering the leaving id is a no-op; a 115ms timer clears only if the id is still current. Sweeping across the 2px moats between tiles never flickers.
+          <div class="grace-demo" id="grace-demo"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <span style="font-size:10.5px;color:var(--cx-text4)">Sweep across these cells — focus follows with a 115ms grace.</span>
+        </div>
+        <div class="note-card">
+          <b>Two-tier dimming</b>
+          <code>hover-dim</code> = the rest receding while hovering; <code>selection-dim</code> = the rest receding while a filter is active. Hover wins when both exist. Tiles .62/.42 · rows .70/.54 · rail .36/.28 · bars .30.
+        </div>
+        <div class="note-card">
+          <b>Reduced motion</b>
+          <code>@media (prefers-reduced-motion: reduce)</code> kills every transition and animation on the root subtree, dialog and backdrop. States still change — instantly.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 06 RULES ══════════════ -->
+  <section id="rules">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Rules of the house</h2></div>
+    <p class="sec-sub">If you remember nothing else, remember these. Each is a number the source actually uses.</p>
+    <ol class="rules">
+      <li><span><b>Ink is #e8e8ea, never #fff.</b> Four neutral levels; hierarchy is opacity and size, and weight never exceeds 600.</span></li>
+      <li><span><b>One accent, one warn, one danger.</b> <code>#7c9cff</code>, <code>#e2b341</code>, <code>#e5534b</code> are for state and focus only — colour otherwise encodes a category.</span></li>
+      <li><span><b>Hairlines are .5px at #2a2a2f;</b> the stronger #3a3a42 is for the dialog edge and the ring track. Never 1px grey, never a drop shadow except the dialog's <code>0 24px 64px rgba(0,0,0,.5)</code>.</span></li>
+      <li><span><b>Radii climb with surface:</b> 3 controls, 4 tiles/buttons/tags, 5 tile, 6 cards/rows/select, 7 tray, 10 dialog, 999 pills.</span></li>
+      <li><span><b>Base type is 13px / 1.35;</b> section titles 12, buttons 11, tags 10.5, axis 10. Headings top out at 16px except the 20–22px cache/savings figures.</span></li>
+      <li><span><b>Rows are 28px</b> (30px on touch), 12px side padding, 8px gap; the bar is 96px × 3px and disappears under 420px. Any figure gets <code>tabular-nums</code>.</span></li>
+      <li><span><b>Hover recolours; it never moves.</b> Transitions 0.12–0.18s ease on colour/opacity only; a 115ms leave-grace; filter brightness 1.12 / .88 on tile press.</span></li>
+      <li><span><b>Dim the rest, never grow the focus.</b> Two tiers; hover-dim beats selection-dim; hit elements flip to inverse ink rather than a brighter hue.</span></li>
+      <li><span><b>Fold small shares:</b> &lt;1.8% into one tile (if ≥0.8%), &lt;0.25% out of the rail, &lt;0.5% unattributed hidden. Hatch anything estimated or residual.</span></li>
+      <li><span><b>Host variables first, fallback second.</b> Every colour is <code>var(--ui-…, fallback)</code>; the page follows the host theme for free. Keep the <code>min-height:0</code> reset on buttons — the host's 44px touch rule breaks treemap tiles.</span></li>
+    </ol>
+    <div class="dont">
+      <b>Don't</b>
+      <p>Saturate the neutrals · use a hue for decoration · round anything above 10px except pills · add shadows to tiles · animate width/height/position of rows or tiles · use a weight above 600 · reach for the source's names or copy — the system is yours, the words were theirs.</p>
+    </div>
+  </section>
+
+  </main>
+
+  <footer>
+    <div class="foot-grid">
+      <span>Source: <code>Theblackcat98/hermes-context</code> @ <code>dd6590c</code> — <code>hermes-context/desktop/plugin.js</code>, <code>token-lens/desktop/plugin.js</code>.<br>Inspired by OpenCode Desktop's Context tab (MIT); this is an independent design system for Hermes plugins.</span>
+      <span>Build with: <code>tokens.css</code> · <code>context-ui.css</code> · <code>context-ui.js</code> · <code>starter.html</code><br>Regenerate this page: <code>python3 build.py</code></span>
+    </div>
+  </footer>
+</div>
+
+<div id="dialog-root"></div>
+
+<script id="kit-js">{{KIT_JS}}</script>
+<script id="tokens-data">window.CX_TOKENS = {{TOKENS_JSON}};</script>
+<script id="gallery-js">
+(function () {
+  'use strict';
+  var T = window.CX_TOKENS;
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
+
+  function hydrate(root) {
+    $$('[data-icon]', root || document).forEach(function (n) {
+      if (n.dataset.iconDone) return;
+      n.dataset.iconDone = '1';
+      n.innerHTML = CX.icon(n.dataset.icon, { size: Number(n.dataset.size) || 13, color: n.dataset.color || 'currentColor', opacity: n.dataset.opacity != null ? Number(n.dataset.opacity) : 1 });
+    });
+  }
+
+  /* ── 02 · swatches ─────────────────────────────────────────────────────── */
+  function renderSwatches() {
+    var box = $('#swatches');
+    if (!box) return;
+    var p = T.color.palette;
+    var rows = [
+      { group: 'ink', label: 'Aa', items: [
+        { name: 'text', tok: '--cx-text', val: p.text.primary, bridge: '--ui-text-primary', role: 'Primary copy, row labels, hero numbers', ink: p.text.primary },
+        { name: 'text2', tok: '--cx-text2', val: p.text.secondary, bridge: '--ui-text-secondary', role: 'Section titles, secondary numbers, evidence', ink: p.text.secondary },
+        { name: 'text3', tok: '--cx-text3', val: p.text.tertiary, bridge: '--ui-text-tertiary', role: 'Muted meta, axis labels, hint text', ink: p.text.tertiary },
+        { name: 'text4', tok: '--cx-text4', val: p.text.quaternary, bridge: '--ui-text-quaternary', role: 'Overlines, chevrons, dim metadata', ink: p.text.quaternary }
+      ]},
+      { group: 'surface', items: [
+        { name: 'card', tok: '--cx-card', val: p.surface.card, bridge: '--ui-bg-secondary', role: 'Rows, cards, the treemap tray', fill: p.surface.card },
+        { name: 'card2', tok: '--cx-card2', val: p.surface.card2, bridge: '--ui-bg-tertiary', role: 'Bar tracks, rail track, pressed wells', fill: p.surface.card2 },
+        { name: 'dialog', tok: '--cx-dialog', val: p.surface.dialog, bridge: '--ui-bg-card', role: 'Dialog sheet, elevated surface', fill: p.surface.dialog },
+        { name: 'backdrop', tok: 'rgba(0,0,0,.55)', val: p.surface.backdrop, bridge: '—', role: 'Dialog scrim, animated fade .15s', fill: 'rgba(0,0,0,.55)' }
+      ]},
+      { group: 'line', items: [
+        { name: 'line', tok: '--cx-line', val: p.line.hairline, bridge: '--ui-stroke-tertiary', role: 'All .5px hairlines: rows, borders, separators', fill: p.line.hairline },
+        { name: 'line2', tok: '--cx-line2', val: p.line.strong, bridge: '--ui-stroke-secondary', role: 'Dialog edge (1px), ring track, strong borders', fill: p.line.strong }
+      ]},
+      { group: 'signal', items: [
+        { name: 'accent', tok: '--cx-accent', val: p.signal.accent, bridge: '--ui-accent', role: 'Focus ring, progress arc, soft-focus outline', fill: p.signal.accent },
+        { name: 'warn', tok: '--cx-warn', val: p.signal.warn, bridge: '--ui-yellow', role: 'Low cache hit, medium risk, estimates', fill: p.signal.warn },
+        { name: 'danger', tok: '--cx-danger', val: p.signal.danger, bridge: '--ui-red', role: 'Gauge ≥90%, high risk, error borders', fill: p.signal.danger }
+      ]},
+      { group: 'control', items: [
+        { name: 'hover', tok: '--cx-hover', val: p.control.hover, bridge: '--ui-control-hover-background', role: 'Row / button / chip / raw-item hover fill', fill: p.control.hover },
+        { name: 'active', tok: '--cx-active', val: p.control.active, bridge: '--ui-control-active-background', role: 'Selected row, toggled button, chip on', fill: p.control.active },
+        { name: 'press', tok: '--cx-press', val: p.control.press, bridge: '--ui-control-press-background', role: 'Press feedback on every control', fill: p.control.press }
+      ]}
+    ];
+    var html = '';
+    rows.forEach(function (row) {
+      row.items.forEach(function (it) {
+        var chip = '';
+        if (row.group === 'ink') {
+          chip = '<div class="chip" style="background:var(--cx-card);color:' + it.ink + '">Aa</div>';
+        } else if (row.group === 'control') {
+          chip = '<div class="chip surface" style="background:linear-gradient(' + it.fill + ',' + it.fill + '),var(--cx-card);color:var(--cx-text3)">' + it.val + '</div>';
+        } else if (row.group === 'line') {
+          chip = '<div class="chip surface" style="background:var(--cx-card);color:var(--cx-text4)"><span style="display:block;width:70%;height:' + (row.items.indexOf(it) === 0 ? '.5' : '1') + 'px;background:' + it.fill + '"></span></div>';
+        } else {
+          chip = '<div class="chip surface" style="background:' + it.fill + ';color:rgba(255,255,255,.42);border-bottom:.5px solid var(--cx-line)">' + (row.items.indexOf(it) === 3 ? '55% over page' : 'surface') + '</div>';
+        }
+        html += '<div class="sw"><div class="chip-wrap">' + chip + '</div>' +
+          '<div class="meta"><div class="name"><span>' + it.name + '</span><code>' + it.tok + '</code></div>' +
+          '<div class="val">' + it.val + ' · ' + it.bridge + '</div>' +
+          '<div class="role">' + it.role + '</div></div></div>';
+      });
+    });
+    box.innerHTML = html;
+  }
+
+  function renderHues() {
+    [['#hues-context', 'context'], ['#hues-tokenlens', 'tokenLens']].forEach(function (pair) {
+      var host = $(pair[0]);
+      if (!host) return;
+      host.innerHTML = T.color.category[pair[1]].map(function (c) {
+        return '<div class="hue" style="--cx-hue:' + c.hue + '">' +
+          '<span class="hue-sw">' + CX.icon(c.icon, { size: 14, color: c.hue }) + '</span>' +
+          '<span class="hue-txt"><b>' + esc(c.label) + '</b><code>' + c.id + ' · ' + c.hue + '</code></span></div>';
+      }).join('');
+    });
+  }
+
+  /* ── generic chips & toggles ──────────────────────────────────────────── */
+  function wireChips() {
+    $$('[data-chip-group]').forEach(function (group) {
+      group.addEventListener('click', function (e) {
+        var b = e.target.closest('.cx-chip');
+        if (!b) return;
+        $$('.cx-chip', group).forEach(function (o) { o.classList.toggle('is-on', o === b); o.setAttribute('aria-selected', o === b ? 'true' : 'false'); });
+      });
+    });
+    var cache = $('[data-cache-toggle]');
+    if (cache) cache.addEventListener('click', function () { cache.classList.toggle('is-on'); });
+  }
+
+  /* ── 04 · demo dataset (Context-shaped) ───────────────────────────────── */
+  var CTX = [
+    { id: 'files', label: 'Files', icon: 'file', group: 'session', value: 99000, children: [
+      { label: 'SKILL.md', tokens: 12400 }, { label: 'plugin.js', tokens: 9800 }, { label: 'plugin_api.py', tokens: 7600 },
+      { label: 'README.md', tokens: 5200 }, { label: 'index.html', tokens: 4100 }, { label: 'build.py', tokens: 3300 },
+      { label: 'tokens.json', tokens: 2400 }, { label: 'design-spec.md', tokens: 1600 }, { label: 'starter.html', tokens: 1100 }, { label: 'context-ui.css', tokens: 900 }
+    ]},
+    { id: 'reasoning', label: 'Thinking', icon: 'bulb', group: 'session', value: 82000, children: [
+      { label: 'Turn 14 thinking', tokens: 16000 }, { label: 'Turn 18 thinking', tokens: 12000 }, { label: 'Turn 22 thinking', tokens: 9000 },
+      { label: 'Turn 26 thinking', tokens: 6000 }, { label: 'Other turns', tokens: 39000 }
+    ]},
+    { id: 'shell', label: 'Shell', icon: 'terminal', group: 'session', value: 26000, children: [
+      { label: 'pytest -q', tokens: 9000 }, { label: 'rg "context"', tokens: 6000 }, { label: 'git diff', tokens: 5000 }, { label: 'npm run build', tokens: 3600 }, { label: 'other calls', tokens: 2400 }
+    ]},
+    { id: 'web', label: 'Web', icon: 'globe', group: 'session', value: 19000, children: [{ label: 'web_search', tokens: 10500 }, { label: 'web_extract', tokens: 8500 }] },
+    { id: 'tools', label: 'Other tools', icon: 'dots', group: 'session', value: 7300, children: [{ label: 'delegate_task', tokens: 3100 }, { label: 'todo_list', tokens: 2400 }, { label: 'process_manage', tokens: 1800 }] },
+    { id: 'chat', label: 'Messages', icon: 'bubble', group: 'session', value: 6700, children: [{ label: 'User messages', tokens: 3600 }, { label: 'Assistant messages', tokens: 3100 }] },
+    { id: 'catalog', label: 'Tool catalog', icon: 'list', group: 'setup', value: 12000, children: [
+      { label: 'terminal', tokens: 3600 }, { label: 'web_search', tokens: 2600 }, { label: 'browser_exec', tokens: 2200 }, { label: 'delegate_task', tokens: 1800 }, { label: 'other tools', tokens: 1800 }
+    ]},
+    { id: 'rules', label: 'Project rules', icon: 'book', group: 'setup', value: 5100, children: [{ label: '.hermes.md', tokens: 3900 }, { label: 'Operating Policy', tokens: 1200 }] },
+    { id: 'guidance', label: 'Runtime guidance', icon: 'shield', group: 'setup', value: 2600, children: [{ label: 'Tool-use enforcement', tokens: 900 }, { label: 'Execution discipline', tokens: 700 }, { label: 'Finishing the job', tokens: 500 }, { label: 'Tool persistence', tokens: 500 }] },
+    { id: 'skills', label: 'Skills', icon: 'cap', group: 'setup', value: 1900, children: [{ label: 'design-labs', tokens: 500 }, { label: 'hermes-agent', tokens: 400 }, { label: 'colab-operator', tokens: 350 }, { label: 'other skills', tokens: 650 }] },
+    { id: 'baseline', label: 'System', icon: 'sliders', group: 'setup', value: 1500, children: [{ label: 'Identity / preamble', tokens: 1500 }] },
+    { id: 'memory', label: 'Memory', icon: 'stack', group: 'setup', value: 1300, children: [{ label: 'USER PROFILE', tokens: 800 }, { label: 'Hindsight block', tokens: 500 }] },
+    { id: 'env', label: 'Environment', icon: 'globe', group: 'setup', value: 213, children: [{ label: 'Runtime environment', tokens: 213 }] }
+  ];
+  var BY_ID = {};
+  CTX.forEach(function (b) { BY_ID[b.id] = b; b.hue = 'var(--cx-hue-' + b.id + ')'; });
+  var CTX_TOTAL = CTX.reduce(function (a, b) { return a + b.value; }, 0);
+
+  /* ── 03 · rail ─────────────────────────────────────────────────────────── */
+  (function renderRail() {
+    var host = $('#rail-demo');
+    if (!host) return;
+    var segs = CTX.filter(function (b) { return b.value / CTX_TOTAL >= 0.0025; });
+    host.innerHTML = '<div class="cx-rail-track"></div><div class="cx-rail-segs">' +
+      segs.map(function (b) { return '<span class="cx-rail-seg" data-rail="' + b.id + '" style="flex-grow:' + b.value + ';--cx-hue:var(--cx-hue-' + b.id + ')"></span>'; }).join('') +
+      '</div><div class="cx-rail-notch" style="left:calc(82% - .75px)"></div>';
+  })();
+
+  function wireRail() {
+    var host = $('#rail-demo');
+    if (!host) return;
+    mapEls.rail = {};
+    $$('[data-rail]', host).forEach(function (seg) { mapEls.rail[seg.dataset.rail] = seg; });
+  }
+
+  /* ── 04 · treemap + ledger ─────────────────────────────────────────────── */
+  var mapState = { sel: null, hov: null, expanded: {}, all: {} };
+  var mapEls = { tiles: {}, rows: {}, sub: {}, chev: {}, rail: null };
+  var mapW = 0, mapSmall = [], mapFocus = null;
+  var hovMachine = CX.graceHover(115, function (id) { mapState.hov = id; paintMap(); });
+
+  function catHit(focusId, catId) {
+    if (!focusId) return false;
+    if (focusId === CX.SMALL_KEY) return catId === CX.SMALL_KEY || mapSmall.indexOf(catId) >= 0;
+    return focusId === catId || (catId === CX.SMALL_KEY && mapSmall.indexOf(focusId) >= 0);
+  }
+  function dimOf(id) {
+    var key = mapState.hov || mapState.sel;
+    if (!key || catHit(key, id)) return 0;
+    return mapState.hov ? 2 : 1;
+  }
+
+  function isSelId(id) {
+    return mapState.sel === id || (mapState.sel === CX.SMALL_KEY && (id === CX.SMALL_KEY || mapSmall.indexOf(id) >= 0));
+  }
+
+  function paintMap() {
+    var focus = mapState.hov || mapState.sel;
+    Object.keys(mapEls.tiles).forEach(function (id) {
+      var t = mapEls.tiles[id];
+      var hit = focus ? catHit(focus, id) : false;
+      var dim = dimOf(id);
+      t.el.classList.toggle('is-sel', isSelId(id));
+      t.el.classList.toggle('is-hit', Boolean(focus) && hit);
+      t.el.classList.toggle('is-dim-hov', dim === 2);
+      t.el.classList.toggle('is-dim-sel', dim === 1);
+      t.el.setAttribute('aria-pressed', isSelId(id) ? 'true' : 'false');
+    });
+    Object.keys(mapEls.rows).forEach(function (id) {
+      var r = mapEls.rows[id];
+      var hit = focus ? catHit(focus, id) : false;
+      var dim = dimOf(id);
+      r.classList.toggle('is-sel', mapState.sel === id);
+      r.classList.toggle('is-hov', mapState.hov === id);
+      r.classList.toggle('is-hit', Boolean(focus) && hit);
+      r.classList.toggle('is-dim-hov', dim === 2);
+      r.classList.toggle('is-dim-sel', dim === 1);
+      var chev = mapEls.chev[id];
+      if (chev) chev.classList.toggle('is-open', Boolean(mapState.expanded[id]));
+      var sub = mapEls.sub[id];
+      if (sub) sub.hidden = !mapState.expanded[id];
+      r.setAttribute('aria-expanded', String(Boolean(mapState.expanded[id])));
+    });
+    if (mapEls.rail) {
+      Object.keys(mapEls.rail).forEach(function (id) {
+        var seg = mapEls.rail[id];
+        var hit = focus ? catHit(focus, id) : false;
+        var dim = dimOf(id);
+        seg.classList.toggle('is-hit', Boolean(focus) && hit);
+        seg.classList.toggle('is-dim-hov', dim === 2);
+        seg.classList.toggle('is-dim-sel', dim === 1);
+      });
+    }
+  }
+
+  function renderSubs(id) {
+    var b = BY_ID[id], host = mapEls.sub[id];
+    if (!b || !host) return;
+    var items = b.children || [];
+    var all = mapState.all[id];
+    var vis = all ? items : items.slice(0, 8);
+    var html = vis.map(function (it) {
+      return '<button type="button" class="cx-sub-row" data-subrow="' + id + '">' +
+        '<i class="cx-sub-dot" style="background:var(--cx-hue-' + id + ')"></i>' +
+        '<span class="cx-sub-lbl">' + esc(it.label) + '</span>' +
+        '<span class="cx-sub-chev" data-icon="chev" data-size="10"></span>' +
+        '<span class="cx-sub-tok cx-num">' + CX.fmtTok(it.tokens) + '</span></button>';
+    }).join('');
+    if (items.length > 8 && !all) html += '<button type="button" class="cx-sub-footrow" data-more="' + id + '">Show ' + (items.length - 8) + ' more</button>';
+    html += '<button type="button" class="cx-sub-footrow" data-rawall="' + id + '">Largest ' + vis.length + ' of ' + items.length + ' · click to view all in Raw</button>';
+    host.innerHTML = html;
+    hydrate(host);
+  }
+
+  function buildLedger() {
+    var host = $('#ledger-demo');
+    if (!host) return;
+    var groups = [['session', 'Session'], ['setup', 'Setup & rules']];
+    var html = '';
+    groups.forEach(function (g) {
+      var list = CTX.filter(function (b) { return b.group === g[0]; }).sort(function (a, b) { return b.value - a.value; });
+      if (!list.length) return;
+      var total = list.reduce(function (a, b) { return a + b.value; }, 0);
+      html += '<div class="cx-group"><div class="cx-group-h"><span>' + g[1] + '</span><span class="cx-num">' + CX.fmtTok(total) + '</span></div><div class="cx-rows">';
+      list.forEach(function (b) {
+        var share = b.value / CTX_TOTAL;
+        html += '<button type="button" class="cx-row" data-row="' + b.id + '" style="--cx-hue:var(--cx-hue-' + b.id + ')" aria-expanded="false">' +
+          '<span data-icon="' + b.icon + '" data-size="13" data-color="var(--cx-hue)"></span>' +
+          '<span class="cx-row-lbl">' + esc(b.label) + '</span>' +
+          '<span class="cx-row-bar"><i style="width:' + Math.max(2, Math.min(100, share * 100)) + '%"></i></span>' +
+          '<span class="cx-row-tok cx-num">' + CX.fmtTok(b.value) + '</span>' +
+          '<span class="cx-row-pct cx-num">' + CX.fmtPct(share) + '</span>' +
+          '<span class="cx-row-chev" data-icon="chev" data-size="11"></span></button>' +
+          '<div class="cx-sub" hidden data-sub="' + b.id + '"></div>';
+      });
+      html += '</div></div>';
+    });
+    host.innerHTML = html;
+    hydrate(host);
+    $$('[data-row]', host).forEach(function (rowEl) {
+      var id = rowEl.dataset.row;
+      mapEls.rows[id] = rowEl;
+      mapEls.chev[id] = $('.cx-row-chev', rowEl);
+      mapEls.sub[id] = $('[data-sub="' + id + '"]', host);
+      rowEl.addEventListener('mouseenter', function () { hovMachine.enter(id); });
+      rowEl.addEventListener('mouseleave', function () { hovMachine.leave(id); });
+    });
+    host.addEventListener('click', function (e) {
+      var rowEl = e.target.closest('[data-row]');
+      if (rowEl) {
+        var id = rowEl.dataset.row, b = BY_ID[id];
+        if (!b) return;
+        if (id === 'unattributed') { mapState.sel = mapState.sel === id ? null : id; paintMap(); return; }
+        if (!(b.children && b.children.length)) return;
+        mapState.sel = mapState.sel === id ? null : id;
+        mapState.expanded[id] = !mapState.expanded[id];
+        if (mapState.expanded[id]) renderSubs(id);
+        paintMap();
+        return;
+      }
+      var more = e.target.closest('[data-more]');
+      if (more) { mapState.all[more.dataset.more] = true; renderSubs(more.dataset.more); paintMap(); return; }
+      var rawall = e.target.closest('[data-rawall]');
+      if (rawall) { openRaw({ bucket: rawall.dataset.rawall }); return; }
+      var subrow = e.target.closest('[data-subrow]');
+      if (subrow) { openRaw({ bucket: subrow.dataset.subrow }); return; }
+    });
+  }
+
+  var mapInner = $('#map-inner');
+  function renderTiles() {
+    if (!mapInner) return;
+    var entries = CTX.map(function (b) { return { id: b.id, label: b.label, value: b.value }; });
+    var map = CX.buildMap(entries, mapW, { smallLabel: 'Setup' });
+    if (!map) return;
+    mapSmall = map.smalls;
+    mapInner.style.height = map.mapH + 'px';
+    mapEls.tiles = {};
+    var html = '';
+    map.tiles.forEach(function (t) {
+      var id = t.id;
+      var hueVar = id === CX.SMALL_KEY ? 'var(--cx-hue-small)' : 'var(--cx-hue-' + id + ')';
+      var hue = hueVar;
+      var smallHit = id === CX.SMALL_KEY;
+      var icon = smallHit ? 'dots' : BY_ID[id].icon;
+      var cls = 'cx-tile' + (t.tall ? ' is-tall' : '') + (t.showName ? '' : ' is-mini');
+      var inner = '';
+      if (t.showName) {
+        inner += '<span class="cx-tile-name">' + CX.icon(icon, { size: 12, color: hue }) + '<span>' + esc(t.label) + '</span></span>';
+        if (t.showVal) inner += '<span class="cx-tile-val"><span class="cx-tile-pct cx-num">' + CX.fmtPct(t.share) + '</span>' + (t.tall ? '<span class="cx-tile-tok cx-num">' + CX.fmtTok(t.value) + '</span>' : '') + '</span>';
+      } else if (t.mini) {
+        if (t.rw >= 46 && t.rh >= 58) {
+          inner += '<span class="cx-tile-ico is-corner">' + CX.icon(icon, { size: 13, color: hue }) + '</span>' +
+            '<span class="cx-tile-pct cx-num" style="position:static;font-size:12px;font-weight:500;color:var(--cx-text)">' + CX.fmtPct(t.share) + '</span>';
+        } else {
+          inner += '<span class="cx-tile-ico">' + CX.icon(icon, { size: 14, color: hue }) + '</span>';
+        }
+      }
+      html += '<button type="button" class="' + cls + '" data-tile="' + id + '" style="left:' + (t.x + 2) + 'px;top:' + (t.y + 2) + 'px;width:' + (t.w - 2) + 'px;height:' + (t.h - 2) + 'px;--cx-hue:' + hueVar + '" title="' + esc(t.label) + ' · ' + CX.fmtTok(t.value) + ' tokens (' + CX.fmtPct(t.share) + ') — click to filter" aria-pressed="false">' +
+        '<span class="cx-tile-in">' + inner + '</span></button>';
+    });
+    mapInner.innerHTML = html;
+    $$('.cx-tile', mapInner).forEach(function (tileEl) {
+      var id = tileEl.dataset.tile;
+      mapEls.tiles[id] = { el: tileEl };
+      tileEl.addEventListener('mouseenter', function () { hovMachine.enter(id); });
+      tileEl.addEventListener('mouseleave', function () { hovMachine.leave(id); });
+      tileEl.addEventListener('click', function () {
+        var next = mapState.sel === id ? null : id;
+        mapState.sel = next;
+        if (id !== CX.SMALL_KEY && BY_ID[id]) {
+          mapState.expanded[id] = !mapState.expanded[id];
+          if (mapState.expanded[id]) renderSubs(id);
+        }
+        paintMap();
+      });
+    });
+    var totalEl = $('#map-total');
+    if (totalEl) totalEl.textContent = CX.fmtTok(CTX_TOTAL) + ' tokens · ' + CTX.length + ' buckets';
+    paintMap();
+  }
+
+  /* ── 05 · temporal strip ───────────────────────────────────────────────── */
+  function renderStrip() {
+    var host = $('#strip-panels');
+    if (!host) return;
+    var cats = ['files', 'reasoning', 'shell', 'web', 'catalog', 'chat'];
+    var steps = [];
+    var prompt = 24000;
+    for (var i = 0; i < 40; i++) {
+      var spike = (i === 8 || i === 23 || i === 31) ? 26000 : 0;
+      var delta = 500 + ((i * 37) % 13) * 210 + spike;
+      prompt += delta;
+      steps.push({ i: i + 1, delta: delta, prompt: prompt, cat: cats[(i * 7 + (spike ? 1 : 0)) % cats.length] });
+    }
+    var maxDelta = Math.max.apply(null, steps.map(function (s) { return s.delta; }));
+    var maxPrompt = Math.max.apply(null, steps.map(function (s) { return s.prompt; }));
+    function bars(mode) {
+      return steps.map(function (s) {
+        var val = mode === 'total' ? s.prompt : s.delta;
+        var max = mode === 'total' ? maxPrompt : maxDelta;
+        var h = Math.max(2, Math.round(val / max * 40));
+        var peak = mode !== 'total' && val === maxDelta;
+        var fill = mode === 'total' ? 'var(--cx-text3)' : 'var(--cx-hue-' + s.cat + ')';
+        var op = mode === 'total' ? (peak ? .96 : .62) : (peak ? .96 : .8);
+        return '<div class="cx-bar" style="height:' + h + 'px;background:' + fill + ';opacity:' + op + '"></div>';
+      }).join('');
+    }
+    var first = steps[0], last = steps[steps.length - 1];
+    var midAdded = 'peak +' + CX.fmtTok(maxDelta);
+    var midTotal = 'compact ' + CX.fmtTok(Math.round(maxPrompt * .6));
+    var addedPanel = '<div class="cx-card"><div class="cx-chart cx-dotgrid" role="img" aria-label="Prompt growth across 40 assistant turns">' + bars('added') + '</div>' +
+      '<div class="cx-axis cx-num"><span>#' + first.i + ' · ' + CX.fmtTok(first.prompt) + '</span><span>' + midAdded + '</span><span class="r">#' + last.i + ' · ' + CX.fmtTok(last.prompt) + '</span></div></div>';
+    var totalPanel = '<div class="cx-card"><div class="cx-chart cx-dotgrid" role="img" aria-label="Cumulative prompt size across 40 assistant turns">' + bars('total') + '</div>' +
+      '<div class="cx-axis cx-num"><span>#' + first.i + ' · ' + CX.fmtTok(first.prompt) + '</span><span>' + midTotal + '</span><span class="r">#' + last.i + ' · ' + CX.fmtTok(last.prompt) + '</span></div></div>';
+    var cachePanel = '<div class="cx-card cx-cache-card cx-dotgrid" style="color:var(--cx-text)"><div style="display:flex;align-items:baseline;gap:10px"><span class="cx-cache-big cx-num">97.61%</span><span class="cx-muted" style="font-size:11px">share of prompt tokens served from cache · 512 requests</span></div>' +
+      '<div class="cx-cache-bar"><div class="cx-cache-fill" style="width:97.61%"></div></div>' +
+      '<div class="cx-cache-meta"><span>1,208,442 read</span><span>29,613 fresh</span><span>3,102 write</span><span>last request 41,880 read</span></div></div>';
+    host.innerHTML = '<div data-strip="added">' + addedPanel + '</div><div data-strip="total" hidden>' + totalPanel + '</div><div data-strip="cache" hidden>' + cachePanel + '</div>';
+    var modes = $('#strip-modes'), titleEl = $('#strip-title');
+    if (modes) {
+      modes.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-mode]');
+        if (!b) return;
+        $$('[data-mode]', modes).forEach(function (o) { o.classList.toggle('is-on', o === b); });
+        $$('[data-strip]', host).forEach(function (p) { p.hidden = p.dataset.strip !== b.dataset.mode; });
+        if (titleEl) titleEl.textContent = b.dataset.mode === 'added' ? 'Added over time' : b.dataset.mode === 'total' ? 'Cumulative growth' : 'Cache hit rate';
+      });
+    }
+  }
+
+  /* ── 06 · stacked bars ─────────────────────────────────────────────────── */
+  function renderStack() {
+    var host = $('#stack-demo');
+    if (!host) return;
+    var M = 1000000;
+    var bars = [
+      { label: 'Dec 12', seg: { tool_results: 18 * M, 'history.assistant': 12 * M, system_prompt: 4 * M } },
+      { label: 'Dec 13', seg: { tool_results: 42 * M, 'history.assistant': 22 * M, system_prompt: 6 * M } },
+      { label: 'Dec 14', seg: { tool_results: 96 * M, 'history.assistant': 60 * M, system_prompt: 14 * M, 'history.user': 6 * M } },
+      { label: 'Dec 15', seg: { tool_results: 130 * M, 'history.assistant': 84 * M, system_prompt: 24 * M, 'history.user': 8 * M, output: 4 * M } },
+      { label: 'Dec 16', seg: { tool_results: 84 * M, 'history.assistant': 62 * M, system_prompt: 18 * M, 'history.user': 7 * M } },
+      { label: 'Dec 17', seg: { tool_results: 104 * M, 'history.assistant': 74 * M, system_prompt: 22 * M, 'history.user': 8 * M } },
+      { label: 'Dec 18', seg: { tool_results: 62 * M, 'history.assistant': 44 * M, system_prompt: 12 * M, 'history.user': 5 * M, output: 3 * M } },
+      { label: 'Dec 19', seg: { tool_results: 38 * M, 'history.assistant': 28 * M, system_prompt: 8 * M, 'history.user': 4 * M } }
+    ];
+    var stackCats = ['tool_results', 'history.assistant', 'system_prompt', 'history.user', 'output'];
+    var hueVar = { tool_results: 'cx-hue-tool-results', 'history.assistant': 'cx-hue-history-assistant', system_prompt: 'cx-hue-system-prompt', 'history.user': 'cx-hue-history-user', output: 'cx-hue-output' };
+    var totals = bars.map(function (b) { return stackCats.reduce(function (a, c) { return a + (b.seg[c] || 0); }, 0); });
+    var max = Math.max.apply(null, totals);
+    var peakIdx = totals.indexOf(max);
+    var html = '<div class="cx-card"><div class="cx-stackchart cx-dotgrid" role="img" aria-label="Daily tokens by category">';
+    bars.forEach(function (b, i) {
+      var total = totals[i];
+      html += '<div class="cx-stackbar" style="height:' + Math.max(2, Math.round(total / max * 64)) + 'px;opacity:' + (i === peakIdx && bars.length > 1 ? 1 : .82) + '" title="' + b.label + ': ' + CX.fmtTok(total) + ' tokens">';
+      stackCats.forEach(function (c) {
+        var v = b.seg[c] || 0;
+        if (v <= 0) return;
+        html += '<div class="cx-seg" style="height:' + (v / total * 100) + '%;background:var(--' + hueVar[c] + ')"></div>';
+      });
+      html += '</div>';
+    });
+    html += '</div><div class="cx-axis cx-num"><span>' + bars[0].label + '</span><span>peak ' + CX.fmtTok(max) + '</span><span class="r">' + bars[bars.length - 1].label + '</span></div></div>';
+    host.innerHTML = html;
+  }
+
+  /* ── 08 · raw context dialog ───────────────────────────────────────────── */
+  var PARTS = [
+    { id: 'p-baseline', group: 'setup', bucket: 'baseline', label: 'System prompt · identity', tokens: 1500, chars: 5980,
+      text: 'You are Hermes, running on a headless Dell OptiPlex 5070 micro.\nYou serve the user on this box.\nTalk to the user directly — no preamble, no corporate mush.' },
+    { id: 'p-guidance', group: 'setup', bucket: 'guidance', label: 'Runtime guidance · tool-use', tokens: 1400, chars: 5620,
+      text: 'You MUST use your tools to take action — do not describe what you would do.\nKeep working until the task is actually complete.\nUse tools whenever they improve correctness, completeness, or grounding.' },
+    { id: 'p-rules', group: 'setup', bucket: 'rules', label: 'Project rules · .hermes.md', tokens: 3200, chars: 12840,
+      text: '# Hermes Workspace — Operating Rules\n\n- Building something lasting → projects/<stage>/<YYYY-kebab-name>/\n- Findings worth keeping → knowledge/research/<topic>/\n- Transient files → work/scratch/ (short-lived)' },
+    { id: 'p-skills', group: 'setup', bucket: 'skills', label: 'Skills · <available_skills>', tokens: 1900, chars: 7600,
+      text: 'autonomous-ai-agents: agent-delegation, hermes-agent\ncreative: ascii-art, code-drawn-film, diagram-images, extract-taste\nsoftware-development: design-labs, hermes-agent-skill-authoring, plan, spike' },
+    { id: 'p-memory', group: 'setup', bucket: 'memory', label: 'Memory · USER PROFILE + Hindsight', tokens: 1300, chars: 5200,
+      text: 'USER PROFILE: Short, direct, no preamble; rich formatting liberally (tables, task lists, details).\nExpects claims verified against ground truth.\nHindsight: active bank `hermes` — retained turns, decisions, corrections.' },
+    { id: 'p-catalog', group: 'setup', bucket: 'catalog', label: 'Tool catalog · 25 schemas', tokens: 12000, chars: 48000,
+      text: 'tool: terminal — Run shell commands on the OS/backend named in your environment section.\ntool: read_file — Read a text file with line numbers and pagination.\ntool: patch — Targeted find-and-replace edits in files.\ntool: web_search — Search the web: returns titles, URLs and snippets.' },
+    { id: 'p-chat', group: 'session', bucket: 'chat', label: 'Messages · latest turns', tokens: 6700, chars: 26800,
+      text: 'user: Thoroughly document the UI/UX interactions, animations, color choices and style of my plugins context and the new token lense redesign…\nassistant: I need to extract the design tokens from both plugin.js files first.' },
+    { id: 'p-reasoning', group: 'session', bucket: 'reasoning', label: 'Thinking · reasoning traces', tokens: 82000, chars: 328000,
+      text: '[reasoning] The shared CSS is nearly identical — hc- and tl- prefixes over the same values.\n[reasoning] Token Lens adds window chips, a work grid and tags; keep the rest untouched.' },
+    { id: 'p-shell', group: 'session', bucket: 'shell', label: 'Shell · terminal output', tokens: 26000, chars: 104000,
+      text: '$ pytest -q\ntoken-lens: 137 passed in 14.02s\n$ node --check hermes-context/desktop/plugin.js\nok' },
+    { id: 'p-files', group: 'session', bucket: 'files', label: 'Files · read / edited', tokens: 99000, chars: 396000,
+      text: 'plugin.js (1,751 lines) · token-lens/desktop/plugin.js (1,354 lines)\ntokens.json · design-spec.md · context-ui.css · starter.html' },
+    { id: 'p-web', group: 'session', bucket: 'web', label: 'Web · search + extract', tokens: 19000, chars: 76000,
+      text: 'web_search: "squarified treemap algorithm" → 5 results\nweb_extract: opendesign.dev/context → 14,200 chars' }
+  ];
+  var BUCKET_VAR = { baseline: 'cx-hue-baseline', guidance: 'cx-hue-guidance', rules: 'cx-hue-rules', skills: 'cx-hue-skills', memory: 'cx-hue-memory', catalog: 'cx-hue-catalog', mcp: 'cx-hue-mcp', env: 'cx-hue-env', chat: 'cx-hue-chat', reasoning: 'cx-hue-reasoning', shell: 'cx-hue-shell', files: 'cx-hue-files', codemode: 'cx-hue-codemode', subagents: 'cx-hue-subagents', web: 'cx-hue-web', tools: 'cx-hue-tools', unattributed: 'cx-hue-unattributed' };
+  var rawOpen = null;
+
+  function openRaw(opts) {
+    opts = opts || {};
+    if (rawOpen) closeRaw();
+    var root = $('#dialog-root');
+    var state = { group: 'all', q: '', picked: null, hov: null, copied: false, bucket: opts.bucket || null };
+    var total = PARTS.reduce(function (a, p) { return a + p.tokens; }, 0);
+    var offsets = {};
+    var run = 0;
+    PARTS.forEach(function (p) { offsets[p.id] = run; run += p.tokens; });
+    var hov = CX.graceHover(CX.GRACE_MS, function (id) { state.hov = id; paintTape(); paintHover(); });
+
+    root.innerHTML =
+      '<div class="cx-backdrop" data-raw-backdrop>' +
+        '<div class="cx-dialog" role="dialog" aria-modal="true" aria-label="Raw context">' +
+          '<div class="cx-dialog-h">' +
+            '<span class="cx-dialog-t">Raw context</span>' +
+            '<span class="cx-muted" style="font-size:11px">' + PARTS.length + ' parts · ' + CX.fmtTok(total) + ' tokens</span>' +
+            '<span style="flex:1"></span>' +
+            '<button type="button" class="cx-btn cx-btn--icon" data-raw-close aria-label="Close" title="Close (Esc)">' + CX.icon('x', { size: 14 }) + '</button>' +
+          '</div>' +
+          '<div class="cx-tape" data-raw-tape></div>' +
+          '<div class="cx-dialog-b">' +
+            '<div class="cx-raw-list" data-raw-list>' +
+              '<div class="cx-raw-filter">' +
+                '<button type="button" class="cx-pill is-on" data-raw-group="all">All</button>' +
+                '<button type="button" class="cx-pill" data-raw-group="setup">Setup</button>' +
+                '<button type="button" class="cx-pill" data-raw-group="session">Session</button>' +
+                '<input class="cx-input" data-raw-q placeholder="Filter…" aria-label="Filter raw parts">' +
+              '</div>' +
+              '<div data-raw-entries></div>' +
+            '</div>' +
+            '<div class="cx-raw-view" data-raw-view></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    var backdrop = $('[data-raw-backdrop]', root);
+    var tapeEl = $('[data-raw-tape]', root);
+    var listEl = $('[data-raw-list]', root);
+    var entriesEl = $('[data-raw-entries]', root);
+    var viewEl = $('[data-raw-view]', root);
+    var inputEl = $('[data-raw-q]', root);
+
+    /* tape: one segment per part, dividers between groups */
+    tapeEl.innerHTML = '<div class="cx-tape-frame"><div class="cx-tape-track"></div><div class="cx-tape-segs">' +
+      PARTS.map(function (p, i) {
+        var div = (i > 0 && PARTS[i - 1].group !== p.group) ? '<span class="cx-tape-div"></span>' : '';
+        return div + '<button type="button" class="cx-tape-seg" data-tape="' + p.id + '" style="flex-grow:' + p.tokens + ';background:var(--' + (BUCKET_VAR[p.bucket] || 'cx-text4') + ')" title="' + esc(p.label) + ' · ' + CX.fmtTok(p.tokens) + ' tok — click to open" aria-label="' + esc(p.label) + '"></button>';
+      }).join('') +
+      '</div></div><div class="cx-tape-read" data-tape-read></div>';
+
+    function visible() {
+      var needle = state.q.trim().toLowerCase();
+      return PARTS.filter(function (p) {
+        if (state.group !== 'all' && p.group !== state.group) return false;
+        if (state.bucket && p.bucket !== state.bucket) return false;
+        if (needle && (p.label + ' ' + p.text).toLowerCase().indexOf(needle) < 0) return false;
+        return true;
+      });
+    }
+    function cur() { return PARTS.filter(function (p) { return p.id === state.picked; })[0] || null; }
+    function activePart() {
+      var h = state.hov ? PARTS.filter(function (p) { return p.id === state.hov; })[0] : null;
+      return h || cur() || visible()[0] || PARTS[0];
+    }
+    function paintTape() {
+      var segs = $$('[data-tape]', tapeEl);
+      var hasHov = Boolean(state.hov);
+      tapeEl.classList.toggle('has-hov', hasHov);
+      segs.forEach(function (s) {
+        s.classList.toggle('is-hov', s.dataset.tape === state.hov);
+        s.classList.toggle('is-sel', s.dataset.tape === state.picked);
+      });
+      var a = activePart();
+      var read = $('[data-tape-read]', tapeEl);
+      if (!a || !read) return;
+      var off = offsets[a.id] || 0;
+      read.innerHTML = '<span class="l"><i style="background:var(--' + (BUCKET_VAR[a.bucket] || 'cx-text4') + ')"></i><span style="overflow:hidden;text-overflow:ellipsis">' + esc(a.label) + '</span> <span class="cx-num" style="color:var(--cx-text4);flex-shrink:0">' + CX.fmtTok(a.tokens) + '</span></span>' +
+        '<span class="cx-num" title="~' + CX.fmtNum(off) + ' tokens into the prompt">' + Math.round(off / total * 100) + '%</span>';
+    }
+    function paintList() {
+      var list = visible();
+      var html = '';
+      ['setup', 'session'].forEach(function (g) {
+        var inGroup = list.filter(function (p) { return p.group === g; });
+        if (!inGroup.length) return;
+        var all = PARTS.filter(function (p) { return p.group === g; });
+        var tok = all.reduce(function (a, p) { return a + p.tokens; }, 0);
+        html += '<div class="cx-raw-head"><span>' + (g === 'setup' ? 'SETUP &amp; RULES' : 'SESSION') + '</span><b>' + all.length + ' · ' + CX.fmtTok(tok) + '</b></div>';
+        inGroup.forEach(function (p) {
+          html += '<button type="button" class="cx-raw-item' + (p.id === state.picked ? ' is-on' : '') + '" data-part="' + p.id + '">' +
+            '<i style="width:6px;height:6px;border-radius:2px;background:var(--' + (BUCKET_VAR[p.bucket] || 'cx-text4') + ');opacity:' + (p.id === state.picked ? 1 : .52) + ';flex-shrink:0;display:inline-block"></i>' +
+            '<span class="l">' + esc(p.label) + '</span><span class="t">' + CX.fmtTok(p.tokens) + '</span></button>';
+        });
+      });
+      entriesEl.innerHTML = html || '<div class="cx-empty-raw" style="padding:16px 6px">No parts match.</div>';
+      $$('[data-raw-group]', root).forEach(function (b) { b.classList.toggle('is-on', b.dataset.rawGroup === state.group); });
+    }
+    function paintHover() { /* list hover parity is optional; tape carries the readout */ }
+    function paintView() {
+      var list = visible();
+      var c = cur() || list[0] || null;
+      if (!c) { viewEl.innerHTML = '<div class="cx-empty-raw">No parts match.</div>'; return; }
+      var idx = PARTS.indexOf(c);
+      var prevDis = idx <= 0, nextDis = idx >= PARTS.length - 1;
+      viewEl.innerHTML =
+        '<div class="cx-raw-view-h">' +
+          '<span class="l">' + esc(c.label) + ' · ' + CX.fmtTok(c.tokens) + ' tok · ' + CX.fmtInt(c.chars) + ' chars' + (c.truncated ? ' · truncated' : '') + '</span>' +
+          '<span style="display:inline-flex;gap:4px;align-items:center;flex-shrink:0">' +
+            '<button type="button" class="cx-btn cx-nav-btn" data-raw-prev title="Previous part" aria-label="Previous part"' + (prevDis ? ' disabled' : '') + '>' + CX.icon('chevl', { size: 12 }) + '</button>' +
+            '<button type="button" class="cx-btn cx-nav-btn" data-raw-next title="Next part" aria-label="Next part"' + (nextDis ? ' disabled' : '') + '>' + CX.icon('chev', { size: 12 }) + '</button>' +
+            '<button type="button" class="cx-btn" data-raw-copy title="Copy text">' + CX.icon('copy', { size: 12 }) + '<span data-copy-label>' + (state.copied ? 'Copied' : 'Copy') + '</span></button>' +
+          '</span>' +
+        '</div>' +
+        '<pre class="cx-raw-pre">' + esc(c.text || '(empty)') + '</pre>';
+    }
+    function select(p) {
+      if (!p) return;
+      if (state.group !== 'all' && p.group !== state.group) { state.group = 'all'; }
+      if (state.bucket && p.bucket !== state.bucket) { state.bucket = null; }
+      if (state.q.trim() && visible().indexOf(p) < 0) { state.q = ''; inputEl.value = ''; }
+      state.picked = p.id;
+      state.copied = false;
+      renderAll();
+      var row = $('[data-part="' + p.id + '"]', entriesEl);
+      if (row && row.scrollIntoView) row.scrollIntoView({ block: 'nearest' });
+    }
+    function renderAll() { paintList(); paintView(); paintTape(); }
+    function step(delta) {
+      var c = cur(); if (!c) return;
+      var idx = PARTS.indexOf(c) + delta;
+      if (idx < 0 || idx >= PARTS.length) return;
+      select(PARTS[idx]);
+    }
+    function close() { closeRaw(); }
+
+    /* initial pick */
+    var initial = null;
+    if (state.bucket) {
+      initial = PARTS.filter(function (p) { return p.bucket === state.bucket; })[0] || null;
+    }
+    if (!initial && visible().length) initial = visible()[0];
+    if (initial) state.picked = initial.id;
+    renderAll();
+
+    /* events */
+    backdrop.addEventListener('mousedown', function (e) { if (e.target === backdrop) close(); });
+    $('[data-raw-close]', root).addEventListener('click', close);
+    tapeEl.addEventListener('mouseover', function (e) { var s = e.target.closest('[data-tape]'); if (s) hov.enter(s.dataset.tape); });
+    tapeEl.addEventListener('mouseout', function (e) { var s = e.target.closest('[data-tape]'); if (s) hov.leave(s.dataset.tape); });
+    tapeEl.addEventListener('click', function (e) {
+      var s = e.target.closest('[data-tape]'); if (!s) return;
+      var p = PARTS.filter(function (x) { return x.id === s.dataset.tape; })[0];
+      select(p);
+    });
+    entriesEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-part]'); if (!b) return;
+      var p = PARTS.filter(function (x) { return x.id === b.dataset.part; })[0];
+      select(p);
+    });
+    entriesEl.addEventListener('mouseover', function (e) { var b = e.target.closest('[data-part]'); if (b) hov.enter(b.dataset.part); });
+    entriesEl.addEventListener('mouseout', function (e) { var b = e.target.closest('[data-part]'); if (b) hov.leave(b.dataset.part); });
+    $$('[data-raw-group]', root).forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.group = b.dataset.rawGroup;
+        var c = cur();
+        if (c && state.group !== 'all' && c.group !== state.group) { var f = visible()[0]; state.picked = f ? f.id : state.picked; }
+        renderAll();
+      });
+    });
+    inputEl.addEventListener('input', function () {
+      state.q = inputEl.value;
+      var c = cur();
+      if (c && visible().indexOf(c) < 0) { var f = visible()[0]; state.picked = f ? f.id : state.picked; }
+      renderAll();
+    });
+    viewEl.addEventListener('click', function (e) {
+      if (e.target.closest('[data-raw-prev]')) { step(-1); return; }
+      if (e.target.closest('[data-raw-next]')) { step(1); return; }
+      if (e.target.closest('[data-raw-copy]')) {
+        var c = cur(); if (!c) return;
+        var done = function () { state.copied = true; paintView(); setTimeout(function () { state.copied = false; paintView(); }, 1500); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c.text || '').then(done, function () {});
+      }
+    });
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', onKey);
+
+    rawOpen = { close: function () { document.removeEventListener('keydown', onKey); root.innerHTML = ''; rawOpen = null; } };
+    var closeBtn = $('[data-raw-close]', root);
+    if (closeBtn && closeBtn.focus) closeBtn.focus();
+  }
+  function closeRaw() { if (rawOpen) rawOpen.close(); }
+
+  /* ── grace demo strip ──────────────────────────────────────────────────── */
+  function wireGraceDemo() {
+    var host = $('#grace-demo');
+    if (!host) return;
+    var cells = $$('span', host);
+    var m = CX.graceHover(115, function (id) {
+      cells.forEach(function (c, i) {
+        c.classList.toggle('is-on', String(i) === id);
+        c.classList.toggle('is-dim', id !== null && String(i) !== id);
+      });
+    });
+    cells.forEach(function (c, i) {
+      c.addEventListener('mouseenter', function () { m.enter(String(i)); });
+      c.addEventListener('mouseleave', function () { m.leave(String(i)); });
+    });
+  }
+
+  /* ── init ──────────────────────────────────────────────────────────────── */
+  renderSwatches();
+  renderHues();
+  wireChips();
+  hydrate(document);
+  buildLedger();
+  wireRail();
+  renderStrip();
+  renderStack();
+  wireGraceDemo();
+  $$('[data-open-raw]').forEach(function (b) { b.addEventListener('click', function () { openRaw({}); }); });
+
+  if (mapInner) {
+    function measure() {
+      var w = Math.round(mapInner.getBoundingClientRect().width);
+      if (w && w !== mapW) { mapW = w; renderTiles(); }
+    }
+    measure();
+    if (typeof ResizeObserver !== 'undefined') { new ResizeObserver(measure).observe(mapInner); }
+    else { window.addEventListener('resize', measure); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  }
+})();
+</script>
+</body>
+</html>

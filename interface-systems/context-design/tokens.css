@@ -1,0 +1,123 @@
+/* Context UI — design tokens (v1.0.0)
+   Design language of Hermes Context + Token Lens.
+   Bridge-first: every role reads the host app's --ui-* variable and falls back
+   to the dark instrument palette the plugins ship with. Redefine the host
+   variables (or drop the host block) to retheme. */
+
+:root {
+  /* ── Host bridge — ink ───────────────────────────────────────────────── */
+  --cx-text:  var(--ui-text-primary, #e8e8ea);
+  --cx-text2: var(--ui-text-secondary, #b9b9c0);
+  --cx-text3: var(--ui-text-tertiary, #8a8a93);
+  --cx-text4: var(--ui-text-quaternary, #66666e);
+
+  /* ── Host bridge — surfaces ──────────────────────────────────────────── */
+  --cx-card:   var(--ui-bg-secondary, var(--ui-bg-tertiary, #17171a));
+  --cx-card2:  var(--ui-bg-tertiary, var(--ui-bg-quaternary, #1d1d21));
+  --cx-dialog: var(--ui-bg-card, var(--ui-bg-elevated, #141416));
+
+  /* ── Host bridge — hairlines ─────────────────────────────────────────── */
+  --cx-line:  var(--ui-stroke-tertiary, #2a2a2f);
+  --cx-line2: var(--ui-stroke-secondary, #3a3a42);
+
+  /* ── Host bridge — control states ────────────────────────────────────── */
+  --cx-hover:  var(--ui-control-hover-background, rgba(255,255,255,.06));
+  --cx-active: var(--ui-control-active-background, rgba(255,255,255,.08));
+  --cx-press:  var(--ui-control-press-background, rgba(255,255,255,.12));
+
+  /* ── Host bridge — signal ────────────────────────────────────────────── */
+  --cx-accent: var(--ui-accent, #7c9cff);
+  --cx-warn:   var(--ui-yellow, #e2b341);
+  --cx-danger: var(--ui-red, #e5534b);
+
+  /* ── Type ────────────────────────────────────────────────────────────── */
+  --cx-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  --cx-fs: 13px;
+  --cx-lh: 1.35;
+
+  /* ── Radii ───────────────────────────────────────────────────────────── */
+  --cx-r-xs: 3px;
+  --cx-r-sm: 4px;
+  --cx-r-tile: 5px;
+  --cx-r-md: 6px;
+  --cx-r-tray: 7px;
+  --cx-r-dialog: 10px;
+  --cx-r-pill: 999px;
+
+  /* ── Motion ──────────────────────────────────────────────────────────── */
+  --cx-dur-fast: .12s;   /* buttons, chips, selects, cache */
+  --cx-dur-sub: .14s;    /* sub-rows, sub-chevron */
+  --cx-dur-med: .15s;    /* chevrons, bars, tape segments, dialog fade */
+  --cx-dur-std: .18s;    /* rows, tiles, rail segments, dialog pop */
+  --cx-ease: ease;
+  --cx-ease-pop: cubic-bezier(.2,.8,.3,1);
+
+  /* ── Surface recipes ─────────────────────────────────────────────────── */
+  --cx-sheen: linear-gradient(rgba(255,255,255,.05), rgba(255,255,255,0) 60%);
+
+  /* ── Dimming (two tiers: hover-dim wins) ─────────────────────────────── */
+  --cx-dim-tile-hov: .62;
+  --cx-dim-tile-sel: .42;
+  --cx-dim-row-hov: .70;
+  --cx-dim-row-sel: .54;
+  --cx-dim-rail-hov: .36;
+  --cx-dim-rail-sel: .28;
+  --cx-dim-bar: .30;
+
+  /* ── Context (hermes-context) category hues ──────────────────────────── */
+  --cx-hue-baseline: hsl(215 28% 62%);
+  --cx-hue-guidance: hsl(258 34% 66%);
+  --cx-hue-rules: hsl(45 42% 58%);
+  --cx-hue-skills: hsl(38 58% 58%);
+  --cx-hue-memory: hsl(172 45% 50%);
+  --cx-hue-catalog: hsl(232 48% 66%);
+  --cx-hue-mcp: hsl(300 40% 62%);
+  --cx-hue-env: hsl(210 10% 56%);
+  --cx-hue-chat: hsl(210 55% 60%);
+  --cx-hue-reasoning: hsl(270 45% 65%);
+  --cx-hue-shell: hsl(165 40% 50%);
+  --cx-hue-files: hsl(28 45% 58%);
+  --cx-hue-codemode: hsl(200 50% 58%);
+  --cx-hue-subagents: hsl(250 45% 64%);
+  --cx-hue-web: hsl(190 50% 58%);
+  --cx-hue-tools: hsl(345 45% 62%);
+  --cx-hue-unattributed: hsl(220 8% 55%);
+  --cx-hue-small: hsl(220 10% 60%);
+
+  /* ── Token Lens (v0.4) category hues ─────────────────────────────────── */
+  --cx-hue-history-user: hsl(215 60% 58%);
+  --cx-hue-history-assistant: hsl(195 55% 55%);
+  --cx-hue-tool-results: hsl(130 45% 50%);
+  --cx-hue-tool-schemas-mcp: hsl(270 50% 62%);
+  --cx-hue-tool-schemas-builtin: hsl(320 45% 60%);
+  --cx-hue-system-prompt: hsl(5 60% 58%);
+  --cx-hue-skill-loading: hsl(45 70% 52%);
+  --cx-hue-tl-memory: hsl(170 50% 45%);
+  --cx-hue-output: hsl(95 40% 52%);
+  --cx-hue-tl-reasoning: hsl(240 35% 60%);
+  --cx-hue-other: hsl(220 8% 45%);
+}
+
+/* Standalone / fallback theme: apply class="cx-theme" on <html> or a wrapper
+   when there is no Hermes host providing the --ui-* variables. Mirrors the
+   plugins' built-in dark fallbacks exactly. */
+.cx-theme {
+  --ui-text-primary: #e8e8ea;
+  --ui-text-secondary: #b9b9c0;
+  --ui-text-tertiary: #8a8a93;
+  --ui-text-quaternary: #66666e;
+  --ui-bg-secondary: #17171a;
+  --ui-bg-tertiary: #1d1d21;
+  --ui-bg-quaternary: #1d1d21;
+  --ui-bg-elevated: #141416;
+  --ui-bg-card: #141416;
+  --ui-stroke-tertiary: #2a2a2f;
+  --ui-stroke-secondary: #3a3a42;
+  --ui-control-hover-background: rgba(255,255,255,.06);
+  --ui-control-active-background: rgba(255,255,255,.08);
+  --ui-control-press-background: rgba(255,255,255,.12);
+  --ui-accent: #7c9cff;
+  --ui-yellow: #e2b341;
+  --ui-red: #e5534b;
+  color-scheme: dark;
+}
