@@ -15,6 +15,1581 @@
     "cover": null,
     "files": [
       {
+        "path": "interface-systems/ui-kit/canvas/README.md",
+        "kind": "md",
+        "bytes": 1806
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/README.md",
+        "kind": "md",
+        "bytes": 3063
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/alert-dialog.css",
+        "kind": "text",
+        "bytes": 1156
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/alert.css",
+        "kind": "text",
+        "bytes": 966
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/aspect-ratio.css",
+        "kind": "text",
+        "bytes": 464
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/avatar-group.css",
+        "kind": "text",
+        "bytes": 422
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/avatar.css",
+        "kind": "text",
+        "bytes": 634
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/badge.css",
+        "kind": "text",
+        "bytes": 681
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/blockquote.css",
+        "kind": "text",
+        "bytes": 377
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/bottom-nav.css",
+        "kind": "text",
+        "bytes": 957
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/bottom-sheet.css",
+        "kind": "text",
+        "bytes": 521
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/box.css",
+        "kind": "text",
+        "bytes": 304
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/brand-row.css",
+        "kind": "text",
+        "bytes": 252
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/breadcrumbs.css",
+        "kind": "text",
+        "bytes": 496
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/button-group.css",
+        "kind": "text",
+        "bytes": 812
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/button.css",
+        "kind": "text",
+        "bytes": 1666
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/calendar.css",
+        "kind": "text",
+        "bytes": 763
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/canvas-bar.css",
+        "kind": "text",
+        "bytes": 327
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/card.css",
+        "kind": "text",
+        "bytes": 418
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/carousel.css",
+        "kind": "text",
+        "bytes": 759
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/checkbox-group.css",
+        "kind": "text",
+        "bytes": 353
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/checkbox.css",
+        "kind": "text",
+        "bytes": 878
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/close-button.css",
+        "kind": "text",
+        "bytes": 560
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/color-area.css",
+        "kind": "text",
+        "bytes": 755
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/color-field.css",
+        "kind": "text",
+        "bytes": 990
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/color-picker.css",
+        "kind": "text",
+        "bytes": 903
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/color-slider.css",
+        "kind": "text",
+        "bytes": 790
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/color-swatch-picker.css",
+        "kind": "text",
+        "bytes": 709
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/combobox.css",
+        "kind": "text",
+        "bytes": 1244
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/container.css",
+        "kind": "text",
+        "bytes": 269
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/contents-nav.css",
+        "kind": "text",
+        "bytes": 689
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/context-menu.css",
+        "kind": "text",
+        "bytes": 205
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/date-field.css",
+        "kind": "text",
+        "bytes": 913
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/date-picker.css",
+        "kind": "text",
+        "bytes": 1438
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/date-range-picker.css",
+        "kind": "text",
+        "bytes": 834
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/description-list.css",
+        "kind": "text",
+        "bytes": 564
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/description.css",
+        "kind": "text",
+        "bytes": 139
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/dialog.css",
+        "kind": "text",
+        "bytes": 1053
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/disclosure-group.css",
+        "kind": "text",
+        "bytes": 125
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/disclosure.css",
+        "kind": "text",
+        "bytes": 1027
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/divider.css",
+        "kind": "text",
+        "bytes": 428
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/dock.css",
+        "kind": "text",
+        "bytes": 540
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/drawer.css",
+        "kind": "text",
+        "bytes": 518
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/dropdown.css",
+        "kind": "text",
+        "bytes": 731
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/empty-state.css",
+        "kind": "text",
+        "bytes": 701
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/error-message.css",
+        "kind": "text",
+        "bytes": 213
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/exam-badge.css",
+        "kind": "text",
+        "bytes": 641
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/fab.css",
+        "kind": "text",
+        "bytes": 553
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/fieldset.css",
+        "kind": "text",
+        "bytes": 511
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/file-upload.css",
+        "kind": "text",
+        "bytes": 561
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/fold.css",
+        "kind": "text",
+        "bytes": 585
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/form-input.css",
+        "kind": "text",
+        "bytes": 1243
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/form.css",
+        "kind": "text",
+        "bytes": 521
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/gauge-button.css",
+        "kind": "text",
+        "bytes": 213
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/grid.css",
+        "kind": "text",
+        "bytes": 499
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/heading.css",
+        "kind": "text",
+        "bytes": 471
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/hover-card.css",
+        "kind": "text",
+        "bytes": 716
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/hud-canvas.css",
+        "kind": "text",
+        "bytes": 1204
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/hud-node.css",
+        "kind": "text",
+        "bytes": 825
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/icon-button.css",
+        "kind": "text",
+        "bytes": 1897
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/icon.css",
+        "kind": "text",
+        "bytes": 238
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/image.css",
+        "kind": "text",
+        "bytes": 454
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/input-group.css",
+        "kind": "text",
+        "bytes": 1273
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/key-row.css",
+        "kind": "text",
+        "bytes": 533
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/keycap.css",
+        "kind": "text",
+        "bytes": 314
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/label.css",
+        "kind": "text",
+        "bytes": 189
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/link.css",
+        "kind": "text",
+        "bytes": 543
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/list-box.css",
+        "kind": "text",
+        "bytes": 881
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/list-row.css",
+        "kind": "text",
+        "bytes": 777
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/logo.css",
+        "kind": "text",
+        "bytes": 492
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/look-grid.css",
+        "kind": "text",
+        "bytes": 131
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/masthead.css",
+        "kind": "text",
+        "bytes": 543
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/material-row.css",
+        "kind": "text",
+        "bytes": 132
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/material-tile.css",
+        "kind": "text",
+        "bytes": 1301
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/menu-item.css",
+        "kind": "text",
+        "bytes": 785
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/menu.css",
+        "kind": "text",
+        "bytes": 201
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/menubar.css",
+        "kind": "text",
+        "bytes": 591
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/meter.css",
+        "kind": "text",
+        "bytes": 812
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/mode-tabs.css",
+        "kind": "text",
+        "bytes": 830
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/motion-row.css",
+        "kind": "text",
+        "bytes": 1217
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/multi-select.css",
+        "kind": "text",
+        "bytes": 716
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/navbar.css",
+        "kind": "text",
+        "bytes": 400
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/navigation-rail.css",
+        "kind": "text",
+        "bytes": 268
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/number-input.css",
+        "kind": "text",
+        "bytes": 1292
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/pad-grid.css",
+        "kind": "text",
+        "bytes": 108
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/pad.css",
+        "kind": "text",
+        "bytes": 679
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/pagination.css",
+        "kind": "text",
+        "bytes": 823
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/palette-groups.css",
+        "kind": "text",
+        "bytes": 224
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/palette-row.css",
+        "kind": "text",
+        "bytes": 978
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/palette.css",
+        "kind": "text",
+        "bytes": 1389
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/password-input.css",
+        "kind": "text",
+        "bytes": 869
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/pill.css",
+        "kind": "text",
+        "bytes": 935
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/pin-input.css",
+        "kind": "text",
+        "bytes": 819
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/popover.css",
+        "kind": "text",
+        "bytes": 945
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/preset-grid.css",
+        "kind": "text",
+        "bytes": 1413
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/preset-thumb.css",
+        "kind": "text",
+        "bytes": 1241
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/progress-bar.css",
+        "kind": "text",
+        "bytes": 566
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/progress-circle.css",
+        "kind": "text",
+        "bytes": 674
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/radio-group.css",
+        "kind": "text",
+        "bytes": 279
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/radio.css",
+        "kind": "text",
+        "bytes": 830
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/range-calendar.css",
+        "kind": "text",
+        "bytes": 992
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/rating.css",
+        "kind": "text",
+        "bytes": 828
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/resizable.css",
+        "kind": "text",
+        "bytes": 640
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/ring-button.css",
+        "kind": "text",
+        "bytes": 1593
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/rotation-button.css",
+        "kind": "text",
+        "bytes": 782
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/scrim.css",
+        "kind": "text",
+        "bytes": 451
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/scroll-area.css",
+        "kind": "text",
+        "bytes": 523
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/scroll-shadow.css",
+        "kind": "text",
+        "bytes": 946
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/scrubber.css",
+        "kind": "text",
+        "bytes": 501
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/search-input.css",
+        "kind": "text",
+        "bytes": 841
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/section-head.css",
+        "kind": "text",
+        "bytes": 295
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/segmented-control.css",
+        "kind": "text",
+        "bytes": 2078
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/select.css",
+        "kind": "text",
+        "bytes": 662
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/sheet.css",
+        "kind": "text",
+        "bytes": 1885
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/shortcuts-card.css",
+        "kind": "text",
+        "bytes": 677
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/sidebar-item.css",
+        "kind": "text",
+        "bytes": 812
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/sidebar.css",
+        "kind": "text",
+        "bytes": 586
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/skeleton.css",
+        "kind": "text",
+        "bytes": 504
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/skip-nav.css",
+        "kind": "text",
+        "bytes": 388
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/slider.css",
+        "kind": "text",
+        "bytes": 1198
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/spacer.css",
+        "kind": "text",
+        "bytes": 204
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/spec-card.css",
+        "kind": "text",
+        "bytes": 959
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/spinner.css",
+        "kind": "text",
+        "bytes": 426
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/split-button.css",
+        "kind": "text",
+        "bytes": 975
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/stack.css",
+        "kind": "text",
+        "bytes": 408
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/stat.css",
+        "kind": "text",
+        "bytes": 528
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/stepper.css",
+        "kind": "text",
+        "bytes": 963
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/swatch.css",
+        "kind": "text",
+        "bytes": 350
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/switch.css",
+        "kind": "text",
+        "bytes": 774
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/table-row.css",
+        "kind": "text",
+        "bytes": 1001
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/table.css",
+        "kind": "text",
+        "bytes": 1162
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/tabs.css",
+        "kind": "text",
+        "bytes": 726
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/tag-group.css",
+        "kind": "text",
+        "bytes": 692
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/tag.css",
+        "kind": "text",
+        "bytes": 581
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/text.css",
+        "kind": "text",
+        "bytes": 777
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/textarea.css",
+        "kind": "text",
+        "bytes": 864
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/theme-look.css",
+        "kind": "text",
+        "bytes": 1113
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/theme-picker-popover.css",
+        "kind": "text",
+        "bytes": 297
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/time-picker.css",
+        "kind": "text",
+        "bytes": 1474
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/timeline.css",
+        "kind": "text",
+        "bytes": 756
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/toast.css",
+        "kind": "text",
+        "bytes": 414
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/toggle-button.css",
+        "kind": "text",
+        "bytes": 805
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/token-strip.css",
+        "kind": "text",
+        "bytes": 131
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/token-tile.css",
+        "kind": "text",
+        "bytes": 453
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/toolbar.css",
+        "kind": "text",
+        "bytes": 245
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/tooltip.css",
+        "kind": "text",
+        "bytes": 495
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/top-pill.css",
+        "kind": "text",
+        "bytes": 913
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/tour-card.css",
+        "kind": "text",
+        "bytes": 1912
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/tour-step.css",
+        "kind": "text",
+        "bytes": 944
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/tree-view.css",
+        "kind": "text",
+        "bytes": 806
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/typebox-input.css",
+        "kind": "text",
+        "bytes": 1061
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/typebox-popover.css",
+        "kind": "text",
+        "bytes": 75
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/video.css",
+        "kind": "text",
+        "bytes": 1092
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/voice-pill.css",
+        "kind": "text",
+        "bytes": 654
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/css/voice-row.css",
+        "kind": "text",
+        "bytes": 776
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/alert-dialog.html",
+        "kind": "html",
+        "bytes": 621
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/alert.html",
+        "kind": "html",
+        "bytes": 527
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/aspect-ratio.html",
+        "kind": "html",
+        "bytes": 97
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/avatar-group.html",
+        "kind": "html",
+        "bytes": 287
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/avatar.html",
+        "kind": "html",
+        "bytes": 145
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/badge.html",
+        "kind": "html",
+        "bytes": 72
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/blockquote.html",
+        "kind": "html",
+        "bytes": 183
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/bottom-nav.html",
+        "kind": "html",
+        "bytes": 1432
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/bottom-sheet.html",
+        "kind": "html",
+        "bytes": 210
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/box.html",
+        "kind": "html",
+        "bytes": 75
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/brand-row.html",
+        "kind": "html",
+        "bytes": 242
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/breadcrumbs.html",
+        "kind": "html",
+        "bytes": 240
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/button-group.html",
+        "kind": "html",
+        "bytes": 243
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/button.html",
+        "kind": "html",
+        "bytes": 183
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/calendar.html",
+        "kind": "html",
+        "bytes": 1395
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/canvas-bar.html",
+        "kind": "html",
+        "bytes": 783
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/card.html",
+        "kind": "html",
+        "bytes": 159
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/carousel.html",
+        "kind": "html",
+        "bytes": 908
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/checkbox-group.html",
+        "kind": "html",
+        "bytes": 398
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/checkbox.html",
+        "kind": "html",
+        "bytes": 347
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/close-button.html",
+        "kind": "html",
+        "bytes": 236
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/color-area.html",
+        "kind": "html",
+        "bytes": 167
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/color-field.html",
+        "kind": "html",
+        "bytes": 248
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/color-picker.html",
+        "kind": "html",
+        "bytes": 524
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/color-slider.html",
+        "kind": "html",
+        "bytes": 233
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/color-swatch-picker.html",
+        "kind": "html",
+        "bytes": 1384
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/combobox.html",
+        "kind": "html",
+        "bytes": 683
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/container.html",
+        "kind": "html",
+        "bytes": 93
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/contents-nav.html",
+        "kind": "html",
+        "bytes": 397
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/context-menu.html",
+        "kind": "html",
+        "bytes": 347
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/date-field.html",
+        "kind": "html",
+        "bytes": 388
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/date-picker.html",
+        "kind": "html",
+        "bytes": 1799
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/date-range-picker.html",
+        "kind": "html",
+        "bytes": 482
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/description-list.html",
+        "kind": "html",
+        "bytes": 237
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/description.html",
+        "kind": "html",
+        "bytes": 71
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/dialog.html",
+        "kind": "html",
+        "bytes": 398
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/disclosure-group.html",
+        "kind": "html",
+        "bytes": 284
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/disclosure.html",
+        "kind": "html",
+        "bytes": 501
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/divider.html",
+        "kind": "html",
+        "bytes": 82
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/dock.html",
+        "kind": "html",
+        "bytes": 4417
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/drawer.html",
+        "kind": "html",
+        "bytes": 458
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/dropdown.html",
+        "kind": "html",
+        "bytes": 511
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/empty-state.html",
+        "kind": "html",
+        "bytes": 516
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/error-message.html",
+        "kind": "html",
+        "bytes": 265
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/exam-badge.html",
+        "kind": "html",
+        "bytes": 304
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/fab.html",
+        "kind": "html",
+        "bytes": 203
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/fieldset.html",
+        "kind": "html",
+        "bytes": 304
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/file-upload.html",
+        "kind": "html",
+        "bytes": 435
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/fold.html",
+        "kind": "html",
+        "bytes": 445
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/form-input.html",
+        "kind": "html",
+        "bytes": 228
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/form.html",
+        "kind": "html",
+        "bytes": 268
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/gauge-button.html",
+        "kind": "html",
+        "bytes": 494
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/grid.html",
+        "kind": "html",
+        "bytes": 215
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/heading.html",
+        "kind": "html",
+        "bytes": 55
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/hover-card.html",
+        "kind": "html",
+        "bytes": 399
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/hud-canvas.html",
+        "kind": "html",
+        "bytes": 1326
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/hud-node.html",
+        "kind": "html",
+        "bytes": 61
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/icon-button.html",
+        "kind": "html",
+        "bytes": 449
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/icon.html",
+        "kind": "html",
+        "bytes": 294
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/image.html",
+        "kind": "html",
+        "bytes": 483
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/input-group.html",
+        "kind": "html",
+        "bytes": 218
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/key-row.html",
+        "kind": "html",
+        "bytes": 98
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/keycap.html",
+        "kind": "html",
+        "bytes": 42
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/label.html",
+        "kind": "html",
+        "bytes": 56
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/link.html",
+        "kind": "html",
+        "bytes": 57
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/list-box.html",
+        "kind": "html",
+        "bytes": 691
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/list-row.html",
+        "kind": "html",
+        "bytes": 290
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/logo.html",
+        "kind": "html",
+        "bytes": 235
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/look-grid.html",
+        "kind": "html",
+        "bytes": 426
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/masthead.html",
+        "kind": "html",
+        "bytes": 636
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/material-row.html",
+        "kind": "html",
+        "bytes": 523
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/material-tile.html",
+        "kind": "html",
+        "bytes": 130
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/menu-item.html",
+        "kind": "html",
+        "bytes": 119
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/menu.html",
+        "kind": "html",
+        "bytes": 367
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/menubar.html",
+        "kind": "html",
+        "bytes": 349
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/meter.html",
+        "kind": "html",
+        "bytes": 255
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/mode-tabs.html",
+        "kind": "html",
+        "bytes": 365
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/motion-row.html",
+        "kind": "html",
+        "bytes": 462
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/multi-select.html",
+        "kind": "html",
+        "bytes": 560
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/navbar.html",
+        "kind": "html",
+        "bytes": 246
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/navigation-rail.html",
+        "kind": "html",
+        "bytes": 1617
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/number-input.html",
+        "kind": "html",
+        "bytes": 720
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/pad-grid.html",
+        "kind": "html",
+        "bytes": 526
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/pad.html",
+        "kind": "html",
+        "bytes": 83
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/pagination.html",
+        "kind": "html",
+        "bytes": 955
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/palette-groups.html",
+        "kind": "html",
+        "bytes": 51
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/palette-row.html",
+        "kind": "html",
+        "bytes": 178
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/palette.html",
+        "kind": "html",
+        "bytes": 851
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/password-input.html",
+        "kind": "html",
+        "bytes": 603
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/pill.html",
+        "kind": "html",
+        "bytes": 129
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/pin-input.html",
+        "kind": "html",
+        "bytes": 471
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/popover.html",
+        "kind": "html",
+        "bytes": 214
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/preset-grid.html",
+        "kind": "html",
+        "bytes": 1914
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/preset-thumb.html",
+        "kind": "html",
+        "bytes": 361
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/progress-bar.html",
+        "kind": "html",
+        "bytes": 158
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/progress-circle.html",
+        "kind": "html",
+        "bytes": 350
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/radio-group.html",
+        "kind": "html",
+        "bytes": 309
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/radio.html",
+        "kind": "html",
+        "bytes": 152
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/range-calendar.html",
+        "kind": "html",
+        "bytes": 1511
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/rating.html",
+        "kind": "html",
+        "bytes": 1312
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/resizable.html",
+        "kind": "html",
+        "bytes": 315
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/ring-button.html",
+        "kind": "html",
+        "bytes": 652
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/rotation-button.html",
+        "kind": "html",
+        "bytes": 784
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/scrim.html",
+        "kind": "html",
+        "bytes": 88
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/scroll-area.html",
+        "kind": "html",
+        "bytes": 223
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/scroll-shadow.html",
+        "kind": "html",
+        "bytes": 322
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/scrubber.html",
+        "kind": "html",
+        "bytes": 156
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/search-input.html",
+        "kind": "html",
+        "bytes": 371
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/section-head.html",
+        "kind": "html",
+        "bytes": 123
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/segmented-control.html",
+        "kind": "html",
+        "bytes": 1247
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/select.html",
+        "kind": "html",
+        "bytes": 270
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/sheet.html",
+        "kind": "html",
+        "bytes": 1950
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/shortcuts-card.html",
+        "kind": "html",
+        "bytes": 851
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/sidebar-item.html",
+        "kind": "html",
+        "bytes": 129
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/sidebar.html",
+        "kind": "html",
+        "bytes": 549
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/skeleton.html",
+        "kind": "html",
+        "bytes": 198
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/skip-nav.html",
+        "kind": "html",
+        "bytes": 50
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/slider.html",
+        "kind": "html",
+        "bytes": 232
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/spacer.html",
+        "kind": "html",
+        "bytes": 67
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/spec-card.html",
+        "kind": "html",
+        "bytes": 2215
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/spinner.html",
+        "kind": "html",
+        "bytes": 65
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/split-button.html",
+        "kind": "html",
+        "bytes": 404
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/stack.html",
+        "kind": "html",
+        "bytes": 189
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/stat.html",
+        "kind": "html",
+        "bytes": 133
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/stepper.html",
+        "kind": "html",
+        "bytes": 527
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/swatch.html",
+        "kind": "html",
+        "bytes": 83
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/switch.html",
+        "kind": "html",
+        "bytes": 132
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/table-row.html",
+        "kind": "html",
+        "bytes": 199
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/table.html",
+        "kind": "html",
+        "bytes": 677
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/tabs.html",
+        "kind": "html",
+        "bytes": 245
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/tag-group.html",
+        "kind": "html",
+        "bytes": 1168
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/tag.html",
+        "kind": "html",
+        "bytes": 55
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/text.html",
+        "kind": "html",
+        "bytes": 106
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/textarea.html",
+        "kind": "html",
+        "bytes": 211
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/theme-look.html",
+        "kind": "html",
+        "bytes": 222
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/theme-picker-popover.html",
+        "kind": "html",
+        "bytes": 124
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/time-picker.html",
+        "kind": "html",
+        "bytes": 848
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/timeline.html",
+        "kind": "html",
+        "bytes": 576
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/toast.html",
+        "kind": "html",
+        "bytes": 67
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/toggle-button.html",
+        "kind": "html",
+        "bytes": 101
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/token-strip.html",
+        "kind": "html",
+        "bytes": 726
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/token-tile.html",
+        "kind": "html",
+        "bytes": 124
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/toolbar.html",
+        "kind": "html",
+        "bytes": 465
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/tooltip.html",
+        "kind": "html",
+        "bytes": 139
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/top-pill.html",
+        "kind": "html",
+        "bytes": 343
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/tour-card.html",
+        "kind": "html",
+        "bytes": 820
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/tour-step.html",
+        "kind": "html",
+        "bytes": 330
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/tree-view.html",
+        "kind": "html",
+        "bytes": 803
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/typebox-input.html",
+        "kind": "html",
+        "bytes": 224
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/typebox-popover.html",
+        "kind": "html",
+        "bytes": 88
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/video.html",
+        "kind": "html",
+        "bytes": 336
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/voice-pill.html",
+        "kind": "html",
+        "bytes": 72
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/html/voice-row.html",
+        "kind": "html",
+        "bytes": 563
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/manifest.json",
+        "kind": "text",
+        "bytes": 154877
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/raw.json",
+        "kind": "text",
+        "bytes": 535801
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/components/tactile.css",
+        "kind": "text",
+        "bytes": 118299
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/tactile-ui-guideline.md",
+        "kind": "md",
+        "bytes": 8872
+      },
+      {
+        "path": "interface-systems/ui-kit/canvas/tokens.css",
+        "kind": "text",
+        "bytes": 12101
+      },
+      {
+        "path": "interface-systems/ui-kit/hero-ui-coverage.json",
+        "kind": "text",
+        "bytes": 31886
+      },
+      {
+        "path": "interface-systems/ui-kit/hero-ui-coverage.md",
+        "kind": "md",
+        "bytes": 17867
+      },
+      {
         "path": "interface-systems/ui-kit/index.html",
         "kind": "html",
         "bytes": 135339
@@ -194,7 +1769,7 @@
     "id": "palettes",
     "folder": "palettes",
     "title": "Palette Shelf",
-    "description": "60 palettes and 430 colours copied from five design posts \u2014 metal ramps, five-stop gradients, semantic token scales, Flexoki, and OKLCH hue ramps. JSON per post, CSS custom properties, and a browsable self-contained page.",
+    "description": "60 palettes and 430 colours copied from five design posts — metal ramps, five-stop gradients, semantic token scales, Flexoki, and OKLCH hue ramps. JSON per post, CSS custom properties, and a browsable self-contained page.",
     "status": "shipped",
     "tags": [
       "palette",
@@ -298,7 +1873,7 @@
     "id": "loaders",
     "folder": "loaders",
     "title": "Loader Atlas",
-    "description": "97 procedural loading animations drawn with Canvas 2D \u2014 seven galleries merged into one self-contained page with the duplicates collapsed, behind category filters, name search, an inspector and an Ember Wave palette swap.",
+    "description": "97 procedural loading animations drawn with Canvas 2D — seven galleries merged into one self-contained page with the duplicates collapsed, behind category filters, name search, an inspector and an Ember Wave palette swap.",
     "status": "shipped",
     "tags": [
       "canvas",
@@ -372,7 +1947,7 @@
   {
     "id": "aurelia",
     "folder": "aurelia",
-    "title": "Aurelia \u00b7 A Clockwork Orrery",
+    "title": "Aurelia · A Clockwork Orrery",
     "description": "Aurelia is an interactive 3D orrery in brass and glass: one star, three worlds, and an engraved dial you can explore.",
     "status": "draft",
     "tags": [],
@@ -435,7 +2010,7 @@
   {
     "id": "motion-lab",
     "folder": "motion-lab",
-    "title": "KINETIC ATELIER \u2014 Motion Design Skill Laboratory",
+    "title": "KINETIC ATELIER — Motion Design Skill Laboratory",
     "description": "Interactive motion-design specimens and fullscreen kinetic plates.",
     "status": "draft",
     "tags": [],
@@ -459,7 +2034,7 @@
   {
     "id": "orrery",
     "folder": "orrery",
-    "title": "Orrery \u2014 The Honest Machine",
+    "title": "Orrery — The Honest Machine",
     "description": "A brass mechanical planetarium that computes real planetary positions and engraves its own gear-ratio approximation error on every wheel.",
     "status": "draft",
     "tags": [],
@@ -493,7 +2068,7 @@
   {
     "id": "showcase",
     "folder": "showcase",
-    "title": "Showcase \u2014 an interactive Three.js showpiece",
+    "title": "Showcase — an interactive Three.js showpiece",
     "description": "A single-file interactive showpiece: real-time WebGL scene, live design tokens, motion curves, and keyboard-first controls.",
     "status": "draft",
     "tags": [],
@@ -522,7 +2097,7 @@
   {
     "id": "spindle",
     "folder": "spindle",
-    "title": "Spindle \u2014 marketing site",
+    "title": "Spindle — marketing site",
     "description": "One-page, scroll-driven marketing site for Spindle, an AI agent orchestration app. Tagline: Talk to one. Work with all.",
     "status": "draft",
     "tags": [],
@@ -828,11 +2403,6 @@
         "bytes": 2110
       },
       {
-        "path": "interface-systems/spindle/next-env.d.ts",
-        "kind": "text",
-        "bytes": 262
-      },
-      {
         "path": "interface-systems/spindle/next.config.mjs",
         "kind": "text",
         "bytes": 264
@@ -963,7 +2533,7 @@
   {
     "id": "sundial-bridge",
     "folder": "sundial-bridge",
-    "title": "Sundial Bridge \u2014 One True Day",
+    "title": "Sundial Bridge — One True Day",
     "description": "A walkable study of Calatrava's Sundial Bridge in Redding: real solar geometry moves the light, the 217-foot pylon is a true gnomon, and the dial reads only on the summer solstice.",
     "status": "draft",
     "tags": [],
@@ -1007,7 +2577,7 @@
   {
     "id": "wave-tank",
     "folder": "wave-tank",
-    "title": "Wave Tank \u2014 2D Acoustic & Ripple Interference Lab",
+    "title": "Wave Tank — 2D Acoustic & Ripple Interference Lab",
     "description": "Studio-grade interactive 2D wave tank: finite-difference wave equation with absorbing boundaries, double-slit diffraction, parabolic & whispering-gallery reflectors, phased arrays, Doppler sources, and three precision render modes.",
     "status": "draft",
     "tags": [],
@@ -1081,7 +2651,7 @@
   {
     "id": "living-room",
     "folder": "living-room",
-    "title": "Golden Hour Living Room \u2014 Three.js Recreation",
+    "title": "Golden Hour Living Room — Three.js Recreation",
     "description": "Single-file Three.js recreation of a golden-hour living room.",
     "category": "worlds",
     "status": "draft",
@@ -1119,7 +2689,7 @@
   {
     "id": "toyota-1zz-engine",
     "folder": "toyota-1zz-engine",
-    "title": "1ZZ-FE \u2014 Mechanical Study 01",
+    "title": "1ZZ-FE — Mechanical Study 01",
     "description": "Interactive procedural Three.js model of the Toyota 1ZZ-FE engine from the 2007 Corolla S.",
     "category": "worlds",
     "status": "draft",
@@ -1157,7 +2727,7 @@
   {
     "id": "anglepoise-lamp",
     "folder": "anglepoise-lamp",
-    "title": "Anglepoise Lamp \u2014 Sculta \u00d7 Jolteon",
+    "title": "Anglepoise Lamp — Sculta × Jolteon",
     "description": "A real manufactured object modelled in 3D: an Anglepoise 1227-style constant-tension desk lamp, built with [Sculta](https://wrong.systems/sculta/) (3D CAD) and rendered with [Jolteon](https://wrong.systems/jolteon/) (OpenPBR path tracer), verified by Jolteon's 9-invariant --strict oracle.",
     "category": "worlds",
     "status": "draft",
@@ -1195,7 +2765,7 @@
   {
     "id": "sculta-jolteon",
     "folder": "sculta-jolteon",
-    "title": "Design Labs \u2014 Sculta \u00d7 Jolteon render test",
+    "title": "Design Labs — Sculta × Jolteon render test",
     "description": "A new design-lab folder. Models a small terracotta ceramic mug with [Sculta](https://wrong.systems/sculta/) (3D CAD) and renders it with [Jolteon](https://wrong.systems/jolteon/) (OpenPBR path tracer), checked by Jolteon's 9-invariant --strict render oracle.",
     "category": "worlds",
     "status": "draft",
@@ -1227,6 +2797,297 @@
         "path": "interactive-worlds/sculta-jolteon/render/mug_strict.txt",
         "kind": "text",
         "bytes": 452
+      }
+    ]
+  },
+  {
+    "id": "context-design",
+    "folder": "context-design",
+    "title": "Context Design Language",
+    "description": "Design system of the Hermes Context plugin and the Token Lens redesign: the full UI/UX spec (colours, type, geometry, components, interactions, motion, breakpoints) plus derived components for other apps (buttons, fields, dropdown menus, selection controls, tabs, tables, feedback) and a reusable kit — tokens.json / tokens.css, context-ui.css + context-ui.js, a minimal starter app, a self-contained living specimen and screenshots.",
+    "category": "interface",
+    "status": "shipped",
+    "tags": [
+      "design-system",
+      "ui-kit",
+      "tokens",
+      "interactions",
+      "components",
+      "dark"
+    ],
+    "featured": false,
+    "order": 24,
+    "cover": "interface-systems/context-design/cover.png",
+    "files": [
+      {
+        "path": "interface-systems/context-design/README.md",
+        "kind": "md",
+        "bytes": 10401
+      },
+      {
+        "path": "interface-systems/context-design/build.py",
+        "kind": "py",
+        "bytes": 2046
+      },
+      {
+        "path": "interface-systems/context-design/context-ui.css",
+        "kind": "text",
+        "bytes": 38196
+      },
+      {
+        "path": "interface-systems/context-design/context-ui.js",
+        "kind": "text",
+        "bytes": 10980
+      },
+      {
+        "path": "interface-systems/context-design/cover.png",
+        "kind": "image",
+        "bytes": 476741,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "path": "interface-systems/context-design/design-spec.md",
+        "kind": "md",
+        "bytes": 67087
+      },
+      {
+        "path": "interface-systems/context-design/hermes-context.json",
+        "kind": "text",
+        "bytes": 8369
+      },
+      {
+        "path": "interface-systems/context-design/index.html",
+        "kind": "html",
+        "bytes": 180131
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/01-hero.png",
+        "kind": "image",
+        "bytes": 146648,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/02-colour-tokens.png",
+        "kind": "image",
+        "bytes": 169156,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/03-category-hues.png",
+        "kind": "image",
+        "bytes": 155673,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/04-type-scale.png",
+        "kind": "image",
+        "bytes": 100286,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/05-components-header.png",
+        "kind": "image",
+        "bytes": 128133,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/06-treemap-ledger.png",
+        "kind": "image",
+        "bytes": 351229,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/07-charts.png",
+        "kind": "image",
+        "bytes": 115927,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/08-finding-tags-status.png",
+        "kind": "image",
+        "bytes": 135378,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/09-raw-dialog.png",
+        "kind": "image",
+        "bytes": 235881,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/10-extended-buttons-fields.png",
+        "kind": "image",
+        "bytes": 111571,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/11-extended-menu.png",
+        "kind": "image",
+        "bytes": 139726,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/12-extended-selection-tabs.png",
+        "kind": "image",
+        "bytes": 176542,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/13-extended-feedback-table.png",
+        "kind": "image",
+        "bytes": 156674,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/14-command-palette.png",
+        "kind": "image",
+        "bytes": 474535,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/15-starter-shell.png",
+        "kind": "image",
+        "bytes": 163734,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/mobile-01-hero.png",
+        "kind": "image",
+        "bytes": 212410,
+        "w": 780,
+        "h": 380
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/mobile-02-colour.png",
+        "kind": "image",
+        "bytes": 50964,
+        "w": 780,
+        "h": 380
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/mobile-03-treemap.png",
+        "kind": "image",
+        "bytes": 35754,
+        "w": 780,
+        "h": 380
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/mobile-04-dialog.png",
+        "kind": "image",
+        "bytes": 48837,
+        "w": 780,
+        "h": 380
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/mobile-05-extended.png",
+        "kind": "image",
+        "bytes": 52715,
+        "w": 780,
+        "h": 380
+      },
+      {
+        "path": "interface-systems/context-design/shell.html",
+        "kind": "html",
+        "bytes": 109888
+      },
+      {
+        "path": "interface-systems/context-design/starter.html",
+        "kind": "html",
+        "bytes": 15044
+      },
+      {
+        "path": "interface-systems/context-design/token-lens.json",
+        "kind": "text",
+        "bytes": 7239
+      },
+      {
+        "path": "interface-systems/context-design/tokens.css",
+        "kind": "text",
+        "bytes": 6233
+      },
+      {
+        "path": "interface-systems/context-design/tokens.json",
+        "kind": "text",
+        "bytes": 22730
+      }
+    ]
+  },
+  {
+    "id": "interface-lexicon",
+    "folder": "interface-lexicon",
+    "title": "Interface Lexicon — a living glossary of UI/UX & web design terms",
+    "description": "Interactive visual glossary of UI/UX and web design vocabulary — layout, color, typography, controls, forms, overlays, navigation, feedback, and cognitive principles. Every term paired with a live demo.",
+    "category": "interface",
+    "status": "draft",
+    "tags": [],
+    "featured": false,
+    "order": 25,
+    "cover": null,
+    "files": [
+      {
+        "path": "interface-systems/interface-lexicon/index.html",
+        "kind": "html",
+        "bytes": 363282
+      }
+    ]
+  },
+  {
+    "id": "fathom",
+    "folder": "fathom",
+    "title": "FATHOM · Issue No. 07 — The Deep Ocean",
+    "description": "FATHOM Issue No. 07 — an interactive natural-science magazine descending eleven kilometres from sunlight to the deep ocean trenches.",
+    "category": "worlds",
+    "status": "draft",
+    "tags": [],
+    "featured": false,
+    "order": 26,
+    "cover": null,
+    "files": [
+      {
+        "path": "interactive-worlds/fathom/README.md",
+        "kind": "md",
+        "bytes": 1456
+      },
+      {
+        "path": "interactive-worlds/fathom/artwork.js",
+        "kind": "text",
+        "bytes": 31129
+      },
+      {
+        "path": "interactive-worlds/fathom/index.html",
+        "kind": "html",
+        "bytes": 4641
+      },
+      {
+        "path": "interactive-worlds/fathom/pages.js",
+        "kind": "text",
+        "bytes": 29477
+      },
+      {
+        "path": "interactive-worlds/fathom/reader.js",
+        "kind": "text",
+        "bytes": 10647
+      },
+      {
+        "path": "interactive-worlds/fathom/styles.css",
+        "kind": "text",
+        "bytes": 26334
       }
     ]
   }

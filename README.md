@@ -6,7 +6,7 @@ Design experiments organized by discipline, with a local Studio and Showcase app
 
 | Category | What is in it |
 | --- | --- |
-| [`interface-systems/`](interface-systems/) | UI kit, Hermes Desktop skins, and the Spindle marketing site |
+| [`interface-systems/`](interface-systems/) | UI kit, Context design language, Hermes Desktop skins, and the Spindle marketing site |
 | [`color-studies/`](color-studies/) | Palette Shelf: palettes, color tokens, CSS variables, and renderers |
 | [`motion-interaction/`](motion-interaction/) | Loader Atlas and interactive motion-design specimens |
 | [`generative-visuals/`](generative-visuals/) | Wallpaper generators, Copilot visual experiments, and standalone illustrations |
@@ -38,6 +38,12 @@ Size, palette and the other parameters are constants at the top of each script.
 Open `interface-systems/ui-kit/index.html` in a browser for the component gallery. `interface-systems/ui-kit/template.html` is the starter shell for a new app; `interface-systems/ui-kit/ui-brief.md` is the written specification both follow.
 
 The expanded Tactile system (153 components, tokens and themes) lives on the Doop canvas `c4ZFEpJzAN` ("new-design-system"). See `interface-systems/ui-kit/hero-ui-coverage.md` for the HeroUI 148-component coverage atlas and `interface-systems/ui-kit/canvas/` for snapshots exported from the canvas — including a full component export/backup in `canvas/components/` (`raw.json`, `manifest.json`, HTML/CSS per component).
+
+## Context design language
+
+![Context design language specimen — treemap and ledger](interface-systems/context-design/screenshots/06-treemap-ledger.png)
+
+`interface-systems/context-design/` is the design system of the Hermes **Context** plugin and the **Token Lens** redesign: `design-spec.md` (full UI/UX spec — colours, type, geometry, components, interactions, motion, breakpoints, build guide, and a derived-components section for building other apps: buttons, fields, dropdown menus, selection controls, tabs, tables, feedback), `tokens.json` + `tokens.css`, a framework-free kit (`context-ui.css` + `context-ui.js`) covering the source components and those derived ones, a minimal `starter.html`, a self-contained living specimen (`index.html`, rebuilt with `python3 interface-systems/context-design/build.py`), and `screenshots/` holding the desktop and phone captures.
 
 ## Studio app
 
