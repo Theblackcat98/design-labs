@@ -69,7 +69,10 @@
     x: ['M6 6l12 12', 'M18 6L6 18'],
     chev: ['M9 6l6 6-6 6'],
     chevl: ['M15 6l-6 6 6 6'],
-    copy: ['M8 8h11v11H8z', 'M5 16V5h11']
+    copy: ['M8 8h11v11H8z', 'M5 16V5h11'],
+    /* added by the kit for derived components (inputs, menus) */
+    search: ['M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z', 'M16 16l4.5 4.5'],
+    check: ['M5 12.5l4.5 4.5L19 7.5']
   };
 
   /** Render a 24x24 stroke icon as an SVG string. */

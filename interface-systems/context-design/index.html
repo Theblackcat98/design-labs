@@ -61,6 +61,9 @@
 
   /* ── Surface recipes ─────────────────────────────────────────────────── */
   --cx-sheen: linear-gradient(rgba(255,255,255,.05), rgba(255,255,255,0) 60%);
+  /* floating overlays added by the kit (menus, popovers, toasts) — one
+     elevation below the dialog's own 0 24px 64px shadow */
+  --cx-pop-shadow: 0 12px 32px rgba(0,0,0,.35);
 
   /* ── Dimming (two tiers: hover-dim wins) ─────────────────────────────── */
   --cx-dim-tile-hov: .62;
@@ -409,7 +412,7 @@
 
 /* ── Reduced motion ─────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce){
-  .cx-root *,.cx-dialog,.cx-backdrop{transition:none!important;animation:none!important}
+  .cx-root *,.cx-dialog,.cx-backdrop,.cx-menu,.cx-toasts,.cx-toast{transition:none!important;animation:none!important}
 }
 
 /* ── Responsive ─────────────────────────────────────────────────────────── */
@@ -435,6 +438,161 @@
 @media (max-width:420px){
   .cx-row-bar{display:none}
   .cx-tile-in{padding:5px}
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Derived components — for new apps (not present in the two source plugins)
+   Same tokens, hairlines, radii, ink and 120–180 ms ease. Documented in
+   design-spec.md §6.12. Kit classes: cx-btn--*, cx-field/input, cx-menu,
+   cx-popover/tooltip, cx-check/radio/switch/range, cx-tabs, cx-segmented,
+   cx-crumbs, cx-table, cx-progress, cx-spinner, cx-kbd, cx-count,
+   cx-avatar, cx-toast, cx-link.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Buttons: primary (inverse ink), danger, md size, link ──────────────── */
+.cx-btn--md{height:28px;padding:0 10px;font-size:12px;border-radius:5px}
+.cx-btn--primary{background:var(--cx-text);color:var(--cx-dialog);font-weight:500}
+.cx-btn--primary:hover{background:var(--cx-text);color:var(--cx-dialog);opacity:.88}
+.cx-btn--primary:active{opacity:.78}
+.cx-btn--danger{color:var(--cx-danger)}
+.cx-btn--danger:hover{background:color-mix(in srgb,var(--cx-danger) 12%,transparent);color:var(--cx-danger)}
+.cx-btn--danger:active{background:color-mix(in srgb,var(--cx-danger) 18%,transparent)}
+.cx-btn:disabled{opacity:.32;cursor:default;background:none!important}
+.cx-btn[aria-expanded="true"]{background:var(--cx-active);color:var(--cx-text)}
+.cx-link{color:var(--cx-text);text-decoration:none;border-bottom:.5px solid var(--cx-line2);transition:border-color .12s ease}
+.cx-link:hover{border-bottom-color:var(--cx-text3)}
+.cx-spinner{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid color-mix(in srgb,currentColor 25%,transparent);border-top-color:currentColor;animation:cx-spin .8s linear infinite;flex-shrink:0;vertical-align:-2px}
+@keyframes cx-spin{to{transform:rotate(360deg)}}
+
+/* ── Fields & inputs ────────────────────────────────────────────────────── */
+.cx-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.cx-label{font-size:11px;color:var(--cx-text3);letter-spacing:.01em;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.cx-label .cx-opt{color:var(--cx-text4)}
+.cx-hint{font-size:11px;color:var(--cx-text4);line-height:1.45}
+.cx-error{font-size:11px;color:var(--cx-danger);line-height:1.45}
+.cx-input{transition:border-color .12s ease,background-color .12s ease}
+.cx-input:hover{border-color:var(--cx-line2)}
+.cx-input:focus{border-color:var(--cx-accent)}
+.cx-input::placeholder{color:var(--cx-text4)}
+.cx-input:disabled{opacity:.45;cursor:not-allowed}
+.cx-input--md{font-size:12px;height:28px;padding:4px 9px;border-radius:5px;margin-top:0}
+.cx-input.is-invalid{border-color:color-mix(in srgb,var(--cx-danger) 60%,var(--cx-line))}
+.cx-input.is-invalid:focus{border-color:var(--cx-danger)}
+.cx-input--bare{border:none;background:none;padding:0;height:auto;font-size:13px;flex:1;min-width:0;width:auto}
+.cx-input--bare:hover,.cx-input--bare:focus{border-color:transparent}
+.cx-textarea{height:auto;min-height:64px;resize:vertical;line-height:1.5;padding:7px 9px;font-family:inherit;display:block}
+.cx-search{position:relative;display:block}
+.cx-search > .cx-ic{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--cx-text4);pointer-events:none;display:inline-flex}
+.cx-search > .cx-input{padding-left:27px}
+
+/* ── Dropdown menu ──────────────────────────────────────────────────────── */
+.cx-dropdown{position:relative;display:inline-block}
+.cx-menu{
+  position:absolute;top:calc(100% + 4px);left:0;min-width:184px;max-width:280px;z-index:40;
+  background:var(--cx-dialog);border:1px solid var(--cx-line2);border-radius:6px;padding:4px;
+  box-shadow:var(--cx-pop-shadow,0 12px 32px rgba(0,0,0,.35));animation:cx-menu-in .12s ease-out;
+}
+.cx-menu--right{left:auto;right:0}
+@keyframes cx-menu-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.cx-menu-label{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--cx-text4);padding:6px 8px 4px}
+.cx-menu-item{
+  display:flex;align-items:center;gap:8px;width:100%;height:26px;padding:0 8px;border:none;background:none;
+  border-radius:4px;color:var(--cx-text2);font-size:12px;cursor:pointer;text-align:left;
+  transition:background-color .12s ease,color .12s ease;
+}
+.cx-menu-item:hover{background:var(--cx-hover);color:var(--cx-text)}
+.cx-menu-item:active{background:var(--cx-press)}
+.cx-menu-item.is-on{background:var(--cx-active);color:var(--cx-text)}
+.cx-menu-item.is-danger{color:var(--cx-danger)}
+.cx-menu-item.is-danger:hover{background:color-mix(in srgb,var(--cx-danger) 12%,transparent);color:var(--cx-danger)}
+.cx-menu-item .cx-menu-check{margin-left:auto;opacity:0;display:inline-flex;color:var(--cx-text)}
+.cx-menu-item.is-on .cx-menu-check{opacity:1}
+.cx-menu-item .cx-menu-kbd{margin-left:auto}
+.cx-menu-sep{height:.5px;margin:4px 6px;background:var(--cx-line)}
+
+/* ── Tooltip & popover ──────────────────────────────────────────────────── */
+.cx-tooltip{display:inline-block;background:var(--cx-text);color:var(--cx-dialog);font-size:11px;line-height:1.35;padding:3px 6px;border-radius:4px;max-width:240px;font-weight:400}
+.cx-popover{background:var(--cx-dialog);border:1px solid var(--cx-line2);border-radius:6px;padding:12px 13px;box-shadow:var(--cx-pop-shadow,0 12px 32px rgba(0,0,0,.35));max-width:320px}
+.cx-pop-title{font-size:12px;font-weight:500;color:var(--cx-text);margin:0 0 4px}
+.cx-pop-body{font-size:12px;color:var(--cx-text3);line-height:1.55;margin:0}
+.cx-pop-foot{display:flex;justify-content:flex-end;gap:6px;margin-top:10px}
+
+/* ── Checkbox, radio, switch, range ─────────────────────────────────────── */
+.cx-check,.cx-radio{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--cx-text2);cursor:pointer;line-height:1.35;user-select:none}
+.cx-check input,.cx-radio input,.cx-switch input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.cx-check:hover,.cx-radio:hover{color:var(--cx-text)}
+.cx-box{width:14px;height:14px;border-radius:3px;border:1px solid var(--cx-line2);background:transparent;flex-shrink:0;position:relative;transition:background-color .12s ease,border-color .12s ease}
+.cx-check:hover .cx-box,.cx-radio:hover .cx-box{border-color:var(--cx-text4)}
+.cx-check input:checked + .cx-box{background:var(--cx-text);border-color:var(--cx-text)}
+.cx-check input:checked + .cx-box::after{content:'';position:absolute;left:4px;top:1.5px;width:3.5px;height:7px;border:solid var(--cx-dialog);border-width:0 1.5px 1.5px 0;transform:rotate(42deg)}
+.cx-radio .cx-box{border-radius:50%}
+.cx-radio input:checked + .cx-box{border-color:var(--cx-text);background:transparent}
+.cx-radio input:checked + .cx-box::after{content:'';position:absolute;inset:3.5px;border-radius:50%;background:var(--cx-text)}
+.cx-check input:disabled + .cx-box,.cx-radio input:disabled + .cx-box{opacity:.45}
+.cx-check:has(input:disabled),.cx-radio:has(input:disabled),.cx-switch:has(input:disabled){opacity:.45;cursor:not-allowed}
+.cx-check input:focus-visible + .cx-box,.cx-radio input:focus-visible + .cx-box,.cx-switch input:focus-visible + .cx-switch-track{outline:2px solid var(--cx-accent);outline-offset:1px}
+.cx-switch{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--cx-text2);cursor:pointer;user-select:none}
+.cx-switch:hover{color:var(--cx-text)}
+.cx-switch-track{width:26px;height:14px;border-radius:999px;background:var(--cx-card2);border:1px solid var(--cx-line);position:relative;flex-shrink:0;transition:background-color .14s ease,border-color .14s ease}
+.cx-switch-thumb{position:absolute;left:1.5px;top:1.5px;width:9px;height:9px;border-radius:50%;background:var(--cx-text3);transition:transform .14s ease,background-color .14s ease}
+.cx-switch input:checked + .cx-switch-track{background:var(--cx-text);border-color:var(--cx-text)}
+.cx-switch input:checked + .cx-switch-track .cx-switch-thumb{transform:translateX(12px);background:var(--cx-dialog)}
+.cx-range{-webkit-appearance:none;appearance:none;width:100%;max-width:220px;height:16px;background:transparent;cursor:pointer}
+.cx-range:focus-visible{outline:2px solid var(--cx-accent);outline-offset:1px;border-radius:3px}
+.cx-range::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:var(--cx-card2)}
+.cx-range::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;margin-top:-3.5px;border-radius:50%;background:var(--cx-text);border:none}
+.cx-range::-moz-range-track{height:3px;border-radius:2px;background:var(--cx-card2)}
+.cx-range::-moz-range-progress{height:3px;border-radius:2px;background:var(--cx-text3)}
+.cx-range::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--cx-text);border:none}
+
+/* ── Tabs, segmented, breadcrumbs ───────────────────────────────────────── */
+.cx-tabs{display:flex;gap:18px;border-bottom:.5px solid var(--cx-line);overflow-x:auto;scrollbar-width:none}
+.cx-tabs::-webkit-scrollbar{display:none}
+.cx-tab{position:relative;background:none;border:none;padding:0 0 9px;font-size:12px;color:var(--cx-text3);cursor:pointer;white-space:nowrap;letter-spacing:-.01em;transition:color .12s ease}
+.cx-tab:hover{color:var(--cx-text)}
+.cx-tab.is-on{color:var(--cx-text)}
+.cx-tab.is-on::after{content:'';position:absolute;left:0;right:0;bottom:-.5px;height:1.5px;background:var(--cx-text);border-radius:1px}
+.cx-segmented{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--cx-line);border-radius:6px;background:var(--cx-card)}
+.cx-segmented-item{background:none;border:none;padding:3px 9px;border-radius:4px;font-size:11px;color:var(--cx-text3);opacity:.7;cursor:pointer;transition:background-color .12s ease,color .12s ease,opacity .12s ease}
+.cx-segmented-item:hover{background:var(--cx-hover);color:var(--cx-text);opacity:1}
+.cx-segmented-item.is-on{background:var(--cx-active);color:var(--cx-text);opacity:1;font-weight:500}
+.cx-crumbs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--cx-text4);list-style:none;margin:0;padding:0}
+.cx-crumbs li{display:inline-flex;align-items:center;gap:6px}
+.cx-crumbs li + li::before{content:'/';color:var(--cx-text4)}
+.cx-crumbs a{color:var(--cx-text3);text-decoration:none;transition:color .12s ease}
+.cx-crumbs a:hover{color:var(--cx-text)}
+.cx-crumbs [aria-current="page"]{color:var(--cx-text2)}
+
+/* ── Table ──────────────────────────────────────────────────────────────── */
+.cx-tablewrap{overflow-x:auto;border:.5px solid var(--cx-line);border-radius:6px;background:var(--cx-card)}
+.cx-table{border-collapse:collapse;width:100%;font-size:12px;min-width:420px}
+.cx-table th{text-align:left;font-weight:400;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--cx-text4);padding:8px 12px;border-bottom:.5px solid var(--cx-line);white-space:nowrap}
+.cx-table th.cx-sort{cursor:pointer;color:var(--cx-text3)}
+.cx-table th.cx-sort:hover{color:var(--cx-text)}
+.cx-table th .cx-sort-ind{display:inline-block;margin-left:4px;vertical-align:-1px}
+.cx-table td{padding:0 12px;height:28px;border-bottom:.5px solid var(--cx-line);color:var(--cx-text2);white-space:nowrap;vertical-align:middle}
+.cx-table tr:last-child td{border-bottom:none}
+.cx-table tbody tr{transition:background-color .18s ease}
+.cx-table tbody tr:hover{background:var(--cx-hover)}
+.cx-table tbody tr.is-sel{background:var(--cx-active)}
+.cx-table tbody tr.is-sel td{color:var(--cx-text)}
+.cx-table .cx-r{text-align:right;font-variant-numeric:tabular-nums}
+.cx-table .cx-strong{color:var(--cx-text)}
+
+/* ── Feedback: kbd, count, avatar, progress, toast ──────────────────────── */
+.cx-kbd{display:inline-block;min-width:16px;padding:1px 4px;font-family:var(--cx-mono);font-size:10px;line-height:14px;text-align:center;color:var(--cx-text3);background:var(--cx-card2);border:1px solid var(--cx-line);border-radius:3px;white-space:nowrap}
+.cx-count{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 5px;border-radius:999px;background:var(--cx-card2);border:.5px solid var(--cx-line);font-size:10px;font-variant-numeric:tabular-nums;color:var(--cx-text3);line-height:1}
+.cx-avatar{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--cx-card2);border:.5px solid var(--cx-line);font-size:9.5px;font-weight:500;letter-spacing:.02em;color:var(--cx-text2);flex-shrink:0}
+.cx-progress{height:4px;border-radius:2px;background:var(--cx-card2);position:relative;overflow:hidden}
+.cx-progress > i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--cx-text2);opacity:.7;display:block;transition:width .3s ease}
+.cx-toasts{position:fixed;right:16px;bottom:16px;z-index:70;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none;max-width:min(340px,calc(100vw - 32px))}
+.cx-toast{display:flex;align-items:center;gap:9px;pointer-events:auto;background:var(--cx-dialog);border:1px solid var(--cx-line2);border-radius:6px;padding:8px 11px;font-size:12px;color:var(--cx-text2);box-shadow:var(--cx-pop-shadow,0 12px 32px rgba(0,0,0,.35));animation:cx-toast-in .15s ease-out}
+.cx-toast.is-warn{border-color:color-mix(in srgb,var(--cx-warn) 40%,var(--cx-line2))}
+.cx-toast.is-danger{border-color:color-mix(in srgb,var(--cx-danger) 40%,var(--cx-line2))}
+.cx-toast .cx-toast-t{color:var(--cx-text)}
+@keyframes cx-toast-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (max-width:640px){
+  .cx-toasts{left:12px;right:12px;bottom:12px;align-items:stretch;max-width:none}
 }
 </style>
 <style id="gallery-css">
@@ -630,8 +788,9 @@
     <a href="#colour"><span class="n">02</span>Colour</a>
     <a href="#type"><span class="n">03</span>Type</a>
     <a href="#components"><span class="n">04</span>Components</a>
-    <a href="#motion"><span class="n">05</span>Motion</a>
-    <a href="#rules"><span class="n">06</span>Rules</a>
+    <a href="#extended"><span class="n">05</span>Extended</a>
+    <a href="#motion"><span class="n">06</span>Motion</a>
+    <a href="#rules"><span class="n">07</span>Rules</a>
   </nav>
 
   <main>
@@ -889,10 +1048,203 @@
     </div>
   </section>
 
-  <!-- ══════════════ 05 MOTION ══════════════ -->
+  <!-- ══════════════ 05 EXTENDED ══════════════ -->
+  <section id="extended">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Built beyond the plugins</h2></div>
+    <p class="sec-sub">The two plugins ship only the display components in §04 above (11 documented parts). A new app also needs buttons, fields, dropdown menus, selection controls, tabs, tables and feedback — so the kit derives them from the same tokens: same hairlines, radii, ink ramp, ghost-first controls and 120–180ms ease. They live in <code>context-ui.css</code> under “Derived components”; every one is live below.</p>
+
+    <!-- E01 buttons -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>E01</i>Buttons — ghost, on, primary, danger, disabled</span><span class="spec-hint">24px ghost default · 28px md</span></div>
+      <div class="spec-body"><div class="cx-root g-root g-flex">
+        <button type="button" class="cx-btn">Ghost</button>
+        <button type="button" class="cx-btn is-on">On</button>
+        <button type="button" class="cx-btn cx-btn--primary">Save</button>
+        <button type="button" class="cx-btn cx-btn--danger">Delete</button>
+        <button type="button" class="cx-btn" disabled>Disabled</button>
+        <button type="button" class="cx-btn cx-btn--md cx-btn--primary">Primary · md 28</button>
+        <button type="button" class="cx-btn cx-btn--icon" aria-label="Export session JSON" title="Export"><span data-icon="download" data-size="13"></span></button>
+        <button type="button" class="cx-btn cx-btn--md"><span class="cx-spinner"></span>Working…</button>
+      </div></div>
+      <p class="spec-caption"><b>Ghost is the default</b> (24px, 11px, text3 → text on hover fill). <b>Primary</b> is inverse ink — <code>--cx-text</code> background with <code>--cx-dialog</code> text, hover 88% opacity, press 78% — the only filled button, once per view at most. <b>Danger</b> inks the label and tints 12% on hover. Disabled 32%. <b>md</b> (28px, 12px, radius 5) is for dialogs and forms.</p>
+    </div>
+
+    <!-- E02 fields -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>E02</i>Fields — input, search, error, select, textarea</span><span class="spec-hint">1px hairline · radius 5 · focus border accent</span></div>
+      <div class="spec-body"><div class="cx-root g-root" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px 20px;max-width:780px">
+        <label class="cx-field"><span class="cx-label">Workspace <span class="cx-opt">optional</span></span><input class="cx-input cx-input--md" value="hermes" placeholder="hermes"></label>
+        <label class="cx-field"><span class="cx-label">Filter</span><span class="cx-search"><span class="cx-ic" data-icon="search" data-size="12"></span><input class="cx-input cx-input--md" placeholder="Search components…"></span><span class="cx-hint">Search icon sits 9px from the edge; input pads left 27px</span></label>
+        <label class="cx-field"><span class="cx-label">Budget</span><input class="cx-input cx-input--md is-invalid" value="1,000,020" aria-invalid="true"><span class="cx-error">Must be a whole number under 1,000,000.</span></label>
+        <label class="cx-field"><span class="cx-label">Session</span><select class="cx-sel" style="width:100%;max-width:none;height:28px;font-size:12px"><option>Last session</option><option>24 hrs</option><option>7 days</option></select><span class="cx-hint">Native select — same hairline as the topbar</span></label>
+        <label class="cx-field" style="grid-column:1/-1"><span class="cx-label">Note <span class="cx-opt">120 chars max</span></span><textarea class="cx-input cx-input--md cx-textarea" rows="2" placeholder="Add a note for the next turn…"></textarea></label>
+      </div></div>
+      <p class="spec-caption"><b>Field anatomy:</b> 11px label (text3, optional tag in text4 on the right) → control → 11px hint (text4) or error (danger). Inputs are 28px tall, 12px text, transparent on the page with a 1px <code>--cx-line</code> hairline; hover border <code>--cx-line2</code>, focus border <code>--cx-accent</code>; invalid border is 60% danger.</p>
+    </div>
+
+    <!-- E03 dropdown menu -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>E03</i>Dropdown menu</span><span class="spec-hint">click the trigger — closes on outside click, Esc, or picking an item</span></div>
+      <div class="spec-body" style="min-height:294px"><div class="cx-root g-root g-flex" style="align-items:flex-start">
+        <div class="cx-dropdown">
+          <button type="button" class="cx-btn" data-menu-trigger aria-haspopup="menu" aria-expanded="false"><span data-menu-label>Sort: Added</span><span data-icon="chev" data-size="10"></span></button>
+          <div class="cx-menu" role="menu" hidden>
+            <div class="cx-menu-label">Sort by</div>
+            <button type="button" class="cx-menu-item is-on" role="menuitemradio" aria-checked="true" data-label="Sort: Added"><span>Added over time</span><span class="cx-menu-check" data-icon="check" data-size="12"></span></button>
+            <button type="button" class="cx-menu-item" role="menuitemradio" aria-checked="false" data-label="Sort: Tokens"><span>Tokens</span><span class="cx-menu-kbd cx-kbd">T</span></button>
+            <button type="button" class="cx-menu-item" role="menuitemradio" aria-checked="false" data-label="Sort: Name"><span>Name</span><span class="cx-menu-kbd cx-kbd">N</span></button>
+            <div class="cx-menu-sep" role="separator"></div>
+            <div class="cx-menu-label">Window</div>
+            <button type="button" class="cx-menu-item" role="menuitem"><span>7 days</span></button>
+            <button type="button" class="cx-menu-item" role="menuitem"><span>30 days</span></button>
+            <div class="cx-menu-sep" role="separator"></div>
+            <button type="button" class="cx-menu-item is-danger" role="menuitem"><span>Clear history…</span></button>
+          </div>
+        </div>
+        <div class="cx-dropdown" style="margin-left:8px">
+          <button type="button" class="cx-btn" data-menu-trigger aria-haspopup="menu" aria-expanded="false"><span data-menu-label>Right-aligned</span><span data-icon="chev" data-size="10"></span></button>
+          <div class="cx-menu cx-menu--right" role="menu" hidden>
+            <button type="button" class="cx-menu-item" role="menuitem"><span>Duplicate</span></button>
+            <button type="button" class="cx-menu-item" role="menuitem"><span>Export JSON</span></button>
+          </div>
+        </div>
+      </div></div>
+      <p class="spec-caption"><b>Menu:</b> <code>--cx-dialog</code> fill, 1px <code>--cx-line2</code>, radius 6, 4px padding, <code>--cx-pop-shadow</code>, 12px ease-out entry (opacity + −3px Y). Items 26px / 12px / radius 4; hover fill, on = active fill + check; single-choice items carry a check mark; shortcuts are 10px <code>cx-kbd</code> right-aligned; danger is label-only (12% tint on hover). Section labels 10.5px uppercase text4, separators .5px hairline.</p>
+    </div>
+
+    <!-- E04 selection controls -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>E04</i>Selection — checkbox, radio, switch, range</span><span class="spec-hint">live native controls, styled with the same ink</span></div>
+      <div class="spec-body"><div class="cx-root g-root" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:18px 24px">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <label class="cx-check"><input type="checkbox" checked><span class="cx-box"></span><span>Compact rows</span></label>
+          <label class="cx-check"><input type="checkbox"><span class="cx-box"></span><span>Show all windows</span></label>
+          <label class="cx-check"><input type="checkbox" disabled><span class="cx-box"></span><span>Unavailable</span></label>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <label class="cx-radio"><input type="radio" name="cx-r" checked><span class="cx-box"></span><span>Per session</span></label>
+          <label class="cx-radio"><input type="radio" name="cx-r"><span class="cx-box"></span><span>Per day</span></label>
+          <label class="cx-radio"><input type="radio" name="cx-r"><span class="cx-box"></span><span>Per week</span></label>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <label class="cx-switch"><input type="checkbox" checked><span class="cx-switch-track"><span class="cx-switch-thumb"></span></span><span>Cache mode</span></label>
+          <label class="cx-switch"><input type="checkbox"><span class="cx-switch-track"><span class="cx-switch-thumb"></span></span><span>Follow focus</span></label>
+          <label class="cx-field" style="max-width:220px"><span class="cx-label">Threshold <span class="cx-opt">82%</span></span><input class="cx-range" type="range" min="0" max="100" value="82"></label>
+        </div>
+      </div></div>
+      <p class="spec-caption"><b>Check &amp; radio</b> 14px, 1px line2 border, radius 3 / 999; checked fills inverse ink with a <code>--cx-dialog</code> glyph. <b>Switch</b> 26×14, 9px thumb, 12px travel, track flips to ink when on. <b>Range</b> 3px track, 10px ink thumb. All changes are 120–140ms ease; focus ring is the shared 2px accent.</p>
+    </div>
+
+    <!-- E05 tabs, segmented, crumbs, pager -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>E05</i>Tabs, segmented, breadcrumbs &amp; pager</span><span class="spec-hint">click the tabs and segments</span></div>
+      <div class="spec-body"><div class="cx-root g-root">
+        <div class="cx-tabs" role="tablist" aria-label="Demo tabs">
+          <button type="button" class="cx-tab is-on" role="tab" aria-selected="true">Overview</button>
+          <button type="button" class="cx-tab" role="tab" aria-selected="false">Sessions</button>
+          <button type="button" class="cx-tab" role="tab" aria-selected="false">By model</button>
+          <button type="button" class="cx-tab" role="tab" aria-selected="false">Settings</button>
+        </div>
+        <div style="display:flex;gap:14px 18px;align-items:center;flex-wrap:wrap;margin-top:16px">
+          <div class="cx-segmented" role="group" aria-label="Granularity">
+            <button type="button" class="cx-segmented-item is-on">Day</button>
+            <button type="button" class="cx-segmented-item">Week</button>
+            <button type="button" class="cx-segmented-item">Month</button>
+          </div>
+          <ol class="cx-crumbs"><li><a href="#extended">design-labs</a></li><li><a href="#extended">context-design</a></li><li aria-current="page">tokens.json</li></ol>
+          <div style="display:flex;gap:2px;align-items:center;margin-left:auto">
+            <button type="button" class="cx-btn cx-btn--icon" aria-label="Previous page" disabled><span data-icon="chevl" data-size="12"></span></button>
+            <button type="button" class="cx-btn is-on">1</button>
+            <button type="button" class="cx-btn">2</button>
+            <button type="button" class="cx-btn">3</button>
+            <button type="button" class="cx-btn cx-btn--icon" aria-label="Next page"><span data-icon="chev" data-size="12"></span></button>
+          </div>
+        </div>
+      </div></div>
+      <p class="spec-caption"><b>Tabs</b> 12px labels, 18px gaps, a .5px hairline under the row and a 1.5px ink indicator under the active tab. <b>Segmented</b> is the compact control (card fill, hairline frame, 11px options, active tile = active fill + 500). <b>Crumbs</b> 11px with “/” separators, current page in text2. <b>Pager</b> is plain 24px ghost buttons; the current page uses the on-state.</p>
+    </div>
+
+    <!-- E06 feedback -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>E06</i>Feedback — tooltip, popover, progress, toast, kbd</span><span class="spec-hint">“Show toast” pops a real one</span></div>
+      <div class="spec-body"><div class="cx-root g-root" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 24px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+          <span class="cx-tooltip">Cache hit 97.61% — click to show cache mode</span>
+          <span style="display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--cx-text3);flex-wrap:wrap">Shortcuts <span class="cx-kbd">⌘</span><span class="cx-kbd">K</span> · <span class="cx-kbd">Esc</span> · <span class="cx-kbd">G then C</span></span>
+          <span style="display:inline-flex;gap:8px;align-items:center">
+            <span class="cx-avatar">NK</span>
+            <span class="cx-avatar" style="background:color-mix(in srgb,var(--cx-hue-files) 22%,var(--cx-card));border-color:color-mix(in srgb,var(--cx-hue-files) 45%,transparent);color:var(--cx-text)">H</span>
+            <span class="cx-count">12</span>
+            <span class="cx-count">3</span>
+          </span>
+          <button type="button" class="cx-btn" id="toast-btn">Show toast</button>
+        </div>
+        <div>
+          <div class="cx-popover">
+            <div class="cx-pop-title">What counts as a cache hit?</div>
+            <p class="cx-pop-body">Prompt tokens the provider served from its cache on a request. Read tokens bill at a discount; fresh tokens do not.</p>
+            <div class="cx-pop-foot"><button type="button" class="cx-btn">Dismiss</button><button type="button" class="cx-btn cx-btn--md cx-btn--primary">Got it</button></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--cx-text3);margin-bottom:5px"><span>Context used</span><span class="cx-num">62%</span></div><div class="cx-progress"><i style="width:62%"></i></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--cx-text3);margin-bottom:5px"><span>Compaction</span><span class="cx-num">90%</span></div><div class="cx-progress"><i style="width:90%;background:var(--cx-warn)"></i></div></div>
+          <div style="display:flex;gap:9px;align-items:center;font-size:12px;color:var(--cx-text3)"><span class="cx-spinner"></span>Loading sessions…</div>
+          <div style="font-size:12px;color:var(--cx-text3)">Read the <a class="cx-link" href="#extended">file map</a> for the full inventory.</div>
+        </div>
+      </div></div>
+      <p class="spec-caption"><b>Tooltip</b> is an inverse-ink bubble (ink bg, dialog text, 11px, radius 4). <b>Popover</b> is the dialog surface in miniature: 1px line2, radius 6, 12px/13px padding, title 12/500, body 12px text3, footer ghost + primary. <b>Progress</b> mirrors the cache bar (4px track, fill text2 at 70%). <b>Toast</b> is a dialog-surface card bottom-right (bottom-stretch under 640px) entering with the same 5px fade+.15s; auto-dismisses at 2.6s. <b>kbd</b> is 10px mono on card2 with a hairline; <b>count</b> is a 16px pill; <b>avatar</b> 22px circle, initials 9.5px.</p>
+    </div>
+
+    <!-- E07 table -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>E07</i>Data table</span><span class="spec-hint">hairline rows · numeric columns right &amp; tabular · sorted header ink</span></div>
+      <div class="spec-body"><div class="cx-root g-root">
+        <div class="cx-tablewrap"><table class="cx-table">
+          <thead><tr>
+            <th class="cx-sort">Session <span class="cx-sort-ind" data-icon="chevl" data-size="10" style="transform:rotate(90deg)"></span></th>
+            <th class="cx-r">Tokens</th><th class="cx-r">Cache hit</th><th class="cx-r">Calls</th><th>Model</th>
+          </tr></thead>
+          <tbody>
+            <tr class="is-sel"><td class="cx-strong">Redesign Token Lens like context plugin</td><td class="cx-r">24.3M</td><td class="cx-r">95.3%</td><td class="cx-r">349</td><td>glm-5.4</td></tr>
+            <tr><td>Research pixel art diffusion models</td><td class="cx-r">56.1M</td><td class="cx-r">96.6%</td><td class="cx-r">512</td><td>deepseek-v4.1-flash</td></tr>
+            <tr><td>Weekly review notes</td><td class="cx-r">1.8M</td><td class="cx-r">91.2%</td><td class="cx-r">44</td><td>glm-5.3-flash</td></tr>
+            <tr><td>Memory cleanup</td><td class="cx-r">640k</td><td class="cx-r">88.0%</td><td class="cx-r">18</td><td>hy4-flash</td></tr>
+          </tbody>
+        </table></div>
+      </div></div>
+      <p class="spec-caption"><b>Table = ledger for grids:</b> 10.5px uppercase text4 headers on a .5px bottom hairline, 28px rows (13px text2), row hover fill, selected row = active fill + primary ink, numerics right-aligned with tabular figures, 6px radius frame.</p>
+    </div>
+
+    <!-- E08 command palette -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>E08</i>Command palette — a composition, not a new component</span><span class="spec-hint">dialog shell + bare input + raw-list grammar + kbd hints</span></div>
+      <div class="spec-body"><div class="cx-root g-root">
+        <div class="cx-dialog cx-dialog--fit" style="margin:0 auto" aria-label="Command palette preview (static)">
+          <div class="cx-dialog-h" style="padding:8px 14px">
+            <span data-icon="search" data-size="13" style="color:var(--cx-text3)"></span>
+            <input class="cx-input cx-input--bare" placeholder="Type a command or search…" aria-label="Command search (preview)">
+            <span class="cx-kbd">Esc</span>
+          </div>
+          <div style="padding:6px">
+            <div class="cx-raw-head"><span>ACTIONS</span><b>3</b></div>
+            <button type="button" class="cx-raw-item is-on"><span class="l">Open Context</span><span class="t">⌘C</span></button>
+            <button type="button" class="cx-raw-item"><span class="l">Open Token Lens</span><span class="t">⌘T</span></button>
+            <button type="button" class="cx-raw-item"><span class="l">New chat</span><span class="t">⌘N</span></button>
+            <div class="cx-raw-head"><span>RECENT SESSIONS</span><b>2</b></div>
+            <button type="button" class="cx-raw-item"><span class="l">Redesign Token Lens like context plugin</span><span class="t">2m ago</span></button>
+            <button type="button" class="cx-raw-item"><span class="l">Weekly review notes</span><span class="t">1h ago</span></button>
+          </div>
+        </div>
+      </div></div>
+      <p class="spec-caption"><b>No new CSS:</b> the palette is the dialog shell (<code>cx-dialog cx-dialog--fit</code>), a borderless input (<code>cx-input--bare</code>), the raw-list headers and item grammar (<code>cx-raw-head</code> / <code>cx-raw-item</code> with <code>is-on</code>), and <code>cx-kbd</code> hints. Group headers carry counts, items ellipsize, selected item uses active fill and 500 label.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════ 06 MOTION ══════════════ -->
   <section id="motion">
-    <div class="sec-head"><span class="sec-num">05</span><h2>Motion</h2></div>
-    <p class="sec-sub">Only colour, opacity, filter and a 5px dialog settle ever animate. There are no moving layouts, no bounce, no scroll effects. Every duration is under 0.2s except the cache bar fill (0.3s) and the skeleton pulse (1.2s).</p>
+    <div class="sec-head"><span class="sec-num">06</span><h2>Motion</h2></div>
+    <p class="sec-sub">Only colour, opacity, filter and small transforms ever animate — the 5px dialog settle, a −3px menu entrance, a 5px toast entrance, a 12px switch-thumb slide. No layout animation, no bounce, no scroll effects. Every duration is under 0.2s except the cache bar fill (0.3s), the skeleton pulse (1.2s) and the spinner rotate (.8s linear).</p>
     <div class="motion-grid">
       <div class="tbl-wrap">
         <table class="tbl">
@@ -907,6 +1259,9 @@
             <tr><td>Skeleton pulse (.32 ↔ .14)</td><td><code>1.2s ∞</code></td><td>—</td></tr>
             <tr><td>Hover leave-grace (state machine)</td><td><code>115ms</code> · <code>60ms</code> raw</td><td>timeout</td></tr>
             <tr><td>Tile hover / press filter</td><td>instant</td><td><code>brightness(1.12)</code> / <code>.88</code></td></tr>
+            <tr><td>Menu entry (opacity + Y −3px) · toast entry (+5px)</td><td><code>.12s</code> · <code>.15s</code></td><td>ease-out</td></tr>
+            <tr><td>Checkbox / radio / switch thumb / tabs</td><td><code>.12–.14s</code></td><td>ease</td></tr>
+            <tr><td>Spinner rotate</td><td><code>.8s ∞</code></td><td>linear</td></tr>
           </tbody>
         </table>
       </div>
@@ -931,7 +1286,7 @@
 
   <!-- ══════════════ 06 RULES ══════════════ -->
   <section id="rules">
-    <div class="sec-head"><span class="sec-num">06</span><h2>Rules of the house</h2></div>
+    <div class="sec-head"><span class="sec-num">07</span><h2>Rules of the house</h2></div>
     <p class="sec-sub">If you remember nothing else, remember these. Each is a number the source actually uses.</p>
     <ol class="rules">
       <li><span><b>Ink is #e8e8ea, never #fff.</b> Four neutral levels; hierarchy is opacity and size, and weight never exceeds 600.</span></li>
@@ -1034,7 +1389,10 @@
     x: ['M6 6l12 12', 'M18 6L6 18'],
     chev: ['M9 6l6 6-6 6'],
     chevl: ['M15 6l-6 6 6 6'],
-    copy: ['M8 8h11v11H8z', 'M5 16V5h11']
+    copy: ['M8 8h11v11H8z', 'M5 16V5h11'],
+    /* added by the kit for derived components (inputs, menus) */
+    search: ['M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z', 'M16 16l4.5 4.5'],
+    check: ['M5 12.5l4.5 4.5L19 7.5']
   };
 
   /** Render a 24x24 stroke icon as an SVG string. */
@@ -1216,7 +1574,7 @@
   global.CX = CX;
 })(typeof window !== 'undefined' ? window : this);
 </script>
-<script id="tokens-data">window.CX_TOKENS = {"name":"Context UI","id":"context-design","version":"1.0.0","description":"Design language of the Hermes Context and Token Lens plugins (hermes-context): a dark, dense, data-first instrument UI. One neutral ink ramp, category-only colour, .5px hairlines, two-tier dimming, 120-180 ms ease motion.","sources":[{"plugin":"hermes-context","file":"hermes-context/desktop/plugin.js","repo":"Theblackcat98/hermes-context","commit":"dd6590c","prefix":"hc-","note":"Context page: header ring/gauge, compaction rail, squarified treemap, Added/Total/Cache strip, Session + Setup & rules ledger, Raw context dialog (wire-order tape)."},{"plugin":"token-lens","file":"token-lens/desktop/plugin.js","repo":"Theblackcat98/hermes-context","commit":"dd6590c","prefix":"tl-","note":"Token Lens v0.4.0: same design language with window chips, 11fr/9fr work grid, finding tags, stacked time series, by-model rows, session drilldown dialog."}],"color":{"bridge":{"text":{"token":"--ui-text-primary","fallback":"#e8e8ea"},"text2":{"token":"--ui-text-secondary","fallback":"#b9b9c0"},"text3":{"token":"--ui-text-tertiary","fallback":"#8a8a93"},"text4":{"token":"--ui-text-quaternary","fallback":"#66666e"},"card":{"token":"--ui-bg-secondary","fallback":"var(--ui-bg-tertiary, #17171a)","resolvedFallback":"#17171a"},"card2":{"token":"--ui-bg-tertiary","fallback":"var(--ui-bg-quaternary, #1d1d21)","resolvedFallback":"#1d1d21"},"dialog":{"token":"--ui-bg-card","fallback":"var(--ui-bg-elevated, #141416)","resolvedFallback":"#141416"},"line":{"token":"--ui-stroke-tertiary","fallback":"#2a2a2f"},"line2":{"token":"--ui-stroke-secondary","fallback":"#3a3a42"},"hover":{"token":"--ui-control-hover-background","fallback":"rgba(255,255,255,.06)"},"active":{"token":"--ui-control-active-background","fallback":"rgba(255,255,255,.08)"},"press":{"token":"--ui-control-press-background","fallback":"rgba(255,255,255,.12)"},"accent":{"token":"--ui-accent","fallback":"#7c9cff"},"warn":{"token":"--ui-yellow","fallback":"#e2b341"},"danger":{"token":"--ui-red","fallback":"#e5534b"},"mono":{"token":"--font-mono","fallback":"ui-monospace, SFMono-Regular, Menlo, monospace"}},"palette":{"text":{"primary":"#e8e8ea","secondary":"#b9b9c0","tertiary":"#8a8a93","quaternary":"#66666e"},"surface":{"card":"#17171a","card2":"#1d1d21","dialog":"#141416","backdrop":"rgba(0,0,0,.55)","tileGround":"#141416"},"line":{"hairline":"#2a2a2f","strong":"#3a3a42"},"control":{"hover":"rgba(255,255,255,.06)","active":"rgba(255,255,255,.08)","press":"rgba(255,255,255,.12)"},"signal":{"accent":"#7c9cff","warn":"#e2b341","danger":"#e5534b"}},"category":{"context":[{"id":"baseline","hue":"hsl(215 28% 62%)","label":"System","icon":"sliders","group":"setup"},{"id":"guidance","hue":"hsl(258 34% 66%)","label":"Runtime guidance","icon":"shield","group":"setup"},{"id":"rules","hue":"hsl(45 42% 58%)","label":"Project rules","icon":"book","group":"setup"},{"id":"skills","hue":"hsl(38 58% 58%)","label":"Skills","icon":"cap","group":"setup"},{"id":"memory","hue":"hsl(172 45% 50%)","label":"Memory","icon":"stack","group":"setup"},{"id":"catalog","hue":"hsl(232 48% 66%)","label":"Tool catalog","icon":"list","group":"setup"},{"id":"mcp","hue":"hsl(300 40% 62%)","label":"MCP instructions","icon":"plug","group":"setup"},{"id":"env","hue":"hsl(210 10% 56%)","label":"Environment","icon":"globe","group":"setup"},{"id":"chat","hue":"hsl(210 55% 60%)","label":"Messages","icon":"bubble","group":"session"},{"id":"reasoning","hue":"hsl(270 45% 65%)","label":"Thinking","icon":"bulb","group":"session"},{"id":"shell","hue":"hsl(165 40% 50%)","label":"Shell","icon":"terminal","group":"session"},{"id":"files","hue":"hsl(28 45% 58%)","label":"Files","icon":"file","group":"session"},{"id":"codemode","hue":"hsl(200 50% 58%)","label":"Code Mode","icon":"code","group":"session"},{"id":"subagents","hue":"hsl(250 45% 64%)","label":"Subagents","icon":"branch","group":"session"},{"id":"web","hue":"hsl(190 50% 58%)","label":"Web","icon":"globe","group":"session"},{"id":"tools","hue":"hsl(345 45% 62%)","label":"Other tools","icon":"dots","group":"session"},{"id":"unattributed","hue":"hsl(220 8% 55%)","label":"Unattributed","icon":"dots","group":"residual"}],"tokenLens":[{"id":"history.user","hue":"hsl(215 60% 58%)","label":"History (user)","icon":"bubble"},{"id":"history.assistant","hue":"hsl(195 55% 55%)","label":"History (assistant)","icon":"bubble"},{"id":"tool_results","hue":"hsl(130 45% 50%)","label":"Tool results","icon":"terminal"},{"id":"tool_schemas.mcp","hue":"hsl(270 50% 62%)","label":"Tool schemas (MCP)","icon":"plug"},{"id":"tool_schemas.builtin","hue":"hsl(320 45% 60%)","label":"Tool schemas (built-in)","icon":"list"},{"id":"system_prompt","hue":"hsl(5 60% 58%)","label":"System prompt","icon":"sliders"},{"id":"skill_loading","hue":"hsl(45 70% 52%)","label":"Skills","icon":"cap"},{"id":"memory","hue":"hsl(170 50% 45%)","label":"Memory","icon":"stack"},{"id":"output","hue":"hsl(95 40% 52%)","label":"Output","icon":"code"},{"id":"reasoning","hue":"hsl(240 35% 60%)","label":"Reasoning","icon":"bulb"},{"id":"unattributed","hue":"hsl(220 8% 55%)","label":"Unattributed","icon":"dots"},{"id":"other","hue":"hsl(220 8% 45%)","label":"Other","icon":"dots"}],"fold":{"key":"__small","hue":"hsl(220 10% 60%)"}},"recipes":{"tileFill":"color-mix(in srgb, {hue} {mix}%, var(--cx-card))","tileFillMix":{"rest":17,"hoverDim":10.5,"selectionDim":7},"tileBorder":"color-mix(in srgb, {hue} {alpha}%, transparent)","tileBorderAlpha":{"rest":24,"focused":55,"selected":80},"tileSheen":"linear-gradient(rgba(255,255,255,.05), rgba(255,255,255,0) 60%)","unattributedHatch":"repeating-linear-gradient(45deg, {hue} 0 1px, transparent 1px 5px)","unattributedStacked":"repeating-linear-gradient(45deg, {hue} 0 1px, transparent 1px 5px), {tileFill}","ledgerBarHatch":"repeating-linear-gradient(45deg, {hue} 0 1px, transparent 1px 4px)","estimateHatch":"repeating-linear-gradient(45deg, rgba(128,128,128,.35) 0 1px, transparent 1px 5px)","dotGrid":"radial-gradient(color-mix(in srgb, currentColor 11%, transparent) 1px, transparent 1px)","dotGridSize":"9px 9px","rowBarTrack":"var(--cx-card2)","tileSoftFocus":"inset 0 0 0 1.5px color-mix(in srgb, var(--cx-accent) 70%, transparent)","dialogShadow":"0 24px 64px rgba(0,0,0,.5)"}},"dimming":{"note":"Two tiers. hover-dim = what steps back while hovering something else. selection-dim = what steps back while a filter/selection is active. Hover always wins over selection when both exist.","tiles":{"hoverDim":0.62,"selectionDim":0.42},"rows":{"hoverDim":0.7,"selectionDim":0.54},"rail":{"hoverDim":0.36,"selectionDim":0.28},"bars":{"dim":0.3},"rowBar":{"hoverDim":0.62,"selectionDim":0.42},"rowIcon":{"rest":0.9,"hit":1,"hoverDim":0.7,"selectionDim":0.54},"tileBorderAlpha":{"rest":24,"focused":55,"selected":80},"opacity":{"chipRest":0.48,"chipHover":0.8,"chipOn":0.92,"rowBarRest":0.9,"railRest":0.9,"railHit":1,"barPeak":0.96,"barTotal":0.62,"barRest":0.8,"tapeRest":0.46,"tapeHover":0.96,"tapeDim":0.22,"tapeSelected":1}},"typography":{"sans":"inherited from the host app (no font-family set by the plugins)","mono":"var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)","base":{"size":13,"lineHeight":1.35},"baseMobile":{"size":12.5},"scale":{"savings":{"size":22,"weight":600,"tracking":"-0.02em","color":"text","use":"Token Lens top finding estimate"},"cacheBig":{"size":20,"weight":600,"tracking":"-0.02em","color":"text","use":"Cache card percentage"},"hero":{"size":16,"weight":500,"tracking":"-0.02em","color":"text","use":"Header ring readout (Context)"},"heroMobile":{"size":15},"title":{"size":15,"weight":600,"tracking":"-0.01em","color":"text","use":"Page title (topbar)"},"suggestionTitle":{"size":14,"weight":500,"tracking":"-0.01em","color":"text","use":"Finding title"},"tallPct":{"size":14,"weight":500,"tracking":"-0.02em","color":"text","use":"Percentage inside a tall tile"},"row":{"size":13,"weight":400,"tracking":"-0.01em","color":"text","use":"Ledger row label"},"body":{"size":13,"weight":400,"tracking":"0","color":"text","use":"Base copy; header secondary numbers"},"section":{"size":12,"weight":400,"tracking":"-0.01em","color":"text2","use":"Section title, group total, evidence text"},"button":{"size":11,"weight":400,"color":"text3","use":"Ghost buttons"},"meta":{"size":11,"weight":400,"color":"text4","use":"Topbar meta, cache button, axis labels"},"tag":{"size":10.5,"color":"text3","lineHeight":"16px","use":"Ledger-grammar tag"},"axis":{"size":10,"color":"text3","use":"Chart axis labels"},"shoulder":{"size":18,"note":"Ring: 18 px (Context) / 16 px (Token Lens), 2 px stroke"}}},"radii":{"xs":3,"sm":4,"tileInner":4,"tile":5,"md":6,"tray":7,"dialog":10,"pill":999},"borders":{"hairline":"0.5px","dialog":"1px","select":"1px","tag":"0.5px","focus":"2px solid accent"},"shadows":{"dialog":"0 24px 64px rgba(0,0,0,.5)","tileSoftFocus":"inset 0 0 0 1.5px color-mix(in srgb, var(--cx-accent) 70%, transparent)"},"layout":{"rootMaxWidth":940,"rootPadding":"16px 22px 80px","rootPaddingTL":"16px 22px 64px","topbarGap":10,"sectionGap":16,"groupGap":14,"workGrid":"11fr 9fr","workGap":24,"rowHeight":28,"rowHeightMobile":30,"subRowMinHeight":25,"buttonHeight":24,"iconButton":24,"selectMaxWidth":260,"chartHeight":44,"chartHeightTL":72,"chartHeightTLSmall":56,"mapHeight":96,"mapHeightSmall":88,"trayPadding":3,"tileMoat":2,"tilePadding":"6px 7px","rowBarWidth":96,"rowBarWidthMobile":52,"rowTokWidth":44,"rowPctWidth":38,"railHeight":8,"railSegmentHeight":4,"railNotch":"1.5px x 8px","dialogWidth":1000,"dialogWidthTL":860,"dialogHeight":"min(86vh, 760px)","rawListWidth":270},"thresholds":{"foldTileShare":0.018,"foldTileMinShare":0.008,"railSegmentShare":0.0025,"unattributedMinShare":0.005,"tileTall":{"w":90,"h":56},"tileValue":{"w":48,"h":42},"tileMini":{"w":22,"h":22},"tileMiniPct":{"w":46,"h":58},"tileLabelWidthPerChar":7.2,"tileLabelWidthPad":34,"chartMaxCols":{"wide":48,"mid":36,"narrow":26},"chartColsAtWidth":{"wide":520,"mid":380}},"breakpoints":{"context":{"sm":640,"xs":420},"tokenLens":{"sm":760,"xs":420}},"motion":{"hoverGraceMs":115,"rawHoverGraceMs":60,"durations":{"chip":".12s","button":".12s","select":".12s","subRow":".14s","subChevron":".14s","bar":".15s","rowChevron":".15s","tapeSeg":".15s","row":".18s","tile":".18s","railSeg":".18s","dialogFade":".15s","dialogPop":".18s","cacheFill":".3s","skeleton":"1.2s"},"easings":{"default":"ease","dialogPop":"cubic-bezier(.2,.8,.3,1)"},"keyframes":{"skeleton":"@keyframes cx-pulse{0%,100%{opacity:.32}50%{opacity:.14}}","dialogFade":"@keyframes cx-fade{from{opacity:0}to{opacity:1}}","dialogPop":"@keyframes cx-pop{from{opacity:0;transform:scale(.985) translateY(5px)}to{opacity:1;transform:none}}"},"hoverFilters":{"tileHover":"brightness(1.12)","tileActive":"brightness(.88)"},"reducedMotion":"All transitions and animations are turned off on the root subtree, dialogs and backdrops under prefers-reduced-motion: reduce."},"icons":{"viewBox":"0 0 24 24","strokeWidth":1.6,"linecap":"round","linejoin":"round","fill":"none","renderSizes":[10,11,12,13,14,15],"paths":{"terminal":["M4 5h16v14H4z","M7.5 9.5l2.5 2.5-2.5 2.5","M12.5 14.5h4"],"file":["M7 3h7l4 4v14H7z","M14 3v4h4","M9.5 12h6","M9.5 15.5h6"],"branch":["M6 4v16","M6 8a2.5 2.5 0 1 0 0-.01","M6 17a2.5 2.5 0 1 0 0-.01","M18 9a2.5 2.5 0 1 0 0-.01","M6 8c0 4 12 0 12 1"],"code":["M9 7l-5 5 5 5","M15 7l5 5-5 5"],"bulb":["M9 18h6","M10 21h4","M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"],"bubble":["M4 5h16v11H9l-5 4z"],"cap":["M3 9l9-4 9 4-9 4z","M7 11.5V16c1.4 1 3.2 1.5 5 1.5s3.6-.5 5-1.5v-4.5"],"list":["M5 7h14","M5 12h14","M5 17h14","M3 7h.01","M3 12h.01","M3 17h.01"],"plug":["M9 3v5","M15 3v5","M6 8h12v4a6 6 0 0 1-12 0z","M12 18v3"],"globe":["M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0z","M3 12h18","M12 3c2.5 2.6 2.5 15.4 0 18","M12 3c-2.5 2.6-2.5 15.4 0 18"],"sliders":["M4 7h10","M18 7h2","M4 17h2","M10 17h10","M14 5v4","M8 15v4"],"shield":["M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z"],"book":["M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z","M5 17a3 3 0 0 1 3-3h11"],"stack":["M12 3l9 5-9 5-9-5z","M3 12l9 5 9-5","M3 16l9 5 9-5"],"dots":["M5 12h.01","M12 12h.01","M19 12h.01"],"download":["M12 4v11","M8 11l4 4 4-4","M4 20h16"],"x":["M6 6l12 12","M18 6L6 18"],"chev":["M9 6l6 6-6 6"],"chevl":["M15 6l-6 6 6 6"],"copy":["M8 8h11v11H8z","M5 16V5h11"]}},"classPrefix":{"kit":"cx-","sourceContext":"hc-","sourceTokenLens":"tl-"}};</script>
+<script id="tokens-data">window.CX_TOKENS = {"name":"Context UI","id":"context-design","version":"1.0.0","description":"Design language of the Hermes Context and Token Lens plugins (hermes-context): a dark, dense, data-first instrument UI. One neutral ink ramp, category-only colour, .5px hairlines, two-tier dimming, 120-180 ms ease motion.","sources":[{"plugin":"hermes-context","file":"hermes-context/desktop/plugin.js","repo":"Theblackcat98/hermes-context","commit":"dd6590c","prefix":"hc-","note":"Context page: header ring/gauge, compaction rail, squarified treemap, Added/Total/Cache strip, Session + Setup & rules ledger, Raw context dialog (wire-order tape)."},{"plugin":"token-lens","file":"token-lens/desktop/plugin.js","repo":"Theblackcat98/hermes-context","commit":"dd6590c","prefix":"tl-","note":"Token Lens v0.4.0: same design language with window chips, 11fr/9fr work grid, finding tags, stacked time series, by-model rows, session drilldown dialog."}],"color":{"bridge":{"text":{"token":"--ui-text-primary","fallback":"#e8e8ea"},"text2":{"token":"--ui-text-secondary","fallback":"#b9b9c0"},"text3":{"token":"--ui-text-tertiary","fallback":"#8a8a93"},"text4":{"token":"--ui-text-quaternary","fallback":"#66666e"},"card":{"token":"--ui-bg-secondary","fallback":"var(--ui-bg-tertiary, #17171a)","resolvedFallback":"#17171a"},"card2":{"token":"--ui-bg-tertiary","fallback":"var(--ui-bg-quaternary, #1d1d21)","resolvedFallback":"#1d1d21"},"dialog":{"token":"--ui-bg-card","fallback":"var(--ui-bg-elevated, #141416)","resolvedFallback":"#141416"},"line":{"token":"--ui-stroke-tertiary","fallback":"#2a2a2f"},"line2":{"token":"--ui-stroke-secondary","fallback":"#3a3a42"},"hover":{"token":"--ui-control-hover-background","fallback":"rgba(255,255,255,.06)"},"active":{"token":"--ui-control-active-background","fallback":"rgba(255,255,255,.08)"},"press":{"token":"--ui-control-press-background","fallback":"rgba(255,255,255,.12)"},"accent":{"token":"--ui-accent","fallback":"#7c9cff"},"warn":{"token":"--ui-yellow","fallback":"#e2b341"},"danger":{"token":"--ui-red","fallback":"#e5534b"},"mono":{"token":"--font-mono","fallback":"ui-monospace, SFMono-Regular, Menlo, monospace"}},"palette":{"text":{"primary":"#e8e8ea","secondary":"#b9b9c0","tertiary":"#8a8a93","quaternary":"#66666e"},"surface":{"card":"#17171a","card2":"#1d1d21","dialog":"#141416","backdrop":"rgba(0,0,0,.55)","tileGround":"#141416"},"line":{"hairline":"#2a2a2f","strong":"#3a3a42"},"control":{"hover":"rgba(255,255,255,.06)","active":"rgba(255,255,255,.08)","press":"rgba(255,255,255,.12)"},"signal":{"accent":"#7c9cff","warn":"#e2b341","danger":"#e5534b"}},"category":{"context":[{"id":"baseline","hue":"hsl(215 28% 62%)","label":"System","icon":"sliders","group":"setup"},{"id":"guidance","hue":"hsl(258 34% 66%)","label":"Runtime guidance","icon":"shield","group":"setup"},{"id":"rules","hue":"hsl(45 42% 58%)","label":"Project rules","icon":"book","group":"setup"},{"id":"skills","hue":"hsl(38 58% 58%)","label":"Skills","icon":"cap","group":"setup"},{"id":"memory","hue":"hsl(172 45% 50%)","label":"Memory","icon":"stack","group":"setup"},{"id":"catalog","hue":"hsl(232 48% 66%)","label":"Tool catalog","icon":"list","group":"setup"},{"id":"mcp","hue":"hsl(300 40% 62%)","label":"MCP instructions","icon":"plug","group":"setup"},{"id":"env","hue":"hsl(210 10% 56%)","label":"Environment","icon":"globe","group":"setup"},{"id":"chat","hue":"hsl(210 55% 60%)","label":"Messages","icon":"bubble","group":"session"},{"id":"reasoning","hue":"hsl(270 45% 65%)","label":"Thinking","icon":"bulb","group":"session"},{"id":"shell","hue":"hsl(165 40% 50%)","label":"Shell","icon":"terminal","group":"session"},{"id":"files","hue":"hsl(28 45% 58%)","label":"Files","icon":"file","group":"session"},{"id":"codemode","hue":"hsl(200 50% 58%)","label":"Code Mode","icon":"code","group":"session"},{"id":"subagents","hue":"hsl(250 45% 64%)","label":"Subagents","icon":"branch","group":"session"},{"id":"web","hue":"hsl(190 50% 58%)","label":"Web","icon":"globe","group":"session"},{"id":"tools","hue":"hsl(345 45% 62%)","label":"Other tools","icon":"dots","group":"session"},{"id":"unattributed","hue":"hsl(220 8% 55%)","label":"Unattributed","icon":"dots","group":"residual"}],"tokenLens":[{"id":"history.user","hue":"hsl(215 60% 58%)","label":"History (user)","icon":"bubble"},{"id":"history.assistant","hue":"hsl(195 55% 55%)","label":"History (assistant)","icon":"bubble"},{"id":"tool_results","hue":"hsl(130 45% 50%)","label":"Tool results","icon":"terminal"},{"id":"tool_schemas.mcp","hue":"hsl(270 50% 62%)","label":"Tool schemas (MCP)","icon":"plug"},{"id":"tool_schemas.builtin","hue":"hsl(320 45% 60%)","label":"Tool schemas (built-in)","icon":"list"},{"id":"system_prompt","hue":"hsl(5 60% 58%)","label":"System prompt","icon":"sliders"},{"id":"skill_loading","hue":"hsl(45 70% 52%)","label":"Skills","icon":"cap"},{"id":"memory","hue":"hsl(170 50% 45%)","label":"Memory","icon":"stack"},{"id":"output","hue":"hsl(95 40% 52%)","label":"Output","icon":"code"},{"id":"reasoning","hue":"hsl(240 35% 60%)","label":"Reasoning","icon":"bulb"},{"id":"unattributed","hue":"hsl(220 8% 55%)","label":"Unattributed","icon":"dots"},{"id":"other","hue":"hsl(220 8% 45%)","label":"Other","icon":"dots"}],"fold":{"key":"__small","hue":"hsl(220 10% 60%)"}},"recipes":{"tileFill":"color-mix(in srgb, {hue} {mix}%, var(--cx-card))","tileFillMix":{"rest":17,"hoverDim":10.5,"selectionDim":7},"tileBorder":"color-mix(in srgb, {hue} {alpha}%, transparent)","tileBorderAlpha":{"rest":24,"focused":55,"selected":80},"tileSheen":"linear-gradient(rgba(255,255,255,.05), rgba(255,255,255,0) 60%)","unattributedHatch":"repeating-linear-gradient(45deg, {hue} 0 1px, transparent 1px 5px)","unattributedStacked":"repeating-linear-gradient(45deg, {hue} 0 1px, transparent 1px 5px), {tileFill}","ledgerBarHatch":"repeating-linear-gradient(45deg, {hue} 0 1px, transparent 1px 4px)","estimateHatch":"repeating-linear-gradient(45deg, rgba(128,128,128,.35) 0 1px, transparent 1px 5px)","dotGrid":"radial-gradient(color-mix(in srgb, currentColor 11%, transparent) 1px, transparent 1px)","dotGridSize":"9px 9px","rowBarTrack":"var(--cx-card2)","tileSoftFocus":"inset 0 0 0 1.5px color-mix(in srgb, var(--cx-accent) 70%, transparent)","dialogShadow":"0 24px 64px rgba(0,0,0,.5)","popShadow":"0 12px 32px rgba(0,0,0,.35)"}},"dimming":{"note":"Two tiers. hover-dim = what steps back while hovering something else. selection-dim = what steps back while a filter/selection is active. Hover always wins over selection when both exist.","tiles":{"hoverDim":0.62,"selectionDim":0.42},"rows":{"hoverDim":0.7,"selectionDim":0.54},"rail":{"hoverDim":0.36,"selectionDim":0.28},"bars":{"dim":0.3},"rowBar":{"hoverDim":0.62,"selectionDim":0.42},"rowIcon":{"rest":0.9,"hit":1,"hoverDim":0.7,"selectionDim":0.54},"tileBorderAlpha":{"rest":24,"focused":55,"selected":80},"opacity":{"chipRest":0.48,"chipHover":0.8,"chipOn":0.92,"rowBarRest":0.9,"railRest":0.9,"railHit":1,"barPeak":0.96,"barTotal":0.62,"barRest":0.8,"tapeRest":0.46,"tapeHover":0.96,"tapeDim":0.22,"tapeSelected":1}},"typography":{"sans":"inherited from the host app (no font-family set by the plugins)","mono":"var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)","base":{"size":13,"lineHeight":1.35},"baseMobile":{"size":12.5},"scale":{"savings":{"size":22,"weight":600,"tracking":"-0.02em","color":"text","use":"Token Lens top finding estimate"},"cacheBig":{"size":20,"weight":600,"tracking":"-0.02em","color":"text","use":"Cache card percentage"},"hero":{"size":16,"weight":500,"tracking":"-0.02em","color":"text","use":"Header ring readout (Context)"},"heroMobile":{"size":15},"title":{"size":15,"weight":600,"tracking":"-0.01em","color":"text","use":"Page title (topbar)"},"suggestionTitle":{"size":14,"weight":500,"tracking":"-0.01em","color":"text","use":"Finding title"},"tallPct":{"size":14,"weight":500,"tracking":"-0.02em","color":"text","use":"Percentage inside a tall tile"},"row":{"size":13,"weight":400,"tracking":"-0.01em","color":"text","use":"Ledger row label"},"body":{"size":13,"weight":400,"tracking":"0","color":"text","use":"Base copy; header secondary numbers"},"section":{"size":12,"weight":400,"tracking":"-0.01em","color":"text2","use":"Section title, group total, evidence text"},"button":{"size":11,"weight":400,"color":"text3","use":"Ghost buttons"},"meta":{"size":11,"weight":400,"color":"text4","use":"Topbar meta, cache button, axis labels"},"tag":{"size":10.5,"color":"text3","lineHeight":"16px","use":"Ledger-grammar tag"},"axis":{"size":10,"color":"text3","use":"Chart axis labels"},"shoulder":{"size":18,"note":"Ring: 18 px (Context) / 16 px (Token Lens), 2 px stroke"}}},"radii":{"xs":3,"sm":4,"tileInner":4,"tile":5,"md":6,"tray":7,"dialog":10,"pill":999},"borders":{"hairline":"0.5px","dialog":"1px","select":"1px","tag":"0.5px","focus":"2px solid accent"},"shadows":{"dialog":"0 24px 64px rgba(0,0,0,.5)","tileSoftFocus":"inset 0 0 0 1.5px color-mix(in srgb, var(--cx-accent) 70%, transparent)"},"layout":{"rootMaxWidth":940,"rootPadding":"16px 22px 80px","rootPaddingTL":"16px 22px 64px","topbarGap":10,"sectionGap":16,"groupGap":14,"workGrid":"11fr 9fr","workGap":24,"rowHeight":28,"rowHeightMobile":30,"subRowMinHeight":25,"buttonHeight":24,"iconButton":24,"selectMaxWidth":260,"chartHeight":44,"chartHeightTL":72,"chartHeightTLSmall":56,"mapHeight":96,"mapHeightSmall":88,"trayPadding":3,"tileMoat":2,"tilePadding":"6px 7px","rowBarWidth":96,"rowBarWidthMobile":52,"rowTokWidth":44,"rowPctWidth":38,"railHeight":8,"railSegmentHeight":4,"railNotch":"1.5px x 8px","dialogWidth":1000,"dialogWidthTL":860,"dialogHeight":"min(86vh, 760px)","rawListWidth":270},"thresholds":{"foldTileShare":0.018,"foldTileMinShare":0.008,"railSegmentShare":0.0025,"unattributedMinShare":0.005,"tileTall":{"w":90,"h":56},"tileValue":{"w":48,"h":42},"tileMini":{"w":22,"h":22},"tileMiniPct":{"w":46,"h":58},"tileLabelWidthPerChar":7.2,"tileLabelWidthPad":34,"chartMaxCols":{"wide":48,"mid":36,"narrow":26},"chartColsAtWidth":{"wide":520,"mid":380}},"breakpoints":{"context":{"sm":640,"xs":420},"tokenLens":{"sm":760,"xs":420}},"motion":{"hoverGraceMs":115,"rawHoverGraceMs":60,"durations":{"chip":".12s","button":".12s","select":".12s","subRow":".14s","subChevron":".14s","bar":".15s","rowChevron":".15s","tapeSeg":".15s","row":".18s","tile":".18s","railSeg":".18s","dialogFade":".15s","dialogPop":".18s","cacheFill":".3s","skeleton":"1.2s"},"easings":{"default":"ease","dialogPop":"cubic-bezier(.2,.8,.3,1)"},"keyframes":{"skeleton":"@keyframes cx-pulse{0%,100%{opacity:.32}50%{opacity:.14}}","dialogFade":"@keyframes cx-fade{from{opacity:0}to{opacity:1}}","dialogPop":"@keyframes cx-pop{from{opacity:0;transform:scale(.985) translateY(5px)}to{opacity:1;transform:none}}"},"hoverFilters":{"tileHover":"brightness(1.12)","tileActive":"brightness(.88)"},"reducedMotion":"All transitions and animations are turned off on the root subtree, dialogs and backdrops under prefers-reduced-motion: reduce."},"icons":{"viewBox":"0 0 24 24","strokeWidth":1.6,"linecap":"round","linejoin":"round","fill":"none","renderSizes":[10,11,12,13,14,15],"paths":{"terminal":["M4 5h16v14H4z","M7.5 9.5l2.5 2.5-2.5 2.5","M12.5 14.5h4"],"file":["M7 3h7l4 4v14H7z","M14 3v4h4","M9.5 12h6","M9.5 15.5h6"],"branch":["M6 4v16","M6 8a2.5 2.5 0 1 0 0-.01","M6 17a2.5 2.5 0 1 0 0-.01","M18 9a2.5 2.5 0 1 0 0-.01","M6 8c0 4 12 0 12 1"],"code":["M9 7l-5 5 5 5","M15 7l5 5-5 5"],"bulb":["M9 18h6","M10 21h4","M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"],"bubble":["M4 5h16v11H9l-5 4z"],"cap":["M3 9l9-4 9 4-9 4z","M7 11.5V16c1.4 1 3.2 1.5 5 1.5s3.6-.5 5-1.5v-4.5"],"list":["M5 7h14","M5 12h14","M5 17h14","M3 7h.01","M3 12h.01","M3 17h.01"],"plug":["M9 3v5","M15 3v5","M6 8h12v4a6 6 0 0 1-12 0z","M12 18v3"],"globe":["M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0z","M3 12h18","M12 3c2.5 2.6 2.5 15.4 0 18","M12 3c-2.5 2.6-2.5 15.4 0 18"],"sliders":["M4 7h10","M18 7h2","M4 17h2","M10 17h10","M14 5v4","M8 15v4"],"shield":["M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z"],"book":["M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z","M5 17a3 3 0 0 1 3-3h11"],"stack":["M12 3l9 5-9 5-9-5z","M3 12l9 5 9-5","M3 16l9 5 9-5"],"dots":["M5 12h.01","M12 12h.01","M19 12h.01"],"download":["M12 4v11","M8 11l4 4 4-4","M4 20h16"],"x":["M6 6l12 12","M18 6L6 18"],"chev":["M9 6l6 6-6 6"],"chevl":["M15 6l-6 6 6 6"],"copy":["M8 8h11v11H8z","M5 16V5h11"],"search":["M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z","M16 16l4.5 4.5"],"check":["M5 12.5l4.5 4.5L19 7.5"]}},"classPrefix":{"kit":"cx-","sourceContext":"hc-","sourceTokenLens":"tl-"},"extensions":{"note":"Derived components added by the kit for new apps — not present in the two source plugins. Same tokens; documented in design-spec.md section 6.12 and implemented in context-ui.css ('Derived components').","buttons":{"ghost":{"height":24,"fontSize":11,"padding":"0 8px","radius":4},"md":{"height":28,"fontSize":12,"padding":"0 10px","radius":5},"primary":{"background":"--cx-text","color":"--cx-dialog","hoverOpacity":0.88,"activeOpacity":0.78},"danger":{"color":"--cx-danger","hoverTint":"color-mix(in srgb, var(--cx-danger) 12%, transparent)","activeTintPercent":18},"disabledOpacity":0.32},"fields":{"input":{"fontSize":12,"height":28,"padding":"4px 9px","radius":5,"border":"1px solid --cx-line","hoverBorder":"--cx-line2","focusBorder":"--cx-accent","placeholder":"--cx-text4","smallRawFilter":{"fontSize":11,"radius":5,"padding":"4px 7px"}},"label":{"fontSize":11,"color":"--cx-text3"},"hint":{"fontSize":11,"color":"--cx-text4"},"error":{"fontSize":11,"color":"--cx-danger"},"textarea":{"minHeight":64,"lineHeight":1.5}},"menu":{"background":"--cx-dialog","border":"1px solid --cx-line2","radius":6,"padding":4,"minWidth":184,"maxWidth":280,"itemHeight":26,"itemRadius":4,"itemFontSize":12,"shadow":"--cx-pop-shadow","enter":".12s ease-out (opacity, translateY(-3px))"},"overlays":{"tooltip":{"background":"--cx-text","color":"--cx-dialog","fontSize":11,"padding":"3px 6px","radius":4},"popover":{"background":"--cx-dialog","border":"1px solid --cx-line2","radius":6,"padding":"12px 13px","maxWidth":320,"shadow":"--cx-pop-shadow"}},"selection":{"checkbox":14,"radio":14,"switch":{"width":26,"height":14,"thumb":9,"travel":12},"range":{"track":3,"thumb":10}},"navigation":{"tabs":{"fontSize":12,"gap":18,"indicator":"1.5px --cx-text"},"segmented":{"fontSize":11,"radius":6,"itemPadding":"3px 9px"},"crumbs":{"fontSize":11}},"table":{"rowHeight":28,"headerFontSize":10.5,"headerTransform":"uppercase","fontSize":12,"minWidth":420},"feedback":{"kbd":{"fontSize":10,"radius":3,"padding":"1px 4px"},"count":{"height":16,"radius":999},"avatar":{"size":22},"progress":{"height":4,"fillOpacity":0.7},"spinner":{"size":12,"duration":".8s linear"},"toast":{"radius":6,"padding":"8px 11px","fontSize":12,"enter":".15s ease-out (opacity, translateY(5px))","autoDismissMs":2600}}}};</script>
 <script id="gallery-js">
 (function () {
   'use strict';
@@ -1873,6 +2231,79 @@
     });
   }
 
+  /* ── extended components (derived) ────────────────────────────────────── */
+  function wireMenus() {
+    var dds = $$('.cx-dropdown');
+    if (!dds.length) return;
+    function closeAll() {
+      $$('.cx-dropdown .cx-menu').forEach(function (m) {
+        if (m.hidden) return;
+        m.hidden = true;
+        var t = m.parentElement.querySelector('[data-menu-trigger]');
+        if (t) t.setAttribute('aria-expanded', 'false');
+      });
+    }
+    dds.forEach(function (dd) {
+      var trig = $('[data-menu-trigger]', dd), menu = $('.cx-menu', dd);
+      if (!trig || !menu) return;
+      trig.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = menu.hidden;
+        closeAll();
+        menu.hidden = !open;
+        trig.setAttribute('aria-expanded', String(open));
+      });
+      menu.addEventListener('click', function (e) {
+        var item = e.target.closest('.cx-menu-item');
+        if (!item) return;
+        e.stopPropagation();
+        if (item.getAttribute('role') === 'menuitemradio') {
+          $$('.cx-menu-item[role="menuitemradio"]', menu).forEach(function (o) {
+            o.classList.toggle('is-on', o === item);
+            o.setAttribute('aria-checked', o === item ? 'true' : 'false');
+          });
+          var lbl = $('[data-menu-label]', trig);
+          if (lbl && item.dataset.label) lbl.textContent = item.dataset.label;
+        }
+        closeAll();
+      });
+    });
+    document.addEventListener('click', closeAll);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+  }
+
+  function wireTabs() {
+    $$('.cx-tabs, .cx-segmented').forEach(function (group) {
+      group.addEventListener('click', function (e) {
+        var b = e.target.closest('.cx-tab, .cx-segmented-item');
+        if (!b) return;
+        var isTab = b.classList.contains('cx-tab');
+        var items = isTab ? $$('.cx-tab', group) : $$('.cx-segmented-item', group);
+        items.forEach(function (o) {
+          o.classList.toggle('is-on', o === b);
+          if (isTab) o.setAttribute('aria-selected', o === b ? 'true' : 'false');
+        });
+      });
+    });
+  }
+
+  function wireToast() {
+    var btn = $('#toast-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var host = $('.cx-toasts');
+      if (!host) { host = el('<div class="cx-toasts"></div>'); document.body.appendChild(host); }
+      var t = el('<div class="cx-toast" role="status"><span class="cx-toast-t">Copied to clipboard</span><span style="color:var(--cx-text3)">plan.json</span><button type="button" class="cx-btn" style="margin-left:auto">Dismiss</button></div>');
+      host.appendChild(t);
+      function remove() {
+        if (t.parentNode) t.parentNode.removeChild(t);
+        if (host && !host.children.length && host.parentNode) host.parentNode.removeChild(host);
+      }
+      t.querySelector('button').addEventListener('click', remove);
+      setTimeout(remove, 2600);
+    });
+  }
+
   /* ── init ──────────────────────────────────────────────────────────────── */
   renderSwatches();
   renderHues();
@@ -1883,6 +2314,9 @@
   renderStrip();
   renderStack();
   wireGraceDemo();
+  wireMenus();
+  wireTabs();
+  wireToast();
   $$('[data-open-raw]').forEach(function (b) { b.addEventListener('click', function () { openRaw({}); }); });
 
   if (mapInner) {

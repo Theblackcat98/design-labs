@@ -2804,7 +2804,7 @@
     "id": "context-design",
     "folder": "context-design",
     "title": "Context Design Language",
-    "description": "Design system of the Hermes Context plugin and the Token Lens redesign: the full UI/UX spec (colours, type, geometry, components, interactions, motion, breakpoints) plus a reusable kit — tokens.json / tokens.css, context-ui.css + context-ui.js, a minimal starter app and a self-contained living specimen.",
+    "description": "Design system of the Hermes Context plugin and the Token Lens redesign: the full UI/UX spec (colours, type, geometry, components, interactions, motion, breakpoints) plus derived components for other apps (buttons, fields, dropdown menus, selection controls, tabs, tables, feedback) and a reusable kit — tokens.json / tokens.css, context-ui.css + context-ui.js, a minimal starter app, a self-contained living specimen and screenshots.",
     "category": "interface",
     "status": "shipped",
     "tags": [
@@ -2812,6 +2812,7 @@
       "ui-kit",
       "tokens",
       "interactions",
+      "components",
       "dark"
     ],
     "featured": false,
@@ -2821,7 +2822,7 @@
       {
         "path": "interface-systems/context-design/README.md",
         "kind": "md",
-        "bytes": 6567
+        "bytes": 10401
       },
       {
         "path": "interface-systems/context-design/build.py",
@@ -2831,24 +2832,24 @@
       {
         "path": "interface-systems/context-design/context-ui.css",
         "kind": "text",
-        "bytes": 23631
+        "bytes": 38196
       },
       {
         "path": "interface-systems/context-design/context-ui.js",
         "kind": "text",
-        "bytes": 10803
+        "bytes": 10980
       },
       {
         "path": "interface-systems/context-design/cover.png",
         "kind": "image",
-        "bytes": 474654,
+        "bytes": 476741,
         "w": 1440,
         "h": 900
       },
       {
         "path": "interface-systems/context-design/design-spec.md",
         "kind": "md",
-        "bytes": 50387
+        "bytes": 67087
       },
       {
         "path": "interface-systems/context-design/hermes-context.json",
@@ -2858,12 +2859,152 @@
       {
         "path": "interface-systems/context-design/index.html",
         "kind": "html",
-        "bytes": 139942
+        "bytes": 180131
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/01-hero.png",
+        "kind": "image",
+        "bytes": 146648,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/02-colour-tokens.png",
+        "kind": "image",
+        "bytes": 169156,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/03-category-hues.png",
+        "kind": "image",
+        "bytes": 155673,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/04-type-scale.png",
+        "kind": "image",
+        "bytes": 100286,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/05-components-header.png",
+        "kind": "image",
+        "bytes": 128133,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/06-treemap-ledger.png",
+        "kind": "image",
+        "bytes": 351229,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/07-charts.png",
+        "kind": "image",
+        "bytes": 115927,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/08-finding-tags-status.png",
+        "kind": "image",
+        "bytes": 135378,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/09-raw-dialog.png",
+        "kind": "image",
+        "bytes": 235881,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/10-extended-buttons-fields.png",
+        "kind": "image",
+        "bytes": 111571,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/11-extended-menu.png",
+        "kind": "image",
+        "bytes": 139726,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/12-extended-selection-tabs.png",
+        "kind": "image",
+        "bytes": 176542,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/13-extended-feedback-table.png",
+        "kind": "image",
+        "bytes": 156674,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/14-command-palette.png",
+        "kind": "image",
+        "bytes": 474535,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/15-starter-shell.png",
+        "kind": "image",
+        "bytes": 163734,
+        "w": 1440,
+        "h": 1000
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/mobile-01-hero.png",
+        "kind": "image",
+        "bytes": 212410,
+        "w": 780,
+        "h": 380
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/mobile-02-colour.png",
+        "kind": "image",
+        "bytes": 50964,
+        "w": 780,
+        "h": 380
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/mobile-03-treemap.png",
+        "kind": "image",
+        "bytes": 35754,
+        "w": 780,
+        "h": 380
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/mobile-04-dialog.png",
+        "kind": "image",
+        "bytes": 48837,
+        "w": 780,
+        "h": 380
+      },
+      {
+        "path": "interface-systems/context-design/screenshots/mobile-05-extended.png",
+        "kind": "image",
+        "bytes": 52715,
+        "w": 780,
+        "h": 380
       },
       {
         "path": "interface-systems/context-design/shell.html",
         "kind": "html",
-        "bytes": 87065
+        "bytes": 109888
       },
       {
         "path": "interface-systems/context-design/starter.html",
@@ -2878,12 +3019,12 @@
       {
         "path": "interface-systems/context-design/tokens.css",
         "kind": "text",
-        "bytes": 6051
+        "bytes": 6233
       },
       {
         "path": "interface-systems/context-design/tokens.json",
         "kind": "text",
-        "bytes": 18885
+        "bytes": 22730
       }
     ]
   },

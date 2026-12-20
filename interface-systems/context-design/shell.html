@@ -200,8 +200,9 @@
     <a href="#colour"><span class="n">02</span>Colour</a>
     <a href="#type"><span class="n">03</span>Type</a>
     <a href="#components"><span class="n">04</span>Components</a>
-    <a href="#motion"><span class="n">05</span>Motion</a>
-    <a href="#rules"><span class="n">06</span>Rules</a>
+    <a href="#extended"><span class="n">05</span>Extended</a>
+    <a href="#motion"><span class="n">06</span>Motion</a>
+    <a href="#rules"><span class="n">07</span>Rules</a>
   </nav>
 
   <main>
@@ -459,10 +460,203 @@
     </div>
   </section>
 
-  <!-- ══════════════ 05 MOTION ══════════════ -->
+  <!-- ══════════════ 05 EXTENDED ══════════════ -->
+  <section id="extended">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Built beyond the plugins</h2></div>
+    <p class="sec-sub">The two plugins ship only the display components in §04 above (11 documented parts). A new app also needs buttons, fields, dropdown menus, selection controls, tabs, tables and feedback — so the kit derives them from the same tokens: same hairlines, radii, ink ramp, ghost-first controls and 120–180ms ease. They live in <code>context-ui.css</code> under “Derived components”; every one is live below.</p>
+
+    <!-- E01 buttons -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>E01</i>Buttons — ghost, on, primary, danger, disabled</span><span class="spec-hint">24px ghost default · 28px md</span></div>
+      <div class="spec-body"><div class="cx-root g-root g-flex">
+        <button type="button" class="cx-btn">Ghost</button>
+        <button type="button" class="cx-btn is-on">On</button>
+        <button type="button" class="cx-btn cx-btn--primary">Save</button>
+        <button type="button" class="cx-btn cx-btn--danger">Delete</button>
+        <button type="button" class="cx-btn" disabled>Disabled</button>
+        <button type="button" class="cx-btn cx-btn--md cx-btn--primary">Primary · md 28</button>
+        <button type="button" class="cx-btn cx-btn--icon" aria-label="Export session JSON" title="Export"><span data-icon="download" data-size="13"></span></button>
+        <button type="button" class="cx-btn cx-btn--md"><span class="cx-spinner"></span>Working…</button>
+      </div></div>
+      <p class="spec-caption"><b>Ghost is the default</b> (24px, 11px, text3 → text on hover fill). <b>Primary</b> is inverse ink — <code>--cx-text</code> background with <code>--cx-dialog</code> text, hover 88% opacity, press 78% — the only filled button, once per view at most. <b>Danger</b> inks the label and tints 12% on hover. Disabled 32%. <b>md</b> (28px, 12px, radius 5) is for dialogs and forms.</p>
+    </div>
+
+    <!-- E02 fields -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>E02</i>Fields — input, search, error, select, textarea</span><span class="spec-hint">1px hairline · radius 5 · focus border accent</span></div>
+      <div class="spec-body"><div class="cx-root g-root" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px 20px;max-width:780px">
+        <label class="cx-field"><span class="cx-label">Workspace <span class="cx-opt">optional</span></span><input class="cx-input cx-input--md" value="hermes" placeholder="hermes"></label>
+        <label class="cx-field"><span class="cx-label">Filter</span><span class="cx-search"><span class="cx-ic" data-icon="search" data-size="12"></span><input class="cx-input cx-input--md" placeholder="Search components…"></span><span class="cx-hint">Search icon sits 9px from the edge; input pads left 27px</span></label>
+        <label class="cx-field"><span class="cx-label">Budget</span><input class="cx-input cx-input--md is-invalid" value="1,000,020" aria-invalid="true"><span class="cx-error">Must be a whole number under 1,000,000.</span></label>
+        <label class="cx-field"><span class="cx-label">Session</span><select class="cx-sel" style="width:100%;max-width:none;height:28px;font-size:12px"><option>Last session</option><option>24 hrs</option><option>7 days</option></select><span class="cx-hint">Native select — same hairline as the topbar</span></label>
+        <label class="cx-field" style="grid-column:1/-1"><span class="cx-label">Note <span class="cx-opt">120 chars max</span></span><textarea class="cx-input cx-input--md cx-textarea" rows="2" placeholder="Add a note for the next turn…"></textarea></label>
+      </div></div>
+      <p class="spec-caption"><b>Field anatomy:</b> 11px label (text3, optional tag in text4 on the right) → control → 11px hint (text4) or error (danger). Inputs are 28px tall, 12px text, transparent on the page with a 1px <code>--cx-line</code> hairline; hover border <code>--cx-line2</code>, focus border <code>--cx-accent</code>; invalid border is 60% danger.</p>
+    </div>
+
+    <!-- E03 dropdown menu -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>E03</i>Dropdown menu</span><span class="spec-hint">click the trigger — closes on outside click, Esc, or picking an item</span></div>
+      <div class="spec-body" style="min-height:294px"><div class="cx-root g-root g-flex" style="align-items:flex-start">
+        <div class="cx-dropdown">
+          <button type="button" class="cx-btn" data-menu-trigger aria-haspopup="menu" aria-expanded="false"><span data-menu-label>Sort: Added</span><span data-icon="chev" data-size="10"></span></button>
+          <div class="cx-menu" role="menu" hidden>
+            <div class="cx-menu-label">Sort by</div>
+            <button type="button" class="cx-menu-item is-on" role="menuitemradio" aria-checked="true" data-label="Sort: Added"><span>Added over time</span><span class="cx-menu-check" data-icon="check" data-size="12"></span></button>
+            <button type="button" class="cx-menu-item" role="menuitemradio" aria-checked="false" data-label="Sort: Tokens"><span>Tokens</span><span class="cx-menu-kbd cx-kbd">T</span></button>
+            <button type="button" class="cx-menu-item" role="menuitemradio" aria-checked="false" data-label="Sort: Name"><span>Name</span><span class="cx-menu-kbd cx-kbd">N</span></button>
+            <div class="cx-menu-sep" role="separator"></div>
+            <div class="cx-menu-label">Window</div>
+            <button type="button" class="cx-menu-item" role="menuitem"><span>7 days</span></button>
+            <button type="button" class="cx-menu-item" role="menuitem"><span>30 days</span></button>
+            <div class="cx-menu-sep" role="separator"></div>
+            <button type="button" class="cx-menu-item is-danger" role="menuitem"><span>Clear history…</span></button>
+          </div>
+        </div>
+        <div class="cx-dropdown" style="margin-left:8px">
+          <button type="button" class="cx-btn" data-menu-trigger aria-haspopup="menu" aria-expanded="false"><span data-menu-label>Right-aligned</span><span data-icon="chev" data-size="10"></span></button>
+          <div class="cx-menu cx-menu--right" role="menu" hidden>
+            <button type="button" class="cx-menu-item" role="menuitem"><span>Duplicate</span></button>
+            <button type="button" class="cx-menu-item" role="menuitem"><span>Export JSON</span></button>
+          </div>
+        </div>
+      </div></div>
+      <p class="spec-caption"><b>Menu:</b> <code>--cx-dialog</code> fill, 1px <code>--cx-line2</code>, radius 6, 4px padding, <code>--cx-pop-shadow</code>, 12px ease-out entry (opacity + −3px Y). Items 26px / 12px / radius 4; hover fill, on = active fill + check; single-choice items carry a check mark; shortcuts are 10px <code>cx-kbd</code> right-aligned; danger is label-only (12% tint on hover). Section labels 10.5px uppercase text4, separators .5px hairline.</p>
+    </div>
+
+    <!-- E04 selection controls -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>E04</i>Selection — checkbox, radio, switch, range</span><span class="spec-hint">live native controls, styled with the same ink</span></div>
+      <div class="spec-body"><div class="cx-root g-root" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:18px 24px">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <label class="cx-check"><input type="checkbox" checked><span class="cx-box"></span><span>Compact rows</span></label>
+          <label class="cx-check"><input type="checkbox"><span class="cx-box"></span><span>Show all windows</span></label>
+          <label class="cx-check"><input type="checkbox" disabled><span class="cx-box"></span><span>Unavailable</span></label>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <label class="cx-radio"><input type="radio" name="cx-r" checked><span class="cx-box"></span><span>Per session</span></label>
+          <label class="cx-radio"><input type="radio" name="cx-r"><span class="cx-box"></span><span>Per day</span></label>
+          <label class="cx-radio"><input type="radio" name="cx-r"><span class="cx-box"></span><span>Per week</span></label>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <label class="cx-switch"><input type="checkbox" checked><span class="cx-switch-track"><span class="cx-switch-thumb"></span></span><span>Cache mode</span></label>
+          <label class="cx-switch"><input type="checkbox"><span class="cx-switch-track"><span class="cx-switch-thumb"></span></span><span>Follow focus</span></label>
+          <label class="cx-field" style="max-width:220px"><span class="cx-label">Threshold <span class="cx-opt">82%</span></span><input class="cx-range" type="range" min="0" max="100" value="82"></label>
+        </div>
+      </div></div>
+      <p class="spec-caption"><b>Check &amp; radio</b> 14px, 1px line2 border, radius 3 / 999; checked fills inverse ink with a <code>--cx-dialog</code> glyph. <b>Switch</b> 26×14, 9px thumb, 12px travel, track flips to ink when on. <b>Range</b> 3px track, 10px ink thumb. All changes are 120–140ms ease; focus ring is the shared 2px accent.</p>
+    </div>
+
+    <!-- E05 tabs, segmented, crumbs, pager -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>E05</i>Tabs, segmented, breadcrumbs &amp; pager</span><span class="spec-hint">click the tabs and segments</span></div>
+      <div class="spec-body"><div class="cx-root g-root">
+        <div class="cx-tabs" role="tablist" aria-label="Demo tabs">
+          <button type="button" class="cx-tab is-on" role="tab" aria-selected="true">Overview</button>
+          <button type="button" class="cx-tab" role="tab" aria-selected="false">Sessions</button>
+          <button type="button" class="cx-tab" role="tab" aria-selected="false">By model</button>
+          <button type="button" class="cx-tab" role="tab" aria-selected="false">Settings</button>
+        </div>
+        <div style="display:flex;gap:14px 18px;align-items:center;flex-wrap:wrap;margin-top:16px">
+          <div class="cx-segmented" role="group" aria-label="Granularity">
+            <button type="button" class="cx-segmented-item is-on">Day</button>
+            <button type="button" class="cx-segmented-item">Week</button>
+            <button type="button" class="cx-segmented-item">Month</button>
+          </div>
+          <ol class="cx-crumbs"><li><a href="#extended">design-labs</a></li><li><a href="#extended">context-design</a></li><li aria-current="page">tokens.json</li></ol>
+          <div style="display:flex;gap:2px;align-items:center;margin-left:auto">
+            <button type="button" class="cx-btn cx-btn--icon" aria-label="Previous page" disabled><span data-icon="chevl" data-size="12"></span></button>
+            <button type="button" class="cx-btn is-on">1</button>
+            <button type="button" class="cx-btn">2</button>
+            <button type="button" class="cx-btn">3</button>
+            <button type="button" class="cx-btn cx-btn--icon" aria-label="Next page"><span data-icon="chev" data-size="12"></span></button>
+          </div>
+        </div>
+      </div></div>
+      <p class="spec-caption"><b>Tabs</b> 12px labels, 18px gaps, a .5px hairline under the row and a 1.5px ink indicator under the active tab. <b>Segmented</b> is the compact control (card fill, hairline frame, 11px options, active tile = active fill + 500). <b>Crumbs</b> 11px with “/” separators, current page in text2. <b>Pager</b> is plain 24px ghost buttons; the current page uses the on-state.</p>
+    </div>
+
+    <!-- E06 feedback -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>E06</i>Feedback — tooltip, popover, progress, toast, kbd</span><span class="spec-hint">“Show toast” pops a real one</span></div>
+      <div class="spec-body"><div class="cx-root g-root" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 24px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+          <span class="cx-tooltip">Cache hit 97.61% — click to show cache mode</span>
+          <span style="display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--cx-text3);flex-wrap:wrap">Shortcuts <span class="cx-kbd">⌘</span><span class="cx-kbd">K</span> · <span class="cx-kbd">Esc</span> · <span class="cx-kbd">G then C</span></span>
+          <span style="display:inline-flex;gap:8px;align-items:center">
+            <span class="cx-avatar">NK</span>
+            <span class="cx-avatar" style="background:color-mix(in srgb,var(--cx-hue-files) 22%,var(--cx-card));border-color:color-mix(in srgb,var(--cx-hue-files) 45%,transparent);color:var(--cx-text)">H</span>
+            <span class="cx-count">12</span>
+            <span class="cx-count">3</span>
+          </span>
+          <button type="button" class="cx-btn" id="toast-btn">Show toast</button>
+        </div>
+        <div>
+          <div class="cx-popover">
+            <div class="cx-pop-title">What counts as a cache hit?</div>
+            <p class="cx-pop-body">Prompt tokens the provider served from its cache on a request. Read tokens bill at a discount; fresh tokens do not.</p>
+            <div class="cx-pop-foot"><button type="button" class="cx-btn">Dismiss</button><button type="button" class="cx-btn cx-btn--md cx-btn--primary">Got it</button></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--cx-text3);margin-bottom:5px"><span>Context used</span><span class="cx-num">62%</span></div><div class="cx-progress"><i style="width:62%"></i></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--cx-text3);margin-bottom:5px"><span>Compaction</span><span class="cx-num">90%</span></div><div class="cx-progress"><i style="width:90%;background:var(--cx-warn)"></i></div></div>
+          <div style="display:flex;gap:9px;align-items:center;font-size:12px;color:var(--cx-text3)"><span class="cx-spinner"></span>Loading sessions…</div>
+          <div style="font-size:12px;color:var(--cx-text3)">Read the <a class="cx-link" href="#extended">file map</a> for the full inventory.</div>
+        </div>
+      </div></div>
+      <p class="spec-caption"><b>Tooltip</b> is an inverse-ink bubble (ink bg, dialog text, 11px, radius 4). <b>Popover</b> is the dialog surface in miniature: 1px line2, radius 6, 12px/13px padding, title 12/500, body 12px text3, footer ghost + primary. <b>Progress</b> mirrors the cache bar (4px track, fill text2 at 70%). <b>Toast</b> is a dialog-surface card bottom-right (bottom-stretch under 640px) entering with the same 5px fade+.15s; auto-dismisses at 2.6s. <b>kbd</b> is 10px mono on card2 with a hairline; <b>count</b> is a 16px pill; <b>avatar</b> 22px circle, initials 9.5px.</p>
+    </div>
+
+    <!-- E07 table -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>E07</i>Data table</span><span class="spec-hint">hairline rows · numeric columns right &amp; tabular · sorted header ink</span></div>
+      <div class="spec-body"><div class="cx-root g-root">
+        <div class="cx-tablewrap"><table class="cx-table">
+          <thead><tr>
+            <th class="cx-sort">Session <span class="cx-sort-ind" data-icon="chevl" data-size="10" style="transform:rotate(90deg)"></span></th>
+            <th class="cx-r">Tokens</th><th class="cx-r">Cache hit</th><th class="cx-r">Calls</th><th>Model</th>
+          </tr></thead>
+          <tbody>
+            <tr class="is-sel"><td class="cx-strong">Redesign Token Lens like context plugin</td><td class="cx-r">24.3M</td><td class="cx-r">95.3%</td><td class="cx-r">349</td><td>glm-5.4</td></tr>
+            <tr><td>Research pixel art diffusion models</td><td class="cx-r">56.1M</td><td class="cx-r">96.6%</td><td class="cx-r">512</td><td>deepseek-v4.1-flash</td></tr>
+            <tr><td>Weekly review notes</td><td class="cx-r">1.8M</td><td class="cx-r">91.2%</td><td class="cx-r">44</td><td>glm-5.3-flash</td></tr>
+            <tr><td>Memory cleanup</td><td class="cx-r">640k</td><td class="cx-r">88.0%</td><td class="cx-r">18</td><td>hy4-flash</td></tr>
+          </tbody>
+        </table></div>
+      </div></div>
+      <p class="spec-caption"><b>Table = ledger for grids:</b> 10.5px uppercase text4 headers on a .5px bottom hairline, 28px rows (13px text2), row hover fill, selected row = active fill + primary ink, numerics right-aligned with tabular figures, 6px radius frame.</p>
+    </div>
+
+    <!-- E08 command palette -->
+    <div class="spec">
+      <div class="spec-head"><span class="spec-title"><i>E08</i>Command palette — a composition, not a new component</span><span class="spec-hint">dialog shell + bare input + raw-list grammar + kbd hints</span></div>
+      <div class="spec-body"><div class="cx-root g-root">
+        <div class="cx-dialog cx-dialog--fit" style="margin:0 auto" aria-label="Command palette preview (static)">
+          <div class="cx-dialog-h" style="padding:8px 14px">
+            <span data-icon="search" data-size="13" style="color:var(--cx-text3)"></span>
+            <input class="cx-input cx-input--bare" placeholder="Type a command or search…" aria-label="Command search (preview)">
+            <span class="cx-kbd">Esc</span>
+          </div>
+          <div style="padding:6px">
+            <div class="cx-raw-head"><span>ACTIONS</span><b>3</b></div>
+            <button type="button" class="cx-raw-item is-on"><span class="l">Open Context</span><span class="t">⌘C</span></button>
+            <button type="button" class="cx-raw-item"><span class="l">Open Token Lens</span><span class="t">⌘T</span></button>
+            <button type="button" class="cx-raw-item"><span class="l">New chat</span><span class="t">⌘N</span></button>
+            <div class="cx-raw-head"><span>RECENT SESSIONS</span><b>2</b></div>
+            <button type="button" class="cx-raw-item"><span class="l">Redesign Token Lens like context plugin</span><span class="t">2m ago</span></button>
+            <button type="button" class="cx-raw-item"><span class="l">Weekly review notes</span><span class="t">1h ago</span></button>
+          </div>
+        </div>
+      </div></div>
+      <p class="spec-caption"><b>No new CSS:</b> the palette is the dialog shell (<code>cx-dialog cx-dialog--fit</code>), a borderless input (<code>cx-input--bare</code>), the raw-list headers and item grammar (<code>cx-raw-head</code> / <code>cx-raw-item</code> with <code>is-on</code>), and <code>cx-kbd</code> hints. Group headers carry counts, items ellipsize, selected item uses active fill and 500 label.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════ 06 MOTION ══════════════ -->
   <section id="motion">
-    <div class="sec-head"><span class="sec-num">05</span><h2>Motion</h2></div>
-    <p class="sec-sub">Only colour, opacity, filter and a 5px dialog settle ever animate. There are no moving layouts, no bounce, no scroll effects. Every duration is under 0.2s except the cache bar fill (0.3s) and the skeleton pulse (1.2s).</p>
+    <div class="sec-head"><span class="sec-num">06</span><h2>Motion</h2></div>
+    <p class="sec-sub">Only colour, opacity, filter and small transforms ever animate — the 5px dialog settle, a −3px menu entrance, a 5px toast entrance, a 12px switch-thumb slide. No layout animation, no bounce, no scroll effects. Every duration is under 0.2s except the cache bar fill (0.3s), the skeleton pulse (1.2s) and the spinner rotate (.8s linear).</p>
     <div class="motion-grid">
       <div class="tbl-wrap">
         <table class="tbl">
@@ -477,6 +671,9 @@
             <tr><td>Skeleton pulse (.32 ↔ .14)</td><td><code>1.2s ∞</code></td><td>—</td></tr>
             <tr><td>Hover leave-grace (state machine)</td><td><code>115ms</code> · <code>60ms</code> raw</td><td>timeout</td></tr>
             <tr><td>Tile hover / press filter</td><td>instant</td><td><code>brightness(1.12)</code> / <code>.88</code></td></tr>
+            <tr><td>Menu entry (opacity + Y −3px) · toast entry (+5px)</td><td><code>.12s</code> · <code>.15s</code></td><td>ease-out</td></tr>
+            <tr><td>Checkbox / radio / switch thumb / tabs</td><td><code>.12–.14s</code></td><td>ease</td></tr>
+            <tr><td>Spinner rotate</td><td><code>.8s ∞</code></td><td>linear</td></tr>
           </tbody>
         </table>
       </div>
@@ -501,7 +698,7 @@
 
   <!-- ══════════════ 06 RULES ══════════════ -->
   <section id="rules">
-    <div class="sec-head"><span class="sec-num">06</span><h2>Rules of the house</h2></div>
+    <div class="sec-head"><span class="sec-num">07</span><h2>Rules of the house</h2></div>
     <p class="sec-sub">If you remember nothing else, remember these. Each is a number the source actually uses.</p>
     <ol class="rules">
       <li><span><b>Ink is #e8e8ea, never #fff.</b> Four neutral levels; hierarchy is opacity and size, and weight never exceeds 600.</span></li>
@@ -1191,6 +1388,79 @@
     });
   }
 
+  /* ── extended components (derived) ────────────────────────────────────── */
+  function wireMenus() {
+    var dds = $$('.cx-dropdown');
+    if (!dds.length) return;
+    function closeAll() {
+      $$('.cx-dropdown .cx-menu').forEach(function (m) {
+        if (m.hidden) return;
+        m.hidden = true;
+        var t = m.parentElement.querySelector('[data-menu-trigger]');
+        if (t) t.setAttribute('aria-expanded', 'false');
+      });
+    }
+    dds.forEach(function (dd) {
+      var trig = $('[data-menu-trigger]', dd), menu = $('.cx-menu', dd);
+      if (!trig || !menu) return;
+      trig.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = menu.hidden;
+        closeAll();
+        menu.hidden = !open;
+        trig.setAttribute('aria-expanded', String(open));
+      });
+      menu.addEventListener('click', function (e) {
+        var item = e.target.closest('.cx-menu-item');
+        if (!item) return;
+        e.stopPropagation();
+        if (item.getAttribute('role') === 'menuitemradio') {
+          $$('.cx-menu-item[role="menuitemradio"]', menu).forEach(function (o) {
+            o.classList.toggle('is-on', o === item);
+            o.setAttribute('aria-checked', o === item ? 'true' : 'false');
+          });
+          var lbl = $('[data-menu-label]', trig);
+          if (lbl && item.dataset.label) lbl.textContent = item.dataset.label;
+        }
+        closeAll();
+      });
+    });
+    document.addEventListener('click', closeAll);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+  }
+
+  function wireTabs() {
+    $$('.cx-tabs, .cx-segmented').forEach(function (group) {
+      group.addEventListener('click', function (e) {
+        var b = e.target.closest('.cx-tab, .cx-segmented-item');
+        if (!b) return;
+        var isTab = b.classList.contains('cx-tab');
+        var items = isTab ? $$('.cx-tab', group) : $$('.cx-segmented-item', group);
+        items.forEach(function (o) {
+          o.classList.toggle('is-on', o === b);
+          if (isTab) o.setAttribute('aria-selected', o === b ? 'true' : 'false');
+        });
+      });
+    });
+  }
+
+  function wireToast() {
+    var btn = $('#toast-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var host = $('.cx-toasts');
+      if (!host) { host = el('<div class="cx-toasts"></div>'); document.body.appendChild(host); }
+      var t = el('<div class="cx-toast" role="status"><span class="cx-toast-t">Copied to clipboard</span><span style="color:var(--cx-text3)">plan.json</span><button type="button" class="cx-btn" style="margin-left:auto">Dismiss</button></div>');
+      host.appendChild(t);
+      function remove() {
+        if (t.parentNode) t.parentNode.removeChild(t);
+        if (host && !host.children.length && host.parentNode) host.parentNode.removeChild(host);
+      }
+      t.querySelector('button').addEventListener('click', remove);
+      setTimeout(remove, 2600);
+    });
+  }
+
   /* ── init ──────────────────────────────────────────────────────────────── */
   renderSwatches();
   renderHues();
@@ -1201,6 +1471,9 @@
   renderStrip();
   renderStack();
   wireGraceDemo();
+  wireMenus();
+  wireTabs();
+  wireToast();
   $$('[data-open-raw]').forEach(function (b) { b.addEventListener('click', function () { openRaw({}); }); });
 
   if (mapInner) {

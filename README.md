@@ -41,7 +41,9 @@ The expanded Tactile system (153 components, tokens and themes) lives on the Doo
 
 ## Context design language
 
-`interface-systems/context-design/` is the design system of the Hermes **Context** plugin and the **Token Lens** redesign: `design-spec.md` (full UI/UX spec — colours, type, geometry, components, interactions, motion, breakpoints, build guide), `tokens.json` + `tokens.css`, a framework-free kit (`context-ui.css` + `context-ui.js`), a minimal `starter.html`, and a self-contained living specimen (`index.html`, rebuilt with `python3 interface-systems/context-design/build.py`).
+![Context design language specimen — treemap and ledger](interface-systems/context-design/screenshots/06-treemap-ledger.png)
+
+`interface-systems/context-design/` is the design system of the Hermes **Context** plugin and the **Token Lens** redesign: `design-spec.md` (full UI/UX spec — colours, type, geometry, components, interactions, motion, breakpoints, build guide, and a derived-components section for building other apps: buttons, fields, dropdown menus, selection controls, tabs, tables, feedback), `tokens.json` + `tokens.css`, a framework-free kit (`context-ui.css` + `context-ui.js`) covering the source components and those derived ones, a minimal `starter.html`, a self-contained living specimen (`index.html`, rebuilt with `python3 interface-systems/context-design/build.py`), and `screenshots/` holding the desktop and phone captures.
 
 ## Studio app
 

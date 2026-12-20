@@ -10,6 +10,11 @@ This document is the manual. The machine-readable values live in `tokens.json`; 
 copy-paste kit is `tokens.css` + `context-ui.css` + `context-ui.js`; `starter.html` is a
 working shell; `index.html` is the living specimen (`python3 build.py` regenerates it).
 
+Everything in §6.1–§6.11 is ported from the two plugins. §6.12 documents the **derived
+components** the kit adds for new apps — buttons beyond ghost, fields, dropdown menus,
+selection controls, tabs, tables, feedback — built from the same tokens and live in
+specimen §05 (`index.html`). `screenshots/` holds reference captures of the specimen.
+
 ---
 
 ## 1. Provenance & surface
@@ -44,11 +49,13 @@ chip group in the topbar, and an 11fr/9fr work grid at the top of the page.
    17 % tints of a hue mixed into the card, never solid colour fields. Accent, warn and
    danger are reserved for state.
 4. **Hairlines hold it together.** `0.5px` rules at `#2a2a2f`; `1px` `#3a3a42` only for
-   the dialog edge. Depth is card-vs-ground contrast, not shadow. One shadow exists (the
-   dialog's).
+   the dialog edge. Depth is card-vs-ground contrast, not shadow. The source plugins use
+   one shadow (the dialog's); the kit adds one smaller popover elevation
+   (`--cx-pop-shadow`, §6.12) for menus, popovers and toasts.
 5. **Dim, don't move.** Hover and selection recede everything else (two-tier dimming).
    Nothing resizes, slides, or reflows as a result of pointer movement.
-6. **Motion you feel.** Only colour, opacity, `filter` and a 5 px dialog settle animate.
+6. **Motion you feel.** Only colour, opacity, `filter` and small transforms animate (the
+   5 px dialog settle, a −3 px menu entrance, a 5 px toast, a 12 px switch thumb).
    `0.12–0.18 s ease`; a 115 ms hover leave-grace so sweeps never flicker; one 180 ms
    dialog pop.
 
@@ -239,12 +246,13 @@ figure carries `font-variant-numeric: tabular-nums` (`.cx-num`); nothing exceeds
 Inline SVG, `viewBox="0 0 24 24"`, `fill="none"`, `stroke="currentColor"`,
 `stroke-width="1.6"`, `stroke-linecap="round"`, `stroke-linejoin="round"`, rendered at
 10–15 px (10 chevron in sub-rows, 11 chevron in rows/tags, 12 tile name / copy / nav,
-13 row icon, 14 mini-tile / close). No icon assets, no icon font. Path data for all 20
+13 row icon, 14 mini-tile / close). No icon assets, no icon font. Path data for all 22
 icons is in `tokens.json → icons.paths` and rendered by `CX.icon(name, {size, color,
 opacity})`. Category icons map 1:1 to the tables in §3.3:
 
 `terminal · file · branch · code · bulb · bubble · cap · list · plug · globe · sliders ·
-shield · book · stack · dots` plus UI glyphs `download · x · chev · chevl · copy`.
+shield · book · stack · dots` plus UI glyphs `download · x · chev · chevl · copy` and the
+two kit additions `search · check` (for fields, menus and check marks).
 
 ---
 
@@ -312,8 +320,10 @@ the dialog (`--cx-line2`), the session select (line → line2 on hover), and raw
 dividers. Focus: `2px solid var(--cx-accent)` with `outline-offset: 1px; border-radius: 3px`
 on every focusable element.
 
-Shadows: only `0 24px 64px rgba(0,0,0,.5)` under the dialog, plus the inset soft-focus
-outline. No other shadow exists.
+Shadows: in the source plugins only `0 24px 64px rgba(0,0,0,.5)` under the dialog, plus
+the inset soft-focus outline. The kit adds one lower elevation for floating overlays
+(`--cx-pop-shadow: 0 12px 32px rgba(0,0,0,.35)`) used by `.cx-menu`, `.cx-popover` and
+`.cx-toast` (§6.12). No other shadow exists.
 
 ### 5.4 Data-driven layout thresholds (`CX.THRESHOLDS`)
 
@@ -603,6 +613,163 @@ ledger). Collapses to one column at ≤760 px (gap 14 px).
 A partial window note (`newest {n} of {total} sessions`) sits in the section header as
 11 px metadata when the backend only decomposed the newest sessions.
 
+### 6.12 Derived components (kit extensions — for new apps)
+
+Everything in §6.1–§6.11 comes from the two plugins; they are display surfaces. A new app
+also needs controls, inputs, navigation and feedback. These are **derived** — not in the
+source — using only the tokens above: no new colour, no new radius family, no new easing.
+Two token additions belong to them: the `search` and `check` icons (22 total) and
+`--cx-pop-shadow: 0 12px 32px rgba(0,0,0,.35)` (one elevation below the dialog's own
+shadow). Values are mirrored under `tokens.json → extensions`. Classes live in
+`context-ui.css` § “Derived components”; every specimen is live in `index.html` § 05.
+
+#### 6.12.1 Buttons — four roles, one filled
+
+| Role | Class | Size | Rest → hover → press |
+| --- | --- | --- | --- |
+| ghost (default) | `cx-btn` | 24 px h · 11 px · pad `0 8px` · r 4 | text3 → hover fill + text ink → press fill |
+| on / toggled | `cx-btn.is-on` | same | text ink + `--cx-active` fill (no hover change) |
+| icon | `cx-btn.cx-btn--icon` | 24×24 · pad 0 | same as ghost; icon 12–13 px text3 → ink |
+| md (forms & dialogs) | `cx-btn.cx-btn--md` | 28 px h · 12 px · pad `0 10px` · r 5 | same as ghost |
+| primary | `cx-btn.cx-btn--primary` | 24 or 28 (`--md`) | **inverse ink**: bg `--cx-text`, text `--cx-dialog`, weight 500; hover opacity `.88`; press `.78` |
+| danger | `cx-btn.cx-btn--danger` | 24 or 28 | label `--cx-danger`; hover fill `color-mix(danger 12%, transparent)`; press 18 % |
+| disabled | `cx-btn:disabled` | — | opacity `.32`, cursor default, no hover fill |
+| menu trigger | `cx-btn[aria-expanded="true"]` | — | active fill + ink while its menu is open |
+| link | `cx-link` | inline | ink, `.5px` `--cx-line2` underline → border `--cx-text3` on hover |
+
+- **Primary is the only filled button** and is inverse ink, never accent-filled (§3.2).
+  Use it once per view, right-most in the action row; secondary actions stay ghost.
+- **Loading**: put `<span class="cx-spinner"></span>` (12 px, 1.5 px border — 25 %
+  currentColor track, currentColor arc — `cx-spin .8s linear infinite`) before the label
+  and keep the label; do not swap in an ellipsis.
+- Radius 4 matches the source ghost button; `--md` climbs to 5 with the input next to it.
+- Transitions: background/colour `.12s ease` (primary: opacity `.12s ease`).
+
+#### 6.12.2 Fields & inputs
+
+Anatomy: `.cx-field` (flex column, gap 5) → `.cx-label` (11 px text3, space-between;
+`.cx-opt` right-aligned text4 for “optional”/counts) → control → `.cx-hint` (11 px
+text4) **or** `.cx-error` (11 px danger). Never show a hint and an error together.
+
+| Control | Class | Spec |
+| --- | --- | --- |
+| text input (fields) | `cx-input cx-input--md` | 28 px h · 12 px · pad `4px 9px` · r 5 · transparent bg · 1 px `--cx-line`; hover border `--cx-line2`; focus border `--cx-accent` (plus the shared focus-visible ring); placeholder text4; disabled 45 % |
+| small filter input | `cx-input` | 11 px · pad `4px 7px` · r 5 — the raw-dialog filter |
+| invalid | `.is-invalid` / `aria-invalid="true"` | border `color-mix(danger 60%, line)`; focus border danger; pair with `.cx-error` |
+| search | `.cx-search` wrapper + `.cx-ic` icon | icon 12 px text4 at left 9 px, vertically centred, pointer-events none; input `padding-left: 27px` |
+| textarea | `cx-input cx-input--md cx-textarea` | min-height 64 · resize vertical · line-height 1.5 · pad `7px 9px` · font-family inherit |
+| select | native `<select class="cx-sel">` | the topbar select (1 px line, r 6, 12 px, 4px 8px pad); in forms stretch to 100 % or set 28 px height |
+| bare input | `cx-input cx-input--bare` | borderless, transparent, 13 px, flex-1 — dialog header / command-palette search rows |
+| range | `cx-range` | 3 px track `--cx-card2` · 10 px ink thumb · Firefox progress in text3 |
+
+Search icon sits 9 px from the left; icons inside fields are always text4, never accent.
+Field rows use a `repeat(auto-fit, minmax(215px, 1fr))` grid with `16px 20px` gaps in the
+specimen; labels wrap above controls, textarea spans `1 / -1`.
+
+#### 6.12.3 Dropdown menu
+
+Markup: `<div class="cx-dropdown">` (relative, inline-block) → trigger `<button
+class="cx-btn" data-menu-trigger aria-haspopup="menu" aria-expanded="false">` (label +
+10 px chevron) → `.cx-menu` (`role="menu"`, `hidden`).
+
+- **Panel**: `--cx-dialog` fill · 1 px `--cx-line2` · radius 6 · padding 4 · min-width
+  184 · max-width 280 · `--cx-pop-shadow`; anchored 4 px below the trigger, left-aligned
+  (`.cx-menu--right` flips to right edge). Entry: opacity 0→1 + `translateY(-3px→0)`
+  `.12s ease-out`.
+- **Items** `.cx-menu-item` (`menuitem` / `menuitemradio`): 26 px h · 12 px · pad `0 8px`
+  · radius 4 · text2; optional 12 px icon slot; hover `--cx-hover` + ink; press
+  `--cx-press`; chosen (`is-on`) = `--cx-active` fill + ink + right-aligned check icon
+  (`check` 12 px); danger `.is-danger` = label danger, hover `color-mix(danger 12%)`.
+  Shortcut hints use `.cx-kbd` (10 px mono) with `margin-left: auto`; on single-choice
+  items the check takes that slot.
+- **Section label** `.cx-menu-label`: 10.5 px, uppercase, `.06em`,
+  text4, padding `6px 8px 4px`. **Separator** `.cx-menu-sep`: `.5px` hairline, margin
+  `4px 6px`.
+- **Behaviour**: click toggles; trigger takes the `aria-expanded="true"` active fill while
+  open; outside click, Esc, or choosing an item closes every menu. Radio items move the
+  check, set `aria-checked`, and the trigger label reflects the choice
+  (`Sort: Added`). Contiguous 26 px rows need no hover grace.
+- Use a menu for ≤ 8 options with shortcuts or grouping; use `cx-sel` (native) for plain
+  picks; use chips for view filters; never a menu for navigation.
+
+#### 6.12.4 Tooltip & popover
+
+- **Tooltip** `.cx-tooltip`: inverse-ink bubble — bg `--cx-text`, text `--cx-dialog`,
+  11 px / 1.35, padding `3px 6px`, radius 4, max-width 240 px. No arrow, no entry
+  animation; 11 px only, one line of thought (wraps at 240 px).
+- **Popover** `.cx-popover`: the dialog surface in miniature — `--cx-dialog` fill, 1 px
+  `--cx-line2`, radius 6, padding `12px 13px`, `--cx-pop-shadow`, max-width 320 px.
+  `.cx-pop-title` 12/500 ink; `.cx-pop-body` 12 px text3/1.55; `.cx-pop-foot` right-
+  aligned ghost + primary-`--md` buttons, gap 6, margin-top 10.
+
+#### 6.12.5 Selection controls
+
+| Control | Markup | Spec |
+| --- | --- | --- |
+| checkbox | `label.cx-check` > hidden `input[type=checkbox]` + `span.cx-box` + text | 14×14 box · radius 3 · 1 px `--cx-line2`; hover border `--cx-text4`; checked: box fills `--cx-text`, 1.5 px check glyph in `--cx-dialog` (rotated 42°) |
+| radio | `label.cx-radio` > hidden input + `span.cx-box` + text | same box at radius 999 (circle); checked: ink ring, 7 px ink dot (`inset: 3.5px`), no fill |
+| switch | `label.cx-switch` > hidden checkbox + `span.cx-switch-track` > `span.cx-switch-thumb` + text | track 26×14 · radius 999 · `--cx-card2` + 1 px hairline; thumb 9 px `--cx-text3` at 1.5 px; checked: track `--cx-text`, thumb `--cx-dialog`, translates 12 px; `.14s ease` on transform + background |
+| range | `input.cx-range[type=range]` | 3 px track `--cx-card2`, 10 px ink thumb, Firefox filled track text3 |
+
+Labels are 13 px text2 → ink on hover, gap 8; disabled rows 45 % (`.cx-check:has(input:
+disabled)` etc. — keep the native `disabled` attribute). Because the native input is
+visually hidden, the focus-visible ring is drawn on `.cx-box` / `.cx-switch-track`. Use
+checkbox for independent flags, radio for 2–5 exclusive options, switch for instant
+on/off that applies immediately, segmented for view granularity, tabs for views — not
+two of these in one row for the same choice.
+
+#### 6.12.6 Tabs, segmented control, breadcrumbs, pager
+
+- **Tabs** `.cx-tabs[role=tablist]` > `button.cx-tab[role=tab][aria-selected]`: 12 px
+  labels, 18 px gaps, `.5px` bottom hairline, horizontal scroll without a scrollbar on
+  overflow. Rest text3 (padding-bottom 9), hover ink, active `is-on` ink + a **1.5 px
+  ink indicator** at the bottom (`-.5px`), radius 1. Transitions `.12s ease` colour.
+  Tabs switch views of the same object; the topbar window selector stays chips.
+- **Segmented** `.cx-segmented` > `button.cx-segmented-item`: inline-flex, gap 2,
+  padding 2, 1 px hairline frame, radius 6, card fill; items 11 px, padding `3px 9px`,
+  radius 4, text3 at 70 %, hover fill + 100 %, active `is-on` = `--cx-active` fill + ink
+  + 500. For 2–4 mutually exclusive modes; never a form control.
+- **Breadcrumbs** `ol.cx-crumbs` > `li a` / `li[aria-current="page"]`: 11 px; “/”
+  separators in text4 (via `li + li::before`); links text3 → ink; current page text2,
+  no underline.
+- **Pager**: plain 24 px ghost buttons — icon buttons `chevl` / `chev` with
+  `aria-label` (disabled at ends, 32 % opacity), page numbers as ghost buttons, the
+  current page `is-on`, 2 px gap.
+
+#### 6.12.7 Data table
+
+`.cx-tablewrap` (horizontal scroll, `.5px` hairline frame, radius 6, card fill) wrapping
+`table.cx-table` (12 px, border-collapse, min-width 420): header `th` 10.5 px uppercase
+`.05em` text4, padding `8px 12px`, `.5px` bottom hairline, nowrap, sortable headers
+`.cx-sort` (pointer, text3 → ink, 10 px chevron `.cx-sort-ind`); body `td` height
+28 px, padding `0 12px`, text2, `.5px` hairline between rows, nowrap; numeric cells
+`.cx-r` right-aligned tabular; primary cell `.cx-strong` ink. Rows transition background
+`.18s ease` to `--cx-hover`; selected row `.is-sel` = `--cx-active` + ink cells. No
+zebra striping, no vertical rules, no sticky header chrome — the ledger turned sideways.
+
+#### 6.12.8 Feedback: kbd, count, avatar, progress, spinner, toast
+
+| Element | Class | Spec |
+| --- | --- | --- |
+| key hint | `cx-kbd` | 10 px mono · padding `1px 4px` · min-width 16 · line-height 14 · card2 fill · 1 px hairline · radius 3 · text3 · nowrap (⌘ / K as separate keys, or `G then C`) |
+| count | `cx-count` | 16 px tall pill · min-width 16 · pad `0 5px` · radius 999 · card2 + `.5px` hairline · 10 px tabular text3 |
+| avatar | `cx-avatar` | 22 px circle · card2 + `.5px` hairline · initials 9.5 px / 500 / `.02em` text2; category-tinted variant mixes 22 % hue into card with 45 % hue border |
+| progress | `cx-progress` > `<i style="width:x%">` | 4 px track `--cx-card2` · radius 2 · fill `--cx-text2` at 70 % (warn fill for over-threshold) · width `.3s ease`; label row 11 px text3 above with tabular % |
+| spinner | `cx-spinner` | 12 px ring · 1.5 px border (25 % currentColor track, currentColor arc) · rotates `.8s linear infinite` |
+| toast | `.cx-toasts` > `.cx-toast` | dialog fill · 1 px `--cx-line2` · radius 6 · pad `8px 11px` · 12 px text2 · `--cx-pop-shadow`; fixed bottom-right 16 px, column gap 8, max-width 340 (full-width with 12 px margins ≤640 px); entry opacity + `translateY(5px)` `.15s ease-out`; `is-warn` / `is-danger` tint the border 40 %; message ink span + muted detail + ghost action right; auto-dismiss 2600 ms; `role="status"` |
+
+Toast rules: one at a time, never for things the user can already see, never focus-
+stealing, no timer on a message that needs action.
+
+#### 6.12.9 Command palette — a composition, not a new component
+
+No new CSS: `.cx-dialog.cx-dialog--fit` as the shell → header `.cx-dialog-h` with a
+13 px `search` icon, `.cx-input.cx-input--bare` (13 px) and a `cx-kbd` `Esc` → list built
+from the raw-dialog grammar (`cx-raw-head` group label + count, `cx-raw-item` rows:
+label left, `cx-kbd` shortcut or relative time right at `.t`, selected `.is-on`).
+Behaviour to wire: filter as you type, ↑/↓ moves `.is-on`, Enter runs, Esc closes. It
+demonstrates the kit composing from existing pieces rather than growing.
+
 ---
 
 ## 7. Interaction model
@@ -703,20 +870,26 @@ ledger row, and selecting a category filters the whole page.
 | Cache fill width | `.3s` | ease | width |
 | Skeleton pulse | `1.2s infinite` | — | opacity `.32 ↔ .14` |
 | Hover leave-grace | `115ms` (page) / `60ms` (raw) | — | timer, not CSS |
+| Menu entry (opacity + Y −3px) · toast entry (opacity + Y 5px) | `.12s` · `.15s` | ease-out | opacity, transform |
+| Checkbox / radio / switch thumb / tabs · menu items | `.12–.14s` | ease | background-color, color, border-color, transform (thumb 12px) |
+| Spinner rotate | `.8s infinite` | linear | transform |
 
-Keyframes (kit names): `cx-fade`, `cx-pop`, `cx-pulse`. Source: `hcFade/hcPop/hcp`,
-`tlFade/tlPop/tlp`.
+Keyframes (kit names): `cx-fade`, `cx-pop`, `cx-pulse`; kit additions `cx-menu-in`,
+`cx-toast-in`, `cx-spin`. Source: `hcFade/hcPop/hcp`, `tlFade/tlPop/tlp`.
 
 What never animates: layout (width/height/position/top/left) of rows, tiles, rail
 segments, charts; scroll position; page transitions; shadows other than the tile's
 border/shadow transition already listed; no bouncing or spring easing anywhere except
-the single dialog pop cubic-bezier.
+the single dialog pop cubic-bezier. The only transforms are the dialog settle, the −3 px
+menu entrance, the +5 px toast entrance and the 12 px switch thumb.
 
 **Reduced motion:**
 
 ```css
 @media (prefers-reduced-motion: reduce) {
-  .cx-root *, .cx-dialog, .cx-backdrop { transition: none !important; animation: none !important; }
+  .cx-root *, .cx-dialog, .cx-backdrop, .cx-menu, .cx-toasts, .cx-toast {
+    transition: none !important; animation: none !important;
+  }
 }
 ```
 
@@ -800,19 +973,24 @@ copy the patterns you need.
    measure the container with `ResizeObserver` and re-render on width change only.
 8. Dialog: reuse the `.cx-backdrop` / `.cx-dialog` pair; add Esc + backdrop close; put
    focus on the close button. Use `cx-dialog--fit` for the 860 px variant.
-9. Add `@media (prefers-reduced-motion: reduce)` (already in `context-ui.css`) and check
-   the 420 px layout (row bars hidden, tile padding 5).
-10. Verify: no horizontal overflow at 320/390/768/1440, no text clipped inside tiles,
+9. For controls the plugins never needed, take them from §6.12 (buttons, fields, menus,
+   selection controls, tabs, table, feedback) instead of inventing new values: ghost
+   buttons by default, one inverse-ink primary per view, 28 px `--md` controls in forms,
+   dropdowns as `cx-dropdown` + `cx-menu`, toasts one at a time.
+10. Add `@media (prefers-reduced-motion: reduce)` (already in `context-ui.css`) and check
+    the 420 px layout (row bars hidden, tile padding 5).
+11. Verify: no horizontal overflow at 320/390/768/1440, no text clipped inside tiles,
     both themes (drop `.cx-theme` to test the host bridge), keyboard focus visible, Esc
-    closes dialogs.
+    closes dialogs and menus, menu/tabs/toast behave.
 
 **Do**
 
-- use hairlines, radius 4–10, and one dialog shadow
+- use hairlines, radius 4–10, the dialog shadow (and `--cx-pop-shadow` only for floating overlays)
 - let colour = category or state, nothing else
 - use `tabular-nums` on every number
-- use ghost buttons (transparent, hover fill, no border) and text links elsewhere
+- use ghost buttons (transparent, hover fill, no border); one inverse-ink primary per view
 - use a hatch for estimates/residuals
+- pick fields/menus/selection controls from §6.12 rather than inventing values
 
 **Don't**
 
@@ -823,6 +1001,8 @@ copy the patterns you need.
 - exceed weight 600, or use type over 22 px inside the page
 - hard-code colours, copy the palettes verbatim between plugins, or reuse the source
   plugin's names/copy — the system is yours, the words were theirs.
+- accent-fill a button, put two primaries in one view, zebra-stripe a table, give tiles or
+  toasts a second shadow, or use a menu where a native select or a chip row will do.
 
 ---
 
@@ -852,9 +1032,9 @@ hairlines, row anatomy, dimming matrix, motion durations, focus ring, reduced mo
 | File | What it is |
 | --- | --- |
 | `design-spec.md` | this document |
-| `tokens.json` | machine-readable values: bridge, palette, category tables, dimming, type, layout, thresholds, motion, icon paths, kits/source class prefixes |
+| `tokens.json` | machine-readable values: bridge, palette, category tables, dimming, type, layout, thresholds, motion, icon paths, kits/source class prefixes; `extensions` carries the derived-component values (§6.12) |
 | `tokens.css` | `:root` custom properties (bridge + fallbacks + category hues + motion + dimming) and `.cx-theme` fallback theme |
-| `context-ui.css` | reusable `cx-` component stylesheet (shell, topbar, chips, hero, rail, treemap, charts, ledger, tags, status, dialog, tape, raw viewer, responsive, reduced motion) |
+| `context-ui.css` | reusable `cx-` component stylesheet — source components (shell, topbar, chips, hero, rail, treemap, charts, ledger, tags, status, dialog, tape, raw viewer) then **Derived components** (buttons, fields, menu, overlays, selection, tabs, table, feedback), responsive, reduced motion |
 | `context-ui.js` | vanilla runtime: formatters, icon renderer, `graceHover`, `layoutTreemap`, `buildMap` |
 | `shell.html` | gallery template consumed by `build.py` (contains the specimen markup/CSS/JS) |
 | `build.py` | inlines tokens.css, context-ui.css, context-ui.js, tokens.json into `index.html`; `--check` diffs |
@@ -862,7 +1042,8 @@ hairlines, row anatomy, dimming matrix, motion durations, focus ring, reduced mo
 | `starter.html` | minimal working app shell using the kit |
 | `hermes-context.json` | per-source inventory: categories, components, interactions, class map |
 | `token-lens.json` | per-source inventory for Token Lens v0.4 |
-| `cover.png` | 1440×900 screenshot of the specimen (Studio cover) |
+| `cover.png` | 1440×900 screenshot of the specimen hero (Studio cover) |
+| `screenshots/` | reference captures of the specimen: desktop sections (`01-hero` … `13-starter`), the extended components, and phone views (`mobile-01` … `mobile-04`) |
 
 Rebuild: `python3 build.py` (then `python3 build.py --check` to verify).
 
@@ -892,3 +1073,39 @@ Rebuild: `python3 build.py` (then `python3 build.py --check` to verify).
 | state classes `.on .sel .hov .dim1 .dim2 .open .tall .mini .soft .est` | `is-on .is-sel .is-hit .is-hov .is-dim-sel .is-dim-hov .is-open .is-tall .is-mini .is-soft .is-est` |
 
 `is-dim-hov` = source `dim2` (hover-dim); `is-dim-sel` = source `dim1` (selection-dim).
+
+Derived classes (§6.12) have no source counterpart: `cx-btn--primary/md/danger`,
+`cx-field`, `cx-label`, `cx-hint`, `cx-error`, `cx-input--md/--bare`, `cx-textarea`,
+`cx-search`, `cx-dropdown`, `cx-menu`, `cx-menu-item/label/sep/kbd/check`, `cx-tooltip`,
+`cx-popover`, `cx-pop-title/body/foot`, `cx-check`, `cx-radio`, `cx-box`, `cx-switch`,
+`cx-switch-track/thumb`, `cx-range`, `cx-tabs`, `cx-tab`, `cx-segmented`,
+`cx-segmented-item`, `cx-crumbs`, `cx-tablewrap`, `cx-table`, `cx-progress`,
+`cx-spinner`, `cx-kbd`, `cx-count`, `cx-avatar`, `cx-toast`, `cx-toasts`, `cx-link`.
+
+## 14. Screenshots
+
+`screenshots/` is the visual index to this document; every image is a real capture of
+`index.html` or `starter.html` at 1440×1000 (desktop) or 390×844 @2× (phone).
+
+| File | Shows |
+| --- | --- |
+| `01-hero.png` | title, lede, metadata, section nav (7 sections), foundations stats |
+| `02-colour-tokens.png` | 16 role swatches with host-variable bridges |
+| `03-category-hues.png` | Context 17 + Token Lens 12 hue grids and the three recipes |
+| `04-type-scale.png` | type specimen rows and number-format notes |
+| `05-components-header.png` | topbar & chips, hero header, rings, compaction rail |
+| `06-treemap-ledger.png` | interactive treemap + ledger, Files selected and expanded |
+| `07-charts.png` | Added / Total / Cache strip and the stacked time series |
+| `08-finding-tags-status.png` | finding block, ledger-grammar tags, status cards, skeleton |
+| `09-raw-dialog.png` | Raw context dialog: wire-order tape, filterable list, mono viewer (Files picked) |
+| `10-extended-buttons-fields.png` | §6.12.1–6.12.2 buttons and fields |
+| `11-extended-menu.png` | §6.12.3 dropdown menu open — check, kbd hints, danger item |
+| `12-extended-selection-tabs.png` | §6.12.5–6.12.6 checkbox/radio/switch/range, tabs, segmented, crumbs, pager |
+| `13-extended-feedback-table.png` | §6.12.4–6.12.8 tooltip, popover, progress, spinner, kbd, data table |
+| `14-command-palette.png` | §6.12.9 command palette composition and the motion section |
+| `15-starter-shell.png` | `starter.html` — the minimal app shell on the kit |
+| `mobile-01-hero.png` | phone hero (390 px): title, nav strip, start of foundations |
+| `mobile-02-colour.png` | phone colour section: role swatch cards |
+| `mobile-03-treemap.png` | phone treemap + ledger (labels dropped on small tiles by design) |
+| `mobile-04-dialog.png` | phone Raw context dialog: stacked list over viewer |
+| `mobile-05-extended.png` | phone extended components: buttons, fields |
